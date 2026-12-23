@@ -2734,7 +2734,8 @@ end;
 
 function TXGameManager.Sub_00742A48: Boolean;
 begin
-  Result := NotTrue(Sub_004A323C(FField0094 - FField009C, FField0098 - FField00A0) < 25.0);
+  { 742A90, setb, xor 1: False with NaN }
+  Result := Sub_004A323C(FField0094 - FField009C, FField0098 - FField00A0) >= 25.0;
 end;
 
 procedure TXGameManager.Sub_00742AA0(Value: Single);

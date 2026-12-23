@@ -1087,7 +1087,7 @@ begin
       GX := HW + A + G.FHeight;
       GZ := HH + B + G.FWidth;
     end
-    else if HH < Z then
+    else if NotTrue(HH >= Z) then  { 80FD44 }
     begin
       G := FE8.FGrids[5];                              { BC }
       GX := HW + A + G.FHeight;
@@ -1100,7 +1100,7 @@ begin
       GZ := HH + B;
     end;
   end
-  else if HW < X then
+  else if NotTrue(HW >= X) then  { 80FD92 }
   begin
     if -HH > Z then
     begin
@@ -1108,7 +1108,7 @@ begin
       GX := A - HW;
       GZ := HH + B + G.FWidth;
     end
-    else if HH < Z then
+    else if NotTrue(HH >= Z) then  { 80FDD3 }
     begin
       G := FE8.FGrids[7];                              { C4 }
       GX := A - HW;
@@ -1127,7 +1127,7 @@ begin
     GX := HW + A;
     GZ := HH + B + G.FWidth;
   end
-  else if HH < Z then
+  else if NotTrue(HH >= Z) then  { 80FE47 }
   begin
     G := FE8.FGrids[6];                                { C0 }
     GX := HW + A;
@@ -1164,7 +1164,7 @@ begin
   Z := -Z;
   HW := FD4 div 2;
   HH := FD8 div 2;
-  if (-HW > X) or (HW < X) or (-HH > Z) or (HH < Z) then
+  if (-HW > X) or NotTrue(HW >= X) or (-HH > Z) or NotTrue(HH >= Z) then  { 810033, 810051 }
   begin
     Result := Sub_0080FCB4(X, Z);
     Exit;
@@ -1221,7 +1221,7 @@ var
   Cell: TCell;
 begin
   Z := -Z;
-  if (-FD4 * 0.5 > X) or (FD4 * 0.5 < X) or (-FD8 * 0.5 > Z) or (FD8 * 0.5 < Z) then
+  if (-FD4 * 0.5 > X) or NotTrue(FD4 * 0.5 >= X) or (-FD8 * 0.5 > Z) or NotTrue(FD8 * 0.5 >= Z) then  { 8104DC, 81050C }
   begin
     Result := Sub_0080FCB4(X, Z);
     Exit;
@@ -1322,7 +1322,7 @@ var
     for I := 0 to 3 do
     begin
       Sub_004A5B0C(Cr[I], Cr[(I + 1) mod 4], S, T, C0, C1);
-      if Sub_004A5AD4(C0, S, T) < Best then
+      if NotTrue(Sub_004A5AD4(C0, S, T) >= Best) then  { 810E2C, 8110B2 }
       begin
         Best := Sub_004A5AD4(C0, S, T);
         Hit := C0;
@@ -1333,7 +1333,7 @@ var
 
 begin
   Result := True;
-  if Sub_004A3278(RayVector) < cXMathEpsilon then Exit;
+  if NotTrue(Sub_004A3278(RayVector) >= cXMathEpsilon) then Exit;  { 810B9B }
   MX := Sub_004A6A5C(FE8.BorderSize * 2) + FD4;
   MZ := Sub_004A6A5C(FE8.BorderSize * 2) + FD8;
   HX := MX div 2;
@@ -1351,7 +1351,7 @@ begin
     Cr[K][2] := Cr[K][2] - HZ;
     Cr[K][1] := Sub_0080FFE0(Cr[K][0], Cr[K][2]);
   end;
-  if Sub_0080FFE0(RayStart[0], RayStart[2]) < RayStart[1] then
+  if NotTrue(Sub_0080FFE0(RayStart[0], RayStart[2]) >= RayStart[1]) then  { 810CED }
     Sign := 1
   else
     Sign := -1;
@@ -1376,7 +1376,7 @@ begin
       Exit;
     end;
     HY := Sub_0080FFE0(P[0], P[2]);
-    if NotTrue((HY - P[1]) * Sign < 0) then Break;
+    if (HY - P[1]) * Sign >= 0 then Break;        { 810EE2, jb: goes on with NaN }
     Q := P;
     P := Sub_004A238C(P, Step);
   until False;
@@ -1434,7 +1434,7 @@ begin
   IZ := Sub_004A6AA0(Z);
   GX := FD4 div 2 + IX;
   GZ := Sub_004A6AA0(-Z) + FD8 div 2;
-  if IZ = Z then Dec(GZ);
+  if not ((IZ < Z) or (IZ > Z)) then Dec(GZ);  { 8112F0 }
   Sub_004A2188(A, IX + 1, FC8.Sub_0082EDCC(GX + 1, GZ), IZ + 1);
   Sub_004A2188(B, IX, FC8.Sub_0082EDCC(GX, GZ + 1), IZ);
   if (X - IX + 1) - (Z - IZ) > 1 then
@@ -1444,7 +1444,7 @@ begin
   Sub_004A2504(C, B, D1);
   Sub_004A2504(C, A, D2);
   Sub_004A2A60(D2, D1, Result);
-  if Result[1] < 0 then
+  if NotTrue(Result[1] >= 0) then  { 81144B }
     Sub_004A359C(Result);
 end;
 
@@ -1479,7 +1479,7 @@ begin
       GX := Sub_004A6AA0(PX) + FD4 div 2 + G.FHeight;
       GZ := Sub_004A6AA0(PZ) + FD8 div 2 + G.FWidth;
     end
-    else if FD8 * 0.5 < PZ then
+    else if NotTrue(FD8 * 0.5 >= PZ) then  { 81158C }
     begin
       G := FE8.FGrids[5];                              { BC }
       GX := Sub_004A6AA0(PX) + FD4 div 2 + G.FHeight;
@@ -1492,7 +1492,7 @@ begin
       GZ := Sub_004A6AA0(PZ) + FD8 div 2;
     end;
   end
-  else if FD4 * 0.5 < PX then
+  else if NotTrue(FD4 * 0.5 >= PX) then  { 81162E }
   begin
     if -FD8 * 0.5 > PZ then
     begin
@@ -1500,7 +1500,7 @@ begin
       GX := Sub_004A6AA0(PX) - FD4 div 2;
       GZ := Sub_004A6AA0(PZ) + FD8 div 2 + G.FWidth;
     end
-    else if FD8 * 0.5 < PZ then
+    else if NotTrue(FD8 * 0.5 >= PZ) then  { 8116AB }
     begin
       G := FE8.FGrids[7];                              { C4 }
       GX := Sub_004A6AA0(PX) - FD4 div 2;
@@ -1519,7 +1519,7 @@ begin
     GX := Sub_004A6AA0(PX) + FD4 div 2;
     GZ := Sub_004A6AA0(PZ) + FD8 div 2 + G.FWidth;
   end
-  else if FD8 * 0.5 < PZ then
+  else if NotTrue(FD8 * 0.5 >= PZ) then  { 8117A9 }
   begin
     G := FE8.FGrids[6];                                { C0 }
     GX := Sub_004A6AA0(PX) + FD4 div 2;
@@ -1531,7 +1531,7 @@ begin
   if GZ = -1 then GZ := 0;
   Sub_004A2188(B, -FX - 1, G.Sub_0059B8FC(GZ + 1, GX), FZ + 1);
   Sub_004A2188(C, -FX, G.Sub_0059B8FC(GZ, GX + 1), FZ);
-  if ((FD8 + PZ) - FZ + 1.0) - ((FD4 + PX) - FX) < 1.0 then
+  if NotTrue(((FD8 + PZ) - FZ + 1.0) - ((FD4 + PX) - FX) >= 1.0) then  { 8118A9 }
     Sub_004A2188(A, -FX - 1, G.Sub_0059B8FC(GZ, GX), FZ)
   else
   begin
@@ -1552,7 +1552,8 @@ var
 begin
   PX := P1[0];
   PZ := P1[2];
-  if (-FD4 * 0.5 > PX) or (FD4 * 0.5 < PX) or (-FD8 * 0.5 > PZ) or (FD8 * 0.5 < PZ) then
+  { 8119C5, 8119F5 }
+  if (-FD4 * 0.5 > PX) or NotTrue(FD4 * 0.5 >= PX) or (-FD8 * 0.5 > PZ) or NotTrue(FD8 * 0.5 >= PZ) then
   begin
     Sub_008114B8(P1, P2, A1, A2);
     Exit;

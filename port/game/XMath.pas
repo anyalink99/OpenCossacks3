@@ -117,7 +117,7 @@ const
 implementation
 
 uses
-  OSWGeometry, D7Math;
+  D7Compare, OSWGeometry, D7Math;
 
 const
   { 0x8F5D00: tile of a two-corner mask and variant bit }
@@ -289,7 +289,7 @@ begin
   else
   begin
     D := Sub_004A3528(V1, V2);
-    if D > 0.0001 then Result := True else Result := False;
+    if NotTrue(D <= 0.0001) then Result := True else Result := False;  { 50E22B }
   end;
 end;
 
@@ -460,7 +460,7 @@ begin
       Sub_004A21B4(P3, A);
     end;
   end
-  else if (Abs(U) < 1000) and (Abs(W) < 1000) then
+  else if NotTrue(Abs(U) >= 1000) and NotTrue(Abs(W) >= 1000) then  { 50EAFB, 50EB0F }
   begin
     if Sub_004A31FC(Sub_004A2504(A, D)) < Sub_004A31FC(Sub_004A2504(B, C)) then
     begin
@@ -590,23 +590,23 @@ var
 begin
   for I := 0 to 3 do
     Sub_004A21B4(W[I], Sub_004A368C(Q[I], 10000));
-  if Sub_004A3528(Sub_004A2A60(Sub_004A2504(P[0], P[1]), Sub_004A2504(P[0], P[2])),
-    Sub_004A2A60(Sub_004A2504(W[0], W[1]), Sub_004A2504(W[0], W[2]))) < 0 then
+  if NotTrue(Sub_004A3528(Sub_004A2A60(Sub_004A2504(P[0], P[1]), Sub_004A2504(P[0], P[2])),
+    Sub_004A2A60(Sub_004A2504(W[0], W[1]), Sub_004A2504(W[0], W[2]))) >= 0) then     { 50F189, jae }
   begin
     T := Q;
     Q[0] := T[0]; Q[1] := T[3]; Q[2] := T[2]; Q[3] := T[1];
     T := W;
     W[0] := T[0]; W[1] := T[3]; W[2] := T[2]; W[3] := T[1];
   end;
-  if Abs(Sub_004A3528(Sub_004A2504(P[0], P[1]), Sub_004A2504(W[0], W[1])) - 1) > 0.01 then
+  if NotTrue(Abs(Sub_004A3528(Sub_004A2504(P[0], P[1]), Sub_004A2504(W[0], W[1])) - 1) <= 0.01) then  { 50F2B2 }
   begin
     T := Q;
     Q[0] := T[1]; Q[1] := T[2]; Q[2] := T[3]; Q[3] := T[0];
     T := W;
     W[0] := T[1]; W[1] := T[2]; W[2] := T[3]; W[3] := T[0];
   end;
-  if Sub_004A3528(Sub_004A2504(P[2], Sub_004A597C(P[2], P[0], Sub_004A2504(P[0], P[1]))),
-    Sub_004A2504(W[2], Sub_004A597C(W[2], W[0], Sub_004A2504(W[0], W[1])))) < 0 then
+  if NotTrue(Sub_004A3528(Sub_004A2504(P[2], Sub_004A597C(P[2], P[0], Sub_004A2504(P[0], P[1]))),
+    Sub_004A2504(W[2], Sub_004A597C(W[2], W[0], Sub_004A2504(W[0], W[1])))) >= 0) then     { 50F421, jae }
   begin
     T := Q;
     Q[0] := T[2]; Q[1] := T[3]; Q[2] := T[0]; Q[3] := T[1];
@@ -627,7 +627,7 @@ begin
   for K := 0 to 3 do
   begin
     S := Sub_004A3528(Sub_004A2504(B[0], B[1]), Sub_004A2504(B[2], B[3]));
-    if Abs(S) > 0.9999999999 then
+    if NotTrue(Abs(S) <= 0.9999999999) then  { 50F5AC }
     begin
       S := Sub_004A3528(Sub_004A2504(A[0], A[1]), Sub_004A2504(A[2], A[3]));
       if S < -0.9999999999 then
@@ -639,7 +639,7 @@ begin
         T := Sub_004A2188(N1[2], N1[1], N1[0]);
         N1 := Sub_004A2338(N1, T);
         S := Sub_004A3528(Sub_004A2504(A[0], A[1]), Sub_004A2504(B[0], B[1]));
-        if Abs(S) > 0.99 then
+        if NotTrue(Abs(S) <= 0.99) then  { 50F71E }
         begin
           N0 := Sub_004A2A60(Sub_004A2504(A[0], B[0]), Sub_004A2504(B[1], B[0]));
           N1 := Sub_004A2A60(Sub_004A2504(A[2], B[0]), Sub_004A2504(B[1], B[0]));
@@ -658,22 +658,22 @@ begin
           if (S > 0) and (S2 > 0) then
           begin
             S3 := Sub_004A3528(N0, N2);
-            if S3 < 0 then
+            if NotTrue(S3 >= 0) then  { 50F9C3 }
             begin
-              if (D3 < D1) and (D3 < D4) then Exit;
-              if (D1 < D3) and (D1 > D2) then Exit;
+              if NotTrue(D3 >= D1) and NotTrue(D3 >= D4) then Exit;  { 50F9D0, 50F9DD }
+              if NotTrue(D1 >= D3) and (D1 > D2) then Exit;  { 50F9EE }
             end
-            else if (D1 < D2) and (D4 < D3) then Exit;
+            else if NotTrue(D1 >= D2) and NotTrue(D4 >= D3) then Exit;  { 50FA15, 50FA26 }
           end
-          else if (S < 0) and (S2 > 0) then
+          else if NotTrue(S >= 0) and (S2 > 0) then  { 50FA3A }
           begin
-            if D4 < D3 then Exit;
+            if NotTrue(D4 >= D3) then Exit;  { 50FA56 }
           end
-          else if (S > 0) and (S2 < 0) then
+          else if (S > 0) and NotTrue(S2 >= 0) then  { 50FA79 }
           begin
-            if D1 < D2 then Exit;
+            if NotTrue(D1 >= D2) then Exit;  { 50FA86 }
           end
-          else if D1 < D3 then Exit;
+          else if NotTrue(D1 >= D3) then Exit;  { 50FA99 }
         end;
       end;
     end;
@@ -840,7 +840,9 @@ end;
 
 function Sub_0050FF30(const A, B: TXFloatRect): Boolean;
 begin
-  Result := (A.Left <= B.Right) and (A.Top <= B.Bottom) and (B.Left <= A.Right) and (B.Top <= A.Bottom);
+  { 50FF3A, 50FF45, 50FF4F, 50FF5A }
+  Result := NotTrue(A.Left > B.Right) and NotTrue(A.Top > B.Bottom) and NotTrue(B.Left > A.Right) and
+    NotTrue(B.Top > A.Bottom);
 end;
 
 function Sub_0050FF64(X, Z, Radius: Single; const R: TXFloatRect): Boolean;
@@ -899,7 +901,7 @@ begin
     for J := 0 to 3 do
     begin
       T := Sub_004A5D98(A[I], A[(I + 1) mod 4], B[J], B[(J + 1) mod 4]);
-      if T < Result then Result := T;
+      if NotTrue(T >= Result) then Result := T;  { 510165 }
     end;
 end;
 
@@ -918,7 +920,7 @@ begin
     for I := 0 to 3 do
     begin
       D := Sub_004A5AD4(V, Q[I], Q[(I + 1) mod 4]);
-      if D < Result then Result := D;
+      if NotTrue(D >= Result) then Result := D;  { 510203 }
     end;
   end;
 end;
@@ -938,7 +940,7 @@ begin
       for J := 0 to 3 do
       begin
         D := Sub_004A5D98(A[I], A[(I + 1) mod 4], B[J], B[(J + 1) mod 4]);
-        if D < cXMathEpsilon then
+        if NotTrue(D >= cXMathEpsilon) then  { 5102FA }
         begin
           Result := True;
           Exit;
@@ -960,7 +962,7 @@ begin
     for I := 0 to 3 do
     begin
       D := Sub_004A5D98(Q[I], Q[(I + 1) mod 4], A, B);
-      if D < Result then Result := D;
+      if NotTrue(D >= Result) then Result := D;  { 5103C3 }
     end;
 end;
 
@@ -1101,12 +1103,12 @@ var
   D: Single;
 begin
   D := Sqrt(Sqr(X1 - X2) + Sqr(Y1 - Y2));
-  Result := D + R2 < R1;
+  Result := NotTrue(D + R2 >= R1);  { 510A0D }
 end;
 
 function Sub_00510A18(X1, Y1, R, X2, Y2: Single): Boolean;
 begin
-  Result := Sqrt(Sqr(X1 - X2) + Sqr(Y1 - Y2)) < R;
+  Result := NotTrue(Sqrt(Sqr(X1 - X2) + Sqr(Y1 - Y2)) >= R);  { 510A3F }
 end;
 
 function Sub_00510A48(List: TAffineVectorList; const P: TAffineVector): Boolean;

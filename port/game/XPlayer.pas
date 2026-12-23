@@ -399,7 +399,8 @@ procedure Sub_00789B54(A: Byte; var B: string);
 implementation
 
 uses
-  Math, dsBase, XWorld, XMap, OSWGeometry, XMath, ValueReader, OSWApplicationFileIO, OSWScene, XProject, XRace, XObjectCollection,
+  D7Compare, Math, dsBase, XWorld, XMap, OSWGeometry, XMath, ValueReader, OSWApplicationFileIO, OSWScene, XProject,
+  XRace, XObjectCollection,
   XProperty, XDMScript, XScenario, XDateTimeManager, XRecordManager, XManager, XSpacePartition, XCollisionMask,
   XPath, XPicked;
 
@@ -763,7 +764,7 @@ begin
     for I := 0 to S.Sub_007B2568 - 1 do
     begin
       N := S.Sub_007B257C(I);
-      if (N.Tag = -1) and (S.Sub_007B25AC(I) < Best) then
+      if (N.Tag = -1) and NotTrue(S.Sub_007B25AC(I) >= Best) then  { 78A72F }
       begin
         N.Tag := 0;
         Member1030.Sub_0089DD90(N);
@@ -791,7 +792,7 @@ begin
           for J := 0 to S.Sub_007B2568 - 1 do
           begin
             N := S.Sub_007B257C(J);
-            if (N.Tag = -1) and (S.Sub_007B25AC(J) < Best) then
+            if (N.Tag = -1) and NotTrue(S.Sub_007B25AC(J) >= Best) then  { 78A8D9 }
             begin
               for K := 0 to Member1030.Count - 1 do
                 if N.Sub_007BEB14(TXGroup(Member1030.Sub_0089DF30(K))) * RB > Best then
@@ -810,7 +811,8 @@ begin
               N := TXGroup(Member1030.Sub_0089DF30(J));
               if N.Tag = 1 then
                 for K := 0 to Groups.Count - 1 do
-                  if (Groups.GroupAt(K).Tag = -1) and (N.Sub_007BEB14(Groups.GroupAt(K)) < Best) then
+                  { 78A9EE }
+                  if (Groups.GroupAt(K).Tag = -1) and NotTrue(N.Sub_007BEB14(Groups.GroupAt(K)) >= Best) then
                   begin
                     Groups.GroupAt(K).Tag := 0;
                     Member1030.Sub_0089DD90(Groups.GroupAt(K));
@@ -943,7 +945,7 @@ begin
     for I := 0 to L14.Sub_007B2568 - 1 do
     begin
       O := L14.Sub_007B257C(I);
-      if (O.Tag = -1) and (L14.Sub_007B25AC(I) < L8) then
+      if (O.Tag = -1) and NotTrue(L14.Sub_007B25AC(I) >= L8) then  { 78AF53 }
       begin
         O.Tag := 0;
         Member1030.Sub_0089DD90(O);
@@ -971,7 +973,7 @@ begin
           for J := 0 to L14.Sub_007B2568 - 1 do
           begin
             O := L14.Sub_007B257C(J);
-            if (O.Tag = -1) and (L14.Sub_007B25AC(J) < L8) then
+            if (O.Tag = -1) and NotTrue(L14.Sub_007B25AC(J) >= L8) then  { 78B0ED }
             begin
               for K := 0 to Member1030.Count - 1 do
                 if O.Sub_007BEB14(TXGroup(Member1030.Sub_0089DF30(K))) * L10 > L8 then
@@ -990,7 +992,7 @@ begin
               O := TXGroup(Member1030.Sub_0089DF30(J));
               if O.Tag = 1 then
                 for K := 0 to O.Sub_007B2568 - 1 do
-                  if (O.Sub_007B257C(K).Tag = -1) and (O.Sub_007B25AC(K) < L8) then
+                  if (O.Sub_007B257C(K).Tag = -1) and NotTrue(O.Sub_007B25AC(K) >= L8) then  { 78B1E9 }
                   begin
                     O.Sub_007B257C(K).Tag := 0;
                     Member1030.Sub_0089DD90(O.Sub_007B257C(K));
@@ -1041,7 +1043,7 @@ begin
   for I := 0 to Army.FGroups.Count - 1 do
   begin
     Sub_0050E688(TXGroup(Army.FGroups.Sub_0089DF30(I)).FPosition, NullVector, Direction, Point);
-    if Sub_004A29D0(Point, Direction) < Best then
+    if NotTrue(Sub_004A29D0(Point, Direction) >= Best) then  { 78B409 }
     begin
       Best := Sub_004A29D0(Point, Direction);
       Low := TXGroup(Army.FGroups.Sub_0089DF30(I)).RowCenter;
@@ -1062,7 +1064,7 @@ begin
   for I := 0 to Army.FGroups.Count - 1 do
   begin
     Sub_0050E688(TXGroup(Army.FGroups.Sub_0089DF30(I)).FPosition, NullVector, Perpendicular, Point);
-    if Sub_004A29D0(Point, Perpendicular) < Best then
+    if NotTrue(Sub_004A29D0(Point, Perpendicular) >= Best) then  { 78B504 }
     begin
       Best := Sub_004A29D0(Point, Perpendicular);
       SideLow := TXGroup(Army.FGroups.Sub_0089DF30(I)).RowCenter;
@@ -1091,8 +1093,8 @@ begin
     SideLow[0], SideLow[2], SideLow[0] + Direction[0], SideLow[2] + Direction[2]);
   Corners[3] := Sub_004A2144(OutX, 0, OutZ);
   Army.Sub_00789BBC(Corners);
-  if Sub_004A2A60(Sub_004A2504(Army.FCorners[1], Army.FCorners[0]),
-    Sub_004A2504(Army.FCorners[2], Army.FCorners[1]))[1] < 0 then
+  if NotTrue(Sub_004A2A60(Sub_004A2504(Army.FCorners[1], Army.FCorners[0]),
+    Sub_004A2504(Army.FCorners[2], Army.FCorners[1]))[1] >= 0) then    { 78B85A, jae }
   begin
     Point := Army.FCorners[1];
     Army.FCorners[1] := Army.FCorners[3];
@@ -1236,8 +1238,8 @@ begin
             Sub_004A3A84(Temp, YVector, -Pi / 2);
             Army.FCorners[2] := Sub_004A2338(Army.FCorners[1], Sub_004A368C(Temp, Farthest));
             Army.FCorners[3] := Sub_004A2504(Army.FCorners[2], Sub_004A368C(Direction, MaxProjection - MinProjection));
-            if Sub_004A2A60(Sub_004A2504(Army.FCorners[1], Army.FCorners[0]),
-              Sub_004A2504(Army.FCorners[2], Army.FCorners[1]))[1] < 0 then
+            if NotTrue(Sub_004A2A60(Sub_004A2504(Army.FCorners[1], Army.FCorners[0]),
+              Sub_004A2504(Army.FCorners[2], Army.FCorners[1]))[1] >= 0) then    { 78C2CF, jae }
             begin
               Temp := Army.FCorners[1];
               Army.FCorners[1] := Army.FCorners[3];
@@ -1735,7 +1737,9 @@ begin
   Result := False;
   for I := 0 to Sub_0078A374 - 1 do
     for J := I + 1 to Sub_0078A374 - 1 do
-      if Sub_00510088(Sub_0078A03C(I).FCorners, Sub_0078A03C(J).FCorners) < Player.FPlayers.FInitialArmyDist then
+      { 78D670 }
+      if NotTrue(Sub_00510088(Sub_0078A03C(I).FCorners,
+        Sub_0078A03C(J).FCorners) >= Player.FPlayers.FInitialArmyDist) then
       begin
         Result := True;
         Exit;

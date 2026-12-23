@@ -172,7 +172,7 @@ var
 implementation
 
 uses
-  Types, OSWGeometry, XMath, XWorld, XGameObject;
+  D7Compare, Types, OSWGeometry, XMath, XWorld, XGameObject;
 
 const
   C1E6: Extended = 1E-6;
@@ -687,10 +687,10 @@ begin
     VA0 := VAC;
     F68 := 2 * VAC[0];
     if Abs(Sub_004A6A5C(F68) - F68) < 1E-6 then
-      if Dir[0] < 0 then VA0[0] := VA0[0] - 0.05 else VA0[0] := VA0[0] + 0.05;
+      if NotTrue(Dir[0] >= 0) then VA0[0] := VA0[0] - 0.05 else VA0[0] := VA0[0] + 0.05;  { 84B313 }
     F68 := 2 * VAC[2];
     if Abs(Sub_004A6A5C(F68) - F68) < 1E-6 then
-      if Dir[2] < 0 then VA0[2] := VA0[2] - 0.05 else VA0[2] := VA0[2] + 0.05;
+      if NotTrue(Dir[2] >= 0) then VA0[2] := VA0[2] - 0.05 else VA0[2] := VA0[2] + 0.05;  { 84B382 }
     Pt := M.Sub_007D9374(VA0);
     J := Pt.Y;
     if (J >= H) or (J < 0) or (Pt.X >= W) or (Pt.X < 0) then
@@ -800,10 +800,10 @@ begin
     VA0 := VAC;
     F68 := 2 * VAC[0];
     if Abs(Sub_004A6A5C(F68) - F68) < 1E-6 then
-      if Dir[0] < 0 then VA0[0] := VA0[0] - 0.05 else VA0[0] := VA0[0] + 0.05;
+      if NotTrue(Dir[0] >= 0) then VA0[0] := VA0[0] - 0.05 else VA0[0] := VA0[0] + 0.05;  { 84B917 }
     F68 := 2 * VAC[2];
     if Abs(Sub_004A6A5C(F68) - F68) < 1E-6 then
-      if Dir[2] < 0 then VA0[2] := VA0[2] - 0.05 else VA0[2] := VA0[2] + 0.05;
+      if NotTrue(Dir[2] >= 0) then VA0[2] := VA0[2] - 0.05 else VA0[2] := VA0[2] + 0.05;  { 84B986 }
     Pt := M.Sub_007D9374(VA0);
     J := Pt.Y;
     if (J >= H) or (J < 0) or (Pt.X >= W) or (Pt.X < 0) then
@@ -906,10 +906,10 @@ begin
     Hit := Current;
     Twice := 2 * Current[0];
     if Abs(Sub_004A6A5C(Twice) - Twice) < 0.000001 then
-      if Direction[0] < 0 then Hit[0] := Hit[0] - 0.05 else Hit[0] := Hit[0] + 0.05;
+      if NotTrue(Direction[0] >= 0) then Hit[0] := Hit[0] - 0.05 else Hit[0] := Hit[0] + 0.05;  { 84BEE4 }
     Twice := 2 * Current[2];
     if Abs(Sub_004A6A5C(Twice) - Twice) < 0.000001 then
-      if Direction[2] < 0 then Hit[2] := Hit[2] - 0.05 else Hit[2] := Hit[2] + 0.05;
+      if NotTrue(Direction[2] >= 0) then Hit[2] := Hit[2] - 0.05 else Hit[2] := Hit[2] + 0.05;  { 84BF43 }
     Cell := G.Sub_007D9374(Hit);
     if (Cell.Y >= Height) or (Cell.Y < 0) or (Cell.X >= Width) or (Cell.X < 0) then
     begin
@@ -1000,12 +1000,12 @@ var
     FracB := B - Sub_004A6AD4(B);
     K := 1.0;
     if FracA > 0 then
-      if E * Dir[0] < 0 then
+      if NotTrue(E * Dir[0] >= 0) then  { 84C322 }
         K := FracA
       else
         K := 1.0 - FracA;
     if FracB > 0 then
-      if E * Dir[2] < 0 then
+      if NotTrue(E * Dir[2] >= 0) then  { 84C356 }
         K := FracB
       else
         K := 1.0 - FracB;
@@ -1023,8 +1023,8 @@ var
     begin
       TA := 2.0 * R[0];
       TB := 2.0 * R[2];
-      if ((FracA = 0) and (Abs(TA - Sub_004A6AD4(TA)) = 0)) or
-        ((FracB = 0) and (Abs(TB - Sub_004A6AD4(TB)) = 0)) then
+      if (not ((FracA < 0) or (FracA > 0)) and SameOrNaN(Abs(TA - Sub_004A6AD4(TA)), 0)) or  { 84C441, 84C45F }
+        (not ((FracB < 0) or (FracB > 0)) and SameOrNaN(Abs(TB - Sub_004A6AD4(TB)), 0)) then  { 84C46D, 84C48B }
       begin
         TT := S + D2;
         TT := Sub_004A6E64(TT, 0, D1);
@@ -1087,10 +1087,10 @@ begin
     IY0 := Sub_004A6AD4(Y0);
     IX1 := Sub_004A6AD4(X1);
     IY1 := Sub_004A6AD4(Y1);
-    if (Abs(X0 - Sub_004A6A5C(X0)) < 1e-5) and (X1 < X0) then Dec(IX0);
-    if (Abs(X1 - Sub_004A6A5C(X1)) < 1e-5) and (X0 < X1) then Dec(IX1);
-    if (Abs(Y0 - Sub_004A6A5C(Y0)) < 1e-5) and (Y1 < Y0) then Dec(IY0);
-    if (Abs(Y1 - Sub_004A6A5C(Y1)) < 1e-5) and (Y0 < Y1) then Dec(IY1);
+    if (Abs(X0 - Sub_004A6A5C(X0)) < 1e-5) and NotTrue(X1 >= X0) then Dec(IX0);  { 84C7BB }
+    if (Abs(X1 - Sub_004A6A5C(X1)) < 1e-5) and NotTrue(X0 >= X1) then Dec(IX1);  { 84C7ED }
+    if (Abs(Y0 - Sub_004A6A5C(Y0)) < 1e-5) and NotTrue(Y1 >= Y0) then Dec(IY0);  { 84C821 }
+    if (Abs(Y1 - Sub_004A6A5C(Y1)) < 1e-5) and NotTrue(Y0 >= Y1) then Dec(IY1);  { 84C853 }
     if (IX0 = IX1) and (IY0 = IY1) then
       Result := Sub_0084A7D8(IX0, IY0)
     else if not AFlag and (not Sub_0084A7D8(IX0, IY0) or not Sub_0084A7D8(IX1, IY1)) then
@@ -1103,16 +1103,16 @@ begin
       IX1 := Sub_004A6AD4(X1);
       IY1 := Sub_004A6AD4(Y1);
       L84 := High(L4.FField0641[AIndex].Blocks) + 2;
-      B7A := Abs(Y1 - Y0) > 1e-6;
-      B7B := Abs(X1 - X0) > 1e-6;
+      B7A := NotTrue(Abs(Y1 - Y0) <= 1e-6);  { 84C8FA }
+      B7B := NotTrue(Abs(X1 - X0) <= 1e-6);  { 84C911 }
       if B7A then DX := (X1 - X0) / Abs(Y1 - Y0);
       if B7B then DY := (Y1 - Y0) / Abs(X1 - X0);
       CX := X0;
       CY := Y0;
       IXV := Sub_004A6AD4(CX);
       IYV := Sub_004A6AD4(CY);
-      if (CX - IXV = 0) and (X1 < X0) then Dec(IXV);
-      if (CY - IYV = 0) and (Y1 < Y0) then Dec(IYV);
+      if not ((CX - IXV < 0) or (CX - IXV > 0)) and NotTrue(X1 >= X0) then Dec(IXV);  { 84C97A, 84C985 }
+      if not ((CY - IYV < 0) or (CY - IYV > 0)) and NotTrue(Y1 >= Y0) then Dec(IYV);  { 84C999, 84C9A8 }
       while (not AFlag and Result) or (AFlag and (not B7C or not B7D)) do
       begin
         Level := -2;
@@ -1149,8 +1149,8 @@ begin
         end;
         X2 := IXV shr Level;
         Y2 := IYV shr Level;
-        if ((X2 = IX1 shr Level) or ((X2 + 1) shl Level = X1)) and
-          ((Y2 = IY1 shr Level) or ((Y2 + 1) shl Level = Y1)) then
+        if ((X2 = IX1 shr Level) or SameOrNaN((X2 + 1) shl Level, X1)) and  { 84CAFC }
+          ((Y2 = IY1 shr Level) or SameOrNaN((Y2 + 1) shl Level, Y1)) then  { 84CB26 }
         begin
           if AFlag and B7C and not B7D and not IsCollision(Level, IXV shr Level, IYV shr Level) then
             AFar := GetShiftedPosition(CX, CY, 0.001);
@@ -1200,7 +1200,7 @@ begin
               if (Y1 > Y0) and (IYV + 1 < Y1) then Inc(IYV);
             end;
             if X1 > X0 then Inc(IXV, L88) else Dec(IXV);
-            if (CX = X1) and (CY = Y1) then Break;
+            if not ((CX < X1) or (CX > X1)) and not ((CY < Y1) or (CY > Y1)) then Break;  { 84CDC0, 84CDCB }
           end;
         end;
         if B7A and not Hit then
@@ -1243,7 +1243,7 @@ begin
               if (X1 > X0) and (IXV + 1 < X1) then Inc(IXV);
             end;
             if Y1 > Y0 then Inc(IYV, L88) else Dec(IYV);
-            if (CX = X1) and (CY = Y1) then Break;
+            if not ((CX < X1) or (CX > X1)) and not ((CY < Y1) or (CY > Y1)) then Break;  { 84CFE0, 84CFEB }
           end;
         end;
       end;

@@ -425,7 +425,8 @@ function WaterManager(Partition: TXSpacePartition): TObject;
 implementation
 
 uses
-  D7Math, OSWOpenGL, OSWState, XGameObject, XPlayer, XRace, XDecal, XShadowMap, XLightShader, XViewFrustum, XWaterShader, XWater, XRenderPool,
+  D7Compare, D7Math, OSWOpenGL, OSWState, XGameObject, XPlayer, XRace, XDecal, XShadowMap, XLightShader,
+  XViewFrustum, XWaterShader, XWater, XRenderPool,
   XCollisionInertia, XProject, XLODActor, XMeshObjectsLibrary, XRenderer, XHorizonRender, XTerrainBorders, XTerrain,
   OSWImposter, XBaseActor;
 
@@ -647,8 +648,9 @@ var
 begin
   T.Min[0] := S.Center[0] - S.Radius; T.Min[1] := S.Center[1] - S.Radius; T.Min[2] := S.Center[2] - S.Radius;
   T.Max[0] := S.Center[0] + S.Radius; T.Max[1] := S.Center[1] + S.Radius; T.Max[2] := S.Center[2] + S.Radius;
-  Result := (Main.Min[0] < T.Max[0]) and (Main.Min[1] < T.Max[1]) and (Main.Min[2] < T.Max[2]) and
-    (T.Min[0] < Main.Max[0]) and (T.Min[1] < Main.Max[1]) and (T.Min[2] < Main.Max[2]);
+  { 4C5586 .. 4C55DB, jae / jb: a NaN overlaps }
+  Result := not ((Main.Min[0] >= T.Max[0]) or (Main.Min[1] >= T.Max[1]) or (Main.Min[2] >= T.Max[2]) or
+    (T.Min[0] >= Main.Max[0]) or (T.Min[1] >= Main.Max[1]) or (T.Min[2] >= Main.Max[2]));
 end;
 
 { OSWGeometryBB.BSphereContainsAABB 0x4C5628 <> scNoOverlap: the clipped centre (ClipToAABB 0x4C5720) lies closer
@@ -658,14 +660,15 @@ var
   C: TAffineVector;
 begin
   C := Main.Center;
-  if C[0] < Test.Min[0] then C[0] := Test.Min[0];
-  if C[1] < Test.Min[1] then C[1] := Test.Min[1];
-  if C[2] < Test.Min[2] then C[2] := Test.Min[2];
+  { 4C5658, 4C567C, 4C5690, 4C56A4, 4C56B8, 4C56CC, 4C56E0, 4C56F4, 4C573A }
+  if NotTrue(C[0] >= Test.Min[0]) then C[0] := Test.Min[0];
+  if NotTrue(C[1] >= Test.Min[1]) then C[1] := Test.Min[1];  { 4C5749 }
+  if NotTrue(C[2] >= Test.Min[2]) then C[2] := Test.Min[2];  { 4C575A }
   if C[0] > Test.Max[0] then C[0] := Test.Max[0];
   if C[1] > Test.Max[1] then C[1] := Test.Max[1];
   if C[2] > Test.Max[2] then C[2] := Test.Max[2];
-  Result := Sqr(C[0] - Main.Center[0]) + Sqr(C[1] - Main.Center[1]) + Sqr(C[2] - Main.Center[2]) <
-    Sqr(Main.Radius);
+  Result := NotTrue(Sqr(C[0] - Main.Center[0]) + Sqr(C[1] - Main.Center[1]) + Sqr(C[2] - Main.Center[2]) >=
+    Sqr(Main.Radius));                                                    { 4C5708, jae: a NaN overlaps }
 end;
 
 { OSWGeometry.RayCastTriangleIntersect 0x4A758C without the optional outputs (the W parts are 0) }
@@ -680,7 +683,7 @@ begin
   V2 := VectorSubtract(P3, P1);
   PVec := VectorCrossProduct(RayVector, V2);
   Det := V1[0] * PVec[0] + V1[1] * PVec[1] + V1[2] * PVec[2];
-  if (Det < EPSILON2) and (Det > -EPSILON2) then
+  if NotTrue(Det >= EPSILON2) and NotTrue(Det <= -EPSILON2) then  { 4A75DD, 4A75ED }
   begin
     Result := False;
     Exit;
@@ -688,13 +691,13 @@ begin
   InvDet := 1 / Det;
   TVec := VectorSubtract(RayStart, P1);
   U := (TVec[0] * PVec[0] + TVec[1] * PVec[1] + TVec[2] * PVec[2]) * InvDet;
-  if (U < 0) or (U > 1) then
+  if NotTrue(U >= 0) or (U > 1) then  { 4A762D }
     Result := False
   else
   begin
     QVec := VectorCrossProduct(TVec, V1);
     V := (RayVector[0] * QVec[0] + RayVector[1] * QVec[1] + RayVector[2] * QVec[2]) * InvDet;
-    Result := (V >= 0) and (U + V <= 1);
+    Result := (V >= 0) and NotTrue(U + V > 1);  { 4A7680 }
     if Result then
     begin
       T := (V2[0] * QVec[0] + V2[1] * QVec[1] + V2[2] * QVec[2]) * InvDet;
@@ -718,7 +721,7 @@ end;
 { XMath 0x51004C: circles overlap }
 function CirclesIntersect(X1, Y1, R1, X2, Y2, R2: Single): Boolean;
 begin
-  Result := Sqr(X1 - X2) + Sqr(Y1 - Y2) <= Sqr(R1 + R2);
+  Result := NotTrue(Sqr(X1 - X2) + Sqr(Y1 - Y2) > Sqr(R1 + R2));  { 51007F }
 end;
 
 { XMath 0x50FF64: the circle (X, Y, Radius) meets the rectangle: its centre lies in the rectangle's quad (XMath
@@ -740,7 +743,7 @@ begin
   for I := 0 to 3 do
   begin
     T := PointSegmentClosestPoint(P, C[I], C[(I + 1) mod 4]);
-    if VectorDistance(P, T) < ARadius then
+    if NotTrue(VectorDistance(P, T) >= ARadius) then  { 51002D }
     begin
       Result := True;
       Exit;
@@ -1365,7 +1368,7 @@ begin
     begin
       Scale := FSceneObject.Scale.Sub_00890D28;                   { TOSWCoordinates: affine copy }
       for I := 0 to 2 do
-        if Scale[I] <> 0 then
+        if (Scale[I] < 0) or (Scale[I] > 0) then  { 81F9AE }
         begin
           Box.Min[I] := Box.Min[I] / Scale[I];
           Box.Max[I] := Box.Max[I] / Scale[I];
@@ -1576,7 +1579,8 @@ end;
 
 function SameAffine(const A, B: TAffineVector): Boolean;
 begin
-  Result := (A[0] = B[0]) and (A[1] = B[1]) and (A[2] = B[2]);
+  { as 0x4A3858: a NaN is equal }
+  Result := not ((A[0] < B[0]) or (A[0] > B[0]) or (A[1] < B[1]) or (A[1] > B[1]) or (A[2] < B[2]) or (A[2] > B[2]));
 end;
 
 procedure TXSpaceChild.SetBox(const Value: TXSpaceAABB);                        { 81FEE4 }
@@ -1590,7 +1594,7 @@ end;
 
 procedure TXSpaceChild.SetRadius(Value: Single);                                { 81FF38 }
 begin
-  if Value <> FRadius then
+  if (Value < FRadius) or (Value > FRadius) then  { 81FF47 }
   begin
     ClearContacts;
     FRadius := Value;

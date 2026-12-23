@@ -4385,7 +4385,7 @@ begin
       Exit;
     if (FFilterBoundMin <> 0) and NotTrue(O.Sub_004CA7DC > FFilterBoundMin) then
       Exit;
-    if (FFilterBoundMax <> 0) and NotTrue(O.Sub_004CA7DC < FFilterBoundMax) then
+    if (FFilterBoundMax <> 0) and (O.Sub_004CA7DC >= FFilterBoundMax) then   { 6D5F04, 6D5FF8, jae: not with NaN }
       Exit;
     if not (((FConditRaceTag = cfExclude) and (FFilterRaceTag.Sub_004AA714(Tag) = -1)) or
       ((FConditRaceTag = cfInclude) and (FFilterRaceTag.Sub_004AA714(Tag) <> -1))) then
@@ -4405,7 +4405,7 @@ begin
       Exit;
     if (FFilterBoundMin <> 0) and NotTrue(O.Sub_004CA7DC > FFilterBoundMin) then
       Exit;
-    if (FFilterBoundMax <> 0) and NotTrue(O.Sub_004CA7DC < FFilterBoundMax) then
+    if (FFilterBoundMax <> 0) and (O.Sub_004CA7DC >= FFilterBoundMax) then   { 6D5F04, 6D5FF8, jae: not with NaN }
       Exit;
     Result := True;
   end;

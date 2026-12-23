@@ -435,7 +435,7 @@ begin
   A40 := F10C;
   A1C := (A40 * A40 - FF0 * FF0) / (2.0 * A34);
   A24 := A40 * A40 / (2.0 * A38);
-  if A1C + A24 < FF4 then
+  if NotTrue(A1C + A24 >= FF4) then  { 7D0D81 }
   begin
     A18 := (A40 - FF0) / A34;
     A20 := A40 / A38;
@@ -452,7 +452,7 @@ begin
     A28 := 0;
     A30 := A18 + A28 + A20;
   end;
-  if NotTrue(A24 < FF4) then
+  if A24 >= FF4 then                             { 7D0E6D, jb: not with NaN }
   begin
     FF0 := FF0 - A38 * S8;
     if FF0 < 0.0 then
@@ -531,7 +531,7 @@ begin
       A48 := TXBaseActor(O.Sub_007C76A8).OrignInterval * A48 / 1000.0;
       A44 := O.Sub_007C770C - O.Sub_007C76EC;
       A44 := TXBaseActor(O.Sub_007C76A8).OrignInterval * (CExt1_6 * A44) / 1000.0;
-      if NotTrue(A48 > A30) and NotTrue(A44 < A30) then
+      if NotTrue(A48 > A30) and (A44 >= A30) then   { 7D13EA, ja: also with NaN; 7D13F7, jb: not with NaN }
       begin
         O.FActor.FIntervalFactor := A48 / A30;
         F108 := False;
@@ -539,7 +539,7 @@ begin
       else
       begin
         A48 := FF0 / F104.FMoveStep;
-        if A48 < F104.FIntervalMin then
+        if NotTrue(A48 >= F104.FIntervalMin) then  { 7D1438 }
           A48 := F104.FIntervalMin
         else if A48 > F104.FIntervalMax then
           A48 := F104.FIntervalMax;
@@ -642,7 +642,7 @@ begin
     A[1] := 0;
     B := F20;
     B[1] := 0;
-    Result := Sub_004A3910(B, A) < F3C;
+    Result := NotTrue(Sub_004A3910(B, A) >= F3C);  { 7D1890 }
   end
   else if not (FC.Count > F44) then
     Result := True
@@ -676,7 +676,7 @@ begin
     A[1] := 0;
     B := TXTrackPointPointInfo(FC.Sub_0089DF30(F44 - 1)).FPosition;
     B[1] := 0;
-    Result := Sub_004A3910(B, A) < F3C;
+    Result := NotTrue(Sub_004A3910(B, A) >= F3C);  { 7D1A11 }
   end
   else
     Result := False;
@@ -693,7 +693,7 @@ begin
     A[1] := 0;
     B := TXTrackPointPointInfo(FC.Sub_0089DF30(F44)).FPosition;
     B[1] := 0;
-    Result := Sub_004A3910(B, A) < F3C;
+    Result := NotTrue(Sub_004A3910(B, A) >= F3C);  { 7D1A8D }
   end
   else
     Result := False;
@@ -1002,7 +1002,7 @@ begin
   FEC := V;
   if FEC <> nil then
   begin
-    if F30 < FEC.FMinMoveStep then
+    if NotTrue(F30 >= FEC.FMinMoveStep) then  { 7D21C4 }
       F30 := FEC.FMinMoveStep
     else if F30 > FEC.FMaxMoveStep then
       F30 := FEC.FMaxMoveStep;
@@ -1083,7 +1083,7 @@ begin
   if Sub_0050FD4C(P, NullVector) then
     P := Q;
   D := Sub_004A3528(P, Q);
-  Result := NotTrue(D < F40);
+  Result := D >= F40;                            { 7D255F, jae: False with NaN }
 end;
 
 { 0x7D2570 }
@@ -1107,7 +1107,7 @@ begin
   V1 := F8.Sub_007CC45C;
   if Sub_0050FD4C(V0, NullVector) then
     V0 := V1;
-  Result := Sub_004A2A60(V0, V1)[1] < 0.0;
+  Result := NotTrue(Sub_004A2A60(V0, V1)[1] >= 0.0);  { 7D2778 }
 end;
 
 { 0x7D2788 }
@@ -1651,7 +1651,7 @@ begin
         L8 := cXMathEpsilon
       else
         L8 := F3C;
-      if L4 < L8 then
+      if NotTrue(L4 >= L8) then  { 7D3A71 }
       begin
         if not F1C and (P <> nil) then
         begin
@@ -1725,7 +1725,7 @@ begin
   begin
     if (P.UnitMinAlign = nil) or (TXTrackPoint(P.UnitMinAlign.FField0495).FF8 > FF8) then
       P.UnitMinAlign := F8;
-    if (P.UnitMaxAlign = nil) or (TXTrackPoint(P.UnitMaxAlign.FField0495).FF8 < FF8) then
+    if (P.UnitMaxAlign = nil) or NotTrue(TXTrackPoint(P.UnitMaxAlign.FField0495).FF8 >= FF8) then  { 7D3D7F }
       P.UnitMaxAlign := F8;
   end;
 end;
@@ -1783,7 +1783,9 @@ begin
       Exit;
     Sub_007D2998;
   end;
-  if (FFE = 0) and (FEC.FStrafeMoveStep > cXMathEpsilon) and (Sub_007D1E2C = F44) and (FF4 < FEC.FMaxStrafeDist) then
+  { 7D3F74 }
+  if (FFE = 0) and (FEC.FStrafeMoveStep > cXMathEpsilon) and (Sub_007D1E2C = F44) and
+    NotTrue(FF4 >= FEC.FMaxStrafeDist) then
     case F8.Sub_007CC928(F20[0], F20[1], F20[2], 90) of
       1: FFE := 1;
       2: FFE := 3;
@@ -1835,7 +1837,7 @@ begin
       begin
         if F104 = nil then
           Sub_007D5AF0(F30)
-        else if NotTrue(FF0 < FEC.FMinMoveStep) then
+        else if FF0 >= FEC.FMinMoveStep then     { 7D4155, jb: not with NaN }
         begin
           if F104.FMoveStep > F30 then
           begin
@@ -1862,7 +1864,7 @@ begin
       Done := True;
       FFD := 1;
       I := -1;
-      if FF4 < cXMathEpsilon then
+      if NotTrue(FF4 >= cXMathEpsilon) then  { 7D41ED }
       begin
         I := F104.Sub_00871FA8(F8);
         FFD := 2;
@@ -1880,7 +1882,7 @@ begin
         R := Sub_004A6E64(Sub_004A3528(V, U), -1, 1);
         if F104.FMaxTurnAngle * cPIdiv180 < Sub_004A67B8(R) then
         begin
-          if Sub_004A2A60(V, U)[1] < 0.0 then
+          if NotTrue(Sub_004A2A60(V, U)[1] >= 0.0) then  { 7D42FA }
             I := F104.Sub_00871FD8(F8)
           else
             I := F104.Sub_00872008(F8);
@@ -2064,7 +2066,7 @@ begin
   else
     R := Sub_007D0BE4(V, -1.0, DT);
   F8.Sub_004CB948(F8.FDirection);
-  if not R or (F38 < cXMathEpsilon) then
+  if not R or NotTrue(F38 >= cXMathEpsilon) then  { 7D492A }
   begin
     Sub_007D2788(0);
     Sub_007D243C;
@@ -2089,7 +2091,7 @@ begin
   if NotTrue(FD4 > 0.0) then
     Exit;
   T := Cos(Sub_004A64E4(FC4)) * FC8;
-  if Sub_005103E0(FA0, FAC) / T < FD4 then
+  if NotTrue(Sub_005103E0(FA0, FAC) / T >= FD4) then  { 7D49F1 }
   begin
     F9C := False;
     T := Cos(Sub_004A64E4(FC4)) * FC8;
@@ -2491,7 +2493,7 @@ procedure TXTrackPoint.Sub_007D5B88(Value: Single);
 begin
   if FEC <> nil then
   begin
-    if Value < FEC.FMinMoveStep then
+    if NotTrue(Value >= FEC.FMinMoveStep) then  { 7D5BA0 }
       Value := FEC.FMinMoveStep
     else if Value > FEC.FMaxMoveStep then
       Value := FEC.FMaxMoveStep;
@@ -2705,11 +2707,11 @@ var
 begin
   if FMoveMode = 0 then
     Exit;
-  if CExt0_34 < Abs(Sub_004A29D0(D, YVector)) then
+  if NotTrue(CExt0_34 >= Abs(Sub_004A29D0(D, YVector))) then  { 7D639A }
     Exit;
   Sub_004A2504(B, A, T1);
   T1[1] := 0;
-  if Sub_004A3264(T1) < cXMathEpsilon then
+  if NotTrue(Sub_004A3264(T1) >= cXMathEpsilon) then  { 7D63C5 }
     Exit;
   Sub_004A2504(F20, A, T2);
   T2[1] := 0;

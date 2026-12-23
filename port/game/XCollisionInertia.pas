@@ -525,10 +525,10 @@ begin
         else
         begin
           S4C := Sub_004A3988(F54, OwnTP.F20);
-          if Sub_004A3988(F60, OwnTP.F20) < S4C then
+          if NotTrue(Sub_004A3988(F60, OwnTP.F20) >= S4C) then  { 82CC99 }
           begin
             S50 := Sub_004A3988(OI.F54, OthTP.F20);
-            if Sub_004A3988(OI.F60, OthTP.F20) < S50 then
+            if NotTrue(Sub_004A3988(OI.F60, OthTP.F20) >= S50) then  { 82CCC9 }
             begin
               OwnTP.Sub_007D2310(PosOf(O));
               Go := False;

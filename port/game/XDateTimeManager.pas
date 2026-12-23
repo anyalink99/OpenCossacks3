@@ -210,14 +210,14 @@ end;
 { 0x872E48 }
 procedure TXDateTimeManager.SetNormalSpeedFactor(Value: Single);
 begin
-  if Value <> 0 then
+  if (Value < 0) or (Value > 0) then  { 872E59 }
     FNormalSpeedFactor := Value;
 end;
 
 { 0x872E6C }
 procedure TXDateTimeManager.SetSpeedFactor(Value: Single);
 begin
-  if Value <> 0 then
+  if (Value < 0) or (Value > 0) then  { 872E7D }
     FSpeedFactor := Value;
 end;
 

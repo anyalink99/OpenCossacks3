@@ -19,7 +19,7 @@ procedure Sub_00597658(A, B: TAffineVectorList; S: Single);
 implementation
 
 uses
-  OSWGeometry;
+  D7Compare, OSWGeometry;
 
 const
   { the game copies OSWGeometry's null vector (0x8F4A98, reached through the pointer at 0x8FC308) }
@@ -78,7 +78,7 @@ begin
     if N > 0 then
     begin
       P := PVecArray(Keys.List);
-      if T < P^[0][0] then
+      if NotTrue(T >= P^[0][0]) then  { 597121 }
       begin
         Result := False;
         A := P^[0];
@@ -90,13 +90,13 @@ begin
         A := P^[Keys.Count - 1];
         B := P^[Keys.Count - 1];
       end
-      else if T = P^[Keys.Count - 1][0] then
+      else if not ((T < P^[Keys.Count - 1][0]) or (T > P^[Keys.Count - 1][0])) then  { 5971AE }
       begin
         Result := False;
         A := P^[Keys.Count - 1];
         B := P^[Keys.Count - 1];
       end
-      else if T = P^[0][0] then
+      else if not ((T < P^[0][0]) or (T > P^[0][0])) then  { 5971F8 }
       begin
         Result := False;
         A := P^[0];
@@ -197,7 +197,7 @@ begin
       while (I < A.Count) and (J < B.Count) do
       begin
         if (I < A.Count) and (J < B.Count) then
-          if PA^[I][0] < PB^[J][0] then
+          if NotTrue(PA^[I][0] >= PB^[J][0]) then  { 597564 }
           begin
             R.Sub_004AA7AC(PA^[I][0]);
             Inc(I);
@@ -209,7 +209,7 @@ begin
             Inc(J);
           end;
         if (J < B.Count) and (I < A.Count) then
-          if PA^[I][0] = PB^[J][0] then
+          if not ((PA^[I][0] < PB^[J][0]) or (PA^[I][0] > PB^[J][0])) then  { 5975CC }
           begin
             R.Sub_004AA7AC(PB^[J][0]);
             Inc(I);

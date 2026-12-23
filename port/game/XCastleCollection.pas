@@ -232,7 +232,7 @@ function Sub_00749118(const Value: AnsiString): TXBlockType;               { blo
 
 implementation
 
-uses SysUtils, OSWGeometry, XMath, OSWSerializer, OSWUtils, OSWApplicationFileIO, ValueReader, OSWScene,
+uses D7Compare, SysUtils, OSWGeometry, XMath, OSWSerializer, OSWUtils, OSWApplicationFileIO, ValueReader, OSWScene,
   XGameObject, XPlayer, XWallConstructor, XTrackPoint;
 
 { 0x749118: no match leaves the result undefined in the original (register garbage); here it is btWall. }
@@ -1048,7 +1048,7 @@ begin
   if Sub_004A29D0(T2, T1) > 0 then
   begin
     T1 := Sub_004A2504(D, FStart);
-    if Sub_004A29D0(T1, C) < 0 then Result := 0
+    if NotTrue(Sub_004A29D0(T1, C) >= 0) then Result := 0  { 74B15C }
     else Result := Sub_0074B05C - 1;
   end
   else
@@ -1079,7 +1079,7 @@ begin
       Tmp := Sub_004A2504(FStart, FEnd);
       Tmp[1] := 0;
       Sub_004A2A60(Tmp, ObjectPos, R);
-      if R[1] < 0 then
+      if NotTrue(R[1] >= 0) then  { 74B24D }
       begin
         Tmp := FStart;
         FStart := FEnd;

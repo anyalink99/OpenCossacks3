@@ -893,7 +893,7 @@ const
 implementation
 
 uses
-  OSWGeometry, OSWUtils, OSWVectorFileObjects, XMath, XProject, XPlayer, XGroup, XRace, XMMPrimitives,
+  D7Compare, OSWGeometry, OSWUtils, OSWVectorFileObjects, XMath, XProject, XPlayer, XGroup, XRace, XMMPrimitives,
   XStateMachineLibrary, XDateTimeManager, XSpacePartition, XTerrain, XTrackPoint, XDecal, XBaseActor, XDMScript,
   XLODProxyActor, XDScriptMisc;
 
@@ -2064,12 +2064,12 @@ begin
           begin
             FV := M.Sub_00864238(FStackInd);
             case FCondComp of
-              0: Result := FV = FValFloat;
+              0: Result := not ((FV < FValFloat) or (FV > FValFloat));  { 616F27 }
               1: Result := FV >= FValFloat;
-              2: Result := FV <= FValFloat;
+              2: Result := NotTrue(FV > FValFloat);  { 616F57 }
               3: Result := FV > FValFloat;
-              4: Result := FV < FValFloat;
-              5: Result := FV <> FValFloat;
+              4: Result := NotTrue(FV >= FValFloat);  { 616F87 }
+              5: Result := (FV < FValFloat) or (FV > FValFloat);  { 616F9F }
             end;
           end;
         2:
@@ -7204,7 +7204,7 @@ begin
     V := VectorAdd3(V, VectorScale3(FVelocity, N));
     FVelocity := Sub_004A27A4(FVelocity, FGravity, N);
     H := TXProject(GProject).GetTerrain.Sub_0080FFE0(V[0], -V[2]);
-    if V[1] < H then
+    if NotTrue(V[1] >= H) then  { 626B89 }
     begin
       V[1] := H;
       OwnerBaseSceneObject.Position.Sub_00890D00(V);

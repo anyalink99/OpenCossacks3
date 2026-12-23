@@ -422,7 +422,7 @@ procedure TOSWBInertia.Sub_004CC5F8(const ProgressTime: TProgressTimes);
     else
     begin
       RotationSpeed := -FRotationDamping.Sub_005F17D0(-RotationSpeed, ProgressTime.deltaTime);
-      if NotTrue(RotationSpeed < 0) then RotationSpeed := 0;
+      if RotationSpeed >= 0 then RotationSpeed := 0;   { 5F2730, jb: a NaN stays }
     end;
   end;
 

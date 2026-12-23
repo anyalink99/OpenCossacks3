@@ -258,7 +258,7 @@ var
 
 implementation
 
-uses SysUtils, OC3Random, OSWOpenGL, OSWState, OSWGeometry, XMath, XParticleFX;
+uses D7Compare, SysUtils, OC3Random, OSWOpenGL, OSWState, OSWGeometry, XMath, XParticleFX;
 
 const
   { Vector constants of the geometry unit read through the pointers 0x8FC308 / 0x8FC834 / 0x8FC6BC / 0x8FBD00. }
@@ -384,7 +384,7 @@ end;
 
 function ClampS(V, AMin, AMax: Single): Single;                       { 0x4A6E64 (x87 path) }
 begin
-  if V < AMin then Result := AMin
+  if NotTrue(V >= AMin) then Result := AMin  { 4A6E9C }
   else if V > AMax then Result := AMax
   else Result := V;
 end;

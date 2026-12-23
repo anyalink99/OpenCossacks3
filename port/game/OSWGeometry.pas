@@ -463,7 +463,7 @@ function IntersectLinePlane(const Point, Direction, Plane: TVector; IntersectPoi
 implementation
 
 uses
-  Math, D7Math;
+  D7Compare, Math, D7Math;
 
 { ---- x87 behaviour helpers (Pascal; same results as the original instructions) ---- }
 
@@ -1560,7 +1560,8 @@ end;
 
 function Sub_004A38BC(const V: TAffineVector): Boolean;
 begin
-  Result := (V[0] = 0) and (V[1] = 0) and (V[2] = 0);
+  { 4A38C9, 4A38D7, 4A38E5 }
+  Result := not ((V[0] < 0) or (V[0] > 0)) and not ((V[1] < 0) or (V[1] > 0)) and not ((V[2] < 0) or (V[2] > 0));
 end;
 
 function Sub_004A38F4(const V1, V2: TAffineVector): Extended;
@@ -3264,7 +3265,7 @@ begin
   Sub_004A253C(P3, P1, V2);
   Sub_004A2B04(RayVector, V2, PVec);
   Det := Sub_004A2A08(V1, PVec);
-  if (Det < EPSILON2) and (Det > -EPSILON2) then
+  if NotTrue(Det >= EPSILON2) and NotTrue(Det <= -EPSILON2) then  { 4A75DD, 4A75ED }
   begin
     Result := False;
     Exit;
@@ -3272,13 +3273,13 @@ begin
   InvDet := cOne / Det;
   Sub_004A255C(RayStart, P1, TVec);
   U := Sub_004A2A08(TVec, PVec) * InvDet;
-  if (U < 0) or (U > 1) then
+  if NotTrue(U >= 0) or (U > 1) then  { 4A762D }
     Result := False
   else
   begin
     QVec := Sub_004A2A94(TVec, V1);
     V := Sub_004A29E8(RayVector, QVec) * InvDet;
-    Result := (V >= 0) and (U + V <= 1);
+    Result := (V >= 0) and NotTrue(U + V > 1);  { 4A7680 }
     if Result then
     begin
       T := Sub_004A29E8(V2, QVec) * InvDet;
@@ -3371,7 +3372,7 @@ begin
   M[1][0] := P2[0]; M[1][1] := P2[1]; M[1][2] := P2[2];
   M[2][0] := P3[0]; M[2][1] := P3[1]; M[2][2] := P3[2];
   Det := Sub_004A4AF4(M);
-  if Det = 0 then
+  if not ((Det < 0) or (Det > 0)) then  { 4A792F }
   begin
     Result := False;
     Exit;
@@ -3402,7 +3403,7 @@ begin
   M[1][0] := P2[0]; M[1][1] := P2[1]; M[1][2] := P2[2];
   M[2][0] := P3[0]; M[2][1] := P3[1]; M[2][2] := P3[2];
   Det := Sub_004A4AF4(M);
-  if Det = 0 then
+  if not ((Det < 0) or (Det > 0)) then  { 4A7AA7 }
   begin
     Result := False;
     Exit;
@@ -3437,9 +3438,9 @@ var
 begin
   A := Sub_004A29E8(Plane, Direction);
   B := Sub_004A5810(Plane, Point);
-  if A = 0 then
+  if not ((A < 0) or (A > 0)) then  { 4A7C15 }
   begin
-    if B = 0 then
+    if not ((B < 0) or (B > 0)) then  { 4A7C23 }
       Result := -1
     else
       Result := 0;
@@ -3464,9 +3465,9 @@ var
 begin
   A := Sub_004A2A08(Plane, Direction);
   B := Sub_004A57F4(Plane, Point);
-  if A = 0 then
+  if not ((A < 0) or (A > 0)) then  { 4A7CA1 }
   begin
-    if B = 0 then
+    if not ((B < 0) or (B > 0)) then  { 4A7CAF }
       Result := -1
     else
       Result := 0;
@@ -3551,7 +3552,8 @@ function Sub_004A8078(const Point: TAffineVector; const A, B: TQuad3): Single;
 
   procedure Test(const S1, S2, T1, T2: TAffineVector; var M: Single);
   begin
-    if Sub_004A5AD4(Point, S1, S2) < M then
+    { 4A80A0, 4A80C5, 4A80EB, 4A8110, 4A8134, 4A8159, 4A817F, 4A81A4, 4A81C7, 4A81EB, 4A8211, 4A8237 }
+    if NotTrue(Sub_004A5AD4(Point, S1, S2) >= M) then
       M := Sub_004A5AD4(Point, T1, T2);
   end;
 

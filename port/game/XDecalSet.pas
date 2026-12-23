@@ -941,7 +941,7 @@ begin
     for I := 0 to L.FCount - 1 do
     begin
       Sum := L.Sub_00806914(I).FFrequency + Sum;
-      if NotTrue(Sum < R) then
+      if Sum >= R then                            { 80831C, jb: not with NaN }
       begin
         Result := L.Sub_00806914(I);
         Break;

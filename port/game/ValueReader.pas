@@ -115,7 +115,7 @@ function Sub_0084851C(Value: SmallInt; Index: Integer): Byte; inline;
 
 implementation
 
-uses SysUtils, Math, Forms, OSWGeometry, OSWSerializer, OSWOpenGL, OSWGui, XMath, XTrigger, XCollisionMask,
+uses D7Compare, SysUtils, Math, Forms, OSWGeometry, OSWSerializer, OSWOpenGL, OSWGui, XMath, XTrigger, XCollisionMask,
   GameUnit352;
 
 type
@@ -640,7 +640,7 @@ begin
   Delta := Sub_004A2504(First, Last);
   Delta[1] := 0;
   Distance := Sub_004A31FC(Delta);
-  if Distance <> 0 then
+  if (Distance < 0) or (Distance > 0) then  { 847349 }
   begin
     F := Speed / 2;
     G := (Last[1] - First[1]) * Speed / 2 / Distance;

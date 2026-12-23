@@ -68,22 +68,22 @@ to find out. Short entries; the details live in the commit, the test or `STATUS.
 - `Cardinal - Cardinal` is evaluated in 64 bits by FPC (32 bits in Delphi 7): cast where the wrap matters
   (`Integer(N - 1)` as a loop bound). `TList.Count` is an Integer: no issue there.
 - NaN: FPC compiles `not (A > B)` as `A <= B`, which is False for NaN although `not` of False has to be True (3.2.2,
-  -O1 and -O2; the same for `<`, `>=`, `<=`; a `not` around `and` / `or` is right). In the original a NaN jumps out of
-  such a test. Never negate a float comparison with `not`; write `if A > B then ... else Exit`, or `NotTrue(A > B)`
-  (`port/compat/D7Compare.pas`), and do not turn it back. `tools/port/nancheck.py` finds new ones.
-- NaN: after `fcomp`, `sahf` the original's `jbe`, `jb` and `je` are taken for NaN, `ja`, `jae` and `jne` are not. So its
-  `if A < B then` (a `jae` around the branch) runs the branch for NaN, FPC's does not. Where a NaN can arrive the port
-  writes `if NotTrue(A >= B) then` with the address of the jump (movement and collisions, `TestNaN`).
+  -O1 and -O2; the same for `<`, `>=`, `<=`; a `not` around `and` / `or` is right). Never negate a float comparison
+  with `not`; use `NotTrue(A > B)` (`port/compat/D7Compare.pas`) or the `else` branch.
+- NaN: after `fcomp`, `sahf` the original's `jbe`, `jb` and `je` are taken for NaN, `ja`, `jae` and `jne` are not. The
+  jump and the side the branch is on decide, not the operator: a branch behind `ja` (`A <= B`) runs for NaN and is
+  `NotTrue(A > B)`; behind `jae` (`A < B`) it runs too: `NotTrue(A >= B)`; behind `jb` (`A >= B`) and `jbe` (`A > B`)
+  it does not run: plain `A >= B`, `A > B`, never `NotTrue(A < B)` (18 places had this wrong, 2026-12-23). A and B are
+  the operands of `fcomp` in its order. The table is in `D7Compare.pas`.
+- `tools/port/nancmp.py` follows every float comparison of the original (2,981) and of the built port for NaN and pairs
+  them; `--check` fails if one differs that `tools/port/nancmp.txt` does not list with its reason. `build.py --diff`
+  does not show these: hardly any of its inputs is a NaN.
 - FPC's `Format` and `FloatToStr` differ from Delphi 7 for floats (the digits, the rounding of ties, the exponent):
   texts of the original use `D7FloatStr` (`D7FloatToStr`, `D7FormatG`, `D7Format`), checked by `build.py --diff`.
 - The VCL re-reads the locale on `WM_WININICHANGE` (`D7IniChange`); the LCL does not.
 
 - The game does not run under Delphi's x87 control word: the main thread of the original has `$127F` (53 bits, every
   exception masked) in a game, the port has it too; `build.py --diff` runs both sides under it and under `$1372`.
-- NaN in a comparison: Delphi 7 (`fcomp`, `sahf`, `jb` / `jbe` / `je`) takes it for below and for equal, FPC answers
-  False to everything but `<>`. FPC also turns `not (a >= b)` into `a < b`. So `if a < b then X else Y` of the
-  original is written `if a >= b then Y else X`, and `a = b` as neither below nor above. Look at the operand order
-  of the original's `fcomp`: for `c < x` compiled with the constant first the branch is the other one.
 - The LCL ends the program with `Halt`, without a message, at an exception that reaches `TApplication.HandleException`
   while it still handles another one. A modal box opened from an exception handler runs the timers of the game, so the
   next error under it ended the game without a report. Open such a box from the message loop

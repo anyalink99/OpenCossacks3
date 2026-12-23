@@ -144,7 +144,7 @@ type
 implementation
 
 uses
-  SysUtils, OC3Random, OSWGeometry, XMath, ValueReader, OSWApplicationFileIO, XGroup, XWorld, XPath,
+  D7Compare, SysUtils, OC3Random, OSWGeometry, XMath, ValueReader, OSWApplicationFileIO, XGroup, XWorld, XPath,
   XCollisionMask;
 
 const
@@ -602,7 +602,7 @@ begin
             begin
               Weight := Sub_007E526C(Sub_007E4A40(First), Neighbour);
               Sum := Sub_007E4A40(First).FPathDistance + Weight;
-              if Sum < Neighbour.FPathDistance then
+              if NotTrue(Sum >= Neighbour.FPathDistance) then  { 7E545F }
               begin
                 Neighbour.FPathDistance := Sub_007E4A40(First).FPathDistance + Weight;
                 Neighbour.FPrevious := Sub_007E4A40(First);
@@ -610,7 +610,9 @@ begin
               else
               begin
                 Sum := Sub_007E4A40(First).FPathDistance + Weight;
-                if (Sum = Neighbour.FPathDistance) and (Neighbour.FPrevious <> nil) and
+                { 7E5496 }
+                if not ((Sum < Neighbour.FPathDistance) or (Sum > Neighbour.FPathDistance)) and
+                  (Neighbour.FPrevious <> nil) and
                   (Sub_007E4A40(First).FCostMultiplier > Neighbour.FPrevious.FCostMultiplier) then
                 begin
                   Neighbour.FPathDistance := Sub_007E4A40(First).FPathDistance + Weight;
@@ -625,7 +627,7 @@ begin
         for I := 0 to Count - 1 do
           if (Sub_007E4A40(I) = Finish) or Sub_007E4A40(I).FEnabled then
             if not Sub_007E4A40(I).FVisited then
-              if Sub_007E4A40(I).FPathDistance < Weight then
+              if NotTrue(Sub_007E4A40(I).FPathDistance >= Weight) then  { 7E558E }
               begin
                 First := I;
                 Weight := Sub_007E4A40(I).FPathDistance;
@@ -749,7 +751,7 @@ begin
       begin
         DX2 := Sqr(Sub_007E4A40(I).FPosition[0] - X);
         Distance := Sqr(Sub_007E4A40(I).FPosition[2] - Z) + DX2;
-        if Distance < Minimum then
+        if NotTrue(Distance >= Minimum) then  { 7E5924 }
         begin
           Minimum := Distance;
           Best := Sub_007E4A40(I);
@@ -936,7 +938,7 @@ begin
   Center[1] := 0;
   Point := Sub_004A2504(Point, Center);
   CosAngle := Cos(Sub_004A64E4(Node.FConeAngle));
-  if CosAngle < Sub_004A3528(Point, Node.FConeDirection) then
+  if NotTrue(CosAngle >= Sub_004A3528(Point, Node.FConeDirection)) then  { 7E5EE2 }
     Result := True
   else
     Result := False;

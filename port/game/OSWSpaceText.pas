@@ -560,7 +560,7 @@ begin
       Continue;
     end;
     W := W + CW + FHSpace;
-    if NotTrue(W < Width) then
+    if W >= Width then                            { 53F2DE, 53F4D9, jb: not with NaN }
     begin
       if Sp = LS then
       begin
@@ -639,7 +639,7 @@ begin
       Continue;
     end;
     W := W + CW + FHSpace;
-    if NotTrue(W < Width) then
+    if W >= Width then                            { 53F2DE, 53F4D9, jb: not with NaN }
     begin
       if Sp = LS then
       begin

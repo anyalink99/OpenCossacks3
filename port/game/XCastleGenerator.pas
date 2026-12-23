@@ -317,7 +317,8 @@ type
 implementation
 
 uses
-  GraphType, OC3Random, OSWGeometry, OSWApplicationFileIO, XProject, XWallConstructor, XResource, XPattern, XMapGenerator;
+  D7Compare, GraphType, OC3Random, OSWGeometry, OSWApplicationFileIO, XProject, XWallConstructor, XResource,
+  XPattern, XMapGenerator;
 
 var
   G00905154: Integer;   { unit init counter }
@@ -1647,7 +1648,7 @@ begin
       end;
     end;
   end;
-  if Found and (FWallPercent / 100 < FMatchCount / FTotalCount) then
+  if Found and NotTrue(FWallPercent / 100 >= FMatchCount / FTotalCount) then  { 72CAF5 }
   begin
     Result := True;
     FWallParams.FBlue := TC div $10000;
@@ -1761,7 +1762,7 @@ begin
         Break;
     end;
   end;
-  Result := FWallPercent / 100 < FMatchCount / FTotalCount;
+  Result := NotTrue(FWallPercent / 100 >= FMatchCount / FTotalCount);  { 72D110 }
 end;
 
 procedure TXCastleGenerator.Sub_0072D130(C: Integer; out V: TAffineVector);

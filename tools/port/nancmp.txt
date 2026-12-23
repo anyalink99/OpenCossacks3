@@ -1,0 +1,369 @@
+# Float comparisons of the original that the port does not send the same way for NaN, or that nancmp.py cannot decide.
+# Read by "nancmp.py --check" (the classes and the form: nancmp.py). Addresses of the fcomp in the original.
+# Units without a reason (class x) are drawing, GUI, sound and files; they were not read one by one.
+
+a XTrackPoint: deliberate, see DIFFERENCES.md: with a NaN target the original loses the position, the port ends the detour
+    7d0a52 7d3404 7d340f 7d60ee 7d60f9
+a XTrackPoint: a standing unit with a NaN target: the original runs the event of a too large distance
+    7d5e80
+= D7Math: read: IsNan stands for it, or the same result
+    43a035 43a05a 43a089 43a270 43a2fa 43a34f
+= OSWGeometry: read: the same way (the tool cannot pair them), or NaN on both ways
+    4a5584 4a5c63 4a644e 4a655c 4a6860 4a7926 4a7a9e 4a7e9c 4a7eab 4a7eba 4a7ec9 4a7ed8 4a7ee7 4a865c
+= OSWGeometry: point in polygon: the last test (> X) is False for NaN, so the point does not count
+    4a6f1c 4a6f27 4a6f32 4a6f3d
+= XCollisionMask: read: the same way, or the other half of the condition is False for NaN
+    84c2c9 84c438 84cc0b 84cc5b 84ce33 84ce7d
+= XCollisionTags: the other half of the condition is False for NaN
+    5dd5bf
+= XDScriptMisc: the other half of the condition is False for NaN
+    60e87b
+= XDScriptProject: the other half of the condition is False for NaN
+    6b2084 6b20d4 6b2157 6b21c9
+= XGroup: read: the same way (the tool cannot pair them)
+    7b21c2 7b222c 7b23d4 7b2c0c 7b3300 7b6561 7b8da5 7ba15c 7ba521 7ba951 7bae0e 7bc9ef 7bcad8 7bcb82 7bcbda 7bed16
+    7beeb6 7bf2fe 7bf7c9
+= XGroup: a point is NaN already on both ways, or the other half of the condition is False
+    7bb0d2 7bc081 7bc27b
+= XGroup: read by hand: the same way (TXGroup.Load)
+    7b0d74
+= XMath: the other half of the condition is False for NaN
+    50e04f 50e0eb 50e107 50e52c 50e5d2 50e5ee 50e610 50e62c 510760 5109c7 510a95 510ac9
+= XPattern: the count of turns is 0 on both ways
+    755bf2 755c8e 755d3e
+= XPlayer: read by hand: the same way
+    791048
+= XSpacePartition: read: the same answer (the port has only the overlap part of the original's routine)
+    4c55e0 4c55eb 4c55f6 4c5652 4c5676 4c568a 4c569e 4c56b2 4c56c6 4c56da 4c56ee 4c5764 4c5774 4c5785
+= XSpacePartition: the other half of the condition is False for NaN, or a later test is
+    50fefc 50ff11 821b1b 8281dd 82820d
+= XStretchBrush: read by hand: the same way (Process methods without an address in the source), or NaN on both ways
+    7964a0 79654e 796714 79678e 798213 7982ee 798638 7986cc 7986fc 798821 798851 7988f2 798974 798ba0 799350 79e8b5
+    79e8f2 79e931 79e971 79ee06 79ee43 79f04d 79f08a 79f294 79f2d4 79f4df 79f51f 79f820 79f85e 7a0fbb
+= XTopology: read: the same way
+    7db51f 7db542 7dc05a 7dc080 7dc26e 7dc28f
+= XTrackPoint: the result is NaN on both ways
+    7d0987 7d0995
+b OSWCadencer: the time, and a multiplier whose setter keeps NaN out (0x50AD50)
+    50acb7 50ad5f 50ad6d 50ada3 50ae0d 50b05b 50b47c 50b5a2
+b OSWGeometry: the test before (all > -radius) takes a NaN away
+    4a83ab 4a83bd 4a83d1 4a83e5 4a83f9 4a840d
+b ValueReader: the discriminant is a number > 0 here
+    847476
+b XCollisionInertia: only with a NaN position, which the change at 0x7D0A52 keeps away
+    82c9e0 82cf8d
+b XCollisionMask: constants of the caller, or a value the test before let through as a number
+    84c396 84c40f 84cd5c 84cf7c
+b XDateTimeManager: the setters keep NaN out (0x872E50, 0x872E74)
+    872e22 872e96
+b XDScriptGroup: a NaN delay is never stored
+    665ae9
+b XDScriptProject: a NaN radius gives an empty loop before; cell numbers
+    6b040d 6b066e 6b08da 6b0b5a 6b0e0f 6b1ec8 6b1f87
+b XGameObject: values of the object files
+    7c55d7 7c57fe
+b XGameObject: the test before (0x7CC7C0, 0x7CC8C4, 0x7CC9E8) takes a NaN
+    7cc7eb 7cc8ff 7cca23
+b XGroup: time stamps, whole numbers of the grid, settings and random numbers
+    7b2118 7b24d7 7b8c93 7b8cad 7bd707 7bd8ab
+b XGroup: an earlier test takes a NaN away (0x7B5DE2, 0x7BF8A2)
+    7b6073 7b6080 7b60d1 7b60de 7bf8dd
+b XHeightField: asked with whole numbers
+    4a6ac1 817add 817b08 817b38 817ca3 817cce 817cfe
+b XPath: marks the routine sets itself
+    85cb9e
+b XPlayer: a NaN delay is run at once (0x7CA3E5, 0x7CA48A, 0x7B20A3) and never stored
+    78e99d 78ea2d 78f6a4 78f6d8 78f710 78f744
+b XSpacePartition: made from cell numbers, constants, or marks the routine sets itself
+    8206c9 820765 820805 8208e0 820a71 82397e 824687 8248e7
+b XSpacePartition: the ray: the test of the outer loop (0x821A8B, 0x821FC0) ends it for NaN before
+    8219a4 8219e3 821a1a 821eee 821f24 821f55
+b XStretchBrush: marks the routine sets itself
+    798ff0
+b XTerrain: the test for outside the map (0x81002D, 0x8104D6, 0x8119BF) takes a NaN before
+    81009e 8105ef 8107cc 811ae2 811e44
+b XTopology: zone centres are means over at least one cell, costs and seeds are made from them
+    7dd6aa 7dd6b5 7dd6c0 7dd6cb 7de157 7e0659 7e06b3 7e0925 7e0969 7e09de 7e0aa8 7e1eb5 7e1ed4 7e2adb 7e2afa 7e35b1
+    7e35e6 7e363a
+b XTrackNode: the distance is 1 or -1 here
+    7e57de
+b XTrackPoint: an angle or cosine clamped before (0x4A6E64), against a factor of the settings
+    7d0b9c 7d0c99 7d348c 7d408c 7d42d5 7d6176
+b XTrackPoint: speeds: set from the settings or clamped (0x7D21BE, 0x7D5B9A), frame counts
+    7d0e8a 7d0edb 7d0f7b 7d38ad 7d38f5 7d4124 7d4500
+b XTrackPoint: an earlier test takes a NaN away (0x7D1125, 0x7D35E2)
+    7d11c6 7d360b 7d3629
+b XTrackPoint: the factor is only ever a constant or halved
+    7d6a36 7d6bc1 7d6e28
+b XTrigger: the time of the game and of the scenario
+    860e57 860e62 860e74 860ea3 860eae 860ebc
+c XBehaviours: speeds, heights and directions of thrown, falling and turning objects
+    6141c8 61df43 61df72 6201c2 6201f4 6213af 6213e2 6214c3 621523 621538 621572 6242fe 6244b5 624541 62476e 62477d
+    6248d0 624a6f 624b7d 62b568
+c XCastleGenerator: weights of the settings files
+    72c111 72c1cb
+c XCliff: map data
+    84f29d 84f695 84f6a3 84f6b1
+c XCollisionInertia: a NaN direction of the unit counts as stuck in the original
+    82cfc2
+c XCollisionMask: only a NaN start differs, and that trace ends in neither program
+    84cd2c 84cd93 84cf4c 84cfb3
+c XDScriptMap: sizes and directions given by a script
+    689fce 68a1dc
+c XDScriptPlayer: army and castle positions; the original normalises a NaN
+    6967f1 6975e8 6979ac 697b03 698c9b 698ce9
+c XDScriptProject: heights of the map
+    6b06f0 6b0c1d 6b13b2 6b1407 6b17ff 6b185c
+c XGameObject: hit points of rays and spheres, and a NaN direction
+    7cb315 7cbe18 7cd298 7cd49e 7cd4f7 7cd60d 7cd666 7cd8b0 7cd8f8 7cd9c0 7cda08
+c XGameObjectsGrid: the original sorts by a NaN direction
+    7c1022
+c XGroup: collecting points between NaN points: the original goes on with garbage
+    7bb3b3 7bb3d0
+c XManager: a hit point of a ray
+    73f9d9 73fb75
+c XMapCover: heights and angles of the map generator
+    731a7b 731aa5
+c XMapGenerator: map generation: settings, random numbers and heights; no NaN seen, not followed one by one
+    43a002 71e878 71e9d3 71ea08 71f196 71f2bf 71f689 71fabe 71fb9a 71fedf 71fef5 721209 721561 721735 7217aa 721d84
+    721e7d 72226e 72234d 72257b 7225b2 7227a6 722d76 722d85 72305b 72308c 723179 72318f 72329e 7232f5 72334c 72339e
+    72341f 723a8a 723ad8 7245be 7245d6 72460d 72463d 724983 724b98 724bf4 724f76 72604d 7268a2 726c0d 726ec8 7271b3
+    727203 7274cc 7276a6 727977
+c XPath: with a NaN corner the original loops over a garbage rectangle
+    85db9d 85dbc7
+c XPattern: map patterns
+    755e5c 755fe7 75b748 75bc1a 75bc25
+c XPlayer: the hull of an army; with a NaN centre the loop of the original may not end
+    78bc4b 78bd7e 78bd99 78c08c 78c0de 78c46f
+c XPlayer: corners of armies
+    78d7d5 78d7e9
+c XProject: a hit point of a ray
+    7165d5 71676e
+c XStretchBrush: formation brush: mouse and group positions
+    795b6c 796081 796858 7969db 796f39 796f67 797016 7971a7 7971c1 79745a 79773d 797798 797a23 797a3b 797a9e 797ab6
+    797b42 797b59 797be7 797c6f 798898 79a0a8 79a102 79a39e 79a46a 79b177 79b3d3 79b4e9 79b51e 79b82d 79bcbe 79c109
+    79d2d7 79d369 79da48 79daac 79dedf 79f5e8 79f99c 7a144d 7a1bda 7a1e66 7a1f22 7a1f36 7a1f77 7a215c 7a2228 7a2273
+    7a22b2 7a2327
+c XTerrain: heights of the map
+    810b05
+c XTerrainData: heights of the map
+    82eff9 82f0c7 82f17b 8319f7 831a0c
+c XTopology: track points and route points: not followed to their origin
+    7e1992 7e20f9 7e2128 7e2225 7e2257 7e2d31 7e2d60 7e2e5f 7e2e90
+c XTrackNode: the original puts a node in again on NaN; its repeat loop may then not end
+    7e50f0 7e5128 7e515f
+c XTrackPoint: path points handed over by the script; the original would trace a line to NaN
+    7d6b13
+c XWallConstructor: mouse positions of the wall brush
+    745d98 745e61
+x dsCompiler: not simulation
+    53119f 5311e6 5314ba 531501 531b86 531bd2
+x FileLWO: not simulation
+    556afe
+x frmConfig: the benchmark timer: with NaN the original's loop would not end
+    8ecca8
+x frmConfig: not simulation
+    8ece35
+x LaunchAngle: not simulation
+    847340
+x OSWAnimatedSprite: not simulation
+    7ee0a0 7ee0ab 7ee489 7ee515 7ee579 7ee628 7ee6c2 7ee726 7eec9a 7eeca8 7eecdd 7eed4d 7eed75 7eef5f 7ef049 7ef076
+    7ef084 7ef1d2 7ef298 7ef35b 7ef43e 7ef478 7ef4ed 7ef938 7f1e0a 7f1e24
+x OSWAtmosphere: not simulation
+    7ff9f9 7ffab3 7ffaef 7ffb2b
+x OSWBehaviours: not simulation
+    5f170b 5f1719 5f1727 5f17e0 5f2918 5f2967 5f29da
+x OSWBitmapFont: not simulation
+    53db34 53dbfd
+x OSWCrossPlatform: not simulation
+    891718
+x OSWFileLWO: not simulation
+    5579c6 557cbc
+x OSWFileObj: not simulation
+    559ecb
+x OSWFileOSS: not simulation
+    558463
+x OSWFireFX: not simulation
+    885875 885ce6 885dbd
+x OSWFountainFX: not simulation
+    87a59e 87a7ef
+x OSWGraph: not simulation
+    541eb6 541f49 541fdd 5425e7 542713
+x OSWGui: not simulation
+    8690dd 86917c 869311 8696a1 86c9d3
+x OSWHUDObjects: not simulation
+    5a5acd 5a5b97
+x OSWImposter: not simulation
+    55c6da 55e5e9 55e829 55e918 55e96a 55f307 55f348 55f367 55f38c
+x OSWLensFlare: not simulation
+    5808d0 5810bc 5817b3 581808 581849 582010 582054 582e16 5835d2 5835eb
+x OSWMesh: not simulation
+    4f2e2f 4f3253
+x OSWMisc: not simulation
+    890ec2
+x OSWMovement: not simulation
+    6048de 6052b5
+x OSWObjects: not simulation
+    875710 875f26 876005 876080 8760de 876186 876209 876267 87644f 876475 8764e1 87672f 876821 8769c5 876aa8 876ae2
+    876b57 876b87 876ba7 876bc7 876be4 876bf2 876c40 876d11 876d43 876dcb 876e77 876ebe 876f22 876f6d 876fe1 877028
+    87707f 8770ca 877186 877224 8773cb 8773f4 8775d2 877b78 877bb4 877c9e 879258
+x OSWOctree: not simulation
+    4f353a 4f361b 4f3626 4f365d 4f36c7 4f3746 4f378d 4f37a3 4f37e3 4f391b 4f3929 4f393e 4f39ae 4f39c5 4f3db9 4f3de5
+    4f3e0e 4f41ae 4f41b9 4f4614 4f461e 4f4629 4f465c 4f4a9f 4f4b5c 4f4b8f 4f4eaa 4f4eb9 4f4ef5
+x OSWParticleFX: not simulation
+    888c97 889d00 88a224 88a235 88a535 88b3b9 88b474 88c13c 88c14d 88c180 88c191 88c1b0 88c1c1 88c2a6 88c2e6 88c419
+    88c488 88c7b5 88c991 88cabd 88cbe8 88ccf6 88cdf3 88cf30 88cf68 88cf87 88d2b5 88d510 88d551
+x OSWPerlinPFX: not simulation
+    50c1a8 50c1e4 50c220 50c348 50c48b 50c4a2 50c527
+x OSWProcTextures: not simulation
+    593d9c
+x OSWScene: not simulation
+    4c4ddc 4c4dea 4c4dfb 4c52a4 4c52c1 4c52e3 4c5327 4c5344 4c5366 4ca8bb 4ca8cd 4ca8df 4caf6f 4cafdb 4cb047 4cb14f
+    4cb15d 4cb1c5 4cb309 4cb317 4cb385 4cb4ba 4cb4c8 4cb535 4cb970 4cba32 4ce89b 4ce8c4 4ce8dc 4ce90d 4ce9fc 4cea14
+    4cea38 4cea50 4cea74 4cea85 4ceaa4 4ceabc 4ceae0 4cf6df 4cf6ff 4cf718 4cf726 4cf797 4cf7b7 4cf7d7 4d0797 4d09f8
+    4d0bd0 4d0bec 4d0c65 4d0c73 4d1d2a
+x OSWSerializer: not simulation
+    897f0b
+x OSWSound: not simulation
+    515239 515265 51528d 5152b5 5152e5 515315 5153ed 515400 515425 515438 515734 5157a8 5157ec 515830 515874 515cbd
+    515dc9 5162a6 516675 51675c 516ab2 516afd 516b2a 516d06 516db0 516e53
+x OSWSpaceText: not simulation
+    53efd9 53f156 53f894 53f8c0 53f8eb 53fb2b 53fc6d 53fd29 53fe17 53ff5a 540023 540293 5402bf 540417 540443 54046c
+    540654 54065f 54067a 540bc3 540cdd
+x OSWSpline: not simulation
+    4af8d3 4af8eb
+x OSWSpriteFX: not simulation
+    7f9f0a 7f9f24
+x OSWState: not simulation
+    88f6f8 88fb47 88fbc8 88fc50 88fc5e 88fcf4
+x OSWTexture: not simulation
+    4e9aa5 4eb874 4eb898 4ec084 4ec0a5 4ec0c0 4ec0e1 4ec1cc 4ec1fc 4ed58c 4ed5aa 4ed87f 4ed8d4 4ed90e
+x OSWThorFX: not simulation
+    8802fd 880315 88032d
+x OSWTrail: not simulation
+    802c0e
+x OSWUtils: not simulation
+    89a457
+x OSWVectorFileObjects: not simulation
+    4f7d2a 4f7d9a 4f7e1c 4f935e 4f936a 4f9376 4f9e8e 4f9f0e 4f9f8f 4fa124 4fa197 4fa237 4fa2aa 4fb389 4fb89a 4fb8b1
+    4fd9d6 4fdaee 4fdf6c 4fe089 4fea18 4feb3d 4ff0ea 4ff210 501ba1 501cb3 50210f 502219 502c4e 502d6d 5032ee 503401
+    503bbb 503ccd 504129 504233 504bcd 504cec 50526d 505380 505ea4 5097f9 5099d3 509b89 509b97 509ba5 509f62 509f6d
+x OSWVectorLists: not simulation
+    4a91b5 4a9227 4a98ce 4a9a88 4a9aa4
+x other: a routine the port has no counterpart of (not linked, or of the library)
+    50d8b9 7390a9 8a0b9a
+x TXGroup: not simulation
+    7b3c54 7b3eea
+x ValueReader: the outline in the group data viewer
+    847a0c 847aab 847b36 847c21
+x XAir: not simulation
+    58e8c8 58e9b5
+x XArmiesViewer: not simulation
+    7661e3
+x XArrowBrush: not simulation
+    59a434 59b183
+x XBaseActor: not simulation
+    552f3d 552f7a 552fc5 553172 5531b6 55320c
+x XBehaviours: waves and decals
+    61d9dd 61da35 61da8d 61dae5 61db0a 61db2f 628554 628585 628657 628753 6295a2 6295b3 6295ca 6295e6 629602 629610
+    629653 629661 629690 62969e 6296e0 6296fc
+x XCamera: not simulation
+    7a5edb 7a63ff 7a6704 7a6ac0 7a6be1 7a71b0 7a723b 7a7377 7a7407 7a7475 7a74af 7a76b0 7a771b 7a7782 7a7880 7a78b8
+    7a7908 7a794c 7a7c8b 7a7f47 7a84df 7a8572 7a867e 7a86b7 7a86fd 7a886f 7a897f 7a89b9 7a8a8b 7a8b1e 7a9008 7ab578
+    7ab662 7ab69e 7ac4cf 7ac7c5 7ac975 7ac990 7ad227 7ad50a 7ad784 7ad845 7ada8b 7adcbd 7adde2 7adf28 7ae06d 7ae3ae
+    7ae3d4 7ae43a 7aebe2 7aec26 7aed4d 7aedaa 7aee55 7aee99 7af026
+x XCameraTrack: not simulation
+    5982cd 598408 5986fa 5987be 598870 5988aa 598914 59894e 598a2a 598a42 598a4d 598aae 598ad8 598e01 598e19 598e24
+    598e85 598eaf 599161 599176 599197 5991ac 599274 59929d 5992bf 5992f2 599349 599379 5993d0
+x XClouds: not simulation
+    5912d5 591b43
+x XCover: not simulation
+    5754c9 5758f8 575f39
+x XDecal: not simulation
+    80a6c8 80a700
+x XDecalSet: not simulation
+    8082b7 8085ef 808bda 808da9 808f6f 8095bc
+x XDScriptCamera: not simulation
+    600f2f
+x XDScriptDebug: not simulation
+    6ec691
+x XDScriptProject: the frame rate
+    6b469b
+x XEditControl: not simulation
+    5a7a9a 5a7b68 5a7b8a
+x XEditorBrushes: not simulation
+    742f2b 7447b4 744991 7449f8
+x XFOWRender: not simulation
+    763952 763998 763d1b 763f59 764006 764086 7640eb
+x XGameObject: drawing distances
+    7c3f30 7c3f48 7c4436 7c44fa 7c463b 7c4682 7c4a44 7c4ad1 7c4b4e
+x XGroupDataViewer: not simulation
+    5d7221 5d732c 5d8622 5d8638 5d8bad 5d8bd9
+x XGroupGUI: not simulation
+    5f3350 5f33dc 5f347f 5f3498 5f34b1 5f34ca 5f34e3 5f362a 5f36a1 5f3718 5f378f 5f37f1 5f426e
+x XGui: not simulation
+    76c217 76c4a3 76c4de 76c84e 76c8ee 77123e 771292
+x XGuiScroll: not simulation
+    5a8705 5a8746 5a8781 5a87b7 5a88c7 5a88e0 5a89bc 5a89d5 5a8c94 5a8caf 5a8cdf 5a8cfa
+x XHeightField: drawing and cover meshes
+    8146b9 8146d3 814733 814750 814eb2 814ed0 815bcc 815f8c 8163ba 816550 81655a 8165e2 8169c5 8169dc 8169f3 816b93
+    8170e6 8172f6 817300 817490 8174be 81755a 8175ea 8175ff 818bab 818c73
+x XLODActor: not simulation
+    560be1 560c09 56165a 561665 56231c 562407 562412 56521e 56522c 56523a 565840 565870 5658a0 5658d0 56710d 567233
+    567467 56749b
+x XManager: the editor and the mouse
+    73c49a 73c575 73c650 73d2aa 73d3d3 73d58b 73d742 73e58c 73e59a 73e5ab
+x XMiniMap: not simulation
+    774827 7748f9 776494 7764e6
+x XObjectEffect: not simulation
+    6c9772 6c978d 6c97a2 6c983e 6c9859 6c986e 6cbc28 6cbc78 6cbe2a 6cbe7b 6ce018 6d1cb5 6d5ecb 6d5eec 6d5fc3 6d5fe0
+    6d61de 6d64d2 6d6602
+x XPHDR: not simulation
+    5d562b
+x XPicked: not simulation
+    75e28a 75e29a 75e2c5 75e2e2
+x XProject: the cursor
+    43a18b
+x XRecordPackage: not simulation
+    5b4715
+x XRenderer: not simulation
+    5dbed2 5dbf07 5dbf6f 5dbf86 5dbf9d 5dbfde 5dbff5 5dc00c 5dc0b6
+x XRenderPool: not simulation
+    545b91 545bb9 545d94 545d9f
+x XSedimentInterface: not simulation
+    596654
+x XSelectionBrush: not simulation
+    5112d6
+x XShaderLOD: not simulation
+    546549 546571 546599 5465c1 5469bd 546b99 546bf1 546ccc 546d30 547155 5471cd 547245 5472c0 547304 547348 54739c
+    547404 54746d 5474de 547512 547546
+x XShadowMap: not simulation
+    81c478 81c4e8 81c567 81c5a1 81d496 81d4b2 81d7ec 81d83e 81dacd 81e0b1 81e312
+x XSkyDome: not simulation
+    58c2f4 58c39e 58c546 58c628 58c6d2 58c87a 58cade 58cbd7 58cc17 58d053 58d07d 58d08e 58d13a 58d14b 58d15c 58d29a
+    58d2ab 58d2c0 58d2f3 58d304 58d315 58d4b4 58d4c5 58d4d6 58d51a 58d52b 58d53c 58d75f 58d770 58d785 58d7c8 58d7d9
+    58d7ea 58da1e 58da2f 58da40
+x XSound: not simulation
+    834b71 834b84 834c05 835b1b
+x XSpacePartition: drawing distances and the view
+    81f655 81f6cb 81f74b 820ddf 820e0b 820e5c 820f3a 821028 8254ae 825a07 825c2b
+x XSpacePartition: the selection rectangle on the screen; some are not paired
+    823dbd 823dcc 823dfd 824087 8240aa 8240cd 8240f0 824126 824137 824145 824153 824172 824183 824191 82419f 8241be
+    8241cc 8241dd 8241eb 8241fc 82420a 82421b 824229 82471f
+x XStretchBrush: arrows and fading of the brush
+    79300c 793020 794c89 79502c 795791 7957a2 795d42 795d78 795d91 795dd4 799966
+x XTerrain: materials
+    80fbba
+x XTerrainBorders: not simulation
+    7790c7 77911b 77e248 77fa80 781065 782209 783dd9 7855cf 786b6a 787ccc
+x XTracerFX: not simulation
+    881bd0 881d36 881da2 881dd7 88215f 8823db 8824de 88255a 882679 882824
+x XViewFrustum: not simulation
+    828eb7 828f35 828f5d 829549 829581 829629 829661 829854 82992c 829941 829955 82996a 8299ed 829a02 829a16 829a2b
+    829aa5 829aba 829ace 829ae3
+x XWaterField: not simulation
+    73aad2 73ab16 73ab5b 73b619
+x XWaterShader: not simulation
+    856044 8574f3 85752d
+x XWorldViewer: not simulation
+    43a3dd 777317

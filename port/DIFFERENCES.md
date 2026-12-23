@@ -29,10 +29,15 @@ Quirks of the original that ARE deterministic are kept exactly as they are, for 
   target is nearer than the step" (`jae` at `0x7D0A59` is not taken for NaN) and copies the target into the position:
   the unit has no place on the map any more. The port moves the unit along its direction for that step, and the test
   behind it (`0x7D3664`) ends the detour. A NaN target gets this far only if no contact check has ended the detour
-  before; the other NaN tests of the movement are as in the original (`KNOWLEDGE.md`, `TestNaN`).
-- `0x82CF93`, `0x82CFC7` (count of the frames a unit is stuck), `0x82C9E7`, `0x82CC99`, `0x82CCC9`, `0x7D3611`,
-  `0x7D362F` and `0x7D5E86`: the original takes the branch for NaN, the port does not. They matter only for a unit
-  that has already lost its position (`0x7D5E86`: for a standing unit with a NaN target), so they are left.
+  before.
+- `0x7D340A`, `0x7D3415`, `0x7D60F4`, `0x7D60FF`: with a NaN target the original turns the unit round at once. The port
+  does not; it belongs to the case above.
+- `0x82CF93`, `0x82CFC7` (count of the frames a unit is stuck), `0x82C9E7`, `0x7D3611`, `0x7D362F` and `0x7D5E86`: the
+  original takes the branch for NaN, the port does not. They matter only for a unit that has already lost its position
+  (`0x7D5E86`: for a standing unit with a NaN target), so they are left.
+- `0x8ECCB1` (benchmark timer of the settings window): with NaN the loop of the original would never end; the port's does.
+- All other comparisons that differ for NaN or cannot be decided are in `tools/port/nancmp.txt` with the reason;
+  `tools/port/nancmp.py --check` compares it with the program (`KNOWLEDGE.md`, `TestNaN`).
 
 ## The port's own name and settings
 

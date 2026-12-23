@@ -2373,7 +2373,7 @@ begin
   else
      TXTrackPoint(G.FField0495).F49 := TXTrackPoint(G.FField0495).F49 - [e0];
   if Dur <= 0 then Dur := 1000;
-  if Spd <= 0 then Spd := 45;
+  if NotTrue(Spd > 0) then Spd := 45;  { 648E30 }
   K := Sub_004A6A6C((Spd / 2 + D) / Spd);
   Dec(K);
   if K <= 0 then K := 1;
@@ -2416,7 +2416,7 @@ begin
          TXTrackPoint(M.FField0495).F49 := TXTrackPoint(M.FField0495).F49 - [e0];
       if N <= 0 then
         N := 1000;
-      if F <= 0 then
+      if NotTrue(F > 0) then  { 648FC0 }
         F := 45;
       I := Sub_004A6A6C((F / 2 + D) / F) - 1;
       if I <= 0 then
@@ -2459,7 +2459,7 @@ begin
       C2 := TXTrackPoint(O.FField0495); C2.F49 := C2.F49 - [e0];
     end;
     if N <= 0 then N := 1000;
-    if Angle <= 0 then Angle := 45;
+    if NotTrue(Angle > 0) then Angle := 45;  { 649149 }
     K := Sub_004A6A6C((Angle / 2 + D) / Angle) - 1;
     if K <= 0 then K := 1;
     K := K; K := K;
@@ -10671,7 +10671,7 @@ begin
     begin
       C := B.Sub_0078E3E8(I);
       D := Sub_004A396C(A.Sub_004CA428,  C.Sub_004CA428);
-      if D < Best then
+      if NotTrue(D >= Best) then  { 655913 }
       begin
         Best := D;
         Result := Integer(PtrInt(C));
@@ -10701,7 +10701,7 @@ begin
     begin
       It := O2.Sub_0078E3E8(I);
       D := Sub_004A396C(O1.Sub_004CA428,  It.Sub_004CA428);
-      if D < R2 then
+      if NotTrue(D >= R2) then  { 6559C1 }
       begin
         Result := True;
         Break;

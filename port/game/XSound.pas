@@ -1365,7 +1365,7 @@ begin
       V := TXProject(FOwner.FProject).GetCamera.Sub_007AEB38;
       if NotTrue(V > FRangeLow) then
         V := 0
-      else if NotTrue(V < FRangeHigh) then
+      else if V >= FRangeHigh then                { 835AB0, jb: not with NaN }
         V := 0
       else
       begin

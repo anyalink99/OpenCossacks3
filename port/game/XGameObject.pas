@@ -463,7 +463,8 @@ var
 implementation
 
 uses
-  Math, OSWGeometry, OSWCadencer, ValueReader, XPlayer, XGroup, XProject, XSpacePartition, XDecal, XRace, XTrackPoint,
+  D7Compare, Math, OSWGeometry, OSWCadencer, ValueReader, XPlayer, XGroup, XProject, XSpacePartition, XDecal, XRace,
+  XTrackPoint,
   XLightShader, XObjectCollection, XDateTimeManager, XLODActorLibrary, XBaseActor, XResource, OSWVectorFileObjects, XTerrain, XMaterialLibraryInterface, OSWSound, XTerrainData, XCliff, XCollisionInertia, XWorld, XRenderPool, OSWState, OSWOpenGL, OSWPersistentClasses, OSWImposter, XShadowMap, XSeason, OSWCollection, OSWSerializer, XParticleFX, Types, XMath, XSoundLibrary, XRenderer, XPath, XDScriptMisc, OC3Handles;
 
 function Sub_007C32EC(A0: TXGameObject): TXStateMachine; begin Result := A0.Sub_007C32EC; end;
@@ -3475,7 +3476,7 @@ begin
     FObjectData.StateMachineProperty.StateMachine.Sub_00863984;
   end;
   if Index < 0 then Exit;
-  if Delay <= 0.0 then
+  if NotTrue(Delay > 0.0) then  { 7CA3EE }
     Sub_007CA4F8(Index)
   else
     Player(Self).Sub_0078F698(Self, Index, Delay);
@@ -3495,7 +3496,7 @@ begin
   end;
   Index := FObjectData.StateMachineProperty.StateMachine.Sub_00863C3C(AState);
   if Index >= 0 then
-    if Delay <= 0 then
+    if NotTrue(Delay > 0) then  { 7CA493 }
       Sub_007CA4F8(Index)
     else
       Player(Self).Sub_0078F698(Self, Index, Delay);
@@ -3503,7 +3504,7 @@ end;
 
 procedure TXGameObject.Sub_007CA4C0;
 begin
-  if FField0743 <= 0.0 then Exit;
+  if NotTrue(FField0743 > 0.0) then Exit;  { 7CA4D1 }
   Player(Self).Sub_0078F6D0(Self);
 end;
 
@@ -3541,7 +3542,9 @@ end;
 
 procedure TXGameObject.Sub_007CA5C0(X, Z: Single);
 begin
-  if (FStateTargetPosition[0] <> X) or (FStateTargetPosition[2] <> Z) then
+  { 7CA5D2, 7CA5E0 }
+  if ((FStateTargetPosition[0] < X) or (FStateTargetPosition[0] > X)) or ((FStateTargetPosition[2] < Z) or
+    (FStateTargetPosition[2] > Z)) then
   begin
     FField0799 := FField0799 or $12;   // + [1, 4]
     FStateTargetPosition[0] := X;
@@ -3551,7 +3554,7 @@ end;
 
 procedure TXGameObject.Sub_007CA610(Value: Single);
 begin
-  if FField0794 <> Value then
+  if (FField0794 < Value) or (FField0794 > Value) then  { 7CA622 }
   begin
     FField0799 := FField0799 or $14;   // + [2, 4]
     FField0794 := Value;
@@ -3572,7 +3575,7 @@ procedure TXGameObject.Sub_007CA66C(Value: Single);
 var
   L: LongInt;
 begin
-  if FField0794 <> Value then
+  if (FField0794 < Value) or (FField0794 > Value) then  { 7CA67F }
   begin
     FField0799 := FField0799 or $14;   // + [2, 4]
     L := PLongInt(@Value)^ and LongInt($FFFFFF00);
@@ -3591,7 +3594,7 @@ var
   L: LongInt;
 begin
   L := (PLongInt(@FField0794)^ and LongInt($FFFFFF00)) + Value;
-  if FField0794 <> PSingle(@L)^ then
+  if not SameOrNaN(FField0794, PSingle(@L)^) then  { 7CA6F9 }
   begin
     FField0799 := FField0799 or $14;   // + [2, 4]
     FField0794 := PSingle(@L)^;
@@ -4000,7 +4003,7 @@ begin
     H := FField0337(C[0], C[1], C[2], FObjectData.OffsetProperty.Offset[1]);
     if FField0378 > 0 then
       Sub_007CB778(@H);
-    if H <> Position.FCoords[1] then
+    if (H < Position.FCoords[1]) or (H > Position.FCoords[1]) then  { 7CBD05 }
     begin
       Position.FCoords[1] := H;
       if ANotify then Sub_004CB8DC;
@@ -4291,7 +4294,7 @@ begin
     Sub_004A328C(Delta);
     Dot := Sub_004A29D0(Dir, Delta);
     Side := Sub_004A2A60(Dir, Delta)[1];
-    if Cos(Sub_004A64E4(45)) < Dot then Result := 0
+    if NotTrue(Cos(Sub_004A64E4(45)) >= Dot) then Result := 0  { 7CC7C6 }
     else if Cos(Sub_004A64E4(135)) > Dot then Result := 2
     else if Side < 0 then Result := 1
     else Result := 3;
@@ -4318,7 +4321,7 @@ begin
     Sub_004A328C(Delta);
     Dot := Sub_004A29D0(Dir, Delta);
     Side := Sub_004A2A60(Dir, Delta)[1];
-    if Cos(Sub_004A64B8(Fov * 0.5)) < Dot then Result := 0
+    if NotTrue(Cos(Sub_004A64B8(Fov * 0.5)) >= Dot) then Result := 0  { 7CC8CA, 7CC9EE }
     else if Cos(Sub_004A64B8(180 - Fov * 0.5)) > Dot then Result := 2
     else if Side < 0 then Result := 1
     else Result := 3;
@@ -4347,7 +4350,7 @@ begin
     Sub_004A328C(Delta);
     Dot := Sub_004A29D0(Dir, Delta);
     Side := Sub_004A2A60(Dir, Delta)[1];
-    if Cos(Sub_004A64B8(Fov * 0.5)) < Dot then Result := 0
+    if NotTrue(Cos(Sub_004A64B8(Fov * 0.5)) >= Dot) then Result := 0  { 7CC8CA, 7CC9EE }
     else if Cos(Sub_004A64B8(180 - Fov * 0.5)) > Dot then Result := 2
     else if Side < 0 then Result := 1
     else Result := 3;

@@ -277,7 +277,7 @@ type
 implementation
 
 uses
-  Math, OSWOpenGL, OSWXOpenGL, OSWGeometry, OSWState, OSWUtils, D7FloatStr;
+  D7Compare, Math, OSWOpenGL, OSWXOpenGL, OSWGeometry, OSWState, OSWUtils, D7FloatStr;
 
 type
   PAffine = ^TAffineVector;
@@ -320,7 +320,7 @@ var
 begin
   Result := Trunc(X);
   F := X - Result;
-  if F < 0 then
+  if NotTrue(F >= 0) then  { 4A6ACC }
     Dec(Result);
 end;
 

@@ -329,7 +329,8 @@ function DScriptGetProgressMaxDisabled: Boolean; stdcall;
 implementation
 
 uses
-  D7StrFloat, OSWVectorTypes, OSWGeometry, OSWPersistentClasses, OSWVectorLists, OSWUtils, OSWScene, OSWMisc, XMath,
+  D7Compare, D7StrFloat, OSWVectorTypes, OSWGeometry, OSWPersistentClasses, OSWVectorLists, OSWUtils, OSWScene,
+  OSWMisc, XMath,
   XDMScript, XProject, XManager, XPlayer, XRace, XObjectCollection, ValueReader, XGroup, XGroupDataViewer,
   XStretchBrush, XStateMachine, XGameObject, XCollisionMask, XPath, XWorld, XMap, XCastleCollection,
   XWallConstructor;
@@ -2828,7 +2829,7 @@ begin
         D[1] := 0;
         OSWGeometry.Sub_004A328C(D);
         C := OSWGeometry.Sub_004A2A60(Dir, D);
-        if C[1] < 0 then Result := 1 else Result := 2;
+        if NotTrue(C[1] >= 0) then Result := 1 else Result := 2;  { 698116 }
       end;
     end;
   end;

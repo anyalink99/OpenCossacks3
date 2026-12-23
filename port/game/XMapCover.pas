@@ -1297,8 +1297,8 @@ var
 begin
   N := 0;
   for I := 0 to FRanges.Count - 1 do
-    if NotTrue(Sub_0073199C(FRanges, I).FField04 > A) and NotTrue(Sub_0073199C(FRanges, I).FField08 < B) and
-       NotTrue(Sub_0073199C(FRanges, I).FField0C > C) and NotTrue(Sub_0073199C(FRanges, I).FField10 < C) then
+    if NotTrue(Sub_0073199C(FRanges, I).FField04 > A) and (Sub_0073199C(FRanges, I).FField08 >= B) and   { 731A06, jb }
+       NotTrue(Sub_0073199C(FRanges, I).FField0C > C) and (Sub_0073199C(FRanges, I).FField10 >= C) then   { 731A30, jb }
       Inc(N);
   if N = 0 then
   begin

@@ -2433,7 +2433,7 @@ var
       for J := Sub_005658F4(I).Sub_00562434 - 1 downto 0 do
       begin
         U := Sub_005658F4(I).Sub_0056233C(J);
-        if (U.FMeshData.FMeshObjects.Field20 = 2) and NotTrue(U.FDistanceMin2 < Level.MinDistSqr) and
+        if (U.FMeshData.FMeshObjects.Field20 = 2) and (U.FDistanceMin2 >= Level.MinDistSqr) and   { 567226, jb }
            (U.FDistanceMin2 < Level.MaxDistSqr) then
           if U.FMeshData.FMeshObjects.Sub_004FB258 > Target.F2C then
           begin

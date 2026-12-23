@@ -20,7 +20,7 @@ function Sub_0065791C(AUnit: TDSUnit): Boolean; inline;
 implementation
 
 uses
-  D7StrFloat,
+  D7Compare, D7StrFloat,
   SysUtils, Classes, Types, OSWVectorTypes, OSWGeometry, OSWMisc, OSWUtils, OSWSerializer, OSWPersistentClasses,
   XTypes, XMath, XDMScript, XProject, XManager, XGroup, XGameObject, XGameObjectsGrid, XStateMachine, XPlayer,
   XTrackPoint, XTrackNode, XCollisionMask, XSpacePartition, XMaterialLibraryInterface, ValueReader, XDScriptMisc;
@@ -4115,7 +4115,9 @@ begin
       TP := TXTrackPoint(Group.Sub_007B1D58(I).FField0495);
       if (Group.FUnitMinAlign = nil) or (TXTrackPoint(Group.FUnitMinAlign.FField0495).FFieldF8 > TP.FFieldF8) then
         Group.FUnitMinAlign := Group.Sub_007B1D58(I);
-      if (Group.FUnitMaxAlign = nil) or (TXTrackPoint(Group.FUnitMaxAlign.FField0495).FFieldF8 < TP.FFieldF8) then
+      { 66582A }
+      if (Group.FUnitMaxAlign = nil) or
+        NotTrue(TXTrackPoint(Group.FUnitMaxAlign.FField0495).FFieldF8 >= TP.FFieldF8) then
         Group.FUnitMaxAlign := Group.Sub_007B1D58(I);
     end;
     if Group.FUnitMinAlign = nil then amin := 0

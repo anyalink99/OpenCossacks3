@@ -5,7 +5,7 @@
 | Game units in `port/game` | all units of the inventory, `FileLWO` included; no `PORT: TODO` stubs |
 | Full program `OpenCossacks3.lpr` (`OpenCossacks3.exe`, settings in `OpenCossacks3.ini`) | builds and links for `i386-win32` (release, `--debug`, `--checks`, `--heaptrc`); `x86_64-win64` is a compile check |
 | Runs | from a copy of the game data without the Steam DLLs: the main menu, the settings, the editor (units, buildings, ships, minimap; the object tour of 892 objects runs clean), the start of a single player game with computer players |
-| Unit tests `port/tests` | 352, all pass (`build.py --tests`; one test with each fix) |
+| Unit tests `port/tests` | 357, all pass (`build.py --tests`; one test with each fix) |
 | Differential harness | 434 routines of the original exe against the port's, 0 differ under both control words (`build.py --diff`) |
 | Performance | slower than the original, most with many objects on the map; `tools/port/BENCH.md` |
 | Compatibility layer `port/compat` | sockets, UDP, OpenAL, Ogg Vorbis, FMOD 3, zlib, Unicode controls, Delphi 7 `Random` |
@@ -194,8 +194,14 @@ The sections below record the work as it went, oldest first; numbers in them are
 - XDecalSet: a turn that is too sharp gives NaN and takes the turn step (0x808A5C), as in the original. No test.
 - The harness crashed with 6000 inputs: the guarded memory of the zlib tests stayed on for the routines after them
   and its table of blocks ran over. It is given back after every call.
-- Open: float comparisons of the other units have not been checked for NaN. Known in XGroup: `PointInCone` and
-  `Segments2DIntersect` (0x510414, 0x50DFF8) and four `VAngleCosine(..) < 0` after 0x7BB64F.
+- Every float comparison of the game units is compared with the original's jump now: `tools/port/nancmp.py EXE --check`
+  (2981 comparisons, list in `nancmp.txt`). 262 places changed, 245 of them in the simulation (TestNaN). They only
+  matter for NaN. Nineteen earlier lines used `NotTrue` the wrong way round; 18 are corrected, one stays on purpose
+  (settings window, 0x8ECCB1). A battle of 8 minutes with up to 8766 objects had no NaN unit; port and original as host and
+  client had the same objects at each pause of two short network games.
+- Open: 203 comparisons of the simulation where it is not known whether a NaN can arrive (mostly the map generator,
+  throwing and falling, formations, cliffs, routes); 859 in drawing, interface and sound, not read one by one. Loops
+  that may not end with a NaN start, in the original too: 0x7E4FF8, 0x79F564, 0x78B3AC, 0x84C63C.
 
 ## Checked development build
 - `python tools/port/build.py --program Cossacks.lpr --target win32 --checks` builds a debug variant with run-time

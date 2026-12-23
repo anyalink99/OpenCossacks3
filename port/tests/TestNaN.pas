@@ -10,7 +10,8 @@ interface
 
 uses
   Math, SysUtils, fpcunit, testregistry, OSWVectorTypes, OSWGeometry, D7Compare, XGameObject, XCollisionInertia,
-  XTrackPoint, XSpacePartition, XDateTimeManager, OSWPersistentClasses;
+  XTrackPoint, XSpacePartition, XDateTimeManager, OSWPersistentClasses, OSWVectorLists,
+  XWorld, XCollisionMask, XMath, GameUnit318;
 
 type
   TTestNaN = class(TTestCase)
@@ -36,6 +37,11 @@ type
     procedure TestDetourEnds;
     procedure TestDetourAroundAUnitEnds;
     procedure TestStepEndsTheDetour;
+    procedure TestTraceToANaNPointEnds;
+    procedure TestMergeOfKeysEnds;
+    procedure TestSharedGeometry;
+    procedure TestArrivedAndSetters;
+    procedure TestFormationStepEndsTheDetour;
   end;
 
 implementation
@@ -110,7 +116,7 @@ begin
   AssertTrue(Left);
 end;
 
-{ a "not" around several comparisons is compiled right, nancheck.py does not ask to change it }
+{ a "not" around several comparisons is compiled right, so it needs no change }
 procedure TTestNaN.TestNegatedCompound;
 var
   A, B: Boolean;
@@ -222,6 +228,123 @@ begin
   AssertEquals('the target is the track point again', 5.0, TA.F20[0], 0);
   CheckPlace(A, 0);
   AssertFalse('the direction is a number', IsNan(A.Sub_007CC45C[0]) or IsNan(A.Sub_007CC45C[2]));
+end;
+
+{ the line trace of the path search over the quad tree, to and through NaN: every trace comes back. Not here: a start
+  of NaN with both points asked for (0x84C63C) does not end, in the original neither; no unit has a NaN position }
+procedure TTestNaN.TestTraceToANaNPointEnds;
+var
+  W: TXWorld;
+  CI: TXCollisionInterface;
+  P, Q, First, Last: TAffineVector;
+  K: Integer;
+begin
+  W := TXWorld.Create(40, 40);
+  CI := TXCollisionInterface.Create;
+  try
+    CI.SetWorld(W);
+    CI.FOptions := [];                                     { every cell is free }
+    W.Sub_007D9C20(0, Default(TXCollisionTestPriorityOption));
+    First := Sub_004A2144(1.1, 0, 1.2);
+    Last := Sub_004A2144(4.3, 0, 5.4);
+    AssertTrue('a free way', CI.Sub_0084C63C(0, First, Last, False, P, Q));
+    for K := 1 to 3 do
+    begin
+      Last := Sub_004A2144(4.3, 0, 5.4);
+      if K and 1 <> 0 then Last[0] := FNaN;
+      if K and 2 <> 0 then Last[2] := FNaN;
+      AssertFalse('no way to NaN', CI.Sub_0084C63C(0, First, Last, False, P, Q));
+      CI.Sub_0084C63C(0, First, Last, True, P, Q);
+      AssertFalse('no way from NaN', CI.Sub_0084C63C(0, Last, First, False, P, Q));
+    end;
+  finally
+    CI.Free;
+    W.Free;
+  end;
+end;
+
+{ 0x597564, 0x5975CC: the merge of two key lists goes past a NaN key; with three False answers it never ended }
+procedure TTestNaN.TestMergeOfKeysEnds;
+var
+  K, L: TAffineVectorList;
+  R: TSingleList;
+begin
+  K := TAffineVectorList.Create;
+  L := TAffineVectorList.Create;
+  R := TSingleList.Create;
+  try
+    K.Sub_004A9C10(Sub_004A2144(FNaN, 0, 0));
+    K.Sub_004A9C10(Sub_004A2144(2, 0, 0));
+    L.Sub_004A9C10(Sub_004A2144(1, 0, 0));
+    L.Sub_004A9C10(Sub_004A2144(2, 0, 0));
+    Sub_005974E8(K, L, R);
+    AssertEquals('NaN, 1, 2', 3, R.Count);
+  finally
+    R.Free;
+    L.Free;
+    K.Free;
+  end;
+end;
+
+{ the shared geometry: what "the same place", "overlap" and "nearer" answer for NaN }
+procedure TTestNaN.TestSharedGeometry;
+var
+  R, S: TXFloatRect;
+  X, Y: Single;
+  V: TAffineVector;
+begin
+  V := Sub_004A2144(FNaN, 0, FNaN);
+  AssertTrue('0x4A38BC: NaN is a zero vector', Sub_004A38BC(V));
+  AssertFalse('0x4A38BC: 1 is not', Sub_004A38BC(Sub_004A2144(FNaN, 1, 0)));
+  R.Left := 0; R.Top := 0; R.Right := 1; R.Bottom := 1;
+  S := R;
+  S.Left := FNaN;
+  AssertTrue('0x50FF30: rectangles overlap', XMath.Sub_0050FF30(R, S));
+  S.Left := 2; S.Right := 3;
+  AssertFalse('0x50FF30: they do not', XMath.Sub_0050FF30(R, S));
+  AssertTrue('0x510A3F: in the circle', XMath.Sub_00510A18(FNaN, 0, 1, 0, 0));
+  AssertFalse('0x510A3F: outside', XMath.Sub_00510A18(5, 0, 1, 0, 0));
+  AssertTrue('0x50E22B: segment', XMath.Sub_0050E164(X, Y, 0, 0, FNaN, 1, 5, 5, 6, 9));
+end;
+
+{ 0x7D1890, 0x7D2778 and the setters that leave a NaN of a script out }
+procedure TTestNaN.TestArrivedAndSetters;
+var
+  Clock: TXDateTimeManager;
+begin
+  TA.F12C := 0;
+  TA.F20[0] := 5;
+  AssertFalse('on the way', TA.Sub_007D1824);
+  TA.F20[0] := FNaN;
+  AssertTrue('0x7D1890: a NaN target counts as reached', TA.Sub_007D1824);
+  A.Sub_007CA610(3);
+  A.Sub_007CA610(FNaN);
+  AssertEquals('0x7CA622', 3.0, A.FField0794, 0);
+  Clock := TXDateTimeManager.Create;
+  try
+    Clock.SpeedFactor := 2;
+    Clock.SpeedFactor := FNaN;
+    AssertEquals('0x872E7D', 2.0, Clock.SpeedFactor, 0);
+  finally
+    Clock.Free;
+  end;
+end;
+
+{ 0x7D3A71: the walk of a formation (0x7D383C) ends a detour to NaN as the walk of a single unit does }
+procedure TTestNaN.TestFormationStepEndsTheDetour;
+var
+  Clock, Before: TXDateTimeManager;
+begin
+  Before := Sub_00872CE4;
+  Clock := TXDateTimeManager.Create;
+  Sub_00873688(Clock);
+  Detour(TA, FNaN);
+  TA.Sub_007D383C(0.01);
+  Sub_00873688(Before);
+  Clock.Free;
+  AssertFalse('no detour', TA.F1C);
+  AssertEquals('the target is the track point again', 5.0, TA.F20[0], 0);
+  CheckPlace(A, 0);
 end;
 
 initialization

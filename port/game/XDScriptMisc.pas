@@ -33,7 +33,7 @@ function Sub_00608238(AUnit: TDSUnit): Boolean;  { RegisterFiles }
 implementation
 
 uses
-  D7StrFloat, D7StrUtils,
+  D7Compare, D7StrFloat, D7StrUtils,
   Windows, SysUtils, StrUtils, Classes, Math, D7Math, Graphics, Forms, Variants, ComObj, ActiveX, OC3Random,
   OSWVectorTypes, dsBase, dsCommon, GameUnit177, debug, OSWCrossPlatform, OSWGeometry, OSWUtils, OSWSerializer,
   OSWApplicationFileIO, OSWFileStream, OSWRegExpr, ValueReader, XDMScript, XProject, XResource, XWideTable,
@@ -565,7 +565,7 @@ end;
 { 0x60E28C }
 function ScriptMinFloat(const a, b: Single): Single; stdcall;
 begin
-  if a < b then
+  if NotTrue(a >= b) then  { 60E299 }
     Result := a
   else
     Result := b;
@@ -652,7 +652,7 @@ end;
 { 0x60E3EC }
 function ScriptIsInRange(const val, min, max: Single): Boolean; stdcall;
 begin
-  Result := (val >= min) and (val <= max);
+  Result := (val >= min) and NotTrue(val > max);  { 60E403 }
 end;
 
 { 0x60E410 }
@@ -793,7 +793,7 @@ begin
   V[0] := x;
   V[1] := y;
   V[2] := z;
-  if OSWGeometry.Sub_004A3264(V) > cEps then
+  if NotTrue(OSWGeometry.Sub_004A3264(V) <= cEps) then  { 60E7B0 }
     V := OSWGeometry.Sub_004A3308(V);
   x := V[0];
   y := V[1];
@@ -852,7 +852,7 @@ begin
   Dir := OSWGeometry.Sub_004A3308(Dir);
   A := OSWGeometry.Sub_004A67B8(OSWGeometry.Sub_004A3528(NullDir, Dir));
   C := OSWGeometry.Sub_004A2A60(NullDir, Dir);
-  if C[1] < 0 then
+  if NotTrue(C[1] >= 0) then  { 60E9BD }
     A := c2Pi - A;
   Result := OSWGeometry.Sub_004A6520(A);
 end;

@@ -364,13 +364,13 @@ begin
     if Region.FOnNotify = F.Notify then
     begin
       C := Sub_004A2144(Region.FMinX, 0, Region.FMinY);
-      if Sub_005103E0(V, C) < 10.0 then begin Result := Region; Exit; end;
+      if NotTrue(Sub_005103E0(V, C) >= 10.0) then begin Result := Region; Exit; end;  { 6A93E1 }
       C := Sub_004A2144(Region.FMinX, 0, Region.FMaxY);
-      if Sub_005103E0(V, C) < 10.0 then begin Result := Region; Exit; end;
+      if NotTrue(Sub_005103E0(V, C) >= 10.0) then begin Result := Region; Exit; end;  { 6A9407 }
       C := Sub_004A2144(Region.FMaxX, 0, Region.FMinY);
-      if Sub_005103E0(V, C) < 10.0 then begin Result := Region; Exit; end;
+      if NotTrue(Sub_005103E0(V, C) >= 10.0) then begin Result := Region; Exit; end;  { 6A942D }
       C := Sub_004A2144(Region.FMaxX, 0, Region.FMaxY);
-      if Sub_005103E0(V, C) < 10.0 then begin Result := Region; Exit; end;
+      if NotTrue(Sub_005103E0(V, C) >= 10.0) then begin Result := Region; Exit; end;  { 6A9453 }
     end;
   end;
   Result := nil;
@@ -4295,7 +4295,7 @@ for I:=0 to Manager.Member0045.Count-1 do begin First:=TXCastleWall(Manager.Memb
 Last:=TXCastleWall(Manager.Member0045.Sub_0089DF30(I)).FEnd;
 Hit:=Sub_004A5A20(Point, First, Last);
 Distance:=Sub_004A3910(Point, Hit);
-if Distance<Minimum then begin Minimum:=Distance;
+if NotTrue(Distance >= Minimum) then begin Minimum:=Distance;  { 6B2690 }
 RX:=Hit[0];
 RY:=Hit[2];
 end;
@@ -4325,7 +4325,7 @@ for I:=0 to Manager.Member0045.Count-1 do begin First:=TXCastleWall(Manager.Memb
 Last:=TXCastleWall(Manager.Member0045.Sub_0089DF30(I)).FEnd;
 Hit:=Sub_004A5A20(Point, First, Last);
 Distance:=Sub_004A3910(Point, Hit);
-if Distance<Minimum then begin Minimum:=Distance;
+if NotTrue(Distance >= Minimum) then begin Minimum:=Distance;  { 6B2771 }
 Index:=I;
 RX:=Hit[0];
 RY:=Hit[2];

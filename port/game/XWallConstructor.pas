@@ -89,7 +89,7 @@ function Sub_00747558(WC: TXWallConstructor; const Name: AnsiString): TXMainWall
 
 implementation
 
-uses SysUtils, Math, OSWGeometry, OSWScene, XMath, ValueReader, XProject, XRace, XManager, XPicked,
+uses D7Compare, SysUtils, Math, OSWGeometry, OSWScene, XMath, ValueReader, XProject, XRace, XManager, XPicked,
   XResource, XMap, XTerrain;
 
 const
@@ -1021,7 +1021,7 @@ begin
           Break;
       end;
       if F19 and F1A then
-        if Sub_005103E0(A, Sub_004A2144(IX, 0, IY)) < MinDist then
+        if NotTrue(Sub_005103E0(A, Sub_004A2144(IX, 0, IY)) >= MinDist) then  { 747910 }
         begin
           MinDist := Sub_005103E0(A, Sub_004A2144(IX, 0, IY));
           Hit := Sub_004A2144(IX, 0, IY);
@@ -1209,7 +1209,7 @@ begin
   begin
     P64 := Sub_004A2504(W1.FStart, W2.FEnd);
     P70 := Sub_004A2504(W1.FStart, W2.FStart);
-    if Sub_004A3528(P70, P64) < 0 then
+    if NotTrue(Sub_004A3528(P70, P64) >= 0) then  { 748099 }
     begin
       T40 := W2.FEnd;
       W2.FEnd := W1.FStart;
@@ -1220,7 +1220,7 @@ begin
     end;
     P64 := Sub_004A2504(W1.FEnd, W2.FEnd);
     P70 := Sub_004A2504(W1.FEnd, W2.FStart);
-    if Sub_004A3528(P70, P64) < 0 then
+    if NotTrue(Sub_004A3528(P70, P64) >= 0) then  { 748115 }
     begin
       T40 := W2.FStart;
       W2.FStart := W1.FEnd;
@@ -1290,7 +1290,7 @@ begin
   P58 := G2.FPosition.Sub_00890D28;
   R40 := Sub_00510528(P58, P4C);
   P4C := G2.Sub_007CC45C;
-  if Sub_004A29D0(P4C, R40) < 0 then
+  if NotTrue(Sub_004A29D0(P4C, R40) >= 0) then  { 748328 }
   begin
     W.FBlock := A;
     P4C := G2.FPosition.Sub_00890D28;

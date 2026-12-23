@@ -396,7 +396,7 @@ procedure TOSWCadencer.SetTimeMultiplier(Value: Double);
 var
   RawRef: Double;
 begin
-  if Value <> FTimeMultiplier then begin
+  if (Value < FTimeMultiplier) or (Value > FTimeMultiplier) then begin  { 50AD56 }
     if Value = 0 then begin
       if FTimeMultiplier <> 0 then
         lastMultiplier := FTimeMultiplier;

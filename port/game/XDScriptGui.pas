@@ -1638,8 +1638,8 @@ begin
   if (Obj <> nil) and (Obj is TOSWImageGuiControl) then
   begin
     Img := TOSWImageGuiControl(Obj);
-    if NotTrue(fadetime < 0.0) then Img.FFadeTime := fadetime;
-    if NotTrue(freezetime < 0.0) then Img.FFadeFreezeTime := freezetime;
+    if fadetime >= 0.0 then Img.FFadeTime := fadetime;                { 675E4B, jb }
+    if freezetime >= 0.0 then Img.FFadeFreezeTime := freezetime;      { 675E68, jb }
   end;
 end;
 

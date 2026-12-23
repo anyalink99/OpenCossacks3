@@ -158,7 +158,8 @@ type
 implementation
 
 uses
-  SysUtils, Math, OC3Random, OSWGeometry, XMath, OSWMisc, OSWScene, OSWApplicationFileIO, XWorld, XGameObject,
+  D7Compare, SysUtils, Math, OC3Random, OSWGeometry, XMath, OSWMisc, OSWScene, OSWApplicationFileIO, XWorld,
+  XGameObject,
   XGroup, XPlayer, XTrackPoint, XProject, XMap;
 
 { ---- helpers ------------------------------------------------------------------------------------------------- }
@@ -679,8 +680,8 @@ begin
   if Count > 2 then
   begin
     for I := Count - 2 downto 1 do
-      if (Points[I - 1].X - Points[I].X = Points[I].X - Points[I + 1].X) and
-        (Points[I - 1].Y - Points[I].Y = Points[I].Y - Points[I + 1].Y) then
+      if SameOrNaN(Points[I - 1].X - Points[I].X, Points[I].X - Points[I + 1].X) and            { 7DB524 }
+        SameOrNaN(Points[I - 1].Y - Points[I].Y, Points[I].Y - Points[I + 1].Y) then            { 7DB547 }
       begin
         for J := I to N - 2 do
           Points[J] := Points[J + 1];
@@ -835,7 +836,7 @@ begin
       Continue;
     EX := Points[Next].X;
     EY := Points[Next].Y;
-    if (SX <> EX) or (SY <> EY) then
+    if ((SX < EX) or (SX > EX)) or ((SY < EY) or (SY > EY)) then  { 7DBA64, 7DBA6F }
       Visible := Sub_007DB468(AMode, SX, SY, EX, EY, NearPoint[0], NearPoint[2], FarPoint[0], FarPoint[2])
     else
       Visible := True;
@@ -879,7 +880,7 @@ begin
           Visible := Sub_007DB468(AMode, FarPoint[0], FarPoint[2], Candidate[0], Candidate[2], Near2[0], Near2[2],
             Far2[0], Far2[2]);
           Step := Sub_005103E0(FarPoint, Near2);
-          if Sub_005103E0(Candidate, Far2) = 0 then
+          if SameOrNaN(Sub_005103E0(Candidate, Far2), 0) then  { 7DBD41 }
           begin
             IX := CellX(Candidate[0]);
             IY := CellY(Candidate[2]);
@@ -909,7 +910,7 @@ begin
         end
         else
           Visible := True;
-      until Visible or (Step > 1 / Sqrt(2)) or (Sub_005103E0(Candidate, Far2) = 0);
+      until Visible or NotTrue(Step <= 1 / Sqrt(2)) or SameOrNaN(Sub_005103E0(Candidate, Far2), 0);  { 7DBF7D, 7DBF96 }
       if not Sub_007DFE14(Temp, NearPoint[0], NearPoint[2], FarPoint[0], FarPoint[2]) then
         Result := False;
       if High(Temp) > 1 then
