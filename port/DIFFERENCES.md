@@ -79,6 +79,8 @@ packages is also in the replay.
 | `FillAfterDeaths` | host | A squad is filled in the tick in which a unit of the same player died: the fill and the script actions behind it go out in a second package of the same tick, so a client carries out the death first. 14 bytes each time. |
 | `SkipUnknownSquads` | client, replay | A squad that this copy does not know costs only its own counters, not the rest of the host's package. |
 | `SkipDeadTarget` | host | An attack order whose target is dead or gone is not sent. An original client keeps the handle of such a target and reads a destroyed object later. |
+| `SkipDeadOfficer` | host | A client asks for a new squad and its officer is dead or gone on the host when the order arrives: the squad is not made. The original makes it with the dead officer in it, on every copy, and reads a destroyed object when the body is removed. No extra bytes. |
+| `KeepHostTarget` | client | A unit keeps the target the host gave it when a blow ends. In the original the unit then takes the target of its own order, so its next blows hit an old target (a castle far away) or nobody (`DETERMINISM.md`, 5.12). The state `OnAclAnimationReachedAttackEnd` is not meant for clients, but the original runs it there while a package of the host is carried out; the port does not. |
 
 Always on, in every copy:
 

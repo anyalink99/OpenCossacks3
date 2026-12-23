@@ -22,7 +22,8 @@ uses
 type
   TSyncGuard = (sgSkipBadClientOrder, sgSplitRiskyActions, sgFixOrderSize, sgSingleSendQueue, sgSendExactResources,
     sgSendTimeOften, sgSendBuildingHealth, sgRepeatDeaths, sgSendUnitHealth, sgWalkToHostPlace, sgStopEndlessRay,
-    sgFillAfterDeaths, sgSkipUnknownSquads, sgSkipDeadTarget);
+    sgFillAfterDeaths, sgSkipUnknownSquads, sgSkipDeadTarget, sgKeepHostTarget,
+    sgSkipDeadOfficer);
 
   TSyncCount = record
     Acted: Int64;                    { how often it did something }
@@ -35,7 +36,7 @@ const
   cSyncGuardName: array[TSyncGuard] of string = ('SkipBadClientOrder', 'SplitRiskyActions', 'FixOrderSize',
     'SingleSendQueue', 'SendExactResources', 'SendTimeOften', 'SendBuildingHealth', 'RepeatDeaths',
     'SendUnitHealth', 'WalkToHostPlace', 'StopEndlessRay', 'FillAfterDeaths',
-    'SkipUnknownSquads', 'SkipDeadTarget');
+    'SkipUnknownSquads', 'SkipDeadTarget', 'KeepHostTarget', 'SkipDeadOfficer');
   { the meaning of Acted and Second }
   cSyncGuardText: array[TSyncGuard] of array[0..1] of string = (
     ('packages of clients given up', 'move orders read with the right number of units'),
@@ -51,7 +52,9 @@ const
     ('rays ended', ''),
     ('second packages for a fill behind a death', 'deaths in these ticks'),
     ('unknown squads skipped', ''),
-    ('attack orders against a dead target kept back', 'units in them'));
+    ('attack orders against a dead target kept back', 'units in them'),
+    ('ends of blows left to the host', 'of them while its package was carried out'),
+    ('squads of a dead officer refused', ''));
 
 var
   SyncGuardOn: array[TSyncGuard] of Boolean;      { all False }
@@ -157,6 +160,17 @@ const
   the payload where its script fields begin }
 function SyncDeadTarget(P: TXPackage; Fields: Integer; IsDead: TSyncTargetIsDead): Boolean;
 
+{ ---- new squads (ReadSquadNew) }
+
+{ SkipDeadOfficer. The button that makes a squad sends the id of the officer. The host looks for the men around the
+  officer and leaves out the dead ones, but it does not ask whether the officer itself is alive (_unit_MakeSquadList).
+  When the officer died while the order was on its way, a dead unit gets into the new squad, on every copy. A death
+  takes a unit out of its squad, once; nothing takes this one out. When its body is removed, the squad keeps the handle
+  of a freed object, and every later use of the squad reads it (port/DESYNC.md, 11.4, case 3).
+  P is read from its reading position, where the fields of the action begin. True: the officer is dead or gone; the
+  action was counted and the reading position is behind its fields. False: the reading position is as before }
+function SyncDeadOfficer(P: TXPackage; IsDead: TSyncTargetIsDead): Boolean;
+
 { ---- resources (ReadRes) }
 
 const
@@ -253,6 +267,26 @@ type
     function Fighting: Integer;
   end;
 
+{ ---- the end of a blow, on a client }
+
+const
+  cSyncBlowEnd = 'OnAclAnimationReachedAttackEnd';
+  cSyncNetGame = 3;                  { TXRecordManager.FField0328 }
+  cSyncClient = 1;                   { TXRecordManager.FMode }
+
+{ KeepHostTarget. The animation of a blow ends with the state OnAclAnimationReachedAttackEnd. There the unit takes the
+  target of the first order in its own list. Only the host knows the orders a unit gave itself (to attack a man it
+  met), so on a client the unit goes back to an old target, or to none, and its next blows go there: a castle far away
+  loses hit points, the man it fights does not. The host sends a target only when it changes there, so the client keeps
+  the wrong one.
+  The state is not meant for clients: it lacks LanClientExecute (units/unit.aix), and the engine refuses it there
+  (0x732414), also in a replay. But while a client carries out a package of the host the engine lets every state run,
+  and the tag states of a package switch the animation. Here it is refused then as well. Everything the state decides
+  (target, tag, target position, angle) comes from the host. The orders of the player are not touched.
+  State: the state an animation wants to run; GameMode: FField0328; LanMode: FMode; InPackage: a package is being
+  carried out. True: do not run it; counted }
+function SyncLeavesBlowEnd(const State: AnsiString; GameMode, LanMode: Byte; InPackage: Boolean): Boolean;
+
 { ---- places of standing units }
 
 const
@@ -317,6 +351,15 @@ const
   cMoveCount = 14;
   cMoveUnits = 18;
   cMoveUnitSize = 12;
+
+function SyncLeavesBlowEnd(const State: AnsiString; GameMode, LanMode: Byte; InPackage: Boolean): Boolean;
+begin
+  Result := SyncGuardOn[sgKeepHostTarget] and (GameMode = cSyncNetGame) and (LanMode = cSyncClient)
+    and SameText(State, cSyncBlowEnd);
+  if not Result then Exit;
+  Inc(SyncGuardCount[sgKeepHostTarget].Acted);
+  if InPackage then Inc(SyncGuardCount[sgKeepHostTarget].Second);
+end;
 
 function SyncGuardAny: Boolean;
 var
@@ -839,6 +882,39 @@ begin
   Move(P.FBuffer[cHeader + Fields + 10], Units, 4);
   Inc(SyncGuardCount[sgSkipDeadTarget].Acted);
   Inc(SyncGuardCount[sgSkipDeadTarget].Second, Units);
+end;
+
+{ ---------------------------------------------------------------- new squads }
+
+{ from the host (Boolean), player, kind of the men (string), formation, officer, drummer (Integer), two Booleans, squad,
+  number, ids (Integer). writesquadnew.inc }
+function SyncDeadOfficer(P: TXPackage; IsDead: TSyncTargetIsDead): Boolean;
+var
+  Start, Officer, Count: Integer;
+begin
+  Result := False;
+  Start := P.FReadPosition;
+  P.Sub_005B40A8;
+  P.Sub_005B415C;
+  P.Sub_005B4194;
+  P.Sub_005B415C;
+  Officer := P.Sub_005B415C;
+  P.Sub_005B415C;
+  P.Sub_005B40A8;
+  P.Sub_005B40A8;
+  P.Sub_005B415C;
+  Count := P.Sub_005B415C;
+  { whole, with the closing 1 of the action behind it }
+  if (Count >= 0) and (Count < (P.Sub_005B3E30 - P.FReadPosition + 3) div 4)
+    and (ByteAt(P, P.FReadPosition + 4 * Count) = 1) then
+    Result := (Officer <> 0) and IsDead(Officer);
+  if Result then
+  begin
+    P.Sub_005B4084(P.FReadPosition + 4 * Count);
+    Inc(SyncGuardCount[sgSkipDeadOfficer].Acted);
+  end
+  else
+    P.Sub_005B4084(Start);
 end;
 
 { ---------------------------------------------------------------- resources }

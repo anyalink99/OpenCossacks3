@@ -26,8 +26,8 @@ Marks used in all tables:
 5. The reason for point 3 is a brake in the engine that slows **all** global scripts: one round of the player machines
    takes about 18 frames. Section 4.
 6. **Hit points of units are the largest error and are never corrected.** In a fight 10 to 30 % of the living show other
-   points on a client, nearly always too many. Deaths are right. Section 5.6. The main cause is
-   that clients strike the wrong target or nobody. Section 5.12.
+   points on a client, nearly always too many. Deaths are right. Section 5.6. The main cause in a small fight is
+   that clients strike the wrong target or nobody. Section 5.12. A port as client can avoid that. Section 5.13.
 7. **The same battle on one program ends differently every time.** Who wins is close to chance, how many die is stable.
    Port and original can only be compared by such sums. Section 5.5.
 8. **Clients take hit points from buildings that nobody attacks**: a unit ordered at a castle fights a man on its way,
@@ -86,7 +86,7 @@ host's generator stands elsewhere. For units made by `WriteNew` it is equal on a
 | walking, turning | all | frame time, camera | stop position, if still walking | yes | DESYNC.md 4.1, 4.2 |
 | collision, stuck units | all | number of checks, order of lists | as above | yes | DESYNC.md 4.3 |
 | paths | all | which units wait in the same step, positions; one plan per round of the global machine (section 4), land and water in turn | no | yes | read, progress/progress.inc/nothing.inc:117 |
-| **target of a unit that strikes** | all | the first order in the list of this copy, written again after each blow; the host's own orders are not sent | each change on the host, but the client overwrites it | yes | **measured** (5.12), units/unit.inc/onaclanimationreachedattackend.inc:10, unit.script:8448 |
+| **target of a unit that strikes** | all | the first order in the list of this copy, written into the unit again when a package of the host ends its attack; the host's own orders are not sent | each change on the host, but the client overwrites it | yes | **measured** (5.12), units/unit.inc/onaclanimationreachedattackend.inc:10, unit.script:8448 |
 | target search | H | `random`: first unit in the cell, far cells, timers | order is sent | no | read, unit.script:4796, 4872, 4992 |
 | way out of the crowd ("best position") | H | `random` | order is sent | no | read, miscext.script:219-245 |
 | spread of a move order | sender | `random`, before sending | equal on all | no | read, units/global.inc/writemove.inc:112 |
@@ -454,13 +454,18 @@ clients counted it down in steps of 30. The attackers were 40 to 71 cells away, 
    sent.**
 2. The target object does reach the client. Each **change** marks the unit for action 9, also without a new tag
    (port/game/XGameObject.pas:3529, flags at +0x190). The client strikes the right man, once.
-3. At the end of **every blow, on every copy**, `OnAclAnimationReachedAttackEnd` calls `_unit_TryAttack` with the target
-   of the unit's *order*. On the host that is the man. On the client it is the old order, for example the castle, or
-   nothing. `_unit_TryAttack` then writes this target into the unit (unit.script:8448).
+3. The state `OnAclAnimationReachedAttackEnd` calls `_unit_TryAttack` with the target of the unit's *order*. On the
+   host that is the man. On the client it is the old order, for example the castle, or nothing. `_unit_TryAttack` then
+   writes this target, or none, into the unit (unit.script:8448). **The state is not meant for clients**: it lacks
+   `LanClientExecute` (units/unit.aix:149), and the engine refuses it there after each blow (0x732414). But while a
+   client carries out a package of the host the engine lets every state run. When the package ends an attack (each shot
+   of a musketeer, each stop of a pikeman), the animation is switched and runs its last steps, and with them this state
+   (`Sub_0086F694`, port/game/XAnimation.pas). **Measured** on a port client: 418 of 5222 ends of blows came in this way.
 4. The target of the host did not change, so nothing is sent, and the client keeps the wrong one until the host changes
    man. `_misc_DoDamage` does not look at the distance.
 
-So it is not the package that fails. **The client itself overwrites the right target.**
+So it is not the package that fails. **The client itself overwrites the right target.** Shooters stop after every shot,
+so they lose the target at once; pikemen strike without a stop and stay nearly right. In a replay the state never runs.
 
 **Proven by switching.** 20 attackers of one kind, ordered at a castle 46 cells away; on their way 30 men with 4000 hit
 points who do not strike back. 13 s each, one round per line, three originals. "Lost" is host / client 1 / client 2.
@@ -483,16 +488,16 @@ points who do not strike back. 13 s each, one round per line, three originals. "
 In the lines with a repair by the host it starts after 3 s; "castle lost" and "wrong target" count from there, "men lost"
 from the beginning.
 
-- Only grenadiers took the castle as their target. The others strike nobody. Why pikemen are nearly right was not found.
-- So this is the main cause of the one-sided error of 5.6: blows that hit nobody on the client.
-- **Musketeers have a second cause.** With the right target in 71 to 93 % of the looks the men still lose far too
-  little on the client. Open.
+- Only grenadiers took the castle as their target. The others strike nobody.
+- So this is the main cause of the one-sided error of 5.6: blows that hit nobody on the client. In a large battle it is
+  only one of several (5.13).
+- The musketeers lose too little even with the right target: head shots, see 5.13.
 
 **What a port host could send to originals**
 
 | Package | Effect | Price | Side effects |
 | --- | --- | --- | --- |
-| action 9 with the unchanged tag and the target (flags 0x19) for men who strike | right target until the next blow ends, so it must be repeated | 11 bytes a unit (read: id 3, flags 1, tag 4, target 3). 144 men strike at a time in the large battle, at most 620: 3 kB/s, at most 14, for each client at two times a second | no new way: the distance to the host stayed 0.1 to 0.2 cells. `OnTagStates` runs again; an unchanged tag starts no animation (read, not looked at) |
+| action 9 with the unchanged tag and the target (flags 0x19) for men who strike | right target until the next attack ends, so it must be repeated | 11 bytes a unit (read: id 3, flags 1, tag 4, target 3). 144 men strike at a time in the large battle, at most 620: 3 kB/s, at most 14, for each client at two times a second | no new way: the distance to the host stayed 0.1 to 0.2 cells. `OnTagStates` runs again; an unchanged tag starts no animation (read, not looked at) |
 | `ReadOrder` "attack this man" when the host makes such an order | right target for the whole fight with this man | about 23 bytes for each new victim (calculated) | the client's order list for the unit is cleared, and "hold ground" is switched off there; this list is what a new host goes on with |
 | `SendUnitHealth`, `SendBuildingHealth` | does not touch the cause, sets the result right each second | 0.9 kB/s | none known |
 
@@ -503,6 +508,61 @@ target. They make up **0.1 % of all units beyond 4 cells**.
 All units without a target on the client, also those that stand or walk, are 25 % of the units and 3 to 5 % of those
 beyond 4 cells. The error goes into the hit points, not into the places.
 
+### 5.13 `KeepHostTarget`: a port as client that keeps the host's target
+
+The switch `Sync.KeepHostTarget` (port only, off by default) does not run the state `OnAclAnimationReachedAttackEnd` on
+a client, also not while a package is carried out. No package and no script is changed, nothing is sent.
+
+**The castle test of 5.12.** Host original, client 1 the port with the switch, client 2 original. "Lost" is host / port /
+original. One round per line.
+
+| Attackers | Castle lost | Men lost | Wrong target, port / original |
+| --- | --- | --- | --- |
+| grenadiers, order of the host | 0 / **0** / 4290 | 6870 / **6930** / 270 | 0 % / 90 % the castle |
+| grenadiers, order of client 1 | 0 / 0 / 0 | 8610 / 9300 / 390 | 0 % / 89 % nobody |
+| musketeers | 0 / 0 / 0 | 2414 / 1044 / 180 | 0 % / 79 % nobody |
+| musketeers, **head shots off** | 0 / 0 / 0 | 1080 / **1080** / 180 | 0 % / 81 % nobody |
+| musketeers, **head shots at full strength** | 0 / 0 / 0 | 4074 / 1080 / 180 | 0 % / 82 % nobody |
+| winged hussars (2 rounds) | 0 / 0 / 0 | 8792 / 9576 / 8582 and 8568 / 9296 / 7574 | as the host / 5 and 16 % more nobody |
+| pikemen, attack-move (3 rounds) | 0 / 0 / 0 | 5664 / 6168 / 5344, 5440 / 5696 / 4248, 5280 / 5344 / 5344 | 0 % / 10, 24, 0 % nobody |
+
+An order to walk away, given on client 1 in the middle of the fight: all 20 units walk after 0.15 s on the host and
+0.17 s on both clients (median). The switch does not delay a player's own orders.
+
+**In battle** the port and the original were clients in the same rounds. Units with other hit points than the host:
+
+| Battle | After 20 s, port / original | After 30 s, port / original | Mean error after 30 s |
+| --- | --- | --- | --- |
+| 80 against 80, pikemen and musketeers (2 rounds) | 2.5 % / 16.5 % | 1.5 % / 33.8 % | +0.7 / +7.3 |
+| the same, head shots off (2 rounds) | 2.1 % / 20.8 % | 7.4 % / 55.3 % | +0.2 / +14.1 |
+| 80 against 80, musketeers (1 round) | 0 % / 64.3 % | 4.2 % / 62.5 % | -0.4 / +11.2 |
+| the same, head shots off (1 round) | 7.1 % / 61.4 % | 0 % / 78.8 % | 0 / +21.0 |
+| **960 against 960, all kinds (2 rounds, 40 s, all looks)** | **9.9 %** / 12.5 % | | -1.0 / +1.3 |
+
+In the large battle the target is repaired as well (men who strike nobody: 0.3 % of all units against 4.4 %), but the hit
+points gain little. There other causes count, and the error changes its sign.
+
+**The other causes**
+
+1. **Head shots**, proven by switching (table above: `uniqrnd` of the shooters set to 0 and to 0.999). A bullet or an
+   arrow has a chance of 5 % to do up to 500 points more, only on the host (lib/miscext2.script:420-437). That is
+   12.5 points per shot on average, a musketeer's own damage is 9. It shows only on targets with thousands of points,
+   as in the castle test. In a battle the hit mostly kills, and deaths come from the host: with and without head shots
+   the port client was equally right.
+2. **A client strikes more often in close combat.** On the port client men lost 2 to 19 % too many against hussars (12
+   rounds, mean 11 %) and 0 to 9 % against pikemen (11 rounds, mean 4 %). Measured blow by blow: on the host a man
+   strikes every 0.49 to 0.50 game seconds, on a client, port or original, partly every 0.4 and partly every 0.5. Not
+   the cause: the attack pause (0 on all copies), the order (an attack order on the host each time), the camera (host
+   in view 0.492 to 0.499, away 0.490 and 0.492). The reason is **open**.
+3. **The damage bonus of a squad** counts only on the host (read, lib/miscext2.script:421-431). A test with 38 pikemen
+   in a line of bonus 2 pointed that way (host 14564, port 13100; with the bonus set to 0 11548 and 12180), but a second
+   round with 17 in the squad did not (15844, 16256). Weak.
+
+None of the three can be repaired on a client without a package: `SendUnitHealth` corrects them all.
+
+**Replays** do not have the wrong target: the engine never runs the state there. A replay of an original host, played by
+the port with and without the switch, gave the same errors (4 to 9 % of the units, 0.3 to 0.9 points too few).
+
 ## 6. What is still open
 
 | | Question | State |
@@ -510,6 +570,7 @@ beyond 4 cells. The error goes into the hit points, not into the places.
 | e | cannon balls: who is hit | tried, the guns did not fire |
 | g | the port as client among originals | not tried; as host see 5.11 |
 | j | production with both beats, measured | tried three times: the barracks took the order but made nothing. By reading, production does not hang on the beat (4.1) |
+| n | a melee client counts 1 to 19 % blows too many | the blows come every 0.4 instead of 0.5 s in part (5.13); the reason is not found |
 | k | the middle way (4.2) in a large battle | only its beat was measured, on a small map |
 | l | computer players with a faster beat | read only (4.1) |
 | m | host change with a slow new host, more tries | one try so far |
@@ -525,7 +586,7 @@ calculated from 9 bytes for a unit or building unless marked.
 | 2 | buildings: a correction every 15 s, 60 s or more on a slow host; blows that hit the wrong building (5.12) | changed buildings once per second of **real time** (`SendBuildingHealth`) | A | below 0.5 kB/s for 50 buildings | low |
 | 3 | demolition of a player who left | covered by rank 2 | A | – | low |
 | 4 | the state at a host change | ranks 1 and 2 keep all clients close to the host, so the new host starts with nearly right values | A | none | low |
-| 4a | clients strike the wrong target (5.12) | **port client**: do not call `_unit_TryAttack` at the end of a blow, keep the host's target | A, on the client's side: works with any host | none | low: read only, not built |
+| 4a | clients strike the wrong target (5.12) | **port client**: `KeepHostTarget`, the state at the end of a blow is not run. **Built and measured** (5.13) | A, on the client's side: works with any host | none | low: the state is not meant for clients |
 | 4b | the same, for original clients | the host repeats the target of striking men | A | 3 kB/s, at most 14, for each client | low, but rank 1 gives the same picture for less |
 | 5 | beat of the global scripts hangs on the frame time | fixed beat of 3 to 8 rounds per second (4.2) | A for the host | none expected | medium: not tested in play; helps only hosts below about 30 frames |
 | 6 | the same, one round per frame | turn the worker off | A for the host | 0 to 3 ms per frame in a large battle | medium: computer players learn about the enemy 18 times as often |

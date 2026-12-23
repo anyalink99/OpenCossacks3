@@ -10,6 +10,7 @@ interface
 
 uses
   Classes, SysUtils, fpcunit, testregistry, OC3SyncGuard, XRecordPackage, XRecordManager, XProject,
+  XDMScript, XStateMachine, XProperty, XAnimation,
   XLan, ScktComp, WinSock2, XRenderer, XSpacePartition, XGameObject, OSWPersistentClasses, OSWVectorTypes;
 
 type
@@ -47,6 +48,9 @@ type
     procedure TestWhoWalksToTheHostsPlace;
     procedure TestOrderAgainstTheDead;
     procedure TestHostKeepsOrderAgainstTheDead;
+    procedure TestSquadOfADeadOfficer;
+    procedure TestBlowEndIsLeftToTheHost;
+    procedure TestAnimationLeavesBlowEndOut;
     procedure TestSizeInTheHeaderIsNotTrusted;
     procedure TestBigPackageArrivesWhole;
     procedure TestCountOfActionNineEnds;
@@ -1546,6 +1550,62 @@ begin
   end;
 end;
 
+{ ---- SkipDeadOfficer }
+
+{ the fields of ReadSquadNew as a client writes them (writesquadnew.inc), Ids units behind the number, and the closing 1 }
+function SquadNew(Officer, Count, Ids: Integer): TXPackageWriter;
+var
+  I: Integer;
+begin
+  Result := XRecordPackage.Sub_005B3D08;
+  Result.Sub_005B4544(0);
+  Result.Sub_005B4838(0);
+  Result.Sub_005B4774(1);
+  Result.Sub_005B47B0('pikemanpol');
+  Result.Sub_005B4774(4);
+  Result.Sub_005B4774(Officer);
+  Result.Sub_005B4774(0);
+  Result.Sub_005B4838(1);
+  Result.Sub_005B4838(0);
+  Result.Sub_005B4774(-1);
+  Result.Sub_005B4774(Count);
+  for I := 1 to Ids do Result.Sub_005B4774(7);
+  Result.Sub_005B4838(1);
+  Result.Sub_005B4084(0);
+end;
+
+procedure TTestSyncGuard.TestSquadOfADeadOfficer;
+
+  procedure Check(const What: string; Dead: Boolean; Officer, Count, Ids: Integer);
+  var
+    P: TXPackageWriter;
+    B: Byte;
+  begin
+    P := SquadNew(Officer, Count, Ids);
+    AssertEquals(What, Dead, SyncDeadOfficer(P, @DeadIsSeven));
+    if Dead then
+    begin
+      AssertTrue(What + ': the closing byte is next', P.Sub_005B3E84(B, 1) and (B = 1));
+      AssertEquals(What + ': nothing behind it', P.Sub_005B3E30, P.FReadPosition);
+    end
+    else
+      AssertEquals(What + ': read again from the start', 0, P.FReadPosition);
+    XRecordPackage.Sub_005B3D2C(P);
+  end;
+
+begin
+  SyncGuardReset;
+  Check('dead', True, 7, 0, 0);
+  Check('dead, with ids', True, 7, 3, 3);
+  Check('alive', False, 8, 0, 0);
+  Check('alive, a dead man among the ids', False, 8, 3, 3);
+  Check('no officer', False, 0, 0, 0);
+  Check('too many ids announced', False, 7, 4, 3);
+  Check('far too many', False, 7, MaxInt, 0);
+  Check('less than none', False, 7, -1, 0);
+  AssertEquals('counted', 2, Integer(SyncGuardCount[sgSkipDeadOfficer].Acted));
+end;
+
 procedure TTestSyncGuard.TestDeathTagGoesOutAgain;
 const
   cTag = cSyncTagDeath or (1 shl 3);
@@ -1853,6 +1913,92 @@ begin
     if N < 7 then AssertEquals(30, X, 0) else AssertEquals(20, X, 0);
   end;
   S.Free;
+end;
+
+procedure TTestSyncGuard.TestBlowEndIsLeftToTheHost;
+begin
+  AssertFalse('off', SyncLeavesBlowEnd(cSyncBlowEnd, 3, 1, True));
+  SyncGuardOn[sgKeepHostTarget] := True;
+  AssertTrue('a client in a package', SyncLeavesBlowEnd(cSyncBlowEnd, 3, 1, True));
+  AssertTrue('a client', SyncLeavesBlowEnd(cSyncBlowEnd, 3, 1, False));
+  AssertFalse('a replay: the engine refuses it', SyncLeavesBlowEnd(cSyncBlowEnd, 1, 0, True));
+  AssertFalse('the host', SyncLeavesBlowEnd(cSyncBlowEnd, 3, 3, True));
+  AssertFalse('a client that became the host', SyncLeavesBlowEnd(cSyncBlowEnd, 3, 2, True));
+  AssertFalse('between two hosts', SyncLeavesBlowEnd(cSyncBlowEnd, 3, 0, True));
+  AssertFalse('a game alone', SyncLeavesBlowEnd(cSyncBlowEnd, 0, 0, True));
+  AssertFalse('a game alone that is recorded', SyncLeavesBlowEnd(cSyncBlowEnd, 2, 0, True));
+  AssertFalse('the blow itself', SyncLeavesBlowEnd('OnAclAnimationReachedAttack', 3, 1, True));
+  AssertEquals('counted', 2, SyncGuardCount[sgKeepHostTarget].Acted);
+  AssertEquals('one in a package', 1, SyncGuardCount[sgKeepHostTarget].Second);
+end;
+
+{ the animation runs the state on a host, and on a client that follows the host it does not }
+procedure TTestSyncGuard.TestAnimationLeavesBlowEndOut;
+var
+  Prj, OldProject: TXProject;
+  Script, OldScript: TXDMScript;
+  SM: TXStateMachine;
+  Prop: TXStateMachineProperty;
+  Data: TXProperties;
+  Obj: TXGameObject;
+  Ctl: TXAnimationController;
+  Item: TXAnimationCycleItem;
+
+  function Ran(const State: string): string;
+  begin
+    SM.Sub_00863A54(-1);
+    Item.FExecuteStateName := State;
+    Ctl.Sub_0086F238(Item);
+    Result := SM.Sub_00863B2C;
+  end;
+
+begin
+  OldProject := G_008FA508;
+  OldScript := gDMScript;
+  Prj := TXProject(TXProject.NewInstance);
+  Script := TXDMScript(TXDMScript.NewInstance);
+  SM := TXStateMachine.Create;
+  Prop := TXStateMachineProperty(TXStateMachineProperty.NewInstance);      { not active: the state is set, not run }
+  Data := TXProperties(TXProperties.NewInstance);
+  Obj := TXGameObject(TXGameObject.NewInstance);
+  Ctl := TXAnimationController(TXAnimationController.NewInstance);
+  Item := TXAnimationCycleItem.Create(nil);
+  try
+    SM.Sub_00863B8C.FName := 'Nothing';
+    SM.Sub_00863B8C.FName := 'OnAclAnimationReachedAttack';
+    SM.Sub_00863B8C.FName := cSyncBlowEnd;
+    Prop.FStateMachine := SM;
+    Data.FStateMachineProperty := Prop;
+    Obj.FObjectData := Data;
+    Ctl.Owner := Obj;
+    Item.FAction := actExecuteState;
+    G_008FA508 := Prj;
+    gDMScript := Script;
+    Script.F4C := Prj;
+    Prj.FRecordManager := TXRecordManager.Create(Prj);
+    Prj.FRecordManager.FField0328 := 3;
+    Prj.FRecordManager.FMode := 1;
+    AssertEquals('a client, off', cSyncBlowEnd, Ran(cSyncBlowEnd));
+    SyncGuardOn[sgKeepHostTarget] := True;
+    AssertEquals('a client', '', Ran(cSyncBlowEnd));
+    AssertEquals('the blow itself', 'OnAclAnimationReachedAttack', Ran('OnAclAnimationReachedAttack'));
+    Prj.FRecordManager.FMode := 3;
+    AssertEquals('the host', cSyncBlowEnd, Ran(cSyncBlowEnd));
+  finally
+    Prj.FRecordManager.FField0328 := 0;                    { there is no connection to close }
+    Prj.FRecordManager.FMode := 0;
+    Prj.FRecordManager.Free;
+    G_008FA508 := OldProject;
+    gDMScript := OldScript;
+    Item.Free;
+    SM.Free;
+    Ctl.FreeInstance;
+    Obj.FreeInstance;
+    Data.FreeInstance;
+    Prop.FreeInstance;
+    Script.FreeInstance;
+    Prj.FreeInstance;
+  end;
 end;
 
 initialization

@@ -222,7 +222,7 @@ implementation
 
 uses
   ValueReader, OSWApplicationFileIO, GameUnit352, XStateMachine, XGameObject, XLODProxyActor, XBaseActor,
-  XTrackPoint, XTrackPointPreset;
+  XTrackPoint, XTrackPointPreset, XDMScript, XProject, XRecordManager, OC3SyncGuard;
 
 const
   cCyclesOptionsDefault: TXAnimationCyclesOptions = [acoSkipActions, acoSmoothAnimation];   { 0x86E518 = 9 }
@@ -993,6 +993,9 @@ begin
       Item.FExecuteStateIndex := SM.Sub_00863C3C(Item.FExecuteStateName)
     else if not SameText(Item.FExecuteStateName, SM.Sub_00863E74(Item.FExecuteStateIndex)) then
       Item.FExecuteStateIndex := SM.Sub_00863C3C(Item.FExecuteStateName);
+    if SyncGuardOn[sgKeepHostTarget] then       { PORT }
+      with XDMScript.Sub_00705944.F4C.FRecordManager do
+        if SyncLeavesBlowEnd(Item.FExecuteStateName, FField0328, FMode, FField0695 = 1) then Exit;
     GameObj(Owner).Sub_007CA4F8(Item.FExecuteStateIndex);
   end;
 end;

@@ -1935,6 +1935,9 @@ begin
       SyncSquads.Stop;
     end;
   end
+  else if SyncGuardOn[sgSkipDeadOfficer] and (FMode in [2..3]) and (Kind = 3) and (FField0563 > 0)   { PORT }
+    and (Obj.Sub_00863AA0(Idx).Name = 'ReadSquadNew') and SyncDeadOfficer(R, SyncTargetIsDead) then
+    debug.Sub_008CECB0('SyncGuard SkipDeadOfficer: a squad of a dead officer is not made')
   else
   Obj.Sub_00863934(Idx);
   FField0205 := Saved;

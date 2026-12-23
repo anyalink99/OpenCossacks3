@@ -47,7 +47,8 @@ DOCS = Path(os.environ.get('USERPROFILE', '')) / 'Documents'
 EXES = {'original': GAME / 'cossacks_gog.exe', 'port': GAME / 'OpenCossacks3.exe'}
 SETTINGS = (('Width', '800'), ('Height', '600'), ('HDRType', 'htNone'), ('DOFEnable', 'False'),
             ('SSAOEnable', 'False'), ('FXAAEnable', 'False'), ('AntiAliasing', 'aaNone'), ('WaterReflection', 'wrmLow'),
-            ('ShadowMapEnabled', 'False'), ('PFX', 'False'), ('VSyncMode', 'vsmSync'), ('svgMusic', '0'),
+            ('ShadowMapEnabled', 'False'), ('PFX', 'False'), ('TextureFilteringQuality', 'tfIsotropic'),
+            ('VSyncMode', 'vsmSync'), ('svgMusic', '0'),
             ('svgAmbient', '0'), ('svgSFX', '0'), ('svgVoice', '0'), ('svgInterface', '0'), ('Master', '0'),
             ('UseMultithreadedMode', 'True'))        # the default; False changes the beat of the player machines (DETERMINISM.md)
 
@@ -171,6 +172,16 @@ class Copy:
         self.p = None
         self.pid = None
         self._mtime = 0.0
+
+    def settings_kept(self):
+        """a copy that threw its settings away at the start (a full size window, high graphics) loads the computer and
+        spoils the frame times of the others: say it and stop"""
+        for cfg in self.save.glob('profiles/*/profile.cfg'):
+            t = cfg.read_text(encoding='latin-1')
+            for k, v in SETTINGS:
+                m = re.search(r'(?m)^\s*%s\s*=\s*(\S+)' % k, t)
+                if m and m.group(1) != v:
+                    raise RuntimeError('%s did not keep its settings: %s = %s, not %s' % (self.name, k, m.group(1), v))
 
     def prepare(self):
         copy_folder(self.game)
@@ -700,6 +711,7 @@ def start(n, exe):
         copies.append(c)
         write_pids(copies)
         c.wait_for(lambda a: a.get('state') not in (None, ''), timeout=180)
+        c.settings_kept()
         say(c.name, 'menu', c.command('')['state'])
     return copies
 

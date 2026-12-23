@@ -121,7 +121,7 @@ them.
 | --- | --- | --- |
 | Creation, removal | decides, sends type, position, unique id | creates with **its own next id**, logs a difference |
 | Economy, resources, statistics | decides, sends at most once per round of the player machines (4.2), so 3 to 4 times a second at 64 frames | shows the received values |
-| Enemy search, target | decides, sends tag + target object (action 9) | no search (units/unit.inc/nothing.inc:96-111), but **at the end of each blow the client sets the target back to that of its own order list** (DETERMINISM.md 5.12) |
+| Enemy search, target | decides, sends tag + target object (action 9) | no search (units/unit.inc/nothing.inc:96-111), but **when a package of the host ends an attack, the client sets the target back to that of its own order list** (DETERMINISM.md 5.12) |
 | Path of a unit | computes its own path | **computes its own path** to the same target position |
 | Walking, collisions | own simulation, own frame time | **own simulation, own frame time** |
 | Melee damage | applies it, decides about death | applies its own estimate, never lets a unit die from it |
@@ -457,36 +457,41 @@ between two original programs.
 
 ### 4.5 Random numbers
 
+Every call in the scripts and in the engine is listed in [RANDOM.md](RANDOM.md).
+
 | Generator | Seed | Shared | Used by |
 | --- | --- | --- | --- |
-| System.Random (script `random`) | clock at start | **no** | unit timers, spread, search angles, sounds, effects |
-| RandomExt, 0x86DF8C.. (seed 0x9052B4) | set by script or engine | **at certain moments** | see below |
+| System.Random (script `random`) | clock at start; no script function sets it | **never** | unit timers, target search, head shot, search angles, sounds, effects |
+| script `RandomExt` (0x60F64C, state 0x9048D4) | `SetRandomKey`, `SetRandomExtKey64` | **from a common key to the next one-sided draw** | map, shots, explosions, `uniqrnd` |
+| animation (0x86DF8C.., seed 0x9052B4) | tick seed of action 9 + unique id, before each `OnTagStates` (0x7322F8..0x732307) | inside `OnTagStates` | animation only |
 | map generator | map keys from the host | yes | map |
 | player generator (FRandSeed, 0x78E… ) | System.Random | no | engine groups, unused |
 
-`RandomExt` is one global number, x := (x·9301 + 49297) mod 233280. It is equal on all copies only between a "set" and
-the following calls:
+An earlier version of this section took `RandomExt` and the animation generator for one. They are two: a script that
+calls `RandomExt` in `OnTagStates` gets no common key from the engine, and animations do not disturb `RandomExt`.
 
-- before each `OnTagStates` the engine sets it to (tick seed + unique id) (0x7322F8..0x732307), the seed comes with
-  action 9;
-- each shot and each explosion sets it from the number in the package (lib/weapon.script:1051,
+`RandomExt` gets a common key:
+
+- for the map and the starting units (common.inc/dogenerate.inc);
+- at each shot and each explosion, from the number in the package (lib/weapon.script:1051,
   projectile.inc/doexplode.inc:12);
-- ReadDeath sets it for the slow-burning buildings.
+- in ReadDeath, for the slow-burning buildings.
 
-Outside these places the animation code also draws from it (port/game/XAnimation.pas:460, 1010), as often as frames
-and visible animations demand. Any script that uses RandomExt elsewhere gets different values.
-
-Inside a block it still goes wrong when the **number of calls** differs. Example: in ReadDeath each copy tests its own
-hit points before drawing (writedeath.inc:55, readdeath.inc:49). If one building differs, all following buildings get
-other values.
+Any script that uses `RandomExt` elsewhere gets different values, first of all `uniqrnd` at the birth of a unit
+(unit.script:2726). Inside a block it still goes wrong when the **number of calls** differs. Example: in ReadDeath each
+copy tests its own hit points before drawing (writedeath.inc:55, readdeath.inc:49). If one building differs, all
+following buildings get other values.
 
 The debris of a falling building is meant to be equal on all copies: `_unit_DoExplosion` sets the key from `uniqrnd` of
-the building (unit.script:11453). But `uniqrnd` itself is drawn from `RandomExt` at creation (unit.script:2726), and for
-buildings it was one number on the host and another on both clients (**measured**, 3 of 3). For units it is equal.
-Men killed by the debris are killed by the host: in two tries the same men died on all three copies (**measured**).
+the building (unit.script:11453), but for buildings `uniqrnd` was one number on the host and another on both clients
+(**measured**, 3 of 3). For units it is equal. Men killed by the debris are killed by the host: in two tries the same men
+died on all three copies (**measured**).
 
-The first units: with the option for more starting units, `random` moves each unit slightly at creation
-(common.inc/dogenerate.inc:185-189). So **the copies already start with slightly different positions**. **Proven.**
+**The map and the first units are equal.** Two matches with different maps, each on three copies (original host, port and
+original as clients): all trees, stones and mines (3018 and 1922) had the same ids and places, 36,481 heights and the
+passability of 36,481 cells were the same, and so were the places of the 72 first units and buildings (**measured**). Only the size of plants differs, also between two
+originals. (An earlier version said that the first units start at slightly different places. The lines it named are in
+a routine that nothing calls.)
 
 ### 4.6 Time
 
@@ -929,7 +934,8 @@ possible as an unknown parser id: an original logs "unknown ID" and goes on (onl
 The protections are in `port/compat/OC3SyncGuard.pas`; every one has a switch (`DIFFERENCES.md`). Built from the ideas
 above: A = `SplitRiskyActions`, C = `SendUnitHealth` and `SendBuildingHealth`, D = `WalkToHostPlace` (walks, no jump),
 F = `SendTimeOften`, G = `SingleSendQueue`, J = `SendExactResources`, M = `SkipBadClientOrder`, N = `FixOrderSize`. New:
-`RepeatDeaths`, `FillAfterDeaths`, `SkipUnknownSquads`, `SkipDeadTarget`, `StopEndlessRay`.
+`RepeatDeaths`, `FillAfterDeaths`, `SkipUnknownSquads`, `SkipDeadTarget`, `SkipDeadOfficer`, `StopEndlessRay`, and for
+a port as client `KeepHostTarget`.
 
 One against one, 2000 units on each side, 180 s of battle, two original clients, originals or the port as host. "Away" is
 more than 4 units of length (8 cells) from the host's place. Means; the same measure of single matches is up to a half
@@ -946,11 +952,28 @@ With one client behind a slow or a bad line, seen by the client on the good line
 
 | Measure | all off | all on |
 | --- | --- | --- |
-| castle, difference that lasts longer than 5 s | 770 | 50 |
+| town hall, difference in hit points that lasts longer than 5 s | 770 | 50 |
 | units with other hit points, % | 12.2 | 3.7 |
 | units away, stalls left out, % | 3.16 | 3.25 |
 | units away after the battle | 41 | 53 |
 | host packages, kB/s | 48.9 | 53.6 |
+
+The set that is proposed as the default: `SkipBadClientOrder`, `FixOrderSize`, `SkipUnknownSquads`, `SplitRiskyActions`,
+`FillAfterDeaths`, `SendUnitHealth`, `SendBuildingHealth`, `RepeatDeaths`. Port as host, good line, matches with the same
+seed with and without it. 1x1: 2000 units a side, two original clients. 2x2: four players with 1000 units each, two port
+clients and one original (an earlier build with all protections of that time on).
+
+| Measure | 1x1 off (3) | 1x1 set (3) | 2x2 off (2) | 2x2 on (2) |
+| --- | --- | --- | --- | --- |
+| units with other hit points, % | 12.6 | 3.8 | 15.5 | 5.0 |
+| the same after the battle, % | 21.5 | 0.2 | 26.5 | 0.7 |
+| town hall, difference that lasts longer than 5 s | 620 | 45 | 278 | 7 |
+| units away, % | 3.00 | 2.97 | 1.45 | 1.32 |
+| units away after the battle | 40 | 39 | 27 | 17 |
+| host packages, kB/s | 49.0 | 50.8 | 60.0 | 62.7 |
+| replay, MB | 9.5 | 9.9 | 11.7 | 12.3 |
+
+The set repairs hit points. It does **not** repair places: in one of the three 1x1 pairs more units were away with it.
 
 - **A port host with everything off is as good and as bad as an original host.**
 - **Hit points and deaths can be repaired, places of moving units hardly.** Three of four units that are away walk on
@@ -958,8 +981,9 @@ With one client behind a slow or a bad line, seen by the client on the good line
   them (tried, taken out again) cost 4 to 5 % more bytes and gained nothing that could be measured.
 - **An original client can lose the rest of a package through an exception of its own** (`OnException:
   ActionExecutePackage` in its log, no window), seen in two matches with a bad line, not in their repetition. In one of
-  them 29 deaths arrived 4.3 s late, just the time of `RepeatDeaths`. The cause is open.
-- Repeating the host's target does not help: the client writes its own one back after each blow (DETERMINISM.md 5.12).
+  them 29 deaths arrived 4.3 s late, just the time of `RepeatDeaths`. The cause is a dead officer in a new squad
+  (11.4, case 4); `SkipDeadOfficer` on the host prevents it.
+- Repeating the host's target does not help: the client writes its own one back when an attack ends (DETERMINISM.md 5.12).
 
 ## 9. Test plan for the stand (tools/port/net.py)
 
@@ -1126,6 +1150,37 @@ One idea was tested and is wrong: the button "fill" puts the selected squad into
 (`_control_SelectOnlySquad` does not empty that list; **proven**), and removing takes out only one entry. But dissolving
 the squad, its losses and the death of all its units start a new selection, and that empties the list. 5 cases: no freed
 squad left in the list, no exception.
+
+**Case 4: a squad with a dead officer.** The button that makes a squad sends the id of the officer. The host looks for
+the men around the officer (`_unit_MakeSquadList`) and leaves out dead men, but does not ask whether the officer is
+alive. When the officer dies while the order is on its way, the new squad holds a dead unit, on the host and on every
+client (**proven**). The script of a death takes a unit out of its squad once; that is over, so this one stays in the
+list. The object is destroyed when the body goes, after about 46 s of game time. Then the squad holds the handle of a
+freed object, and what a script reads there depends on what the memory holds by then:
+
+- *Another object:* "_unit_GetTObj try to get wrong baseid" in the log, nothing else.
+- *Nothing usable:* an exception. In a script that a package runs, that is `OnException: ActionExecutePackage`: the
+  rest of this package is lost, on the host the rest of the client's package too. In the interface it is
+  `OnException: ProgressGUI`, again and again, without a click: the player who made the squad has it selected
+  (`_control_SelectOnlySquad`), and the interface reads the members of the selection. The tick is tried once more and
+  gets through, so orders still go out; the interface runs at half its rate.
+
+Signs in the log, in this order: `_unit_AddOrder : bdead unit try to add order` with `squad=` 0 or more (a unit that
+died in the usual way has -1), always the same handle, on all copies; about 46 s of game time later one of the lines
+above. Two of 41 matches had it, both with a client behind a bad line; clients asked for 468 squads in all of them.
+
+One player's officer killed on the host 1 s before the order arrives (forced; two copies, the client an original):
+
+| Host | Officer dies | Squad on both copies | Body gone, 6 s without a click: `ProgressGUI` on the client | Next order for the squad: `ActionExecutePackage`, host / client |
+| --- | --- | --- | --- | --- |
+| original | after the squad was made (control) | 16 living | 0 | 0 / 0 |
+| original | before the order arrives | 17 with the dead officer | 443 | 1 / 1 |
+| port, `SkipDeadOfficer` off | before the order arrives | 17 with the dead officer | 510 | 0 / 1 |
+| port, `SkipDeadOfficer` on | before the order arrives | none made | 0 | 0 / 0 |
+
+`SkipDeadOfficer` (host) refuses such a squad. Case 3 may be the same fault; that is **not proven**. A long row of
+`ProgressGUI` has other causes too: a command of a test script that fails is run again at every tick (one such row
+came from a squad list that was empty).
 
 So the rest of a host package can be lost in two ways: with a window (a read that does not fit) and without one (an
 exception). Only the log shows the second.

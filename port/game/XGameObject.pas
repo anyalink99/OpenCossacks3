@@ -4159,6 +4159,13 @@ begin
     else
     begin
       K := C.FE8;
+      { PORT: a unit that has a new way and has not begun it (both numbers 0) has no point before its first one. The
+        original reads the point -1 (0x7CC216): the memory before its list always holds a pointer that can be read, so it
+        gets a direction without a meaning and goes on. Here the header of a heap block lies there: an access violation
+        in the middle of an order, and the order of the whole squad is lost without a word. Such a unit now has the
+        direction in which it looks, like one without a way }
+      if (K >= C.F44) and (K < 1) then
+        Exit(Sub_007CC45C);
       if K >= C.F44 then
         Result := Sub_004A2504(C.Sub_007D5A2C(K).FPosition, C.Sub_007D5A2C(C.FE8 - 1).FPosition)
       else if K < C.F44 then
