@@ -6510,7 +6510,7 @@ begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index,
 
 { 0x6B782C }
 function DScriptTopologyGetPositionInRegion(X:Single;Y:Single;Region:Integer;Radius:Integer;var AX:Single;var AY:Single):Boolean; stdcall;
-begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DC8E0(Region, Radius, X, Y, AX, AY)else begin Result:=False;AX:=0;AY:=0;end;end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin { PORT: see PositionLeftover in XTopology } PositionLeftover:=Sub_00705944.Project.Map.FWorld.FTopology.PortLeftover(Region);Result:=Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DC8E0(Region, Radius, X, Y, AX, AY);end else begin Result:=False;AX:=0;AY:=0;end;end;
 
 { 0x6B7884 }
 function DScriptTopologyGetDistValue(X:Single;Y:Single):Integer; stdcall;

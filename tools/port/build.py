@@ -245,8 +245,9 @@ def main():
         game = ROOT / '.local/port/game'
         if 'OC3_GAME_DIR' not in env and (game / 'data').is_dir():
             env['OC3_GAME_DIR'] = str(game)        # the tests that read the game's own files
+        loops = subprocess.Popen([sys.executable, str(ROOT / 'tools/port/forcounters.py')], cwd=ROOT)
         r = subprocess.run([str(exe / 'OC3Tests.exe'), '--all', '--format=plain'], cwd=ROOT, env=env)
-        sys.exit(r.returncode)
+        sys.exit(loops.wait() or r.returncode)      # loop counters used after their loop: also a failure
     if a.diff and p.returncode == 0:
         # both control words at the same time: under $1372 NaN, infinity and x / 0 raise an exception; $127F (every
         # exception masked) is what the running game has, and shows what comes after them

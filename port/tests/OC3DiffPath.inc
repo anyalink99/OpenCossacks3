@@ -40,7 +40,6 @@ type
 var
   Paths: array[0..1] of TPathSide;
   PathW, PathH: Integer;
-  RegionLocal: LongWord = 0;
 
 function PS: PPathSide; inline;
 begin
@@ -547,7 +546,8 @@ begin
           T := PS^.Topo;
           X0 := EnsureRange(X0, -PathW / 4, PathW / 4);     { outside: R_Region }
           Y0 := EnsureRange(Y0, -PathH / 4, PathH / 4);
-          StackFill(RegionLocal);
+          PositionLeftover := 0;
+          StackFill(0);
           R := TT_Region(Q)(T, B, A, X0, Y0, F[0], F[1]);
           LogI(Ord(R));
           LogFields(@F, 'f0 f4');
@@ -583,7 +583,11 @@ end;
 
 { 0x7DC8E0: a place in a region near a point, also a point behind the border of the map }
 procedure R_Region(Side: Integer; var I: TInp; var O: TOut);
+const
+  { three of its four distances come from a local that is never set ([ebp-$18]): the same value for both sides }
+  Fills: array[0..7] of LongWord = (0, LongWord(-1), 1, 2, 5, 12, $0A3C1234, $7FFFFFFF);
 var
+  V: LongWord;
   K, A, B: Integer;
   X, Y: Single;
   F: array[0..1] of Single;
@@ -602,39 +606,15 @@ begin
     A := Integer(Rnd mod 30) - 6;
     Q := NM($7DC8E0, @TXTopology.Sub_007DC8E0);
     T := PS^.Topo;
-    StackFill(RegionLocal);
+    V := Fills[Rnd mod Length(Fills)];
+    PositionLeftover := Integer(V);
+    StackFill(V);
     R := TT_Region(Q)(T, B, A, X, Y, F[0], F[1]);
-    if (Abs(X) > PathW / 4) or (Abs(Y) > PathH / 4) then
-      LogS('outside ');
     LogI(Ord(R));
     LogFields(@F, 'f0 f4');
   end;
   O.Text := LogText;
   DropPath;
-end;
-
-{ only the lines of points outside the map differ }
-function KnownRegionOutside(const I: TInp; const O0, O1: TOut): Boolean;
-var
-  A, B: TStringList;
-  K: Integer;
-begin
-  Result := False;
-  if (O0.Exc <> '') or (O1.Exc <> '') then
-    Exit;
-  A := TStringList.Create;
-  B := TStringList.Create;
-  A.Text := O0.Text;
-  B.Text := O1.Text;
-  if A.Count = B.Count then
-  begin
-    Result := True;
-    for K := 0 to A.Count - 1 do
-      if (A[K] <> B[K]) and (Copy(A[K], 1, 8) <> 'outside ') then
-        Result := False;
-  end;
-  A.Free;
-  B.Free;
 end;
 
 { ---- several units at once ---- }
@@ -733,9 +713,10 @@ asm
   call NextEnabledPoint
 end;
 
+{ the port leaves a ring that the original never leaves (0x7DF3FC) }
 function KnownUndefinedWay(const I: TInp; const O0, O1: TOut): Boolean;
 begin
-  Result := UndefinedWay;
+  Result := UndefinedWay or ((O0.Exc = 'endless loop') and (O1.Exc = ''));
 end;
 
 { 0x7E0D8C: the ways of up to 21 units to their places, as the scripts ask for them after an order }
@@ -870,8 +851,6 @@ begin
   Tests[High(Tests)].Share := 20;
   Add('XTopology: place in a region', $7DC8E0, 0, 0, 1, False, GenNone, R_Region);
   Tests[High(Tests)].Share := 20;
-  Tests[High(Tests)].Known := KnownRegionOutside;
-  Tests[High(Tests)].Defect := 'a point outside the map is moved to its border; the original drops that result';
   Add('XTopology: ways of units', $7E0D8C, 0, 0, 1, False, GenNone, R_TopoPlan);
   Tests[High(Tests)].Share := 20;
   Tests[High(Tests)].Known := KnownUndefinedWay;

@@ -129,6 +129,7 @@ type
     procedure Sub_007DC710;                                              { CalculateRegions }
     function Sub_007DC8E0(AComponent, ARadius: LongInt; X, Y: Single;
       var AX, AY: Single): Boolean;                                      { GetPositionInRegion }
+    function PortLeftover(AComponent: LongInt): LongInt;                 { PORT: see PositionLeftover }
     procedure Sub_007DCBC0;                                              { BuildTopology }
     procedure Sub_007DCDF0(X0, Y0, X1, Y1: LongInt);                     { BuildMainZones }
     procedure Sub_007DD27C(X0, Y0, X1, Y1: LongInt);                     { BuildAdditionalZones }
@@ -154,6 +155,15 @@ type
     procedure Sub_007E3C94(const AFileName: AnsiString);                 { LoadFromBinFile }
     procedure Sub_007E3CF4(Stream: TStream);                             { LoadFromBinStream }
   end;
+
+{ PORT: 0x7DC8E0 (GetPositionInRegion) takes the distance of three of its four sides from a local that it never sets
+  ([ebp-$18]); the calls before leave the value there. Its only caller is the script function that _unit_TryAttack
+  uses, and in running games of the original the value depends on the attacker: a ship leaves -1, a land unit the
+  address of the data of its target (a cannon: of itself). With -1 the first fitting cell of a ring wins, with an
+  address (any number above the width of the map) the last one. The script function sets the value here from the
+  region, which is that of the attacker: PortLeftover. }
+var
+  PositionLeftover: LongInt = MaxInt;
 
 implementation
 
@@ -1111,9 +1121,8 @@ var
   end;
 
 begin
-  OtherDistance := 0;   { PORT: never assigned in the original (uninitialised frame slot) }
-  X := Sub_004A6E64(X, -FWidth / 4, FWidth / 4);
-  Y := Sub_004A6E64(Y, -FHeight / 4, FHeight / 4);
+  OtherDistance := PositionLeftover;
+  { the original clamps X and Y to the map here and drops both results (0x7DC929, 0x7DC963) }
   AX := X;
   AY := Y;
   Result := True;
@@ -1169,6 +1178,30 @@ begin
       end;
     end;
   end;
+end;
+
+{ PORT: -1 for a region of water (the attacker is a ship), else a number as large as an address. A region never has
+  both, the borders of the water separate them. }
+function TXTopology.PortLeftover(AComponent: LongInt): LongInt;
+const
+  cTagWater = 87;                                   { gc_collisiontag_water }
+var
+  I: LongInt;
+  P: TPoint;
+begin
+  Result := MaxInt;
+  for I := 0 to High(FZones) do
+    if FZones[I].FComponent = AComponent then
+    begin
+      P := World(Self).Sub_007D9374(Sub_004A2144(FZones[I].FCenterX, 0, FZones[I].FCenterY));
+      if (P.X >= 0) and (P.X < FWidth) and (P.Y >= 0) and (P.Y < FHeight) then
+        if Sub_007DAFB8(P.X, P.Y) = I then          { the centre may lie outside of its own zone }
+        begin
+          if World(Self).FCells[P.Y][P.X].FTag = cTagWater then
+            Result := -1;
+          Exit;
+        end;
+    end;
 end;
 
 procedure TXTopology.Sub_007DCBC0;
@@ -1987,8 +2020,14 @@ var
   function WalkSegment(Direction, LabelValue: LongInt): LongInt;
   var
     MinX, MaxX, MinY, MaxY, I, J, DX, DY: LongInt;
+    MarkX, MarkY, MarkDX, MarkDY, NextMark: LongInt;    { PORT: see the end of the loop }
   begin
     Result := 0;
+    MarkX := -1;
+    MarkY := -1;
+    MarkDX := 0;
+    MarkDY := 0;
+    NextMark := 1;
     SetLength(Points, 0);
     AppendPoint(StartV[0], StartV[2]);
     if LabelValue >= 0 then
@@ -2062,6 +2101,24 @@ var
             Break;
           end;
           Inc(Result);
+          { PORT: the marks can lead into a ring without the start and the end; the original walks there for ever and
+            adds points until the memory is full. The next step depends on the cell and the last direction only and
+            the marks do not change here, so a state that comes again proves the ring. A walk that ends never has
+            one. The compared state moves on after 1, 2, 4, 8, .. steps. A ring counts as no way. }
+          if (CX = MarkX) and (CY = MarkY) and (DX = MarkDX) and (DY = MarkDY) then
+          begin
+            Result := 0;
+            SetLength(Points, 1);
+            Break;
+          end;
+          if Result = NextMark then
+          begin
+            MarkX := CX;
+            MarkY := CY;
+            MarkDX := DX;
+            MarkDY := DY;
+            NextMark := NextMark * 2;
+          end;
         end
         else
         begin

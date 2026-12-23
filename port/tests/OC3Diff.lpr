@@ -24,7 +24,7 @@ uses
   XMap, XTerrain, XGui, XProperty, XTrackPoint, XGameObjectsGrid, XRecordManager, XDMScript, XDScriptLan, XDScriptMisc, XAnimation, XWallConstructor, XCastleCollection,
   OSWVectorTypes, OSWGeometry, XMath, D7StrFloat, D7Val, D7Math, D7FloatStr, OC3Diag, OC3Random, XHash,
   D7StrUtils, ValueReader, OSWParticleFX, XSpacePartition, OSWUtils, OSWZipFile, ZLib, Classes, XColorTable,
-  XCollisionMask, XWorld, XTopology, XPath, OSWPerlinNoise, OSWSpline;
+  XCollisionMask, XWorld, XTopology, XPath, OSWPerlinNoise, OSWSpline, XLODProxyActor, XDateTimeManager, XCollisionInertia;
 
 const
   cHarnessCW = $133F; { the harness itself: all exceptions masked (printing a NaN input must not raise) }
@@ -5470,12 +5470,16 @@ end;
 {$I OC3DiffWorld.inc}
 {$I OC3DiffRec.inc}
 {$I OC3DiffPath.inc}
+{$I OC3DiffTrack.inc}
+{$I OC3DiffGrid.inc}
 
 procedure Register;
 begin
   RegisterNet;
   RegisterRec;
   RegisterPath;
+  RegisterTrack;
+  RegisterGrid;
   Register6;
   Register7;
   Register8;
@@ -5917,6 +5921,7 @@ end;
 
 var
   KnownCount: Integer;
+  BothRaised: Integer;        { runs of the current routine that ended with an exception on both sides }
 
 { long logs (scenario tests): only the place of the first difference }
 procedure WriteTextDiff(const O0, O1: TOut);
@@ -5949,6 +5954,7 @@ var
 begin
   Result := 0;
   Shown := 0;
+  BothRaised := 0;
   Seed := $2545F491 xor T.Addr xor SeedOption;
   if Seed = 0 then
     Seed := 1;                { xorshift stays at 0 }
@@ -5979,6 +5985,8 @@ begin
     I := I0;
     RunSide(T, 1, I, O1, S);
     Seed := S;
+    if (O0.Exc <> '') and (O1.Exc <> '') then
+      Inc(BothRaised);
     if K < Show then
     begin
       WriteLn;
@@ -6101,6 +6109,8 @@ begin
       WriteLn(Format('  (%d differences from an open error of the port: %s)', [KnownCount, Tests[K].Defect]))
     else if KnownCount > 0 then
       WriteLn(Format('  (%d known differences, not translation errors)', [KnownCount]));
+    if BothRaised > 0 then
+      WriteLn(Format('  (%d runs ended with an exception on both sides)', [BothRaised]));
     Inc(Total);
     if Bad > 0 then
     begin

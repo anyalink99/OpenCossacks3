@@ -47,7 +47,8 @@ EXES = {'original': GAME / 'cossacks_gog.exe', 'port': GAME / 'OpenCossacks3.exe
 SETTINGS = (('Width', '800'), ('Height', '600'), ('HDRType', 'htNone'), ('DOFEnable', 'False'),
             ('SSAOEnable', 'False'), ('FXAAEnable', 'False'), ('AntiAliasing', 'aaNone'), ('WaterReflection', 'wrmLow'),
             ('ShadowMapEnabled', 'False'), ('PFX', 'False'), ('VSyncMode', 'vsmSync'), ('svgMusic', '0'),
-            ('svgAmbient', '0'), ('svgSFX', '0'), ('svgVoice', '0'), ('svgInterface', '0'), ('Master', '0'))
+            ('svgAmbient', '0'), ('svgSFX', '0'), ('svgVoice', '0'), ('svgInterface', '0'), ('Master', '0'),
+            ('UseMultithreadedMode', 'True'))        # the default; False changes the beat of the player machines (DETERMINISM.md)
 
 
 def say(*a):
@@ -301,9 +302,9 @@ LanCreateGame('', #34+'harness'+#34+#9+#34+''+#34+#9+'0'+gstring_checksum, '0', 
 LanClSetMyTeam(gc_MaxPlayerCount+1);
 LanPublicServerUpdateClientInfo(LanMyInfoID);
 LanPublicServerUpdateInfo;
-res := 'checksum='+gstring_checksum;"""
+res := 'checksum='+gstring_checksum+'|me='+IntToStr(LanMyInfoID);"""
 
-# joining the first room with a free place (cTagJoin of the same file, without its dialog)
+# joining the room of the host with the id %(host)s; 0: the first room with a free place (cTagJoin of the same file, without its dialog)
 JOIN = """var host : Integer = 0;
 var pSessions : Integer = _parser_ParserTemporary(True);
 LanPublicServerSessionsToParser(pSessions);
@@ -311,7 +312,7 @@ var i : Integer;
 for i:=0 to ParserGetCountByHandle(pSessions)-1 do
 begin
    var p : Integer = ParserSelectByHandleByIndex(pSessions, i);
-   if (host=0) and (ParserGetIntValueByKeyByHandle(p, 'MaxPlayers')>ParserGetIntValueByKeyByHandle(p, 'Clients')) then
+   if (host=0) and ((%(host)s=0) or (ParserGetIntValueByKeyByHandle(p, 'Master')=%(host)s)) and (ParserGetIntValueByKeyByHandle(p, 'MaxPlayers')>ParserGetIntValueByKeyByHandle(p, 'Clients')) then
    host := ParserGetIntValueByKeyByHandle(p, 'Master');
 end;
 res := 'sessions='+IntToStr(ParserGetCountByHandle(pSessions))+'|host='+IntToStr(host);
@@ -634,10 +635,11 @@ def same_map(copies):
 
 
 def room(copies):
-    say(copies[0].name, copies[0].command(CREATE))
+    made = copies[0].command(CREATE)
+    say(copies[0].name, made)
     time.sleep(3)
     for c in copies[1:]:
-        say(c.name, c.command(JOIN))
+        say(c.name, c.command(JOIN % {'host': made.get('me', 0)}))
         time.sleep(3)
     for c in copies[1:]:
         say(c.name, c.command(READY))

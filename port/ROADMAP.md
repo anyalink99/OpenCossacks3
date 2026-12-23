@@ -57,7 +57,7 @@ Status legend: **done**, **in progress**, **next**, **later**.
 - `OpenCossacks3.exe` (i386-win32) builds from `port/` with no stubs and runs from a copy of the game data without the
   Steam DLLs: the main menu, the settings, the editor with units, buildings and ships, and the start of a single
   player game against computer players.
-- 357 unit tests (`build.py --tests`); 449 routines of the original exe give the same results bit for bit
+- 359 unit tests (`build.py --tests`); 453 routines of the original exe give the same results bit for bit
   (`build.py --diff`).
 - Error reports for players with stacks and the script call stack (`port/diag`); development tools: quiet test
   runs, a checked build, a heaptrc build, the object tour, a frame counter overlay.
@@ -181,7 +181,7 @@ State: on i386-win32 the x87 control word, `Random`, `Exp`/`Power`/`IntPower`, t
   hashes between runs and between targets.
 
 State: done in another form for the pure routines: `build.py --diff` (`port/tests/OC3Diff.lpr`) maps the original
-exe into a test process and calls its routines and the port's on the same inputs (449 routines, 0 differ). Among them
+exe into a test process and calls its routines and the port's on the same inputs (453 routines, 0 differ). Among them
 are whole scenarios with state: the network packages, the recorder's tick, replays, and the path search on small maps.
 `port/tests` (fpcunit) holds the unit tests, one with each fix. Next: more routines with state (script parser, model
 loaders, walking, collisions), file round trips (read a file of the original, write it, compare the bytes), and the

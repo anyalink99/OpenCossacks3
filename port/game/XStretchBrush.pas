@@ -1156,8 +1156,8 @@ begin
           end;
           glBegin(3);
           V78 := Sub_004A2504(GI.Target, V48);
-          { PORT: K is the column loop counter left from the loops above, as in the native code }
-          V78 := Sub_004A2338(V78, Sub_004A368C(V48, K * 2 / Cnt));
+          { the original uses the counter of the column loops above, one step past their end: Cnt (0x795265) }
+          V78 := Sub_004A2338(V78, Sub_004A368C(V48, Cnt * 2 / Cnt));
           if GI.Member1033 then V78[1] := GI.Member1261 else M(V78[0], V78[1], -V78[2]);
           V84 := V78;
           for JJ := 0 to Cnt - 1 do
