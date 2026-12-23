@@ -7,7 +7,7 @@ host.
 Marks: **proven** = read in the machine code or the script text at the given place; **inferred** = follows from proven
 facts, but not seen directly; **open** = not known. Script paths are relative to data/scripts, unless they start with
 gui/. Line numbers are those of the shipped files. S1 to S9 are scenarios (section 7), T1 to T16 tests (section 9), A
-to K ideas (section 8).
+to Q ideas (section 8), T-B and T-C the later tests of section 11.
 
 ## 0. Summary
 
@@ -21,13 +21,14 @@ are therefore normal, also between original programs. They do little harm as lon
 ### Main findings
 
 1. **Each copy counts the ids itself.** The id in a creation package is only compared and logged. One lost creation
-   shifts all later ids (0x828554, readnew.inc:93-94). Section 4.4.
+   shifts all later ids (0x828554, readnew.inc:93-94). Section 4.4. In battles on the stand without another error no
+   id was lost (sections 11.2, 11.4).
 2. **One unreadable action throws away the rest of the host's tick package** (0x734DF0). The game has a cause of its
    own: the counter package with a squad the client does not know (progress.inc/readlansyncdata.inc:49-61). Sections
    3.2, 3.7.
 3. **The built-in repair stops at the first id without a unit**, and every shot uses up such an id. After that the
-   client asks again and again. In a battle the repair cannot work (miscext2.script:4124, writeproj.inc:35-36).
-   Section 3.3.
+   client asks again and again. In a battle the repair cannot work (miscext2.script:4124, writeproj.inc:35-36). It can
+   even do harm: units made twice, and then the client's counter is ahead for good. Sections 3.3, 11.3.
 4. **The camera changes the simulation.** Objects in view move each frame, others in larger steps (0x828264, 0x7C4BD4,
    0x7C4CC8). Section 4.1.
 5. **No fixed time step; time above 1 s per frame is lost** (0x710606, 0x50B090). A host that stalls falls behind its
@@ -41,6 +42,12 @@ are therefore normal, also between original programs. They do little harm as lon
 10. **In the port:** apart from the known constant 1e-40 instead of 1e-5 (four units, already fixed elsewhere) no
     other wrong constant and no difference in tick, ids, random numbers and packages was found. Two more places round
     to Single where the original does not (0x82C5C4, 0x726AE8); their effect is tiny. Section 5.
+
+11. **"Units do not react, then recover" was no lost order on the stand.** 18,507 plain move orders in battle: all
+    reached the host. The host puts retreats and attacks of its own in front of them, and a slow or standing host
+    delays all. Sections 11.7, 11.8.
+12. **A unit that is pushed into a closed wall walks straight through it**, and each copy has other units pushed. A gate
+    that shuts in a crowd lets other units pass on each copy (0x7D6968). Section 11.11.
 
 ### Biggest risks, in order
 
@@ -266,7 +273,9 @@ that does not lead to an unknown id is never seen by anybody. **Proven** (search
 
 `0x734DF0` runs the actions of a package one after another. If one returns False, or an exception is raised, the
 reader writes "Invalid action format" and **leaves the package**. Everything behind it is lost: the package of a host
-tick holds all creations, removals and orders of that tick and the action 9 at its end. **Proven.**
+tick holds all creations, removals and orders of that tick and the action 9 at its end. **Proven**, and seen on the
+stand: 28 creations lost at once (11.4). The message is an assertion with a window (0x734F4F, 0x8CE250); the copy
+stands still while the window is open. Not known from real games.
 
 An action returns False when:
 
@@ -300,6 +309,12 @@ Why this helps only in the simplest case:
 - If the wanted id is *below* the client's next id (the object was removed on the client, or never made), the client
   only logs "deleted on client but exists on server". No repair.
 - If the client's counter is *ahead*, the count is negative and the answer is empty.
+- A client that is *behind* gets level again with the next creation it can take from an answer; only the ids in the
+  middle stay wrong. A client that is *ahead* stays ahead. **Proven** (11.3).
+- **The answer carries no tick and no number.** It goes straight out on the main thread, creations go through the queue
+  of the send thread. So an answer can arrive before creations that were already on their way. The client then makes
+  the same units twice and is ahead for good. **Proven** (11.3: 2 of 2 games).
+- The answer goes to every client, also to those that did not ask. **Proven** (11.3).
 - The target object is sent as a unique id but used as a handle (`SetGameObjectSTOHandleByHandle(hnd, sto)`). The
   engine's handle test 0x706090 catches the bad address and gives nil, so the unit simply gets no target.
 - The Z part of the target position is read with the X function (stpz := …PositionX…). The unit gets a wrong target
@@ -349,8 +364,14 @@ reads:
 - the closing byte is wrong, the action fails, **the rest of the tick package is lost** (3.2);
 - that rest can hold creations; then all later ids of the client are wrong (scenario S1).
 
-An unknown squad arises when ReadSquadNew was lost, or when the client removed the squad itself. **Proven** mechanism;
-how often it happens is open (T3). It can hit an original client with an original host.
+An unknown squad arises when ReadSquadNew was lost. A client never removes a squad on its own: all callers of
+`_misc_DisbandSquad` on a client are answers to a package of the host (**proven** from the scripts). So one lost
+package can cause more lost packages, as long as such a squad has more than five units (`SetupSquads` sends only
+those). This is the only reader of host actions whose length depends on what the client knows; the other readers take
+the same bytes in any case, unless a script raises an exception (**proven** by reading all pairs; `ReadSync` also
+depends on it, but is never used, 3.5). In ReadWall and ReadDeath the authors read unused fields on purpose, with the
+note "prevent from assert", so they knew this error. **Proven** mechanism; with natural orders it was not seen in a
+package of the host (11.4). It can hit an original client with an original host.
 
 ## 4. Sources of divergence
 
@@ -699,7 +720,8 @@ nothing from it.
 3. The client's id counter is now one behind. Every later creation gets a wrong id.
 4. Action 9 for id X now moves *another object* on the client, without any test of type or owner.
 5. The newest object of the host is unknown to the client; leInvalidSynch starts the repair. The answer creates the
-   objects at the end of the list, if there is no gap. The shifted middle stays shifted. For ever.
+   objects at the end of the list, if there is no gap. The shifted middle stays shifted for ever. The counter itself
+   gets level again, or goes ahead when the answer overtakes creations (11.3).
 
 **S2. The endless request.** As S1 in a battle: the first id the client lacks was a shot. The answer says "does not
 exist", the client creates nothing and asks again at each action 9, for each unknown unit. Both computers get slower.
@@ -831,6 +853,35 @@ flag bit (3.6).
 **K. Host change.** A port host cannot leave a snapshot behind for an original. But C, D and J make all copies nearly
 equal *before* the change. That is the best preparation.
 
+**L. Hold back an answer that would come too early.** The request names the client's next free id (nuid). A port host
+can keep its own counter of each tick for some seconds. If nuid is a value the counter had a short time ago, the client
+is only late: answer with an empty list, or wait until the creations up to the present id are out, and send the answer
+through the same queue (G). **Proven**: the request holds nuid, the answer has no tick, and it can overtake creations.
+**Inferred**: that this test tells a late client from one with a real loss; both look the same until the packages on
+the way have arrived.
+
+**M. A guard for a port host against a short order.** When an action of a client cannot be read: no window, no stop of
+the game; drop the rest of that package, write one line to the log with owner, state name, length and read position,
+and go on. Before an order is carried out, test every unit id: it must exist and belong to the sender. The rest of a
+bad package must not be searched for another start.
+
+**N. A guard for a port client against its own short order.** WriteMove announces the size of the group but writes only
+the units that have a place in the grid (writemove.inc:74, 79-138). The scripts must stay, so the port's recorder can
+correct the number when the action is closed: count of units = number of triples really written. An original host then
+reads the order without an error.
+
+**O. A port client reads on after an unknown squad.** In ReadLanSyncData the length of each entry is known (id, Boolean,
+word if the Boolean is false), so the engine can skip the entry of an unknown squad. This stops the chain of 3.7.
+
+**P. Units inside a wall (port only).** When a unit stands in a blocked cell, test the line from its place to the
+present target point too, not only from the next point on (0x7D6A2A, the branch at 0x7D6DCE), or push the unit back to
+the side it came from. A port host then sends no unit through a wall by its own simulation. An original client still
+can; its unit comes back to the right place at the end of the way, or with D. Risk: middle, a unit must not get stuck
+for good.
+
+**Q. Tell the player why a unit waits (port only).** A mark for a unit whose order is held up by a retreat or an attack
+(11.7). Changes no rule and no package. Risk: very small. The rule itself must stay, or port and original would differ.
+
 Advice for the first step: **A, B, J, G, F**, then C, then D after the test T6. E, H and I only if measurements show
 the need.
 
@@ -867,14 +918,14 @@ game time; the NET ERROR lines of the log. In order of value.
 
 | No | Experiment | Answers |
 | --- | --- | --- |
-| T1 | Battle of 2 × 200 shooting units, 10 min, originals only | do ids stay equal? how far do hit points drift? |
+| T1 (done, 11.2) | Battle of 2 × 200 shooting units, 10 min, originals only | do ids stay equal? how far do hit points drift? |
 | T2 | T1 with port host and original client, and the reverse | is the port worse than the original? |
-| T3 | T1 with much making and breaking of squads; count "Invalid action format" | does 3.7 happen in practice? |
+| T3 (done, 11.4) | T1 with much making and breaking of squads; count "Invalid action format" | does 3.7 happen in practice? |
 | T4 | Two equal copies, camera on the army and away from it | weight of the camera (4.1) |
 | T5 | Host sends the probe of 8.2 to an original client | does the answer come? is it right? |
 | T6 | Host sends action 8 for a standing, a walking and a hidden unit | does an original accept it? jump, height, way |
 | T7 | Limit of 15 and 60 frames per second on one client | weight of the frame time (4.2) |
-| T8 | Remove one object on a client by hand; with and without a shot before it | the repair, the gap, the flood (3.3) |
+| T8 (done, 11.3) | Remove one object on a client by hand; with and without a shot before it | the repair, the gap, the flood (3.3) |
 | T9 | Slow line (for example 5 kB/s) with chat and time messages in battle | S8, blocked send loop (1.1, 6.5) |
 | T10 | Hold the host for 3 s, several times | S5; expected lead 2 s, recovery 16 s |
 | T11 | Host leaves in the middle of a battle | S6; next id of all, positions, hit points before and after |
@@ -892,7 +943,8 @@ sum of the hit point differences; first moment of a different next id; bytes per
 
 ## 10. Open questions
 
-1. Does the misaligned ReadLanSyncData (3.7) happen in normal play, or only after another error? (T3)
+1. What makes the *first* host package fail on a client? With natural orders it was never seen (11.4, 11.6). The
+   misaligned ReadLanSyncData (3.7) needs an earlier loss.
 2. How much of the drift comes from the camera, how much from the frame rate? (T4, T7)
 3. Do actions 7 and 8 work on an original client during a battle? (T6)
 4. The new way of a unit after `_misc_RepairSession`: is anything of it sent by a copy that is not the host?
@@ -905,3 +957,338 @@ sum of the hit point differences; first moment of a different next id; bytes per
 10. The trade and gate packages, the balloon, ships and the scenario events were read less deeply than the rest.
 11. The two quick play rooms set the owned additions from the *local* profile (doprogressquickplay1x1.inc:914,
     doprogressquickplay2x2.inc:1105). Whether this can change the season on one copy was not followed to the end.
+
+## 11. Experiments with the original (2026-12-22)
+
+### 11.1 Method
+
+Three copies of cossacks_gog.exe on one computer, one host and two clients, through a local server. All units are read
+from the memory of the copies and compared by unique id (`tools/port/desync.py`); this takes some 100 ms and changes
+nothing. Orders and creations go through the game's own scripts. Game speed 1.4, frames of 13.3 ms where nothing else
+is said. A quiet control run showed no difference. **The line is perfect here**: no delay, no loss, no slow computer. So
+a zero below means "not without a disturbance", not "never".
+
+### 11.2 T1: ids and drift in a battle
+
+Two runs of 11 min with 2300 to 3700 units. Run 1: infantry and cavalry. Run 2: cannon, howitzers, archers and
+grenadiers (13,752 shots with an id), client 1 at 47 to 62 ms per frame.
+
+- **No id was lost.** 34,900 and 33,800 ids used; requests, answers, double units, shifts, unreadable actions: 0.
+- **Units do stand elsewhere, all the time** (**proven**):
+
+| | median distance | above 1 | above 4 | above 16 | different hit points |
+|---|---|---|---|---|---|
+| run 1 | 0.4 | 21 % | 10 % | 0.1 % | 7 % |
+| run 2 | 0.7 | 34 to 36 % | 14 % | 0.27 % | 26 % |
+
+- A difference above 4 lasts 7 to 9 s (median), 26 to 30 s (90 %), at most 253 s. Most heal.
+- What the two units do at that moment, above 4: the host's unit stands and the client's still walks 41 to 49 %, both
+  walk 40 to 47 %, both stand 9 to 12 %, the client's stands and the host's walks 1 to 2 %.
+- Both standing apart: 3,700 to 5,500 cases per run and client, median 4 to 5 s, 90 % within 10 to 11 s, longest 40 s.
+  In 79 to 93 % it ends because the client's unit walks again. This is scenario S4; it is short because units in battle
+  soon get a new target. Outside a battle it can last until the next order (**inferred**).
+
+### 11.3 T8: the built-in repair
+
+- A unit removed on the client: never repaired.
+- A missed creation without a gap behind it: repaired within 0.5 s.
+- With a gap (a shot): the repair stops there. The next normal creation closes the gap for the counter; the units in
+  the middle stay wrong.
+- Counter ahead: never repaired.
+- Steady creations and orders during a repair: the answer overtook creations, units were made twice and the client was
+  ahead for good, in 2 of 2 games (after 8.5 s and 31 s).
+
+### 11.4 T3: squads made, filled, formed and dissolved in battle
+
+| Orders | Runs | Orders and squad actions | Unreadable actions |
+|---|---|---|---|
+| as the interface gives them (selection, stretch brush, one squad button at a time) | 1 of 11 min | 1,047 orders, 582 to squads; 224 made, 120 filled, 54 formations, 67 dissolved | **0**; 0 requests, 0 shifts |
+| all squads of a player changed in one script call | 9 of 0.6 to 4 min | not counted | in 3 of 9 runs; an exception in a fourth |
+
+(Frames 13.3 ms in the first four runs, 2 ms in the fifth, 15 to 30 ms in the others.)
+
+**Case 1: a client's order that is too short.**
+
+- *Possible in natural play:* yes, **proven** on the stand with one button and one order at a time (below).
+- *How often:* 1 window in 6 natural runs, in about 170 presses of "fill" (120 in the first run, 49 in the runs of
+  11.7, a few in the run with the window).
+- *Seen by real players:* **not known**; no report of it.
+
+It needs a loss in the same moment as a fill, so it is no explanation for frequent desyncs.
+
+- Cause (**proven**, made on purpose, 1 of 1): a member of a squad dies in the same host tick in which the squad is
+  filled. The client carries out the fill first and the death (action 9) at the end of the package, so it has one unit
+  more than places; the last one has no place in the grid until the next change of formation. Each move order of this
+  client to this squad then announces one unit more than it writes.
+- The order path makes no difference: a click and the script order both end in WriteMove.
+
+| | made on purpose | first time seen |
+|---|---|---|
+| copy that gave the order | client 1 | not recorded |
+| time | game time 1636 | about 37 s after the start of the run; the host stopped at game time 54.2 |
+| squad | client 17 units, 16 in the grid; host 17 and 17 (before the order) | not recorded |
+| units announced / written | 15 / 14 | not recorded |
+| frebuild | not recorded (False for squads, but for the first group of an order) | not recorded |
+| length of the package | 851 bytes instead of 863 | not recorded |
+| what the host read from the rest | the last 4 bytes (squad, player, closing byte) as id 0x01010103: no such unit | "ReadMove hnd=0" in the log |
+| log of the client | `WriteMove : checkcount<>GetGroupCountGameObjectsByHandle(grhnd)` | the same, once and twice |
+| log of the host | `ReadMove hnd=0` | `ReadMove hnd=0`, `WriteMove:psquad=nil` |
+| window | "ASSERT", "Invalid action format", "Debug It?", "Cancel to disable assertion"; Yes, Cancel, Ignore | the same |
+| after Ignore | ids equal, clients 7.4 s ahead, median distance 0.15 to 0.6 | ids equal, clients 403 s ahead for good; units came back within 10 to 20 s |
+
+It came a third time without being forced (second way of ordering, game time about 77): squad 25 announced 19 units and
+wrote 18. The host stopped at byte 6242 of 7091 and **dropped the next three move orders of the same package**: squads
+30, 10 and 19 with 65 units. So one short order makes other squads of that player ignore an order too.
+
+**The fourth time came from natural orders** (game time about 270, 1,760 units). Client 1 pressed "fill" once, for squad
+7. Its next move order, 3.5 s later, was for 61 single units and squad 7; for the squad it announced 36 units and wrote
+35. Both clients had squad 7 with 36 units and 35 places in the grid; the host's list was not read. The order was the
+last action of the package, so nothing else was lost. The orders came from a script that calls the button and order
+functions of the game, faster than a person would.
+
+**The host stands still while its window is open, the clients play on.** Here nobody answered for about 6 minutes: the
+host stopped at 272 s of game time, the clients reached 685 s. After Ignore the ids were equal, but the host stayed
+about 408 s behind. 858 of 1862 units were more than 4 apart at first, 411 of 1603 after about 30 s of the host's time.
+
+With one missing unit the host cannot hit another unit by accident. With more missing units it reads places as ids;
+that this could give an order to a wrong unit is **inferred**, not seen.
+
+**Case 2: a client gives up a package of the host.** Seen once (second way of ordering, 700 units per player, after
+82 s), on both clients in the same package:
+
+1. The rest of the package was dropped, with 28 creations (ids 9547 to 9574).
+2. The next creations got wrong ids: "created invalid uid: coming(9575) != current(9547)".
+3. One request per client; the answers brought the counters level; 21 to 25 units kept another type or owner.
+4. Later packages failed too, because squads were missing (3.7); 15 windows in all.
+5. Both clients ended with an access violation (read of address 0) about a minute later. In the log before it: a unit
+   with the index of a squad that does not exist (`TSquadList.Get : index = 24 pointer=nil`).
+
+This is the whole chain from one unreadable action to "other units come out of the buildings" (**proven** from step 1
+on). **Open:** which action failed first; the package was not recorded, and five more runs did not repeat it.
+
+**Case 3: a script exception while a client reads a host package.** Seen once (second way of ordering, frames of 2 ms,
+after about 105 s). Client 2 had dissolved one of its squads and filled another in one script call. While it read the
+host's answer, its log got "OnException: ActionExecutePackage". There is **no window** in this case, only the log line.
+Client 1 read the same package without an error. No creation was in the rest of the package, the ids stayed equal. Four
+more runs with script diagnostics did not repeat it; the script line is **not recorded**, the cause **open**.
+
+One idea was tested and is wrong: the button "fill" puts the selected squad into `gSelectedSquads` a second time
+(`_control_SelectOnlySquad` does not empty that list; **proven**), and removing takes out only one entry. But dissolving
+the squad, its losses and the death of all its units start a new selection, and that empties the list. 5 cases: no freed
+squad left in the list, no exception.
+
+So the rest of a host package can be lost in two ways: with a window (a read that does not fit) and without one (an
+exception). Only the log shows the second.
+
+### 11.5 The way of a move order in the scripts (read; measured in 11.7)
+
+1. Click on the client: WriteMove draws the target points and also writes the order into the client's own unit
+   (writemove.inc:122-127). The client never carries out this copy (nothing.inc:96-112), so nothing moves yet.
+2. The package leaves with the client's next tick; the host reads it in its next tick. ReadMove clears the orders of the
+   unit and writes the new one as order 0, not started (readmove.inc:33-39).
+3. The host's unit looks at its orders on its next turn: every 0.1 s of game time in view, up to 0.2 s (war) to 0.6 s
+   (peace) out of the *host's* view (section 4.1).
+4. **It starts the order only when no attack animation runs** (miscext.script, `_misc_DoProgressOrders`, order type
+   move). At the end of the blow the unit becomes free, because a move order has no target
+   (onaclanimationreachedattackend.inc, `_unit_TryAttack`). So the wait is one blow or one shot, not more.
+5. The start sets the target position and `execute_move`. The host's next tick sends both with action 9. Each copy then
+   plans its own path. All waiting units get their path in one call, without a limit (progress.inc/nothing.inc:115-323),
+   so no queue can grow; but a large call makes a long frame.
+6. In the mode "attack" the unit stops at the first enemy it finds. To the player this can look like an order that was
+   not obeyed.
+
+Where an order can get lost on the host:
+
+- the unit is dead on the host: `_unit_AddOrder : bdead unit try to add order` in the host's log. Common in battle and
+  harmless;
+- `OnEndPointReached` removes order 0 when the unit was stopped before the last point of its *old* path. If the new
+  order is already order 0 and not started yet, *the new order* is removed (onendpointreached.inc:54-56). **Inferred**
+  from the text;
+- the package of the client cannot be read (case 1).
+
+The authors knew units "that stay with order to move but dont actually move". Their repair is switched off, with the
+note that on clients some units then went to another point than on the host (miscext.script:277-282). That the note is
+there is **proven**; how often such units occur is open.
+
+All of this together gives a delay well below a second on a perfect line (measured, 11.7). Longer waits come from orders
+that the host itself puts in front of the player's order, and from a slow host (11.7).
+
+### 11.6 Where a first loss could come from (read; pauses, late start and recorder measured in 11.8 and 11.9)
+
+On a perfect line with natural orders nothing was lost. These places in the program can lose creations or orders:
+
+| Place | What happens | State |
+|---|---|---|
+| the memory guard of the game (ClearRecordManager, doprogress.inc:202-217) | **dead code** in the original (11.9): its limit can never be reached. If a mod wakes it up, the copy stops sending for the rest of the game | **proven** |
+| a read that does not fit, an exception | the rest of the package is lost (3.2, 11.4) | **proven** |
+| an exception while an action is written | only the end of an action closes it (0x7337DC, 0x733B68). The next begin is refused with the assertion "BeginCustomPackage in progress" (0x733590), its data goes into the old, open action, and its end closes the mixture: an action no copy can read | **proven** in the code that nothing else closes it; the sequence is **inferred**, never seen |
+| 0x735B6C, called when a map is loaded or cleared | empties the received list; creations of a host that started earlier would be lost | the host normally waits for all; to be tested |
+| unknown sender | the package is dropped without a word (0x5B784C, 0x5B7BE0) | **proven** in the code; when it happens is open |
+| connection closed while sending | the send loop stops, the rest is gone (0x5B41B8) | **proven** in the code |
+| `gSerialMode` stays set after a failed save or load | objects made after that get no id | **inferred** |
+| base name unknown on the client (other mod files) | no object, no id used | **inferred** |
+
+Not a cause: there is no limit of the queue, no test "this tick is over", and several packages in one frame are all
+carried out.
+
+### 11.7 Orders in battle: how long they take, and what becomes of them
+
+Method: `desync.py` stand, battles with natural orders as in 11.4. One process per copy reads order 0 and 1, state tag,
+target and place of every unit from memory, about every 20 ms, and keeps the changes. An order is found again on the
+host by unit and exact target. 4 runs of 4 minutes; only orders by a click, not those that a change of a squad writes.
+Limits: no real line (no delay, no loss), orders from a script and not from a mouse.
+
+Plain moves of the two clients, 18,507 orders to units:
+
+| Frames host / client 1, ms | Orders | Not on the host | Never walked | Host's unit walks after, median / 90 % / longest | Held up over 3 s |
+|---|---|---|---|---|---|
+| 25 / 20 | 7,397 | 0 | 17 | 0.11 / 0.20 / 1.5 s | 13.0 % |
+| 29 / 78 | 3,953 | 0 | 8 | 0.11 / 0.20 / 1.0 s | 3.5 % |
+| 78 / 31 | 4,984 | 0 | 24 | 0.20 / 0.41 / 2.0 s | 11.9 % |
+| 219 / 30 | 2,173 | 0 | 44 | 0.67 / 1.06 / 3.5 s | 5.6 % |
+
+- **No order was lost** (**proven** for this stand). When the host's unit starts, the client's unit walks to the same
+  place at most 0.1 s later: 18,677 cases, no exception.
+- **A slow host delays the orders of all players; a slow client delays nobody** (**proven**).
+- **The host puts orders of its own in front of the player's order** (**proven**). The player's order stays behind them
+  and goes on later. Nothing on the screen says so. This is the best explanation of "units do not react for a while,
+  then recover":
+  - units that shoot retreat 3.5 from an enemy that is too near (`_unit_DoRunAway`, unit.script:7184, called at 7368,
+    7603 and 8153). In the first run this hit 50 % of the orders to dragoons, 31 % to musketeers, 24 % to archers;
+  - units that fight by hand attack first: 61 % of the orders to winged hussars, 38 % to pikemen. The call is probably
+    `_misc_Collided`, when they touch an enemy (miscext.script:1240; **inferred**);
+  - guns and drummers: never.
+- The share depends on how dense the fight is, not on the frames. The host's own units are held up nearly as often
+  (first run, over 1 s: 19 % against 24 %). So it is a rule of the game, also without a network, and no loss of
+  synchronisation. The longest hold seen is 12 s, where the count stops.
+- Orders "move and attack" (`gbool_gui_goinattackmode`): 16 to 19 % never walk, because the unit finds an enemy at once;
+  44 % with the host at 219 ms.
+
+### 11.8 A copy that stands still
+
+`desync.py` stand, one run. The process of one copy was stopped for a time, while the host made units and the clients
+gave orders. 0.5 s three times, 3 s three times, 15 s two times; first client 1, then the host.
+
+- **Nothing is lost** (**proven** for this stand): 0 creations, 0 other types, 0 repair requests, 0 windows. A client
+  that stood for 15 s was up to 50 creations behind and took them all when it went on.
+- The game clocks move apart: a client up to 42 s behind after 2 × 15 s, the clients up to 41 s ahead after the host had
+  stood for 2 × 15 s. The gap closes by about 0.17 s per real second, so 40 s need about 4 minutes.
+- During the pause of the host the clients see no reaction to any order, and their units go on along their old ways.
+  This is a second way to "units do not react, then recover" (**inferred** from the pause and 11.4).
+- **Late start:** client 2 stood for 25 s while the maps were loaded (one run). The game began on all copies only after
+  that; same map, same ids, nothing lost. So the host waits for a slow loader.
+- Not covered: a real line that drops packets or closes.
+
+### 11.9 A recorder that is switched off
+
+Network packages go through the same recorder as the replay. With `SetRecordEnabled(False)` nothing is written any more
+(0x733590, 0x7333AC). Set by hand on one's own copies, one run, **proven**:
+
+- on a client: its next order to 88 units reached the host for none of them. The client's own units keep the order in
+  their list, but it is never carried out. The log says "NET ERROR ... RecordCustomBegin('ReadMove')". The other
+  client goes on normally;
+- on the host: nothing goes out. 6 new units were missing on both clients. About 20 s later the clients still had 76
+  units that were dead on the host, and 82 of 351 units were more than 16 apart. No copy asked for a repair.
+
+Who can switch it off in a network game:
+
+- **The memory guard** (doprogress.inc:208-220) wants to do it above 2.5 GB of process memory, after 15 minutes. It
+  **cannot fire in the original** (**proven**). `GetProcessMemoryInfo` (0x6116C0) takes the working set in bytes
+  (0x8921B4, the field at 0x0C) as a signed number of 32 bits and divides it by 1024 (`sar 10`). The script can get
+  2,097,152 at most; the limit is 2,621,440. The guard does not test for a network game. So **do not "repair" the
+  memory function or the limit, in the port or in a mod, without a change of this place**: in a network game the
+  recorder must stay on.
+- docreate.inc:234: only in the main menu, and only when it is off already.
+- The chat command `record` (miscext2.script:3448-3455): only offline, alone, or for the account with id 1
+  (`bMPCheck`, miscext2.script:2852).
+- The engine itself at the change of a map (0x735B6C off, 0x735BE0 back to the default).
+
+### 11.10 T-B: marches
+
+Three armies (462 marches of units per client and case), each ordered by its own player; two games. Distance of a unit
+between host and client; "way" is the largest distance during the march, "end" the distance after it.
+
+| Case | Way, median | Way, longest | End, longest |
+|---|---|---|---|
+| normal frames, cameras anywhere | 0.6 to 0.9 | 13.8 | 1.2 |
+| client 1 held at 60 ms: client 1 / client 2 | 2.2 / 0.8 | 11.1 / 5.1 | 1.0 |
+| host held at 60 ms, both clients | 1.8 | 15.2 | 0.9 |
+| client 1 stands 0.5 or 1 s: client 1 | 0.6 to 1.3 | 35.4 | 2.6 |
+| client 1 stands 3 s: client 1 | 5.3 | 34.4 | 23.5 (one unit) |
+| host stands 1 s, both clients | 2.0 | 34.7 | 23.8 (one unit) |
+| host stands 3 s, both clients | 6.5 | 16.2 | 7.5 (3 to 4 of 462 above 4) |
+
+- **What brings the units together is the end of the way**: the target is the same on all copies, the way is not
+  (**proven**: 0 to 4 of 462 were more than 4 apart afterwards). No message corrects a unit on its way.
+- The place of the camera made no clear difference in these marches.
+- In battle new orders come before the end of the way, so the distance lasts longer (11.2: up to 40 s).
+
+### 11.11 T-C: palisade and gate
+
+A closed palisade of 29 pieces on clear ground, or the same with a gate; 120 units of client 2 (60 winged hussars, 20
+each of dragoons, pikemen, musketeers). The mask of the wall was read on all copies before each case and was equal. The
+places of all units were read about 20 times per second. Not counted: cases in which the wall had a hole, or in which a
+copy had hung.
+
+**A closed wall.** About 35 marches onto it, behind it, back, or with the wall built in front of the marching units;
+normal and slow frames, normal speed and speed 40 (normal is 14). Nearly all units stop or go round the end. But **8
+times a unit went straight through the closed wall** (3 of them beside a gate that had just shut): 7 winged hussars
+and 1 pikeman, 7 times on a client, once on the host. On each occasion the other copies did not have that unit pass
+there (one hussar passed on both clients).
+
+How it happens (tracks of all 8):
+
+1. the unit walks along the wall in a crowd;
+2. it stands inside the wall, mostly by 0.1 to 0.2 of a cell;
+3. from there it walks out on the other side.
+
+- **Proven** in the code: a step has no test for walls (0x7D09E4). After each step 0x7D6968 tests the line to the
+  present target point, but only if the unit stands in a free cell (0x84A930 at 0x7D6A23). In a blocked cell it jumps to
+  0x7D6DCE and searches only from the *next* point on. So nothing stops the unit in the wall.
+- **Inferred:** the neighbours push it in; the push of the collision (0x82C86C, 0x82C320, 0x82C41C) has no test for
+  walls.
+- **Not seen:** a unit that jumps over the wall in one frame. A hussar walks about 5 cells per second, 15 at speed 40.
+  The wall is 1 cell thick, so a step over it needs a frame of more than 65 ms even at speed 40.
+- One pikeman stood in the same cell on the host and on client 2; on the host it stayed there, on client 2 it went
+  through.
+
+**A gate that shuts while they pass.** Units that got through, host / client 1 / client 2:
+
+| Case | Shut early | Shut later |
+|---|---|---|
+| normal | 20 / 17 / 17 | 37 / 36 / 38 |
+| client 1 held at 60 ms | 13 / 18 / 18 | 37 / 37 / 37 |
+| host held at 60 ms | 16 / 31 / 28 | 59 / 48 / 49 |
+| speed 40, host held at 60 ms | 5 / 0 / 0 | 5 / 6 / 7 |
+
+This is the common form of the symptom (**proven**): the gate shuts on all copies, but each copy has other units in
+front of it at that moment. It is worst with a slow host. The units shut out then look for a way round on their own
+copy. After 13 to 16 s up to 5 of 120 units were on another side of the wall than on the host, at speed 40 up to 11;
+many of them were still on their way.
+
+### 11.12 A copy that hangs
+
+A client stopped for good twice in all these tests, both times in the palisade test (once client 2, once client 1).
+The process lived and used the processor, the game time stood still, the other copies went on; no window, no line in
+the log. Samples of the first one showed `RayCastObjects` (0x82176C), the ray of the mouse against the units. The hang
+was then made on purpose with the original alone (2026-12-23, twice), with samples and a dump.
+
+- **Proven: the setting "Enable free camera" is needed** (`bfreezoom`; the chat commands for a free camera set the same
+  limits). On a map of 256 the camera then goes to x ±528 and z -808 to 778, instead of about -114 to 117 and -128 to
+  213. The terrain ends at ±384 there. Other map sizes were not tried.
+- **How to get there:** on a map of 256, scroll up out of the map until the camera is behind the end of the terrain
+  (z below -384), then scroll back with the cursor at the lower edge of the screen. The game stops when the camera
+  passes the end of the terrain.
+- **What happens:** the ray of the mouse misses the ground, and 0x717620 makes an end point by a division by the
+  cosine between the ray and its direction on the ground (0x717722). Straight above the last ground point that is
+  almost 0. Read from the stopped game: camera (-78, 58.05, -383.59), end of the ray at a height of 32,612,684.
+  `RayCastObjects` goes there in steps of 0.1. At 2,097,152 = 2^21 a Single no longer changes by 0.1, so the loop never
+  ends. It never runs out of cells, because the number of a cell is clamped to the edge of the map
+  (0x8220A7..0x8220B4).
+- **Not with the usual camera:** at the start and at the four edges and corners, 1,848 places of the cursor over the
+  whole window: the ray always met the ground, at most 171 away, the slowest answer took 0.08 s.
+- On the test stand the setting was on, and without mouse messages the game took the cursor to be at (0, 0), so the
+  camera scrolled out of the map all the time. That the two hangs of the palisade test are this one is **inferred**.
+- A client that hangs this way leaves the others playing; a host that hangs stops the game for all (**inferred**).
+- The port has the same code and would hang too. A guard needs no change of the rules: end the loop when a step no
+  longer moves the point. Not done.

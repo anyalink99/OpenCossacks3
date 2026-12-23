@@ -191,7 +191,10 @@ class Copy:
                 t = run.set_key(t, k, v)
             cfg.write_text(t, encoding='latin-1')
         for dat in self.save.glob('profiles/*/profile.dat'):
-            dat.write_text(run.set_key(dat.read_text(encoding='latin-1'), 'sndmute', '1'), encoding='latin-1')
+            t = run.set_key(dat.read_text(encoding='latin-1'), 'sndmute', '1')
+            # the free camera off: without mouse messages the camera scrolls all the time, with it far out of the map,
+            # where the game can hang (port/DESYNC.md, 11.12)
+            dat.write_text(run.set_key(t, 'bfreezoom', '0'), encoding='latin-1')
         (self.save / 'bench').mkdir(exist_ok=True)
         for f in list((self.save / 'bench').glob('*')) + [self.save / 'bot.script']:
             f.unlink(missing_ok=True)

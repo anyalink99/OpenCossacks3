@@ -158,12 +158,29 @@ Players on computers of their own cannot run into this. Two unchanged copies of 
 
 A game with different maps writes errors without end: the logs of the original grew to 2.5-10 GB in one game.
 
+## Battles: `desync.py`
+
+`tools/port/desync.py game 3` starts a network game of three originals without peace time; `watch` and `show` compare
+all units by their unique id while the game runs. It reads the memory of the copies and does not pause them, so it can
+be used in a battle; `net.py objects` pauses the game and also works with the port.
+
+Two battles of 11 minutes with 2300 to 3700 units: no lost id, no request for a repair. The positions do differ all the
+time: 10 to 14 % of the units are more than 4 tiles away from the place on the host, most of them for less than 10 s.
+In 6 battles with orders given as the interface gives them one package of a client was unreadable for the host. Of
+18,507 move orders of the clients none was lost. Pauses of a copy up to 15 s, a client that loads the map late,
+marches with slow frames, a palisade and a gate were tested as well. Results: `port/DESYNC.md`, section 11.
+
+If the screen is asleep, vertical sync does not hold the frames (2 ms). `SetCadencerSleepLength(11)` by a script command
+gives 15 to 17 ms; write the frame time down with each result. An army made by a script has no food and starves after
+some minutes: give the player resources first.
+
 ## Open questions
 
-1. In one early game with three copies the paused clients were 1.9 s ahead of the host. It did not come back in
-   any later game, also not with the map broken on purpose (20 ms at 206 and 385 s). That host was
-   writing a log of 10 GB at the time. Probable cause: the game drops the time of a frame above 1 s (0x710606), and a
-   client slows down by 12.5 % at most. Not tested.
-2. Fighting, longer games, more players, and a slow or interrupted connection are not measured yet.
+1. In one early game with three copies the paused clients were 1.9 s ahead of the host. It did not come back in any
+   later game, also not with the map broken on purpose (20 ms at 206 and 385 s). That host was writing a log of 10 GB
+   at the time. A host that stands still gives the same picture (`port/DESYNC.md`, 11.8). Probable cause: the game
+   drops the time of a frame above 1 s (0x710606), and a client slows down by 12.5 % at most. Not tested.
+2. Fighting is measured for three originals, also with slow frames and with a copy that stands still. More players and a
+   slow or interrupted connection are not measured yet.
 3. Where a client can leave the host's state for good and what a port host can do about it: `port/DESYNC.md`, with
    a list of tests for this stand.
