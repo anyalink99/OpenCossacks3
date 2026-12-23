@@ -24,7 +24,7 @@ function Sub_0067E420(AUnit: TDSUnit): Boolean;   { register the unit's script f
 implementation
 
 uses
-  SysUtils, Classes, dsBase, OSWGeometry, OSWSerializer, XDMScript, XProject, XRecordManager, XRecordPackage, XLan,
+  SysUtils, Classes, dsBase, OSWGeometry, OSWSerializer, XDMScript, XProject, XRecordManager, XRecordPackage, XLan, OC3SyncGuard,
   XLanManager, XLanPublicServer, XGroup, XGameObject, XPlayer, XStateMachine, XGui, XMap, GameUnit205, GameUnit296;
 
 function DMS: TXDMScript; inline;
@@ -1664,7 +1664,8 @@ end;
 { 0x686240 }
 function RecordCustomReadInteger: Integer; stdcall;
 begin
-  if Lan.FField0205 <> nil then Result := TXPackage(Lan.FField0205).Sub_005B415C else Result := 0;
+  if Lan.FField0205 <> nil then Result := SyncSquads.ReadInteger(TXPackage(Lan.FField0205))   { PORT }
+  else Result := 0;
 end;
 
 { 0x686270 }
@@ -1694,7 +1695,8 @@ end;
 { 0x686330 }
 function RecordCustomReadBoolean: Boolean; stdcall;
 begin
-  if Lan.FField0205 <> nil then Result := TXPackage(Lan.FField0205).Sub_005B40A8 else Result := False;
+  if Lan.FField0205 <> nil then Result := SyncSquads.ReadBoolean(TXPackage(Lan.FField0205))   { PORT }
+  else Result := False;
 end;
 
 { 0x686360 }

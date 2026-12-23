@@ -68,6 +68,15 @@ type
     FPackage: TXPackage;              { 10 }
   end;
 
+  { PORT: SingleSendQueue: what waits for one socket }
+  TSyncLine = class
+    Socket: TCustomWinSocket;
+    Items: TList;                                          { of TXPackageWriter, copies with their routes }
+    Done: Integer;                                         { bytes of the first one that are out }
+    constructor Create(ASocket: TCustomWinSocket);
+    destructor Destroy; override;
+  end;
+
   TSendDataThread = class(TThread)
   public
     FQueue: TPersistentObjectList;    { 40 }
@@ -81,6 +90,21 @@ type
     procedure Sub_005BB1F0;
     procedure Sub_005BB2C4(P: TXPackage; ARouteA, ARouteB: Integer; ASocket: TCustomWinSocket);
     function Sub_005BB308: Integer;
+  public   { PORT: SingleSendQueue. Every TCP package of the program goes through here. Each socket has its own line, in
+             the order in which the game wrote; only this thread writes to a socket. A line whose buffer is full does not
+             hold up the others }
+    FSyncLock: TRTLCriticalSection;
+    FSyncWake: PRTLEvent;
+    FSyncLines: TList;                                     { of TSyncLine }
+    FSyncNow: TCustomWinSocket;                            { the one that is being written to, outside of the lock }
+    FSyncNext: Integer;                                    { the line whose turn it is }
+    procedure SyncPut(P: TXPackage; ARouteA, ARouteB: Integer; ASocket: TCustomWinSocket);
+    function SyncSendRound: Integer;                       { every line once; 0: nothing to do, 1: sent, 2: only full lines }
+    { the socket is closed or freed: nothing is sent to it from now on, a running send has ended }
+    procedure SyncDrop(ASocket: TCustomWinSocket);
+    function SyncWaiting(ASocket: TCustomWinSocket): Integer;         { packages; nil: of all }
+    { waits until everything (or all of one socket) is out, MaxMs at most: before a socket is closed }
+    procedure SyncFlush(MaxMs: Integer; ASocket: TCustomWinSocket = nil);
   end;
 
   TXLanClientEvent = procedure(Sender: TObject; AClient: TObject) of object;
@@ -238,6 +262,9 @@ type
     procedure Sub_005BADD0(P: TXPackage);
     procedure Sub_005BADFC(P: TXPackage);
     procedure Sub_005BAE28(ARoute: Integer; AData: TOSWParserStruct);
+  public   { PORT: SendTimeOften }
+    { the host's time message (gc_LAN_GAME_SYNC_GAMETIME) once more, if it is due; Late: a long frame is over }
+    procedure SyncSendTime(ATime, ASpeed: Single; Late: Boolean);
     function Sub_005BAF04: Integer;
     procedure Sub_005BAF0C;
     procedure Sub_005BAFC8;
@@ -257,10 +284,16 @@ function Sub_005B5684(V, Lo, Hi: Integer): Integer;
 function Sub_005B5690(V, Lo, Hi: Integer): Integer;
 function Sub_005B575C(V, Lo, Hi: Integer): Integer;
 
+var
+  { PORT: SendTimeOften. Not fields of TXLan: the harness of the comparison reaches the fields of the derived classes by
+    the places of the original }
+  SyncTimeSent: QWord = 0;                                 { the last time message of the host, GetTickCount64 }
+  SyncTimeScript: QWord = 0;                               { the last one that the scripts sent }
+
 implementation
 
 uses
-  D7StrFloat, debug, GameUnit205;
+  D7StrFloat, debug, GameUnit205, OC3SyncGuard;
 
 procedure PortAddBytes(var Counter: array of Integer; Size: Integer);
 begin
@@ -394,11 +427,30 @@ end;
 
 { TSendDataThread }
 
+const
+  cSyncTimeMessage = 16;                                   { PORT: gc_LAN_GAME_SYNC_GAMETIME }
+
+var
+  SyncSendThread: TSendDataThread = nil;                   { PORT: SingleSendQueue; nil while it is off }
+
+function SyncQueuePackage(P: TXPackage; ARouteA, ARouteB: Integer; ASocket: TCustomWinSocket): Boolean; forward;
+procedure SyncSocketGone(ASocket: TCustomWinSocket); forward;
+
 constructor TSendDataThread.Create;
 begin
   inherited Create(True);
+  InitCriticalSection(FSyncLock);   { PORT }
+  FSyncWake := RTLEventCreate;
+  FSyncLines := TList.Create;
+  if SyncGuardOn[sgSingleSendQueue] then
+  begin
+    SyncSendThread := Self;
+    SendQueueHook := @SyncQueuePackage;
+    SocketGoneHook := @SyncSocketGone;
+  end;
   FQueue := TPersistentObjectList.Create;
   FQueue.OwnsItems := False;
+  if not SyncGuardOn[sgSingleSendQueue] then   { PORT: the original raises it with its queue, here it sleeps most of the time }
   Priority := tpLowest;
   FreeOnTerminate := False;
   FDivider := 10;
@@ -406,9 +458,183 @@ begin
 end;
 
 destructor TSendDataThread.Destroy;
+var
+  I: Integer;
 begin
   FQueue.Sub_0089E1B4;
+  if SyncSendThread = Self then   { PORT }
+  begin
+    SendQueueHook := nil;
+    SocketGoneHook := nil;
+    SyncSendThread := nil;
+  end;
   inherited Destroy;
+  for I := 0 to FSyncLines.Count - 1 do TSyncLine(FSyncLines[I]).Free;   { PORT }
+  FSyncLines.Free;
+  RTLEventDestroy(FSyncWake);
+  DoneCriticalSection(FSyncLock);
+end;
+
+{ ---- PORT: SingleSendQueue }
+
+{ TXPackage.Sub_005B41B8 of any thread but the send thread ends here }
+function SyncQueuePackage(P: TXPackage; ARouteA, ARouteB: Integer; ASocket: TCustomWinSocket): Boolean;
+begin
+  Result := (SyncSendThread <> nil) and not SyncSendThread.Terminated
+    and (GetCurrentThreadId <> SyncSendThread.ThreadID) and (ASocket <> nil);
+  if not Result then Exit;
+  SyncSendThread.SyncPut(P, ARouteA, ARouteB, ASocket);
+  if P.Sub_005B3DE8 <> 1200 then
+    Inc(SyncGuardCount[sgSingleSendQueue].Acted);
+end;
+
+procedure SyncSocketGone(ASocket: TCustomWinSocket);
+begin
+  if SyncSendThread <> nil then SyncSendThread.SyncDrop(ASocket);
+end;
+
+constructor TSyncLine.Create(ASocket: TCustomWinSocket);
+begin
+  Socket := ASocket;
+  Items := TList.Create;
+end;
+
+destructor TSyncLine.Destroy;
+var
+  I: Integer;
+begin
+  for I := 0 to Items.Count - 1 do TXPackageWriter(Items[I]).Free;
+  Items.Free;
+  inherited Destroy;
+end;
+
+procedure TSendDataThread.SyncPut(P: TXPackage; ARouteA, ARouteB: Integer; ASocket: TCustomWinSocket);
+var
+  C: TXPackageWriter;
+  L: TSyncLine;
+  I: Integer;
+begin
+  if (ASocket = nil) or not ASocket.Connected or not P.Sub_005B3E48 then Exit;     { as the original: nothing is sent }
+  C := TXPackageWriter.Create;                             { a copy: the pool and the replay keep the package }
+  C.Sub_005B48D8(P);
+  C.Sub_005B3E08(Cardinal(ARouteA));
+  C.Sub_005B3E24(Cardinal(ARouteB));
+  L := nil;
+  EnterCriticalSection(FSyncLock);
+  try
+    for I := 0 to FSyncLines.Count - 1 do
+      if TSyncLine(FSyncLines[I]).Socket = ASocket then L := TSyncLine(FSyncLines[I]);
+    if L = nil then
+    begin
+      L := TSyncLine.Create(ASocket);
+      FSyncLines.Add(L);
+    end;
+    L.Items.Add(C);
+  finally
+    LeaveCriticalSection(FSyncLock);
+  end;
+  RTLEventSetEvent(FSyncWake);
+end;
+
+{ One package or a part of it for each line. The socket is written to outside of the lock, so the game never waits for a
+  slow line. While FSyncNow holds the socket, SyncDrop waits, so line, package and socket stay. An error other than "the
+  buffer is full" ends the line; the socket itself is closed by the main thread, which gets the message of the lost
+  connection. (SendBuf would close it here, and the events of the scripts would run in this thread.) }
+function TSendDataThread.SyncSendRound: Integer;
+var
+  L: TSyncLine;
+  C: TXPackageWriter;
+  Turn, Turns, N, Err: Integer;
+begin
+  Result := 0;
+  C := nil;
+  EnterCriticalSection(FSyncLock);
+  Turns := FSyncLines.Count;
+  LeaveCriticalSection(FSyncLock);
+  for Turn := 1 to Turns do
+  begin
+    L := nil;
+    EnterCriticalSection(FSyncLock);
+    if FSyncLines.Count > 0 then
+    begin
+      FSyncNext := (FSyncNext + 1) mod FSyncLines.Count;
+      L := TSyncLine(FSyncLines[FSyncNext]);
+      if L.Items.Count = 0 then
+        L := nil
+      else
+      begin
+        FSyncNow := L.Socket;
+        C := TXPackageWriter(L.Items[0]);                  { the list may grow while this thread sends }
+      end;
+    end;
+    LeaveCriticalSection(FSyncLock);
+    if L = nil then Continue;
+    N := send(L.Socket.SocketHandle, C.FBuffer[L.Done], C.FPosition - L.Done, 0);
+    if N = SOCKET_ERROR then Err := WSAGetLastError else Err := 0;
+    EnterCriticalSection(FSyncLock);
+    if N > 0 then
+    begin
+      Inc(L.Done, N);
+      Result := 1;
+      if L.Done >= C.FPosition then
+      begin
+        L.Items.Delete(0);
+        L.Done := 0;
+        C.Free;
+      end;
+    end
+    else if (Err = WSAEWOULDBLOCK) or (Err = 0) then
+    begin
+      Inc(SyncGuardCount[sgSingleSendQueue].Second);
+      if Result = 0 then Result := 2;
+    end
+    else
+    begin
+      FSyncLines.Remove(L);
+      L.Free;
+    end;
+    FSyncNow := nil;
+    LeaveCriticalSection(FSyncLock);
+  end;
+end;
+
+procedure TSendDataThread.SyncDrop(ASocket: TCustomWinSocket);
+var
+  I: Integer;
+  Busy: Boolean;
+begin
+  repeat
+    EnterCriticalSection(FSyncLock);
+    Busy := (FSyncNow = ASocket) and (GetCurrentThreadId <> ThreadID);
+    if not Busy then
+      for I := FSyncLines.Count - 1 downto 0 do
+        if TSyncLine(FSyncLines[I]).Socket = ASocket then
+        begin
+          TSyncLine(FSyncLines[I]).Free;
+          FSyncLines.Delete(I);
+        end;
+    LeaveCriticalSection(FSyncLock);
+    if Busy then Sleep(0);                                 { a send of this kind never waits: some microseconds }
+  until not Busy;
+end;
+
+function TSendDataThread.SyncWaiting(ASocket: TCustomWinSocket): Integer;
+var
+  I: Integer;
+begin
+  Result := 0;
+  EnterCriticalSection(FSyncLock);
+  for I := 0 to FSyncLines.Count - 1 do
+    if (ASocket = nil) or (TSyncLine(FSyncLines[I]).Socket = ASocket) then Inc(Result, TSyncLine(FSyncLines[I]).Items.Count);
+  LeaveCriticalSection(FSyncLock);
+end;
+
+procedure TSendDataThread.SyncFlush(MaxMs: Integer; ASocket: TCustomWinSocket);
+var
+  Till: QWord;
+begin
+  Till := GetTickCount64 + QWord(MaxMs);
+  while (SyncWaiting(ASocket) > 0) and not Terminated and (GetTickCount64 < Till) do Sleep(1);
 end;
 
 procedure TSendDataThread.Sub_005BB178;
@@ -424,6 +650,16 @@ end;
 
 procedure TSendDataThread.Execute;
 begin
+  if SyncGuardOn[sgSingleSendQueue] then   { PORT }
+  begin
+    while not Terminated do
+      case SyncSendRound of
+        0: RTLEventWaitFor(FSyncWake, 50);
+        2: Sleep(1);                                       { the original tries again at once and keeps a processor busy }
+      end;
+    Synchronize(Sub_005BB178);
+    Exit;
+  end;
   while not Terminated do
     if FQueue.Count > 0 then
     begin
@@ -449,6 +685,11 @@ var
   D: TSendData;
 begin
   if Terminated then Exit;
+  if SyncGuardOn[sgSingleSendQueue] then   { PORT }
+  begin
+    SyncPut(P, ARouteA, ARouteB, ASocket);
+    Exit;
+  end;
   D := TSendData.Create;
   D.FRouteA := ARouteA;
   D.FRouteB := ARouteB;
@@ -459,7 +700,7 @@ end;
 
 function TSendDataThread.Sub_005BB308: Integer;
 begin
-  Result := FQueue.Count;
+  Result := FQueue.Count + SyncWaiting(nil);   { PORT: SingleSendQueue }
 end;
 
 { TXLan }
@@ -518,6 +759,7 @@ end;
 procedure TXLan.Sub_005B5190;
 begin
   if FField0977.Terminated then Exit;
+  FField0977.SyncFlush(1000);   { PORT }
   FField0977.Terminate;
   if FField0977.Suspended then FField0977.Resume;
   FField0977.WaitFor;
@@ -753,6 +995,7 @@ begin
   FServerInfo.Sub_005B4EE0;
   if not Sub_005B72C0 then
   begin
+    FField0977.SyncFlush(1000);   { PORT }
     FField0666.Close;
     FServerSocket.Close;
     FField0666.OnConnect := nil;
@@ -790,6 +1033,7 @@ begin
       if S.Data <> nil then
         if Integer(S.RemoteAddr.sin_addr.S_addr) = AID then
         begin
+          FField0977.SyncFlush(250, S);   { PORT: what was written before, for example the reason }
           S.Close;
           Exit;
         end;
@@ -846,6 +1090,7 @@ begin
   debug.Sub_008CE250(FPublicServer <> nil, '');
   FPublicServer.Free;
   FPublicServer := nil;
+  FField0977.SyncFlush(1000);   { PORT }
   FField0666.Close;
   FField0666.OnConnect := nil;
   FField0666.OnDisconnect := nil;
@@ -1529,7 +1774,7 @@ begin
     begin
       S := FPublicServer.Sub_005B344C(FPublicServer.Sub_005B3408(ID));
       ReadSessionInfo(P, S);
-      for I := 0 to P.Sub_005B415C - 1 do
+      for I := 0 to P.BoundCount(4) - 1 do   { PORT }
         S.Sub_005B3994(FPublicServer.Sub_005B3408(P.Sub_005B415C));
       ID := P.Sub_005B415C;
     end;
@@ -1631,7 +1876,7 @@ begin
             end;
           end;
         end;
-        for I := 0 to P.Sub_005B415C - 1 do
+        for I := 0 to P.BoundCount(5) - 1 do   { PORT }
         begin
           P4C := FPublicServer.Sub_005B35D8(P.Sub_005B415C);
           B2D := 0;
@@ -1685,7 +1930,7 @@ begin
       if P50 <> nil then
       begin
         if P50.FSession <> nil then P50.FSession.FLocked := True;
-        for I := 0 to P.Sub_005B415C - 1 do
+        for I := 0 to P.BoundCount(5) - 1 do   { PORT }
         begin
           I2C := P.Sub_005B415C;
           if I2C > 0 then
@@ -1710,7 +1955,7 @@ begin
       P50 := FPublicServer.Sub_005B3408(FField0658);
       if P50.FSession = nil then FPublicServer.Sub_005B344C(P50);
       ReadSessionInfo(P, P50.FSession);
-      for I := 0 to P.Sub_005B415C - 1 do
+      for I := 0 to P.BoundCount(5) - 1 do   { PORT }
       begin
         X := P.Sub_005B415C;
         P4C := FPublicServer.Sub_005B35D8(X);
@@ -1871,7 +2116,7 @@ begin
       begin
         P50.FSession.FClosed := True;
         P.Sub_005B3E84(D20, 8);
-        for I := 0 to P.Sub_005B415C - 1 do
+        for I := 0 to P.BoundCount(4) - 1 do   { PORT }
         begin
           P4C := FPublicServer.Sub_005B35D8(P.Sub_005B415C);
           if P4C <> nil then P4C.FScore := P.Sub_005B415C;
@@ -1944,7 +2189,7 @@ begin
         if P4C <> nil then P4C.FPingTime := D28;
       end
       else
-        for I := 0 to P.Sub_005B415C - 1 do
+        for I := 0 to P.BoundCount(12) - 1 do   { PORT }
         begin
           P4C := FPublicServer.Sub_005B35D8(P.Sub_005B415C);
           P.Sub_005B3E84(D28, 8);
@@ -2090,7 +2335,7 @@ begin
       begin
         P54 := FPublicServer.Sub_005B344C(FPublicServer.Sub_005B3408(I2C));
         ReadSessionInfo(P, P54);
-        for I := 0 to P.Sub_005B415C - 1 do
+        for I := 0 to P.BoundCount(4) - 1 do   { PORT }
           P54.Sub_005B3994(FPublicServer.Sub_005B3408(P.Sub_005B415C));
         I2C := P.Sub_005B415C;
       end;
@@ -2539,6 +2784,11 @@ var
 begin
   if (FMode <> 0) and (AData <> nil) then
   begin
+    if ARoute = cSyncTimeMessage then   { PORT: SendTimeOften }
+    begin
+      SyncTimeSent := GetTickCount64;
+      SyncTimeScript := SyncTimeSent;
+    end;
     L := TMemoryStream.Create;
     O := XRecordPackage.Sub_005B3D08;
     try
@@ -2551,6 +2801,39 @@ begin
       XRecordPackage.Sub_005B3D2C(O);
       L.Free;
     end;
+  end;
+end;
+
+{ PORT. The scripts send the host's time every 5 s; the clients then change their speed for the next time (4.6). Sent
+  more often, a client that ran ahead during a stall of the host is held back sooner. The client's formula sets the
+  speed anew with each message, it does not add up. The message is sent only while the scripts send theirs, but
+  also after a long stall of the host: then the clients need it most. }
+procedure TXLan.SyncSendTime(ATime, ASpeed: Single; Late: Boolean);
+var
+  Data: TOSWParserStruct;
+  Now_, Script: QWord;
+  Before: Integer;
+begin
+  Now_ := GetTickCount64;
+  if not (FMode in [2..3]) or (SyncTimeScript = 0) or (Now_ - SyncTimeScript > 60000) then Exit;
+  if Now_ - SyncTimeSent < cSyncTimeMs then
+    if not Late or (Now_ - SyncTimeSent < cSyncTimeMs div 4) then Exit;
+  Script := SyncTimeScript;
+  Before := BytesSent[0];
+  Data := TOSWParserStruct.Create(nil);
+  try
+    Data.Sub_0089713C('t', ATime);
+    Data.Sub_0089713C('s', ASpeed);
+    Sub_005BAE28(cSyncTimeMessage, Data);
+  finally
+    Data.Free;
+  end;
+  SyncTimeScript := Script;
+  with SyncGuardCount[sgSendTimeOften] do
+  begin
+    Inc(Acted);
+    Inc(Packages);
+    Inc(Bytes, BytesSent[0] - Before + 14);
   end;
 end;
 

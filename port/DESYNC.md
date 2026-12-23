@@ -924,6 +924,43 @@ possible as an unknown parser id: an original logs "unknown ID" and goes on (onl
   client must not be recorded, or the replay gets objects twice.
 - A new host that is an original does none of this. The protection ends with the port host.
 
+### 8.6 What was built, and what it does in a large battle (2026-12-23)
+
+The protections are in `port/compat/OC3SyncGuard.pas`; every one has a switch (`DIFFERENCES.md`). Built from the ideas
+above: A = `SplitRiskyActions`, C = `SendUnitHealth` and `SendBuildingHealth`, D = `WalkToHostPlace` (walks, no jump),
+F = `SendTimeOften`, G = `SingleSendQueue`, J = `SendExactResources`, M = `SkipBadClientOrder`, N = `FixOrderSize`. New:
+`RepeatDeaths`, `FillAfterDeaths`, `SkipUnknownSquads`, `SkipDeadTarget`, `StopEndlessRay`.
+
+One against one, 2000 units on each side, 180 s of battle, two original clients, originals or the port as host. "Away" is
+more than 4 units of length (8 cells) from the host's place. Means; the same measure of single matches is up to a half
+apart, so small differences mean nothing.
+
+| Measure | originals only (4) | port, all off (3) | port, all on (3) |
+| --- | --- | --- | --- |
+| units away, % | 3.29 | 3.39 | 2.66 |
+| units with other hit points, % | 13.3 | 12.7 | 3.5 |
+| host packages, kB/s | 48.5 | 49.0 | 49.7 |
+| replay, MB | - | 9.60 | 9.67 |
+
+With one client behind a slow or a bad line, seen by the client on the good line (3 pairs, a later version):
+
+| Measure | all off | all on |
+| --- | --- | --- |
+| castle, difference that lasts longer than 5 s | 770 | 50 |
+| units with other hit points, % | 12.2 | 3.7 |
+| units away, stalls left out, % | 3.16 | 3.25 |
+| units away after the battle | 41 | 53 |
+| host packages, kB/s | 48.9 | 53.6 |
+
+- **A port host with everything off is as good and as bad as an original host.**
+- **Hit points and deaths can be repaired, places of moving units hardly.** Three of four units that are away walk on
+  another way than on the host, most of them to the same goal, and are back after about 10 s. Sending the host's way for
+  them (tried, taken out again) cost 4 to 5 % more bytes and gained nothing that could be measured.
+- **An original client can lose the rest of a package through an exception of its own** (`OnException:
+  ActionExecutePackage` in its log, no window), seen in two matches with a bad line, not in their repetition. In one of
+  them 29 deaths arrived 4.3 s late, just the time of `RepeatDeaths`. The cause is open.
+- Repeating the host's target does not help: the client writes its own one back after each blow (DETERMINISM.md 5.12).
+
 ## 9. Test plan for the stand (tools/port/net.py)
 
 Compare for each copy, by id: type, owner, tag, target, target position, position, hit points; the next free id; the

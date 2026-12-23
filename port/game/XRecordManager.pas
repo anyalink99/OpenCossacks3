@@ -9,9 +9,34 @@ unit XRecordManager;
 
 interface
 
-uses Classes, OSWPersistentClasses, OSWVectorTypes, XLanManager, XRecordPackage, XStateMachine;
+uses Classes, OSWPersistentClasses, OSWVectorTypes, XLanManager, XRecordPackage, XStateMachine, OC3SyncGuard;
 
 type
+  { PORT: what the protections against desynchronisation keep (OC3SyncGuard) }
+  TSyncState = class
+    Actions: TSyncActionList;                        { the script actions in FWriter }
+    Reported: QWord;
+    ResourcesSent: QWord;                            { SendExactResources }
+    Deaths: TSyncDeaths;                             { RepeatDeaths }
+    Health: TSyncHealth;                             { SendUnitHealth }
+    Buildings: TSyncHealth;                          { SendBuildingHealth }
+    HealthSent: QWord;
+    Targets: TSyncTargets;                           { of these two }
+    Places: TSyncPlaces;                             { WalkToHostPlace }
+    PlacesSeen: QWord;
+    Cannot: set of TSyncGuard;                       { said in this game that it cannot work }
+    Rest: TXPackage;                                 { FillAfterDeaths: the second package of this tick }
+    TagsAt: Integer;                                 { the payload size before action 9 }
+    DeadOf: LongWord;                                { the players that lost a unit in this tick, bit 0: player 0 }
+    DeadCount: Integer;
+    Client: Boolean;                                 { a client's package is read under SkipBadClientOrder }
+    State: AnsiString;                               { the state that reads the action at work }
+    WriteState: AnsiString;                          { the state that will read the action being written }
+    constructor Create;
+    destructor Destroy; override;
+    procedure Clear;
+  end;
+
   TXRecordManager = class(TXLanManager)
   public   { PORT: fields read by other units (XProject) }
     FField0695: Byte; { F0 }                         { 1 while an incoming package is executed }
@@ -38,6 +63,7 @@ type
     FField0577: Single; { 140 }                      { packed float minimum }
     FField0576: Single; { 144 }                      { packed float maximum }
     FField0753: String; { 148 }                      { lan code }
+    FSync: TSyncState;                               { PORT: protections against desynchronisation; nil while all are off }
 
     constructor Create(AOwner: TObject);                         { 0x731E9C (VMT slot 14) }
     destructor Destroy; override;                                { 0x731FDC }
@@ -130,6 +156,28 @@ type
     procedure Sub_007370E8; override;                                           { 17 = 0x7364E8 }
     procedure Sub_007370EC(AClient: TObject); override;                         { 18 = 0x7365B0 }
     procedure Sub_00736BE4(P: TObject); override;                               { 19 = 0x735E68 }
+    { PORT: OC3SyncGuard }
+    function Sync: TSyncState;                       { FSync, made when a protection needs it }
+    function SyncClient: Boolean;                    { a client's package is read under SkipBadClientOrder }
+    procedure SyncReadClient(P: TXPackage);          { SkipBadClientOrder: Sub_00734DF0 for a client's package }
+    procedure SyncReadMove(P: TXPackage);            { its move order, before the script reads it }
+    procedure SyncBeforeSend(P: TXPackage);          { the host's package of a tick is complete }
+    procedure SyncNote(Start: Integer);              { a script action was appended to FWriter }
+    procedure SyncNoteDeath(O: TObject);             { RepeatDeaths, FillAfterDeaths: O was just written into action 9 }
+    procedure SyncWalkEntry(P: TXPackage; O: TObject; Tag: Integer; const To_: TAffineVector; var Count, Pos: Integer);
+    procedure SyncBeforeTags;
+    procedure SyncCutFill(P: TXPackage);
+    procedure SyncSendRest;                          { FillAfterDeaths: the second package of the tick }
+    procedure SyncRepeatDeaths;
+    procedure SyncCollectHealth(H: TSyncHealth; const Race: AnsiString);
+    procedure SyncWriteHealth(P: TXPackage);         { SendUnitHealth, SendBuildingHealth }
+    function SyncWriteLanRes(P: TXPackage): Integer; { SendExactResources }
+    function SyncWritePlaces(P: TXPackage): Integer; { WalkToHostPlace }
+    function SyncGameTime: Double;                   { game seconds, as GetGameTime of the scripts }
+    procedure SyncReport;                            { the game ends: the sums go to the log and begin anew }
+    procedure SyncLog;
+    procedure SyncCannot(Guard: TSyncGuard; const Why: string);
+    procedure SyncAdded(Guard: TSyncGuard; P: TXPackage; Before, Count: Integer);
   end;
 
 var
@@ -142,7 +190,11 @@ implementation
 
 uses SysUtils, debug, OSWSerializer, OSWMisc, OSWScene, OSWCadencer, OSWApplicationFileIO, XMath, XProject,
   XGroup, XGameObject, XGameObjectsGrid, XPlayer, XSpacePartition, XAnimation, XDateTimeManager, XDScriptMisc,
-  XGui, XTrackPoint, XWallConstructor, XCastleCollection, OC3Diag;
+  XGui, XTrackPoint, XWallConstructor, XCastleCollection, OC3Diag, dsBase, DSTypeArray, XDMScript, XWorld,
+  OSWGeometry, Types;
+
+const                                     { PORT: OC3SyncGuard }
+  cSyncPlayerHead = 5;                    { of a script action of a player: 0, 3, player, state, 0 }
 
 function Prj(Self: TXRecordManager): TXProject; inline;
 begin
@@ -185,12 +237,14 @@ end;
 
 destructor TXRecordManager.Destroy;
 begin
+  SyncReport;                               { PORT }
   Sub_005B5190;
   FField0684.Sub_0089E1B4;
   FField0669.Sub_0089E1B4;
   XRecordPackage.Sub_005B3D2C(FWriter);
   FParserSelectRecordManager.Free;
   FField0224.Free;
+  FSync.Free;                               { PORT }
   inherited Destroy;
 end;
 
@@ -282,11 +336,16 @@ begin
             for I := 0 to FField0669.Count - 1 do
             begin
               O := FField0669.Sub_0089DF30(I);
+              if SyncGuardOn[sgSkipBadClientOrder] then SyncReadClient(TXPackage(O))   { PORT }
+              else
               Sub_00734DF0(O);
               XRecordPackage.Sub_005B3D2C(TXPackage(O));
             end;
             FField0669.Clear;
+            if SyncGuardOn[sgRepeatDeaths] then SyncRepeatDeaths;   { PORT }
+            if SyncGuardOn[sgFillAfterDeaths] then SyncBeforeTags;    { PORT }
             Sub_007333AC;
+            SyncBeforeSend(FWriter);   { PORT }
             if FField0766 then Sub_00737134(FWriter) else Sub_00737100(FWriter);
             FField0695 := 1;
           end
@@ -301,6 +360,7 @@ begin
             Play180;
           end;
           Tail3;
+          if (FSync <> nil) and (FSync.Rest <> nil) then SyncSendRest;   { PORT: FillAfterDeaths }
         end
         else if FField0328 = 2 then
         begin
@@ -845,6 +905,7 @@ begin
           if (S and 4) <> 0 then
             FWriter.Sub_005B468C(E.FField0794);
           E.FField0799 := E.FField0799 and not Byte(1 shl 4);
+          if SyncGuardOn[sgRepeatDeaths] or SyncGuardOn[sgFillAfterDeaths] then SyncNoteDeath(E);   { PORT }
         end;
       end;
     if Cnt <> 0 then
@@ -876,6 +937,8 @@ begin
       FField0206 := XRecordPackage.Sub_005B3D08;
       FField0206.Sub_005B4544(0);
       FField0204 := Kind;
+      if SyncGuardAny then                          { PORT }
+        Sync.WriteState := Machine.Sub_00863AA0(State).Name;
       FCustomMachine := Machine;
       FField0203 := Machine.FField0842;
       Z := 0;
@@ -903,14 +966,38 @@ begin
   end;
 end;
 
+{ PORT: SkipDeadTarget }
+function SyncTargetIsDead(UniqueID: Integer): Boolean;
+var
+  O: TObject;
+begin
+  O := TXSpacePartition(G_008FA508.GetSpacePartition).Sub_00828528(UniqueID);
+  Result := not (O is TXGameObject) or (TXGameObject(O).FField0808 and cSyncTagDeath <> 0);
+end;
+
 procedure TXRecordManager.Sub_007337DC;
 var
   S0: Byte;
+  I: Integer;
 begin
   if FField0206 = nil then Exit;
+  { PORT: SkipDeadTarget: an attack order of the host against a dead target is not sent }
+  if SyncGuardOn[sgSkipDeadTarget] and (FMode in [2..3]) and (FField0204 = 3) and (FField0563 > 0)
+    and (Sync.WriteState = 'ReadOrder') and SyncDeadTarget(FField0206, cSyncPlayerHead, SyncTargetIsDead) then
+  begin
+    XRecordPackage.Sub_005B3D2C(FField0206);
+    FField0206 := nil;
+    Exit;
+  end;
   S0 := 1;
   FField0206.Sub_005B4620(S0, 1);
+  { PORT: FixOrderSize: a client's move order says how many units it really holds }
+  if SyncGuardOn[sgFixOrderSize] and (FMode = 1) and (FField0204 = 3) and (FField0563 > 0)
+    and (Sync.WriteState = 'ReadMove') then
+    SyncFixOwnMove(FField0206, cSyncPlayerHead);
+  I := FWriter.Sub_005B3E30;                    { PORT }
   FWriter.Sub_005B4948(FField0206);
+  if SyncGuardAny then SyncNote(I);             { PORT }
   XRecordPackage.Sub_005B3D2C(FField0206);
   FField0206 := nil;
 end;
@@ -1535,8 +1622,10 @@ begin
         0: Result := Sub_007359F0(P);
       else
         Result := False;
+        if not SyncClient then   { PORT: SkipBadClientOrder writes its own line }
         debug.Sub_008CE250(False, 'Invalid action id');
       end;
+      if not SyncClient then   { PORT }
       debug.Sub_008CE250(Result, 'Invalid action format');
       if not Result then Exit;
     end;
@@ -1552,13 +1641,22 @@ end;
 function TXRecordManager.Sub_0073503C(R: TXPackage): Boolean;
 var
   X, Z, H: Single;
-  Id, I: Integer;
+  Id, I, N: Integer;
   O, Other: TObject;
   Flags: Byte;
 begin
   FField0679 := R.Sub_005B4170;
-  for I := R.Sub_005B415C - 1 downto 0 do
+  N := R.Sub_005B415C;
+  for I := N - 1 downto 0 do
   begin
+    { PORT: BoundPackageCounts. The original goes through its count to the end, also behind the end of the package. An
+      entry has an id, the flags and a tag }
+    if R.Sub_005B3E30 - R.FReadPosition < 8 + Ord(FField0563 <= 0) then
+    begin
+      debug.Sub_008CE250(False, Format('Invalid synch package: %d of %d objects are not in it', [I + 1, N]));
+      if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D5A8(Self, 0);   { the scripts write a line }
+      Break;
+    end;
     Id := Sub_007341E4(R, O);
     if O = nil then
     begin
@@ -1823,6 +1921,21 @@ begin
   if B2 <> 0 then Exit;
   Saved := FField0205;
   FField0205 := R;
+  if SyncClient then   { PORT }
+  begin
+    Sync.State := Obj.Sub_00863AA0(Idx).Name;
+    if (Kind = 3) and (Sync.State = 'ReadMove') then SyncReadMove(R);
+  end;
+  if SyncGuardOn[sgSkipUnknownSquads] and (Obj.Sub_00863AA0(Idx).Name = 'ReadLanSyncData') then   { PORT }
+  begin
+    SyncSquads.Start(R);
+    try
+      Obj.Sub_00863934(Idx);
+    finally
+      SyncSquads.Stop;
+    end;
+  end
+  else
   Obj.Sub_00863934(Idx);
   FField0205 := Saved;
   if not R.Sub_005B3E84(B2, 1) then Exit;
@@ -1837,6 +1950,8 @@ end;
 
 procedure TXRecordManager.Sub_00735B6C;
 begin
+  SyncReport;   { PORT }
+  if FSync <> nil then FSync.Clear;   { PORT }
   FField0681 := False;
   FField0684.Clean;   { VMT +$4C }
   FField0669.Clean;
@@ -2119,5 +2234,477 @@ procedure TXRecordManager.Sub_007370E4; begin Sub_00736424; end;
 procedure TXRecordManager.Sub_007370E8; begin Sub_007364E8; end;
 procedure TXRecordManager.Sub_007370EC(AClient: TObject); begin Sub_007365B0(AClient); end;
 procedure TXRecordManager.Sub_00736BE4(P: TObject); begin Sub_00735E68(P); end;
+
+{ ---------------------------------------------------------------- PORT: OC3SyncGuard }
+
+constructor TSyncState.Create;
+begin
+  Actions := TSyncActionList.Create;
+  Deaths := TSyncDeaths.Create;
+  Health := TSyncHealth.Create;
+  Buildings := TSyncHealth.Create;
+  Targets := TSyncTargets.Create;
+  Places := TSyncPlaces.Create;
+end;
+
+destructor TSyncState.Destroy;
+begin
+  Actions.Free;
+  Deaths.Free;
+  Health.Free;
+  Targets.Free;
+  Buildings.Free;
+  Places.Free;
+  XRecordPackage.Sub_005B3D2C(Rest);
+  inherited Destroy;
+end;
+
+procedure TSyncState.Clear;
+begin
+  Actions.Clear;
+  Cannot := [];
+  Deaths.Clear;
+  Health.Clear;
+  Buildings.Clear;
+  Places.Clear;
+end;
+
+function TXRecordManager.Sync: TSyncState;
+begin
+  if FSync = nil then FSync := TSyncState.Create;
+  Result := FSync;
+end;
+
+function TXRecordManager.SyncClient: Boolean;
+begin
+  Result := (FSync <> nil) and FSync.Client;
+end;
+
+{ The host carries out a package of a client. What cannot be read costs the rest of this one package, and a line in the
+  log; the original opens a window, and the host stands still until somebody closes it (port/DESYNC.md, 11.4). }
+procedure TXRecordManager.SyncReadClient(P: TXPackage);
+var
+  Quiet, Whole: Boolean;
+begin
+  Sync.State := '';
+  Quiet := debug.gDisabledAssertion;
+  Sync.Client := True;
+  debug.gDisabledAssertion := True;       { an assertion inside an action goes to the log too }
+  try
+    Whole := Sub_00734DF0(P);
+  finally
+    Sync.Client := False;
+    debug.gDisabledAssertion := Quiet;
+  end;
+  if Whole then Exit;
+  Inc(SyncGuardCount[sgSkipBadClientOrder].Acted);
+  debug.Sub_008CECB0(Format('SyncGuard SkipBadClientOrder: sender %d, state %s, package of %d bytes, stopped at %d, ' +
+    'the rest is dropped', [P.Sub_005B3DF8, Sync.State, P.Sub_005B3E30, P.FReadPosition]));
+  { an answer that an exception left half written would swallow every later action (11.6) }
+  if FField0206 <> nil then
+  begin
+    XRecordPackage.Sub_005B3D2C(FField0206);
+    FField0206 := nil;
+  end;
+  FField0205 := nil;
+end;
+
+procedure TXRecordManager.SyncReadMove(P: TXPackage);
+var
+  Announced, Written: Integer;
+begin
+  Written := SyncShortMove(P, P.FReadPosition, Announced);
+  if Written < 0 then Exit;
+  SyncSetMoveCount(P, P.FReadPosition, Written);
+  Inc(SyncGuardCount[sgSkipBadClientOrder].Second);
+  debug.Sub_008CECB0(Format('SyncGuard SkipBadClientOrder: sender %d, ReadMove announces %d units and holds %d, ' +
+    'read with %d', [P.Sub_005B3DF8, Announced, Written, Written]));
+end;
+
+procedure TXRecordManager.SyncNote(Start: Integer);
+begin
+  if not ((FField0328 = 3) and (FMode in [2..3]) and (FField0563 > 0)) then Exit;
+  if SyncGuardOn[sgSplitRiskyActions] or SyncGuardOn[sgFillAfterDeaths] then
+    Sync.Actions.Note(FWriter, Start, SyncActionKind(FField0204, Sync.WriteState));
+end;
+
+{ The script variable gPlayer: array of TPlayer, with the field lanres: array of Integer. The compiled script knows the
+  places. The state ReadRes belongs to the player "progress" (progress.aix) }
+function TXRecordManager.SyncWriteLanRes(P: TXPackage): Integer;
+var
+  V, F: TDSBaseObject;
+  Players: TDSTypeArray;
+  Owner: TXPlayer;
+  Value: TSyncResourceValues;
+  State, I: Integer;
+begin
+  Result := 0;
+  if FField0563 = 0 then Exit;                       { the old form of a package }
+  Owner := Prj(Self).FPlayers.Sub_0078F90C('progress');
+  if (Owner = nil) or (Owner.FStateMachine = nil) then
+  begin
+    SyncCannot(sgSendExactResources, 'no player "progress"');
+    Exit;
+  end;
+  State := Owner.FStateMachine.Sub_00863C3C('ReadRes');
+  V := XDMScript.Sub_00705944.Sub_0051FCC8('gPlayer');
+  F := nil;
+  Players := nil;
+  if (V is TDSBaseDataObject) and (TDSBaseDataObject(V).DataType is TDSTypeArray) then
+  begin
+    Players := TDSTypeArray(TDSBaseDataObject(V).DataType);
+    if (Players.FHigh - Players.FLow = High(Value)) and (Players.FElemType is TDSTypeCompileBase) then
+      F := TDSTypeCompileBase(Players.FElemType).F50.Sub_0051FD84('lanres', True);
+  end;
+  if (State < 0) or (State > 255) or (F = nil) or (V.Address = nil)
+    or (TDSBaseDataObject(F).DataType.Sub_0051FBD0 <> SizeOf(Value[0])) then
+  begin
+    SyncCannot(sgSendExactResources, 'ReadRes or gPlayer[].lanres is not as expected');
+    Exit;
+  end;
+  for I := 0 to High(Value) do
+    Move((PByte(V.Address) + I * Players.FElemType.Sub_0051FBD0 + PtrInt(F.Address))^, Value[I], SizeOf(Value[I]));
+  Result := SyncWriteResources(P, Byte(Owner.Sub_0078E2B0), State, Value);
+end;
+
+{ an entry of an action 9 of its own, behind the usual one: the unit walks to the place To_ on the clients }
+procedure TXRecordManager.SyncWalkEntry(P: TXPackage; O: TObject; Tag: Integer; const To_: TAffineVector;
+  var Count, Pos: Integer);
+var
+  E: TXGameObject;
+begin
+  E := TXGameObject(O);
+  if Count = 0 then
+  begin
+    P.Sub_005B4838(9);
+    P.Sub_005B4788(FField0679);
+    Pos := P.FPosition;
+    P.Sub_005B4774(0);
+  end;
+  Inc(Count);
+  Sub_00734134(P, E);
+  P.Sub_005B4838((1 shl 1) or (1 shl 3) or (1 shl 4));
+  P.Sub_005B4774(Tag);
+  if FField0563 > 1 then
+  begin
+    P.Sub_005B46E0(To_[0], FField0577, FField0576);
+    P.Sub_005B46E0(To_[2], FField0577, FField0576);
+  end
+  else
+  begin
+    P.Sub_005B468C(To_[0]);
+    P.Sub_005B468C(To_[2]);
+  end;
+  { the clients have another target position now than the host: it goes along with the next change, even when the new
+    one is the same as before }
+  E.FField0799 := E.FField0799 or (1 shl 1);
+end;
+
+{ A second action 9 behind the usual one, with units that stand on the host: their place as the state target position and
+  the tag "execute: move". The client asks for a path, walks, and stops by itself at the end (onendpointreached.inc).
+  The host's own unit is not touched. Not sent: units with a target object, since a client would walk into a building of
+  its own player, and units that do not stand on free ground or a bridge (so no ships). }
+function TXRecordManager.SyncWritePlaces(P: TXPackage): Integer;
+var
+  I, Pos: Integer;
+  L: TPersistentObjectList;
+  E: TXGameObject;
+  V: PAffineVector;
+  World: TXWorld;
+  Cell: TPoint;
+begin
+  Result := 0;
+  Pos := 0;
+  Sync.Places.Start(cSyncPlaceUnits);
+  World := Prj(Self).FMap.FWorld;
+  L := Prj(Self).GetSpacePartition.FGameObjects;
+  for I := L.Count - 1 downto 0 do
+  begin
+    E := TXGameObject(L.List^[I]);
+    if (E = nil) or (E.Sub_007C7DF4 <> 'units') then Continue;
+    V := PAffineVector(E.Sub_004CA480);
+    if (E.FStateTargetObject <> nil) and (E.FField0808 and cSyncTagAttack = 0) then Continue;
+    if not Sync.Places.Look(E.FUniqueID, E.FField0808, V^[0], V^[2], E.FStateTargetPosition[0],
+      E.FStateTargetPosition[2], SyncGameTime) then Continue;
+    Cell := World.Sub_007D9374(V^);
+    if (Cell.X < 0) or (Cell.Y < 0) or (Cell.X >= World.FWidth) or (Cell.Y >= World.FHeight) then Continue;
+    if not (World.FCells[Cell.Y][Cell.X].FTag in [0, 10]) then Continue;
+    SyncWalkEntry(P, E, SyncWalkTag(E.FField0808), V^, Result, Pos);
+  end;
+  if Result > 0 then P.Sub_005B4594(Result, 4, Pos);
+end;
+
+{ the units or buildings with their hit points: the field hp of the script type of the first argument of the unit's
+  machine (TObj); the compiled script knows its place }
+procedure TXRecordManager.SyncCollectHealth(H: TSyncHealth; const Race: AnsiString);
+var
+  I, Place, State: Integer;
+  Owner: TXPlayer;
+  L: TPersistentObjectList;
+  E: TXGameObject;
+  M: TXStateMachine;
+  T, Member: TDSBaseObject;
+  Data: Pointer;
+begin
+  H.Start(0, 0);
+  Place := -1;
+  L := Prj(Self).GetSpacePartition.FGameObjects;
+  for I := L.Count - 1 downto 0 do
+  begin
+    E := TXGameObject(L.List^[I]);
+    if (E = nil) or (E.FField0808 and cSyncTagDeath <> 0) or (E.Sub_007C7DF4 <> Race) then Continue;
+    M := E.Sub_007C32EC;
+    if (M = nil) or (M.FArgs = nil) then Continue;
+    Data := M.FArgs.Sub_00866B98(0);
+    if Data = nil then Continue;
+    if Place < 0 then
+    begin
+      T := M.FArgs.Sub_00866E6C(0);
+      Member := nil;
+      if T is TDSTypeCompileBase then Member := TDSTypeCompileBase(T).F50.Sub_0051FD84('hp', True);
+      if Member = nil then
+      begin
+        if H = Sync.Health then SyncCannot(sgSendUnitHealth, 'no field hp')
+        else SyncCannot(sgSendBuildingHealth, 'no field hp');
+        Exit;
+      end;
+      { the scripts let the owner of the first one write the package, too }
+      Owner := TXPlayer(E.FOwnerPlayer);
+      if (Owner = nil) or (Owner.FStateMachine = nil) then Continue;
+      State := Owner.FStateMachine.Sub_00863C3C('ReadSyncUnitsParams');
+      if (State < 0) or (State > 255) then Continue;
+      H.Start(Byte(Owner.Sub_0078E2B0), State);
+      Place := PtrInt(Member.Address);
+    end;
+    H.Add(E.FUniqueID, PInteger(PByte(Data) + Place)^,
+      (E.FField0808 and cSyncTagAttack <> 0) or Sync.Targets.Has(E));
+  end;
+end;
+
+procedure TXRecordManager.SyncWriteHealth(P: TXPackage);
+var
+  I, N, Before: Integer;
+  L: TPersistentObjectList;
+  E: TXGameObject;
+begin
+  if FField0563 = 0 then Exit;                       { the old form of a package }
+  Sync.Targets.Clear;
+  L := Prj(Self).GetSpacePartition.FGameObjects;
+  for I := 0 to L.Count - 1 do
+  begin
+    E := TXGameObject(L.List^[I]);
+    if (E <> nil) and (E.FField0808 and (cSyncTagAttack or cSyncTagDeath) = cSyncTagAttack) then
+      Sync.Targets.Add(E.FStateTargetObject);
+  end;
+  if SyncGuardOn[sgSendBuildingHealth] then
+  begin
+    SyncCollectHealth(Sync.Buildings, 'buildings');
+    Before := P.Sub_005B3E30;
+    N := Sync.Buildings.WriteBuildings(P);
+    if N > 0 then SyncAdded(sgSendBuildingHealth, P, Before, N);
+  end;
+  if SyncGuardOn[sgSendUnitHealth] then
+  begin
+    SyncCollectHealth(Sync.Health, 'units');
+    Before := P.Sub_005B3E30;
+    N := Sync.Health.WriteUnits(P);
+    if N > 0 then SyncAdded(sgSendUnitHealth, P, Before, N);
+  end;
+end;
+
+function TXRecordManager.SyncGameTime: Double;
+begin
+  Result := FField0680 / TXDateTimeManager(Prj(Self).GetDateTimeManager).GetNormalSpeedFactor;
+end;
+
+{ A unit whose tag turned to "death": the clients learn of it from this one action 9. Units only: buildings and walls
+  do more at their death, and a wall is gone at once. }
+procedure TXRecordManager.SyncNoteDeath(O: TObject);
+var
+  E: TXGameObject;
+begin
+  E := TXGameObject(O);
+  if (E.FField0808 and cSyncTagDeath = 0) or (E.FField0638 and cSyncTagDeath <> 0) then Exit;
+  if (FField0328 <> 3) or not (FMode in [2..3]) or (E.Sub_007C7DF4 <> 'units') then Exit;
+  if SyncGuardOn[sgFillAfterDeaths] and (E.FOwnerPlayer <> nil) and (TXPlayer(E.FOwnerPlayer).Sub_0078E2B0 in [0..31]) then
+  begin
+    Sync.DeadOf := Sync.DeadOf or (LongWord(1) shl TXPlayer(E.FOwnerPlayer).Sub_0078E2B0);
+    Inc(Sync.DeadCount);
+  end;
+  if not SyncGuardOn[sgRepeatDeaths] then Exit;
+  if E.FField0808 and cSyncTagHide <> 0 then
+    Sync.Deaths.Add(E.FUniqueID, SyncGameTime + cSyncHiddenDeathAfter)
+  else
+    Sync.Deaths.Add(E.FUniqueID, SyncGameTime + cSyncDeathAfter);
+end;
+
+{ The tag of the dead unit goes out once more with the next action 9 (8 bytes: id, flags, tag; no target). A client
+  that has the tag already sees no change of it: OnTagStates of a unit starts everything of a death only when the tag
+  turns to "death" (units/unit.inc/ontagstates.inc). One thing it does again: the speed of the animation goes back to
+  1 from its random value, which is only seen. The host itself does not run OnTagStates again: that is bit 3. }
+procedure TXRecordManager.SyncRepeatDeaths;
+var
+  Id, N: Integer;
+  O: TObject;
+  E: TXGameObject;
+begin
+  if Sync.Deaths.Count = 0 then Exit;
+  N := 0;
+  while Sync.Deaths.Take(SyncGameTime, Id) do
+  begin
+    O := Prj(Self).GetSpacePartition.Sub_00828528(Id);
+    if O = nil then Continue;
+    E := TXGameObject(O);
+    if (E.FField0808 and cSyncTagDeath = 0) or (E.FField0799 and $18 <> 0) then Continue;
+    E.FField0799 := E.FField0799 or (1 shl 4);
+    Inc(N);
+  end;
+  if N = 0 then Exit;
+  Inc(SyncGuardCount[sgRepeatDeaths].Acted);
+  Inc(SyncGuardCount[sgRepeatDeaths].Second, N);
+  Inc(SyncGuardCount[sgRepeatDeaths].Bytes, 8 * N);
+end;
+
+{ FillAfterDeaths. The host fills a squad in the tick in which a unit of it dies. For the host the unit is dead before
+  the fill: the squad has its number again. A client carries out the package in its order, the fill first, and the states
+  of action 9 only after the whole package: its squad has one unit more than places while it is filled, and one unit
+  stays without a place. Its later move orders for this squad announce a unit too many (port/DESYNC.md, 11.4, case 1).
+  So the fill and all script actions behind it go out in a second package of the same tick. A client carries out the
+  states of a package before it takes the next one. The creations stay in the first package, their ids are in order.
+  Only in a tick in which a unit of the same player died; every other package stays as it is. }
+procedure TXRecordManager.SyncBeforeTags;
+begin
+  Sync.TagsAt := FWriter.Sub_005B3E30;
+  Sync.DeadOf := 0;
+  Sync.DeadCount := 0;
+end;
+
+procedure TXRecordManager.SyncCutFill(P: TXPackage);
+var
+  First: Integer;
+begin
+  if (FField0563 <= 0) or (Sync.DeadOf = 0) or (Sync.Rest <> nil) then Exit;
+  First := Sync.Actions.FillOf(P, Sync.DeadOf);
+  if First < 0 then Exit;
+  Sync.Rest := XRecordPackage.Sub_005B3D08;
+  Sync.Rest.Sub_005B4544(1200);
+  Sync.Actions.CutFrom(P, First, Sync.TagsAt, Sync.Rest);
+  with SyncGuardCount[sgFillAfterDeaths] do
+  begin
+    Inc(Acted);
+    Inc(Second, Sync.DeadCount);
+    Inc(Packages);
+    Inc(Bytes, 14);
+  end;
+end;
+
+{ behind the first package of the tick, as that one: sent, then kept for the replay }
+procedure TXRecordManager.SyncSendRest;
+var
+  P: TXPackage;
+begin
+  P := FSync.Rest;
+  FSync.Rest := nil;
+  if FField0766 then Sub_00737134(P) else Sub_00737100(P);
+  if not Sub_00735E30(P) then XRecordPackage.Sub_005B3D2C(TXPackageWriter(P));
+end;
+
+{ What the protections add comes behind action 9; the squad counters, which a client may fail to read, stay the very
+  last (SplitRiskyActions). }
+procedure TXRecordManager.SyncBeforeSend(P: TXPackage);
+var
+  N, Before: Integer;
+  Prj_: TXProject;
+begin
+  if not SyncGuardAny then Exit;
+  if SyncGuardOn[sgFillAfterDeaths] then SyncCutFill(P);
+  Prj_ := Prj(Self);
+  if SyncGuardOn[sgSendTimeOften] then
+    SyncSendTime(SyncGameTime, TXDateTimeManager(Prj_.GetDateTimeManager).GetSpeedFactor, Prj_.FDeltaTime > 0.5);
+  if SyncGuardOn[sgSendExactResources] and (GetTickCount64 - Sync.ResourcesSent >= cSyncResourcesMs) then
+  begin
+    Sync.ResourcesSent := GetTickCount64;
+    Before := P.Sub_005B3E30;
+    N := SyncWriteLanRes(P);
+    if N > 0 then SyncAdded(sgSendExactResources, P, Before, N);
+  end;
+  if (SyncGuardOn[sgSendUnitHealth] or SyncGuardOn[sgSendBuildingHealth])
+    and (GetTickCount64 - Sync.HealthSent >= cSyncHealthMs) then
+  begin
+    Sync.HealthSent := GetTickCount64;
+    SyncWriteHealth(P);
+  end;
+  if SyncGuardOn[sgWalkToHostPlace] and (GetTickCount64 - Sync.PlacesSeen >= cSyncPlaceMs) then
+  begin
+    Sync.PlacesSeen := GetTickCount64;
+    Before := P.Sub_005B3E30;
+    N := SyncWritePlaces(P);
+    if N > 0 then SyncAdded(sgWalkToHostPlace, P, Before, N);
+  end;
+  if SyncGuardOn[sgSplitRiskyActions] then
+  begin
+    if FField0563 > 0 then Sync.Actions.Reorder(P);
+    Sync.Actions.Clear;
+  end
+  else if FSync <> nil then
+    FSync.Actions.Clear;
+  if P.Sub_005B3E30 > 0 then
+  begin
+    Inc(SyncGuardPackages);
+    Inc(SyncGuardBytes, P.Sub_005B3E30 + 14);
+  end;
+  {$IFDEF OC3DEVBUILD}
+  if (SyncGuardReportSeconds > 0) and (GetTickCount64 - Sync.Reported >= QWord(SyncGuardReportSeconds) * 1000) then
+  begin
+    if Sync.Reported <> 0 then SyncLog;
+    Sync.Reported := GetTickCount64;
+  end;
+  {$ENDIF}
+end;
+
+{ Guard has added something to the package P, which held Before bytes }
+procedure TXRecordManager.SyncAdded(Guard: TSyncGuard; P: TXPackage; Before, Count: Integer);
+begin
+  with SyncGuardCount[Guard] do
+  begin
+    Inc(Acted);
+    Inc(Second, Count);
+    Inc(Bytes, P.Sub_005B3E30 - Before);
+    if Before = 0 then
+    begin
+      Inc(Packages);
+      Inc(Bytes, 14);
+    end;
+  end;
+end;
+
+{ a protection that is on, but does not find what it needs in the scripts: one line in a game }
+procedure TXRecordManager.SyncCannot(Guard: TSyncGuard; const Why: string);
+begin
+  if Guard in Sync.Cannot then Exit;
+  Include(Sync.Cannot, Guard);
+  debug.Sub_008CECB0('SyncGuard ' + cSyncGuardName[Guard] + ' cannot work: ' + Why);
+end;
+
+procedure TXRecordManager.SyncLog;
+var
+  L: TStringList;
+  I: Integer;
+begin
+  L := TStringList.Create;
+  try
+    L.Text := SyncGuardSummary;
+    for I := 0 to L.Count - 1 do
+      debug.Sub_008CE8D0(L[I]);
+  finally
+    L.Free;
+  end;
+end;
+
+procedure TXRecordManager.SyncReport;
+begin
+  if SyncGuardPackages + SyncGuardCount[sgFixOrderSize].Acted > 0 then SyncLog;
+  SyncGuardReset;
+end;
 
 end.

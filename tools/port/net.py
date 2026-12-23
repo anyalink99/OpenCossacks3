@@ -24,6 +24,7 @@ runs on the main thread every 20 GUI ticks, and an answer file per command.
   net.py stop                                    every copy of this stand
   net.py selftest                                the change of the exe on made-up images, no game
 The pids of the copies are kept in .local/port/net/pids.txt, the fingerprints in <save folder>/fp.
+OC3_SYNC=<name>,<name> in the environment switches these protections of the port on (port/DIFFERENCES.md).
 What the network of the game does and what this stand found: tools/port/NETWORK.md."""
 import hashlib
 import os
@@ -177,6 +178,9 @@ class Copy:
         ini = run.game_ini(GAME)
         ini = re.sub(r'(?m)^(\s*GameSaveDirectoryPath\s*=).*$', r'\1' + self.save.name, ini, count=1)
         ini = re.sub(r'(?m)^\s*Diagnostics\.(GLArrayCheck|ReserveLowMB|ShowFPS)\s*=.*\n?', '', ini)
+        # the protections of the port (port/DIFFERENCES.md): OC3_SYNC=SendUnitHealth,RepeatDeaths
+        for name in filter(None, os.environ.get('OC3_SYNC', '').split(',')):
+            ini = re.sub(r'(?m)^(\s*)(GameSaveDirectoryPath\s*=.*)$', r'\1\2\n\1Sync.%s = true' % name, ini, count=1)
         (self.game / (self.name + '.ini')).write_text(ini, encoding='latin-1')
         if not self.save.exists():
             src = DOCS / run.QUIET_PROFILE

@@ -317,6 +317,10 @@ type
     property OnClientError;
   end;
 
+var
+  { PORT: SingleSendQueue (XLan): the socket is about to be closed or freed, or was closed }
+  SocketGoneHook: procedure(Socket: TCustomWinSocket) = nil;
+
 implementation
 
 var
@@ -348,6 +352,7 @@ end;
 
 destructor TCustomWinSocket.Destroy;
 begin
+  if Assigned(SocketGoneHook) then SocketGoneHook(Self);
   FOnSocketEvent := nil;
   if FSocket <> INVALID_SOCKET then
     Disconnect(FSocket);
@@ -605,6 +610,7 @@ begin
   Lock;
   try
     if (Socket = INVALID_SOCKET) or (Socket <> FSocket) then Exit;
+    if Assigned(SocketGoneHook) then SocketGoneHook(Self);
     Event(Self, seDisconnect);
     CheckSocketResult(closesocket(FSocket), 'closesocket');
     FSocket := INVALID_SOCKET;
@@ -612,6 +618,7 @@ begin
     FAddr.sin_addr.s_addr := INADDR_ANY;
     FAddr.sin_port := 0;
     FConnected := False;
+    if Assigned(SocketGoneHook) then SocketGoneHook(Self);    { what the event wrote to it }
     FreeAndNil(FSendStream);
   finally
     Unlock;

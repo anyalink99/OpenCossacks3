@@ -52,6 +52,44 @@ Quirks of the original that ARE deterministic are kept exactly as they are, for 
   `AllowSecondCopy = true` in `OpenCossacks3.ini` (network tests on one computer).
 - The configuration dialog started alone starts the port's exe (the original starts `cossacks.exe`).
 
+## Protections against desynchronisation
+
+The original loses its equal worlds in several ways (`DESYNC.md`). The port has protections against them in the engine
+(`port/compat/OC3SyncGuard.pas`, the calls are marked `PORT`). Each has its own switch in `OpenCossacks3.ini`, for
+example `Sync.SendUnitHealth = true`. Only `SkipBadClientOrder` is on by default (`= false` switches it off): it sends
+nothing. The others are off, and then the bytes on the wire are the original's.
+They use only packages that an original accepts, so originals can play with a port that has them on. At the end of a game
+the log gets one line `SyncGuard ...` for each one that is on: how often it acted, the extra packages and bytes.
+`Sync.ReportSeconds = 20` writes the lines every 20 s too (development builds only). What goes into the host's game
+packages is also in the replay.
+
+| Switch | Works on | What it does |
+|---|---|---|
+| `SkipBadClientOrder` | host | A client's action that cannot be read opens no window and does not stop the host: one log line, the rest of that package is dropped. A move order with a wrong number of units is read with the right one. |
+| `SplitRiskyActions` | host | Squad counters, which an original fails to read when it lacks a squad, go to the end of the package, behind the states of all objects. No extra bytes. |
+| `FixOrderSize` | client | Its own move order holds the number of units it really has. |
+| `SingleSendQueue` | both | All messages for one socket leave in the order in which they were made. Each socket has its own line: one whose buffer is full does not hold up the others, and the thread sleeps instead of keeping a processor busy. A socket that is closed or freed takes its line with it. |
+| `SendExactResources` | host | All resources as exact values every 5 s, not only as differences. |
+| `SendTimeOften` | host | The host's time every second instead of every 5 s, and at once after a long frame. |
+| `SendBuildingHealth` | host | Hit points of buildings, every second: those that changed, those under attack, and a third of all. Clients lower them by themselves, so a value can be wrong that never changed on the host. |
+| `RepeatDeaths` | host | The state "dead" of a unit goes out a second time after 6 game seconds (2 for a unit inside a building). |
+| `SendUnitHealth` | host | Hit points of 100 to 200 units every second (one in 20): changed ones, then those in a fight, then all in turn. |
+| `WalkToHostPlace` | host | A unit that stands after a fight, a push or away from its goal is sent to the host's place by a usual move, so it walks there; every other standing unit about every 2 to 3 minutes. |
+| `StopEndlessRay` | every copy | The ray of the mouse ends when it is out of the reach of all units. |
+| `FillAfterDeaths` | host | A squad is filled in the tick in which a unit of the same player died: the fill and the script actions behind it go out in a second package of the same tick, so a client carries out the death first. 14 bytes each time. |
+| `SkipUnknownSquads` | client, replay | A squad that this copy does not know costs only its own counters, not the rest of the host's package. |
+| `SkipDeadTarget` | host | An attack order whose target is dead or gone is not sent. An original client keeps the handle of such a target and reads a destroyed object later. |
+
+Always on, in every copy:
+
+- **BoundPackageCounts.** Two numbers of a received package are not trusted. The payload size in the header: the original
+  reserves twice the size at once (0x5B4334), fails for $3FFFFFF9 and more, and the next receive writes behind the
+  buffer. The port reserves up to 16 MB as before; the buffer of a bigger package grows with the bytes that came. The
+  number of objects in action 9 (0x73503C): the original does as many rounds as it says, also behind the end of the
+  package; the port stops at the first object that is not whole and writes one line to the log. The seven counts in the
+  messages of the lobby server (`XLan`) are limited to the entries that fit in the message. Nothing changes for a
+  package that is in order (`build.py --diff`).
+
 ## Differences caused by Free Pascal / LCL
 
 | Where | Difference | Effect |

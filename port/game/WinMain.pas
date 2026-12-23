@@ -98,7 +98,7 @@ uses
   D7StrFloat, OC3Random, Graphics, OSWApplicationFileIO, OSWCrossPlatform, OSWGeometry, OSWSerializer, OSWUtils,
   OSWScene, OSWTexture, OSWVectorTypes, OSWFullScreenViewer, OSWWin32Viewer, OSWCadencer, XProject, XViewer, XTypes, XResource,
   XLocaleTable, XWideTable, XHardwareInfo, XDMScript, XLan, XRecordManager, GameUnit296, DPIAwareness, frmConfig, D7IniChange,
-  frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, OC3Hang, OC3FrameMarker, OC3Handles, DSProgram, OSWScreen, XDScriptGui;
+  frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, OC3Hang, OC3FrameMarker, OC3Handles, OC3SyncGuard, DSProgram, OSWScreen, XDScriptGui;
 
 function PortHangState: string; forward;
 
@@ -842,6 +842,7 @@ var
   MsgID, MsgKey, CapID, CapKey, YesID, YesKey, NoID, NoKey, OkID, OkKey, CancelID, CancelKey: string;
   HardwareOk, ShowConfig, ConfigParams: Boolean;
   Doc: TOSWParserEx;
+  Guard: TSyncGuard;
   ModalResult_: Integer;
   Mode: Byte;
   HW: TXHardwareInfo;
@@ -888,6 +889,10 @@ begin
     OC3FrameMarker.FpsCounterOn := Doc.Sub_008990A4(0).Sub_008967B4('Diagnostics.ShowFPS',
       OC3FrameMarker.FpsCounterOn);
     XProject.PauseAfterLoad := Doc.Sub_008990A4(0).Sub_008967B4('Diagnostics.PauseAfterLoad', False);   { PORT: saves.py }
+    for Guard := Low(TSyncGuard) to High(TSyncGuard) do                  { PORT: protections against desynchronisation }
+      SyncGuardOn[Guard] := Doc.Sub_008990A4(0).Sub_008967B4('Sync.' + cSyncGuardName[Guard],
+        Guard = sgSkipBadClientOrder);                 { sends nothing else; without it such an order stops the host }
+    SyncGuardReportSeconds := Doc.Sub_008990A4(0).Sub_00896A8C('Sync.ReportSeconds', 0);
     ReserveMB := Doc.Sub_008990A4(0).Sub_00896A8C('Diagnostics.ReserveLowMB', 0);
     while ReserveMB > 0 do                       { EXPERIMENT: takes address space below 2 GB }
     begin

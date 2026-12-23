@@ -425,7 +425,8 @@ function WaterManager(Partition: TXSpacePartition): TObject;
 implementation
 
 uses
-  D7Compare, D7Math, XMath, OSWOpenGL, OSWState, XGameObject, XPlayer, XRace, XDecal, XShadowMap, XLightShader,
+  OC3SyncGuard, D7Compare, D7Math, XMath, OSWOpenGL, OSWState, XGameObject, XPlayer, XRace, XDecal, XShadowMap,
+  XLightShader,
   XViewFrustum, XWaterShader, XWater, XRenderPool,
   XCollisionInertia, XProject, XLODActor, XMeshObjectsLibrary, XRenderer, XHorizonRender, XTerrainBorders, XTerrain,
   OSWImposter, XBaseActor;
@@ -2331,8 +2332,9 @@ var
   Rec: TXSpaceCube;
   I, J: Integer;
   O: TXGameObject;
-  Hit: Boolean;
+  Hit, Out_: Boolean;
 begin
+  Out_ := False;
   Dir := VectorSubtract(RayStop, RayStart);
   if VectorLength(Dir) > 0 then
     NormalizeVector(Dir)
@@ -2372,10 +2374,16 @@ begin
     while (CellX(Cur[0]) = CellX(Nxt[0])) and (CellY(Cur[2]) = CellY(Nxt[2])) do
     begin
       AddVector3(Nxt, VectorScale(Dir, Step));
+      if SyncGuardOn[sgStopEndlessRay] then   { PORT }
+      begin
+        Out_ := SyncRayIsOut(Nxt[0], Nxt[1], Nxt[2], Dir[0], Dir[1], Dir[2], GetWidth, GetHeight);
+        if Out_ then Break;
+      end;
       if VectorDistance(RayStart, Cur) > VectorDistance(RayStart, RayStop) then Break;
       if ((Nxt[0] * Dir[0] > 0) and (Abs(Nxt[0]) > GetWidth * 0.5)) or
         ((Nxt[2] * Dir[2] > 0) and (Abs(Nxt[2]) > GetHeight * 0.5)) then Break;
     end;
+    if Out_ then Break;   { PORT }
     Cur := Nxt;
   end;
   for I := AList.Count - 1 downto 0 do
@@ -2432,7 +2440,9 @@ var
   Step: Single;
   Nxt, Cur, Dir: TAffineVector;
   L: TXSpaceSector;
+  Out_: Boolean;
 begin
+  Out_ := False;
   Dir := VectorSubtract(RayStop, RayStart);
   if VectorLength(Dir) > 0 then
     NormalizeVector(Dir)
@@ -2456,10 +2466,16 @@ begin
     while (CellX(Cur[0]) = CellX(Nxt[0])) and (CellY(Cur[2]) = CellY(Nxt[2])) do
     begin
       AddVector3(Nxt, VectorScale(Dir, Step));
+      if SyncGuardOn[sgStopEndlessRay] then   { PORT }
+      begin
+        Out_ := SyncRayIsOut(Nxt[0], Nxt[1], Nxt[2], Dir[0], Dir[1], Dir[2], GetWidth, GetHeight);
+        if Out_ then Break;
+      end;
       if VectorDistance(RayStart, Cur) > VectorDistance(RayStart, RayStop) then Break;
       if ((Nxt[0] * Dir[0] > 0) and (Abs(Nxt[0]) > GetWidth * 0.5)) or
         ((Nxt[2] * Dir[2] > 0) and (Abs(Nxt[2]) > GetHeight * 0.5)) then Break;
     end;
+    if Out_ then Break;   { PORT }
     Cur := Nxt;
   end;
 end;

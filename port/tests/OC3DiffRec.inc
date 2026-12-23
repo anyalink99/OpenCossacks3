@@ -1565,13 +1565,21 @@ begin
     (StrToInt64Def('$' + string(Copy(O1.Text, P, 8)), 0) and $7FFFFFFF >= $5F000000);
 end;
 
+{ a damaged package whose action 9 announces more objects than it holds: the original goes on behind its end, the port
+  says so and stops (BoundPackageCounts) }
+function KnownRead(const I: TInp; const O0, O1: TOut): Boolean;
+begin
+  Result := KnownHugeAngle(I, O0, O1)
+    or ((I.I[0] mod 4 >= 2) and (Pos('objects are not in it', O1.Text) > 0));
+end;
+
 procedure RegisterRec;
 begin
   CheckWorldLayouts;
   RecHooks;
   Add('XRecordManager: write actions', $7324DC, 0, 0, 1, False, GenNone, R_RecWrite);
   Add('XRecordManager: read actions', $734DF0, 0, 0, 1, False, GenNone, R_RecRead);
-  Tests[High(Tests)].Known := KnownHugeAngle;
+  Tests[High(Tests)].Known := KnownRead;
   Add('XRecordManager: tick', $732078, 0, 0, 1, False, GenNone, R_RecTick);
   Tests[High(Tests)].Known := KnownHugeAngle;
   Add('XRecordManager: replay file', $735C04, 0, 0, 1, False, GenNone, R_RecReplay);

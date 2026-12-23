@@ -25,7 +25,8 @@ notice any change; better performance is the only allowed difference.
 - **Network:** it plays LAN and online games against the original. Message layouts, the order of the
   packages and the simulation results must be identical. The game is not lockstep: the host decides, and the copies can
   drift apart with the original too. How that happens and how a port host can prevent it: `DESYNC.md`; what each copy
-  calculates on its own: `DETERMINISM.md`.
+  calculates on its own: `DETERMINISM.md`. The protections of the host are built, each with a switch
+  (`DIFFERENCES.md`); which of them are on by default is open.
 - **Replays and saves:** replays recorded by the original play back identically in the port, and the other way
   round. Saves load in both directions.
 
@@ -58,7 +59,7 @@ Status legend: **done**, **in progress**, **next**, **later**.
 - `OpenCossacks3.exe` (i386-win32) builds from `port/` with no stubs and runs from a copy of the game data without the
   Steam DLLs: the main menu, the settings, the editor with units, buildings and ships, and the start of a single
   player game against computer players.
-- 363 unit tests (`build.py --tests`); 459 routines of the original exe give the same results bit for bit
+- 396 unit tests (`build.py --tests`); 459 routines of the original exe give the same results bit for bit
   (`build.py --diff`).
 - Error reports for players with stacks and the script call stack (`port/diag`); development tools: quiet test
   runs, a checked build, a heaptrc build, the object tour, a frame counter overlay.

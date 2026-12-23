@@ -80,6 +80,9 @@ type
     function Sub_005B426C(ARouteA, ARouteB: Integer; AClient: TIdUDPClient): Boolean;       { UDP send }
     function Sub_005B42F4(Stream: TStream): Boolean;                                 { save to stream }
     procedure Sub_005B4334(const Count: Integer);                                    { reserve }
+    procedure BoundReserve;                                                          { PORT: BoundPackageCounts }
+    function BoundRoom: Integer;
+    function BoundCount(EntrySize: Integer): Integer;
     function Sub_005B4368(Stream: TStream): Boolean;                                 { load from stream }
     function Sub_005B4458(ASocket: TCustomWinSocket): Boolean;                       { receive from socket }
     procedure Sub_005B4544(Value: Integer);                                          { reset with kind }
@@ -113,6 +116,9 @@ type
 
 var
   G0090435C: TPersistentObjectList;  { package pool }
+  { PORT: SingleSendQueue (OC3SyncGuard): set by XLan while it is on. It takes over a package that would be sent at
+    once; False: send it at once }
+  SendQueueHook: function(P: TXPackage; ARouteA, ARouteB: Integer; ASocket: TCustomWinSocket): Boolean = nil;
 
 function Sub_005B3D08: TXPackageWriter;           { acquire from pool }
 procedure Sub_005B3D2C(P: TXPackage);             { release to pool }
@@ -432,6 +438,8 @@ var
   Left, W: Integer;
 begin
   Result := False;
+  if Assigned(SendQueueHook) and Sub_005B3E48 and SendQueueHook(Self, ARouteA, ARouteB, ASocket) then   { PORT }
+    Exit(True);
   try
     if Sub_005B3E48 then
     begin
@@ -497,9 +505,41 @@ begin
   if Count > Sub_005B3DD4 then SetLength(FBuffer, Count * 2 + cHeaderSize);
 end;
 
+{ PORT: BoundPackageCounts. The size in the header of a received package is not trusted. The original doubles it for the
+  buffer: from $3FFFFFF9 on that is no positive number any more, and a size a little below asks for more memory than the
+  program has. Its exception ends in the except below, the buffer stays small, and the next receive writes behind it.
+  Here a usual package gets its buffer as before; that of a bigger one grows with the bytes that came. }
+const
+  cBoundReserve = $1000000;
+
+procedure TXPackage.BoundReserve;
+begin
+  if Sub_005B3E30 <= cBoundReserve then Sub_005B4334(Sub_005B3E30);
+end;
+
+{ the bytes that may be received now: the rest of the package, but no more than there is room for }
+function TXPackage.BoundRoom: Integer;
+begin
+  if (FPosition > High(FBuffer)) and (FPosition - cHeaderSize < Sub_005B3E30) then Sub_005B4334(FPosition);
+  Result := Sub_005B3E30 - (FPosition - cHeaderSize);
+  if Result > High(FBuffer) + 1 - FPosition then Result := High(FBuffer) + 1 - FPosition;
+end;
+
+{ reads the number of entries that follow; no more than the rest of the package can hold, when each takes at least
+  EntrySize bytes. The original does as many rounds as the number says, also without anything left to read }
+function TXPackage.BoundCount(EntrySize: Integer): Integer;
+var
+  Most: Integer;
+begin
+  Result := Sub_005B415C;
+  Most := (Sub_005B3E30 - FReadPosition) div EntrySize;
+  if Result > Most then Result := Most;
+end;
+
 function TXPackage.Sub_005B4368(Stream: TStream): Boolean;
 var
-  Count: Integer;
+  Count, Room: Integer;
+  Cut: Boolean;
 begin
   Result := False;
   try
@@ -512,14 +552,18 @@ begin
       begin
         FReadPosition := 0;
         if Sub_005B3E30 < 0 then PXPackageHeader(FBuffer)^.PayloadSize := 0;
-        Sub_005B4334(Sub_005B3E30);
+        BoundReserve;   { PORT: BoundPackageCounts; the original reserves the size of the header at once }
       end;
     end;
     if FPosition >= cHeaderSize then
     begin
       Sub_008CE250(Sub_005B3E30 >= FPosition - cHeaderSize, '');
-      Count := Stream.Read(FBuffer[FPosition], Sub_005B3E30 + cHeaderSize - FPosition);
-      if Count > 0 then Inc(FPosition, Count);
+      repeat                                { PORT: BoundPackageCounts; once, but for a package without its whole buffer }
+        Room := BoundRoom;
+        Cut := Room < Sub_005B3E30 + cHeaderSize - FPosition;
+        Count := Stream.Read(FBuffer[FPosition], Room);
+        if Count > 0 then Inc(FPosition, Count);
+      until not Cut or (Count <= 0);
     end;
     Result := Sub_005B3E48;
   except
@@ -541,13 +585,13 @@ begin
       begin
         FReadPosition := 0;
         if Sub_005B3E30 < 0 then PXPackageHeader(FBuffer)^.PayloadSize := 0;
-        Sub_005B4334(Sub_005B3E30);
+        BoundReserve;   { PORT: BoundPackageCounts; the original reserves the size of the header at once }
       end;
     end;
     if FPosition >= cHeaderSize then
     begin
       Sub_008CE250(Sub_005B3E30 >= FPosition - cHeaderSize, '');
-      W := ASocket.ReceiveBuf(FBuffer[FPosition], Sub_005B3E30 + cHeaderSize - FPosition);
+      W := ASocket.ReceiveBuf(FBuffer[FPosition], BoundRoom);            { PORT: BoundPackageCounts }
       if W > 0 then Inc(FPosition, W);
     end;
     Result := Sub_005B3E48;
