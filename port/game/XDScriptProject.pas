@@ -40,7 +40,7 @@ function Sub_006A96BC(var F: TEvadePortalScan; Count: Byte): Byte;
 implementation
 
 uses
-  D7Compare, D7StrFloat, OSWWin32Viewer,
+  D7Math, D7Compare, D7StrFloat, OSWWin32Viewer,
   Windows, ShellApi, SysUtils, Classes, Math, Forms, Graphics,
   DDS,
   GameUnit245,
@@ -1164,9 +1164,9 @@ var
 begin Race:=Sub_00705944.Project.GetRaces.Sub_00572DF0(RaceName);
 if Race<>nil then Entry:=Race.Sub_00572ADC(Index)else Entry:=nil;
 if Entry<>nil then begin Size:=Entry.GetLODActor.Sub_004CA690;
-if Entry.GetProperties.FScaleProperty<>nil then begin Size[0]:=Size[0]*Entry.GetProperties.FScaleProperty.FDefaultScale[0]*Entry.GetProperties.FScaleProperty.FDefaultScaleFactor;
-Size[1]:=Size[1]*Entry.GetProperties.FScaleProperty.FDefaultScale[1]*Entry.GetProperties.FScaleProperty.FDefaultScaleFactor;
-Size[2]:=Size[2]*Entry.GetProperties.FScaleProperty.FDefaultScale[2]*Entry.GetProperties.FScaleProperty.FDefaultScaleFactor;
+if Entry.GetProperties.FScaleProperty<>nil then begin Size[0]:=KeepExt(Size[0])*Entry.GetProperties.FScaleProperty.FDefaultScale[0]*Entry.GetProperties.FScaleProperty.FDefaultScaleFactor;
+Size[1]:=KeepExt(Size[1])*Entry.GetProperties.FScaleProperty.FDefaultScale[1]*Entry.GetProperties.FScaleProperty.FDefaultScaleFactor;
+Size[2]:=KeepExt(Size[2])*Entry.GetProperties.FScaleProperty.FDefaultScale[2]*Entry.GetProperties.FScaleProperty.FDefaultScaleFactor;
 end;
 Result:=Sub_004A6D7C(Size);
 end else Result:=1;
@@ -4154,7 +4154,7 @@ var
   K: Integer;
   Water: TXWaterFields;
 begin if(Sub_00705944.Project<>nil)and(I>-1)and(I<Sub_00705944.Project.Map.FWidth)and(J>-1)and(J<Sub_00705944.Project.Map.FHeight)then begin Water:=TXWaterFields(Sub_00705944.Project.Map.FWaterFields);
-for K:=0 to Water.Sub_0073B8DC-1 do if (Water.Sub_0073B9F8(K).FPosition.FCoords[0]-Water.Sub_0073B9F8(K).FFieldA8/2<=I-Sub_00705944.Project.Map.FWidth div 2)and(Water.Sub_0073B9F8(K).FPosition.FCoords[0]+Water.Sub_0073B9F8(K).FFieldA8/2>=I-Sub_00705944.Project.Map.FWidth div 2)and(Water.Sub_0073B9F8(K).FPosition.FCoords[2]-Water.Sub_0073B9F8(K).FFieldA4/2<=-J+Sub_00705944.Project.Map.FHeight div 2)and(Water.Sub_0073B9F8(K).FPosition.FCoords[2]+Water.Sub_0073B9F8(K).FFieldA4/2>=-J+Sub_00705944.Project.Map.FHeight div 2)then begin if Sub_00705944.Project.GetTerrain.TerrainData.Sub_0082EDCC(I, J)<Water.Sub_0073B9F8(K).Sub_0073B660 then Result:=True else Result:=False;
+for K:=0 to Water.Sub_0073B8DC-1 do if (KeepExt(Water.Sub_0073B9F8(K).FPosition.FCoords[0])-Water.Sub_0073B9F8(K).FFieldA8/2<=I-Sub_00705944.Project.Map.FWidth div 2)and(KeepExt(Water.Sub_0073B9F8(K).FPosition.FCoords[0])+Water.Sub_0073B9F8(K).FFieldA8/2>=I-Sub_00705944.Project.Map.FWidth div 2)and(KeepExt(Water.Sub_0073B9F8(K).FPosition.FCoords[2])-Water.Sub_0073B9F8(K).FFieldA4/2<=-J+Sub_00705944.Project.Map.FHeight div 2)and(KeepExt(Water.Sub_0073B9F8(K).FPosition.FCoords[2])+Water.Sub_0073B9F8(K).FFieldA4/2>=-J+Sub_00705944.Project.Map.FHeight div 2)then begin if Sub_00705944.Project.GetTerrain.TerrainData.Sub_0082EDCC(I, J)<Water.Sub_0073B9F8(K).Sub_0073B660 then Result:=True else Result:=False;
 Exit end;
 end;
 Result:=False;
@@ -4169,7 +4169,7 @@ var
   Water: TXWaterFields;
 begin Offset:=0;
 if(Sub_00705944.Project<>nil)and(X>-Sub_00705944.Project.Map.FWidth div 2)and(X<Sub_00705944.Project.Map.FWidth div 2)and(Y>-Sub_00705944.Project.Map.FHeight div 2)and(Y<Sub_00705944.Project.Map.FHeight div 2)then begin Water:=TXWaterFields(Sub_00705944.Project.Map.FWaterFields);
-for K:=0 to Water.Sub_0073B8DC-1 do if (Water.Sub_0073B9F8(K).FPosition.FCoords[0]-Water.Sub_0073B9F8(K).FFieldA8/2<=X)and(Water.Sub_0073B9F8(K).FPosition.FCoords[0]+Water.Sub_0073B9F8(K).FFieldA8/2>=X)and(Water.Sub_0073B9F8(K).FPosition.FCoords[2]-Water.Sub_0073B9F8(K).FFieldA4/2<=Y)and(Water.Sub_0073B9F8(K).FPosition.FCoords[2]+Water.Sub_0073B9F8(K).FFieldA4/2>=Y)then begin Height:=Sub_00705944.Project.GetTerrain.Sub_0080FFE0(X, -Y);
+for K:=0 to Water.Sub_0073B8DC-1 do if (KeepExt(Water.Sub_0073B9F8(K).FPosition.FCoords[0])-Water.Sub_0073B9F8(K).FFieldA8/2<=X)and(KeepExt(Water.Sub_0073B9F8(K).FPosition.FCoords[0])+Water.Sub_0073B9F8(K).FFieldA8/2>=X)and(KeepExt(Water.Sub_0073B9F8(K).FPosition.FCoords[2])-Water.Sub_0073B9F8(K).FFieldA4/2<=Y)and(KeepExt(Water.Sub_0073B9F8(K).FPosition.FCoords[2])+Water.Sub_0073B9F8(K).FFieldA4/2>=Y)then begin Height:=Sub_00705944.Project.GetTerrain.Sub_0080FFE0(X, -Y);
 if Water.Sub_0073B9F8(K).Sub_0073B660>Height then begin Result:=True;
 Offset:=Water.Sub_0073B9F8(K).Sub_0073B660;
 end else Result:=False;

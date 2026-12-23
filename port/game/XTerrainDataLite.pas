@@ -92,7 +92,7 @@ var
 implementation
 
 uses
-  D7Compare, OC3Random, XMath, OSWGeometry, XTerrainData;
+  D7Math, D7Compare, OC3Random, XMath, OSWGeometry, XTerrainData;
 
 { the colour vectors are OSWGeometry.XYZWHmgVector (0x8F4AF4, slot 0x8FC6C8) and OSWGeometry.NullHmgVector
   (0x8F4B04, slot 0x8FBD00) }
@@ -505,7 +505,7 @@ begin
       begin
         PA := I * 2 + X;
         PB := J * 2 + Y;
-        D := Sqr(XTerrainData.Sub_0082E02C(PA) - H1) + Sqr(XTerrainData.Sub_0082E02C(PB) - H2);
+        D := Sqr(KeepExt(XTerrainData.Sub_0082E02C(PA)) - H1) + Sqr(XTerrainData.Sub_0082E02C(PB) - H2);
         if not Round or NotTrue(D > T) then
           PaintCell(PA, PB);
       end;
@@ -549,7 +549,7 @@ begin
         begin
           PA := Info.X + I * 2;
           PB := Info.Y + J * 2;
-          D := Sqr(XTerrainData.Sub_0082E02C(PA) - H1) + Sqr(XTerrainData.Sub_0082E02C(PB) - H2);
+          D := Sqr(KeepExt(XTerrainData.Sub_0082E02C(PA)) - H1) + Sqr(XTerrainData.Sub_0082E02C(PB) - H2);
           if (Info.Round = 0) or NotTrue(D > T) then
             PaintTile(PA, PB, Byte(Info.Index));
         end;

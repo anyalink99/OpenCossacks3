@@ -216,7 +216,7 @@ var
 implementation
 
 uses
-  OSWGeometry, OSWApplicationFileIO, OSWMisc, OSWTexture, XMath, XTerrain, XTerrainData, XTerrainDataLite,
+  D7Math, OSWGeometry, OSWApplicationFileIO, OSWMisc, OSWTexture, XMath, XTerrain, XTerrainData, XTerrainDataLite,
   XTerrainBorders, XPatternMask, XMap, XSeason, XTile, XTileSeason, XProject, XDecal, XWaterField, XGameObject,
   XGroup, debug, GameUnit158, D7StrUtils;
 
@@ -830,8 +830,8 @@ begin
   for J := Y0 to H - 1 do
     for I := X0 to W - 1 do begin
       L39 := FMask[J - Y0, I - X0];
-      L24 := Sub_004A6A5C(Sub_004A6A5C(Cos(A)) * (J - L58 + 0.5) + Sub_004A6A5C(Sin(A)) * (I - L54 + 0.5) + L58 - 0.5);
-      L28 := Sub_004A6A5C(Sub_004A6A5C(Cos(A)) * (I - L54 + 0.5) - Sub_004A6A5C(Sin(A)) * (J - L58 + 0.5) + L54 - 0.5);
+      L24 := Sub_004A6A5C(Sub_004A6A5C(Cos(A)) * (KeepExt(J) - L58 + 0.5) + Sub_004A6A5C(Sin(A)) * (I - L54 + 0.5) + L58 - 0.5);
+      L28 := Sub_004A6A5C(Sub_004A6A5C(Cos(A)) * (KeepExt(I) - L54 + 0.5) - Sub_004A6A5C(Sin(A)) * (J - L58 + 0.5) + L54 - 0.5);
       if FPatternMaskStand and L39 then
         Sub_00755168(L24, L28, L39);
       if FPatternMaskReverceStand and not L39 then
@@ -859,7 +859,7 @@ begin
           else if FHeightFieldReplace then
             Sub_007551A8(L24, L28, L10 + L40 + FHeightFieldOffset)
           else
-            Sub_007551A8(L24, L28, (L10 - Sub_007553A0(L24, L28)) * FTerrainScale + L40 + FHeightFieldOffset + Sub_007553A0(L24, L28));
+            Sub_007551A8(L24, L28, (KeepExt(L10) - Sub_007553A0(L24, L28)) * FTerrainScale + L40 + FHeightFieldOffset + Sub_007553A0(L24, L28));
       end;
   if FTilesStand then
     for J := Y0 to H - 1 do

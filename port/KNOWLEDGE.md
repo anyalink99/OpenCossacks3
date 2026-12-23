@@ -88,6 +88,13 @@ to find out. Short entries; the details live in the commit, the test or `STATUS.
   while it still handles another one. A modal box opened from an exception handler runs the timers of the game, so the
   next error under it ended the game without a report. Open such a box from the message loop
   (`Application.QueueAsyncCall`, `OC3DiagLCL`).
+- **A half finished sum is rounded when the rest of the expression calls a function.** `A[0] * B + F(X)` with only
+  `Single` operands: Free Pascal keeps the first half as `Single` during the call, Delphi 7 as `Extended` (`fstp tbyte`,
+  call, `fld tbyte`, for example 0x7566B7). The last bits differ, and heights of the generated map did. Put
+  `KeepExt(...)` of `D7Math` around the first operand. The `EXCESSPRECISION` switch does not help.
+- **The map generator makes NaN heights, in the original too** (2 to 4 corners in 4 of 14 maps, next to a starting
+  point). A unit that walks there keeps its height (0x7CBD05). The port does the same on purpose: a guard would make
+  the maps of port and original differ.
 
 ## Script engine
 

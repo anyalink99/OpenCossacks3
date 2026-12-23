@@ -391,7 +391,7 @@ function Sub_00797A5C(A, L: TPersistentObjectList; var Best: Single): Integer;
 implementation
 
 uses
-  XPlayer,   { in the implementation: XPlayer's interface uses this unit }
+  D7Math, XPlayer,   { in the implementation: XPlayer's interface uses this unit }
   XWallConstructor, XProject, XMap, XTrackPoint;
 
 const
@@ -1580,7 +1580,7 @@ begin
     if J > I then
     begin
       Rest := Rest / (J - I) + FMinDistance;
-      W := Sub_00791F04(Item, 0) / 2 + Sub_00791F04(Member0061.Sub_0079AF38(I + 1), 0) / 2;
+      W := KeepExt(Sub_00791F04(Item, 0)) / 2 + Sub_00791F04(Member0061.Sub_0079AF38(I + 1), 0) / 2;
       N := I + 1;
       P := Sub_004A2338(Item.FField0822, Sub_004A368C(LineDirection, W + Rest));
       for K := N to J do
@@ -1588,7 +1588,7 @@ begin
         Other := Member0061.Sub_0079AF38(K);
         Other.FField0822 := P;
         if K < B then
-          W := Sub_00791F04(Other, 0) / 2 + Sub_00791F04(Member0061.Sub_0079AF38(K + 1), 0) / 2;
+          W := KeepExt(Sub_00791F04(Other, 0)) / 2 + Sub_00791F04(Member0061.Sub_0079AF38(K + 1), 0) / 2;
         P := Sub_004A2338(P, Sub_004A368C(LineDirection, W + Rest));
       end;
     end;
@@ -1607,7 +1607,7 @@ begin
   if I > A then
   begin
     Item := Member0061.Sub_0079AF38(I - 1);
-    W := Sub_00791F04(Item, 0) / 2 + FMinDistance;
+    W := KeepExt(Sub_00791F04(Item, 0)) / 2 + FMinDistance;
     P := Sub_004A2338(Item.FField0822, Sub_004A368C(LineDirection, W));
     W := Sub_00791F04(Member0061.Sub_0079AF38(I), 0) / 2;
     P := Sub_004A2338(P, Sub_004A368C(LineDirection, W));

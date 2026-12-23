@@ -14,7 +14,7 @@ unit XGuiLayer;
 interface
 
 uses
-  Classes, Types, OSWMisc, OSWScene, OSWTexture, OSWGui, OSWSerializer, XButton, XFont, XWideFont, XGuiScroll;
+  D7Math, Classes, Types, OSWMisc, OSWScene, OSWTexture, OSWGui, OSWSerializer, XButton, XFont, XWideFont, XGuiScroll;
 
 type
   TXGuiLayer = class(TOSWImageGuiControl)
@@ -304,12 +304,12 @@ begin
       0..3:
         inherited Sub_00868580(Align, Visible);
       4:
-        Result := Round(Position.X - Sub_005A9D1C.Sub_005A8C14 * (FWidth - FLogicWidth) * FAbsoluteScaleX);
+        Result := Round(KeepExt(Position.X) - Sub_005A9D1C.Sub_005A8C14 * (FWidth - FLogicWidth) * FAbsoluteScaleX);
       6:
-        Result := Round((W div 2) * FAbsoluteScaleX + Position.X
+        Result := Round(KeepExt(W div 2) * FAbsoluteScaleX + Position.X
           - Sub_005A9D1C.Sub_005A8C14 * (FWidth - FLogicWidth) * FAbsoluteScaleX);
       5, 7:
-        Result := Round(W * FAbsoluteScaleX + Position.X
+        Result := Round(KeepExt(W) * FAbsoluteScaleX + Position.X
           - Sub_005A9D1C.Sub_005A8C14 * (FWidth - FLogicWidth) * FAbsoluteScaleX);
     end;
   end
@@ -330,12 +330,12 @@ begin
       0..3:
         inherited Sub_00868674(Align, Visible);
       4:
-        Result := Round(Position.Y - Sub_005A9D8C.Sub_005A8C14 * (FHeight - FLogicHeight) * FAbsoluteScaleY);
+        Result := Round(KeepExt(Position.Y) - Sub_005A9D8C.Sub_005A8C14 * (FHeight - FLogicHeight) * FAbsoluteScaleY);
       6:
-        Result := Round((H div 2) * FAbsoluteScaleY + Position.Y
+        Result := Round(KeepExt(H div 2) * FAbsoluteScaleY + Position.Y
           - Sub_005A9D8C.Sub_005A8C14 * (FHeight - FLogicHeight) * FAbsoluteScaleY);
       5, 7:
-        Result := Round(H * FAbsoluteScaleY + Position.Y
+        Result := Round(KeepExt(H) * FAbsoluteScaleY + Position.Y
           - Sub_005A9D8C.Sub_005A8C14 * (FHeight - FLogicHeight) * FAbsoluteScaleY);
     end;
   end

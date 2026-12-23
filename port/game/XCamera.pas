@@ -375,7 +375,7 @@ function Sub_FrustumCorners(RenderTree: TObject): TXRenderFrustumCorners;
 
 implementation
 
-uses Math, OSWGeometry, XMath, OSWPersistentClasses, OSWApplicationFileIO, ValueReader, XProject, XPlayer, XGroup,
+uses D7Math, Math, OSWGeometry, XMath, OSWPersistentClasses, OSWApplicationFileIO, ValueReader, XProject, XPlayer, XGroup,
   XTerrain, XTerrainData, XCliff, XSpacePartition, XLODProxyActor, XDateTimeManager, XProperty, XRenderer,
   XShadowMap, XViewFrustum;
 
@@ -1132,9 +1132,9 @@ begin
         Rotation := OldAngle - NewAngle;
         Rotation := Sub_004A6530(-Rotation); C := Cos(Rotation); S := Sin(Rotation);
         Sub_004A225C(Absolute,
-          (Sub_004CA428[0] - FTargetPosition[0]) * C + TargetObject.Position.X + (Sub_004CA428[2] - FTargetPosition[2]) * S,
+          (KeepExt(Sub_004CA428[0]) - FTargetPosition[0]) * C + TargetObject.Position.X + (Sub_004CA428[2] - FTargetPosition[2]) * S,
           Sub_004CA428[1],
-          (Sub_004CA428[2] - FTargetPosition[2]) * C + TargetObject.Position.Z - (Sub_004CA428[0] - FTargetPosition[0]) * S,
+          (KeepExt(Sub_004CA428[2]) - FTargetPosition[2]) * C + TargetObject.Position.Z - (Sub_004CA428[0] - FTargetPosition[0]) * S,
           1);
         Sub_004CA444(Absolute);
       end;
@@ -1157,9 +1157,9 @@ begin
         Rotation := Sub_004A2B88(NewAngle, OldAngle, FMoveTime * FField0496) - NewAngle;
         Rotation := Sub_004A6530(-Rotation); C := Cos(Rotation); S := Sin(Rotation);
         Sub_004A225C(Absolute,
-          (Sub_004CA428[0] - FTargetPosition[0]) * C + FTargetPosition[0] + (Sub_004CA428[2] - FTargetPosition[2]) * S,
+          (KeepExt(Sub_004CA428[0]) - FTargetPosition[0]) * C + FTargetPosition[0] + (Sub_004CA428[2] - FTargetPosition[2]) * S,
           Sub_004CA428[1],
-          (Sub_004CA428[2] - FTargetPosition[2]) * C + FTargetPosition[2] - (Sub_004CA428[0] - FTargetPosition[0]) * S,
+          (KeepExt(Sub_004CA428[2]) - FTargetPosition[2]) * C + FTargetPosition[2] - (Sub_004CA428[0] - FTargetPosition[0]) * S,
           1);
         Sub_004CA444(Absolute);
       end;

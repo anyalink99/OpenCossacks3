@@ -1124,8 +1124,8 @@ begin
     J := (I + 1) mod List.FCount;
     if (((List.Sub_004A9D98(I)[2] <= Z) and (List.Sub_004A9D98(J)[2] > Z)) or
         ((List.Sub_004A9D98(J)[2] <= Z) and (List.Sub_004A9D98(I)[2] > Z))) and
-       ((List.Sub_004A9D98(J)[0] - List.Sub_004A9D98(I)[0]) * (Z - List.Sub_004A9D98(I)[2]) /
-        (List.Sub_004A9D98(J)[2] - List.Sub_004A9D98(I)[2]) + List.Sub_004A9D98(I)[0] > X) then
+       ((KeepExt(List.Sub_004A9D98(J)[0]) - List.Sub_004A9D98(I)[0]) * (KeepExt(Z) - List.Sub_004A9D98(I)[2]) /
+        (KeepExt(List.Sub_004A9D98(J)[2]) - List.Sub_004A9D98(I)[2]) + List.Sub_004A9D98(I)[0] > X) then
       Result := not Result;
   end;
 end;

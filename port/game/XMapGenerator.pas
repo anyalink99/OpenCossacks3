@@ -197,7 +197,7 @@ function Sub_0072497C(X: Single): Single;                               { sign }
 implementation
 
 uses
-  Math, D7Math, OSWGeometry, OSWSerializer, OSWApplicationFileIO, OSWMisc, XMath, XProject, XTerrain, XTerrainData,
+  D7Compare, Math, D7Math, OSWGeometry, OSWSerializer, OSWApplicationFileIO, OSWMisc, XMath, XProject, XTerrain, XTerrainData,
   XTerrainDataLite, XTerrainBorders, XRace, XResource, XLightPatterns, XWallConstructor, XCastleCollection,
   XCastleScheme, XSchemeObject, XDecal, XDecalSet, XTrackNode, XGameObject, XRenderer, XHorizonRender,
   XPatternMask, XWorld, XMap, XSeason, debug;
@@ -791,7 +791,7 @@ begin
       Min2 := 2147483648.0;
       for K := FVectors.FCount - 1 downto 0 do
       begin
-        D := Sqr(FVectors.Sub_004A9D98(K)[0] - I) + Sqr(FVectors.Sub_004A9D98(K)[1] - J);
+        D := Sqr(KeepExt(FVectors.Sub_004A9D98(K)[0]) - I) + Sqr(FVectors.Sub_004A9D98(K)[1] - J);
         if D < Min1 then
         begin
           Min2 := Min1;
@@ -921,7 +921,7 @@ begin
             for K := Floor((X - G.FMinCellIndex) * SX) to Floor((X - G.FMinCellIndex + 1) * SX) - 1 do
               for M := Floor((L34 - G.FMinCellIndex) * SY) to Floor((L34 - G.FMinCellIndex + 1) * SY) - 1 do
               begin
-                if Map[K][M] < FField0090[S] then
+                if NotTrue(Map[K][M] >= FField0090[S]) then      { 0x71F19C jae: a NaN height too }
                   FField0090[S] := Map[K][M];
                 if Map[K][M] > FField0094[S] then
                   FField0094[S] := Map[K][M];
@@ -986,7 +986,7 @@ begin
             for I := X0 to X1 do
               for J := Z0 to Z1 do
               begin
-                if FHeight2[I][J] < FField0090[Idx] then
+                if NotTrue(FHeight2[I][J] >= FField0090[Idx]) then      { 0x71F68F jae: a NaN height too }
                   FField0090[Idx] := FHeight2[I][J];
                 if FHeight2[I][J] > FField0094[Idx] then
                   FField0094[Idx] := FHeight2[I][J];
@@ -2210,7 +2210,7 @@ begin
                     W := C.FFrequency;
                   if (W > 0) and Sub_00722D04(FMapCoverCollection.Sub_007313E8.FPatternCoverList.Sub_00730944(K), I, J) then
                   begin
-                    SumA := SumA + Terr(Self).FD4 * (Q * W) * Terr(Self).FD8 / Sqr(FGlobalParams.FCellsResolution);
+                    SumA := KeepExt(SumA) + KeepExt(Terr(Self).FD4) * (Q * W) * Terr(Self).FD8 / Sqr(FGlobalParams.FCellsResolution);
                     if W > CoverF54(C)^ then
                       CoverF54(C)^ := W;
                   end;
@@ -2235,7 +2235,7 @@ begin
                 end;
                 if (W > 0) and Sub_00722D04(FMapCoverCollection.Sub_007313E8.FPatternCoverList.Sub_00730944(K), I, J) then
                 begin
-                  SumA := SumA + Terr(Self).FD4 * (Q * W) * Terr(Self).FD8 / Sqr(FGlobalParams.FCellsResolution);
+                  SumA := KeepExt(SumA) + KeepExt(Terr(Self).FD4) * (Q * W) * Terr(Self).FD8 / Sqr(FGlobalParams.FCellsResolution);
                   if W > CoverF54(C)^ then
                     CoverF54(C)^ := W;
                 end;
@@ -2659,8 +2659,8 @@ begin
       for K := 0 to O.FField58.FCount - 1 do
         if O.FField58.Sub_005DFBF8(K).FField34 then
         begin
-          PX := FPoints.Sub_004A9D98(0)[0] + O.FField58.Sub_005DFBF8(K).FBMPPosX * O.FField30;
-          PY := FPoints.Sub_004A9D98(0)[2] + O.FField58.Sub_005DFBF8(K).FBMPPosY * O.FField30;
+          PX := FPoints.Sub_004A9D98(0)[0] + KeepExt(O.FField58.Sub_005DFBF8(K).FBMPPosX) * O.FField30;
+          PY := FPoints.Sub_004A9D98(0)[2] + KeepExt(O.FField58.Sub_005DFBF8(K).FBMPPosY) * O.FField30;
           Dist := Sqrt(Sqr(PX - I) + Sqr(PY - J));
           WSum := WSum + D7Power(1 / Dist, FGlobalParams.FCastlePlateauFactor);
           Sum := Sum + O.FField58.Sub_005DFBF8(K).FField20.FPosition[1] *
@@ -2937,7 +2937,7 @@ begin
             if Sub_004A6B30(J, 1, H - 1) then
               with Terr(Self).FC8 do
               begin
-                V := (Sub_0082EDCC(I, J) + Sub_0082EDCC(I - 1, J) + Sub_0082EDCC(I + 1, J) + Sub_0082EDCC(I, J - 1) +
+                V := (KeepExt(Sub_0082EDCC(I, J)) + Sub_0082EDCC(I - 1, J) + Sub_0082EDCC(I + 1, J) + Sub_0082EDCC(I, J - 1) +
                   Sub_0082EDCC(I, J + 1)) / 5;
                 Sub_0082EE04(I, J, V);
               end;

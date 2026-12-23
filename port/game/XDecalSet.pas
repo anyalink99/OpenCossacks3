@@ -211,7 +211,7 @@ type
 implementation
 
 uses
-  D7Compare, OC3Random, OSWGeometry, OSWApplicationFileIO, OSWMisc, XMath, XPatternFreqs, XProject, XMap, XResource,
+  D7Math, D7Compare, OC3Random, OSWGeometry, OSWApplicationFileIO, OSWMisc, XMath, XPatternFreqs, XProject, XMap, XResource,
   XGlobalMap, debug;
 
 const
@@ -1215,7 +1215,7 @@ begin
           T := OSWGeometry.Sub_004A2A60(LE8, LB8);
           if T[1] > 0 then
             L24 := -L24;
-          L24 := FPrevDecalInfo.Sub_008068C8(L4E) + L24 - S.Sub_008068B0(L4D);
+          L24 := KeepExt(FPrevDecalInfo.Sub_008068C8(L4E)) + L24 - S.Sub_008068B0(L4D);
           L64 := OSWGeometry.Sub_004A368C(LB8, (DecalHeight(S) / 2.0 - S.Sub_00806880(L4D)) * Info.FScale);
           OSWGeometry.Sub_004A3B9C(L64, OSWGeometry.Sub_004A64E4(L24));
           LAC := OSWGeometry.Sub_004A2338(L94, L64);

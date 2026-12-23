@@ -27,8 +27,18 @@ function D7Sign(AValue: Double): TValueSign;
 function D7SameValue(A, B: Extended; Epsilon: Extended = 0): Boolean;
 function D7Sin(X: Extended): Extended;
 function D7Cos(X: Extended): Extended;
+{ Delphi 7 keeps every half finished expression as Extended (10 bytes) while it calls a function for the rest of it.
+  Free Pascal gives the expression the type of its operands and keeps the half as Single or Double: it is rounded once
+  more than in the original and the last bits differ (seen in the map generator: 0x7566B7 fstp tbyte, a call, fld
+  tbyte). KeepExt(X) in the first half makes the expression Extended, so it is kept like in the original. }
+function KeepExt(const X: Extended): Extended;
 
 implementation
+
+function KeepExt(const X: Extended): Extended;
+begin
+  Result := X;
+end;
 
 const
   { ExtendedResolution of Delphi 7 Math (1E-19 * FuzzFactor), the 80-bit constant of the image (0x43A388) }

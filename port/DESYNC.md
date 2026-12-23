@@ -96,7 +96,7 @@ Checked instruction by instruction; the port (port/game/XRecordManager.pas:260-3
 Host, every tick:
 
 1. executes **all** game packages of the clients that have arrived, in order of arrival (0x734DF0);
-2. writes one action 9 for all objects whose state tag was marked as changed (0x7333AC);
+2. writes one action 9 for all objects whose state tag, target object, target position or angle has changed (0x7333AC);
 3. sends the collected package once and keeps a copy in the replay list for the whole game;
 4. runs `OnTagStates` for its own changed objects, in **descending unique id order**.
 
@@ -120,8 +120,8 @@ them.
 | Matter | Host | Client |
 | --- | --- | --- |
 | Creation, removal | decides, sends type, position, unique id | creates with **its own next id**, logs a difference |
-| Economy, resources, statistics | decides, sends ~10 times a second | shows the received values |
-| Enemy search, target | decides, sends tag + target object (action 9) | none (units/unit.inc/nothing.inc:96-111) |
+| Economy, resources, statistics | decides, sends at most once per round of the player machines (4.2), so 3 to 4 times a second at 64 frames | shows the received values |
+| Enemy search, target | decides, sends tag + target object (action 9) | no search (units/unit.inc/nothing.inc:96-111), but **at the end of each blow the client sets the target back to that of its own order list** (DETERMINISM.md 5.12) |
 | Path of a unit | computes its own path | **computes its own path** to the same target position |
 | Walking, collisions | own simulation, own frame time | **own simulation, own frame time** |
 | Melee damage | applies it, decides about death | applies its own estimate, never lets a unit die from it |
@@ -129,6 +129,8 @@ them.
 | Building progress | own builders' hits | own builders' hits, corrected by the hit point package |
 | Death | decides, sends as state tag | plays it |
 | Computer players, capture, famine, revolt | only here | nothing (scripts/lib/misc.script:2939) |
+| Market prices, wood in each tree, food in each field | own values | **own values**, never sent (DETERMINISM.md 2.4) |
+| End of the game, scenario triggers | checked here | checked here as well, with the client's own values and time |
 | Script `random` | own values | own values, different |
 
 The host never sends positions of moving units. It sends *decisions*; the results drift, and only some of them are
@@ -214,11 +216,11 @@ The readers of the group actions 1, 2, 3, 4, 5, 10, 11, 12 are 0x7346D8, 0x73486
 | ReadTrade, ReadTradeResources | C>H, H>C | b y y i; b y y y i | market | – |
 | ReadPeaceTime | H>C | b | end of peace time | – |
 | ReadPackage | C>H, H>C | b s | text command: log, msg, progressthread (miscext2.script:3491) | – |
-| ReadSyncUnitsParams | H>C | i i b i i | hit points of buildings, about once a second (section 3.4) | unknown id: log |
+| ReadSyncUnitsParams | H>C | i i b i i | hit points of buildings, every 15 s at 64 frames per second on the host, once a minute at 15 (section 3.4) | unknown id: log |
 | ReadSync | C>H, H>C | section 3.5 | **never started** | – |
-| ReadRes (progress.inc) | H>C | y w y y y i | every > 0.1 s real time | **deltas**, see 3.6 |
+| ReadRes (progress.inc) | H>C | y w y y y i | every > 0.1 s real time and at most once per round (4.2) | **deltas**, see 3.6 |
 | ReadStats (progress.inc) | H>C | i ×10 | every > 20 s | absolute values |
-| ReadLanSyncData (progress.inc) | H>C | w y y w… | every > 0.1 s | unknown squad: **out of step**, see 3.7 |
+| ReadLanSyncData (progress.inc) | H>C | w y y w… | every > 0.1 s and at most once per round (4.2) | unknown squad: **out of step**, see 3.7 |
 | ReadScenario (progress.inc) | H>C | mixed | scenario events | – |
 | ReadPause, ReadTimeSpeed, ReadSave, ReadPeacemode | C>H, H>C | section 2.4 | keys | – |
 
@@ -259,10 +261,10 @@ The two sync messages go out as kind 443 to one member through the public server
 | object count in packages | each creation, removal | nothing | mostly commented out |
 | unknown id in action 9 (leInvalidSynch) | each such object, each time | asks for the missing objects | 3.3 |
 | unknown id in Read… | each package | nothing, log line | – |
-| hit points (ReadSyncUnitsParams) | about once a second | hit points | **buildings only** |
+| hit points (ReadSyncUnitsParams) | every 15 s at 64 frames per second on the host, once a minute at 15 | hit points | **buildings only** |
 | stop position (sync_stp) | host's unit stops | walks to the host's point | only if still moving |
 | game time | every 5 s | speed ±12.5 % | 4.6 |
-| resources, statistics, counters | 0.1 s / 20 s / 0.1 s | values | 3.6, 3.7 |
+| resources, statistics, counters | 0.1 s / 20 s / 0.1 s, but at most once per round (4.2) | values | 3.6, 3.7 |
 | room checksum | join | refuses or logs | script code only, 4.10 |
 | WriteSync / ReadSync | **never** | – | dead and broken, 3.5 |
 
@@ -329,7 +331,9 @@ Why this helps only in the simplest case:
 
 - Host: each finished or unfinished building puts its id on a list every 15 of its own steps
   (units/building.inc/nothing.inc:483-488). Every 53 steps of the progress machine the list is sent
-  (progress/progress.inc/nothing.inc:405-406, `_misc_SyncUnitsParams` miscext2.script:4303).
+  (progress/progress.inc/nothing.inc:405-406, `_misc_SyncUnitsParams` miscext2.script:4303). With the worker thread
+  (4.2) one step takes about 18 frames of the host. **Measured** with originals: 14.8 s between two packages at 64
+  frames per second; from the step counter about 60 s at 15 frames and 220 s at 5. Without the worker thread: 0.83 s.
 - Client: sets the hit points if the id is known (readsyncunitsparams.inc:12-33).
 - **Units are never on this list.** Each client keeps its own estimate (section 4.7). The estimate cannot kill, so the
   error is invisible, until the client becomes the host (section 6).
@@ -377,8 +381,9 @@ package of the host (11.4). It can hit an original client with an original host.
 
 ### 4.1 The camera
 
-**The mechanism is proven in the machine code of the original. It is probably one of the largest sources; its weight
-is open (T4).**
+**The mechanism is proven in the machine code of the original, and measured: a unit in view moves every 17 to 31 ms, out
+of view every 77 ms. In a battle of 160 men no effect on the error was found (DETERMINISM.md 5.8). Its weight on long
+ways and in crowds is open (T4).**
 
 A unit is moved in one of two ways:
 
@@ -418,8 +423,10 @@ between two original programs.
   (progress/progress.inc/nothing.inc:77-80, 450-506, 634-640).
 - Player machines: with four or more logical processors they run through a worker thread that synchronises with the
   main thread with sleeps of 1 and 10 ms between (port/game/XProject.pas:750-760, port/game/XPlayer.pas
-  `TXProgressPlayers`); with fewer they run in the frame. So the pace of path requests, resources and unit limits also
-  depends on the processor.
+  `TXProgressPlayers`, loop at 0x791085); with fewer they run in the frame. The main thread serves about one player per
+  frame, so one round of all machines takes about 18 frames: 3.6 rounds per second at 64 frames, 0.9 at 15. Without
+  the thread there is one round per frame. **Measured** by switching (`SetUseProgressPlayersThread`; DETERMINISM.md 4).
+  Path requests, resource packages and the building hit points of 3.4 wait for this round.
 
 ### 4.3 Collisions
 
@@ -473,6 +480,11 @@ Inside a block it still goes wrong when the **number of calls** differs. Example
 hit points before drawing (writedeath.inc:55, readdeath.inc:49). If one building differs, all following buildings get
 other values.
 
+The debris of a falling building is meant to be equal on all copies: `_unit_DoExplosion` sets the key from `uniqrnd` of
+the building (unit.script:11453). But `uniqrnd` itself is drawn from `RandomExt` at creation (unit.script:2726), and for
+buildings it was one number on the host and another on both clients (**measured**, 3 of 3). For units it is equal.
+Men killed by the debris are killed by the host: in two tries the same men died on all three copies (**measured**).
+
 The first units: with the option for more starting units, `random` moves each unit slightly at creation
 (common.inc/dogenerate.inc:185-189). So **the copies already start with slightly different positions**. **Proven.**
 
@@ -495,10 +507,11 @@ The first units: with the option for more starting units, `random` moves each un
 - Melee and immediate shots: the attack animation reaches its mark on each copy by itself;
   `OnAclAnimationReachedAttack` runs on clients as well and calls `_misc_DoDamage`
   (units/unit.inc/onaclanimationreachedattack.inc:9-60).
-- The client's formula leaves out the squad bonus and the head shot, and lowers hit points only if the unit survives
-  (lib/miscext2.script:369-384, 501-505).
+- The client's formula leaves out the **attacker's** squad bonus and the head shot; the target's shield bonus is used. It
+  lowers hit points only if the unit survives (lib/miscext2.script:351-384, 501-505).
 - Round damage of explosions: each copy lists the units near the explosion **by its own positions**, and stops after a
-  certain number of hits, in list order (miscext2.script:562-603).
+  certain number of hits, in list order (miscext2.script:562-603). Buildings near by are left out; a building is hurt
+  only as the direct target.
 - So hit points of units differ from the first fight on. Deaths come from the host only and stay right.
 
 ### 4.8 Paths

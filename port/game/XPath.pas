@@ -61,7 +61,7 @@ type
 implementation
 
 uses
-  Types, OSWGeometry, XMath, XWorld, XCollisionMask, XGroup, XStretchBrush, XGameObject, XTrackPoint;
+  D7Math, Types, OSWGeometry, XMath, XWorld, XCollisionMask, XGroup, XStretchBrush, XGameObject, XTrackPoint;
 
 { TXAStarList }
 
@@ -417,7 +417,7 @@ begin
     It := Col.Sub_0079AF38(I);
     L10 := It.FField0819 * Col.Sub_0079AF38(I).MinX;
     It := Col.Sub_0079AF38(I);
-    LC := It.Sub_007B4F2C * Col.Sub_0079AF38(I).MinY;
+    LC := KeepExt(It.Sub_007B4F2C) * Col.Sub_0079AF38(I).MinY;
     Q2[0] := Sub_004A2338(LA4, Sub_004A368C(Grp.FField0821, L10 / 2.0));
     Q2[1] := Sub_004A2338(LA4, Sub_004A368C(Grp.FField0821, -L10 / 2.0));
     Grp.Sub_007B4F3C(T);

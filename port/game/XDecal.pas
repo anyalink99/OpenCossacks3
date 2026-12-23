@@ -216,7 +216,7 @@ type
 implementation
 
 uses
-  OSWOpenGL, OSWGeometry, OSWState, OSWApplicationFileIO, ValueReader, XBaseActor, XLightShader,
+  D7Math, OSWOpenGL, OSWGeometry, OSWState, OSWApplicationFileIO, ValueReader, XBaseActor, XLightShader,
   XSpacePartition, XRenderPool, XMap, XSeason;
 
 const
@@ -438,13 +438,13 @@ begin
       OSWGeometry.Sub_004A328C(Nrm[I][J]);
       if FTexFlipVertical then
       begin
-        Tex[I][J].T := (OSWGeometry.Sub_004A2144(MinX + J, 0, MinY + I)[0] - (Position.X - W * 0.5)) / W;
-        Tex[I][J].S := (OSWGeometry.Sub_004A2144(MinX + J, 0, MinY + I)[2] - (Position.Z - H * 0.5)) / H;
+        Tex[I][J].T := (KeepExt(OSWGeometry.Sub_004A2144(MinX + J, 0, MinY + I)[0]) - (Position.X - W * 0.5)) / W;
+        Tex[I][J].S := (KeepExt(OSWGeometry.Sub_004A2144(MinX + J, 0, MinY + I)[2]) - (Position.Z - H * 0.5)) / H;
       end
       else
       begin
-        Tex[I][J].S := (OSWGeometry.Sub_004A2144(MinX + J, 0, MinY + I)[0] - (Position.X - W * 0.5)) / W;
-        Tex[I][J].T := (OSWGeometry.Sub_004A2144(MinX + J, 0, MinY + I)[2] - (Position.Z - H * 0.5)) / H;
+        Tex[I][J].S := (KeepExt(OSWGeometry.Sub_004A2144(MinX + J, 0, MinY + I)[0]) - (Position.X - W * 0.5)) / W;
+        Tex[I][J].T := (KeepExt(OSWGeometry.Sub_004A2144(MinX + J, 0, MinY + I)[2]) - (Position.Z - H * 0.5)) / H;
       end;
     end;
   if FTexRotateEnable then

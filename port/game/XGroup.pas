@@ -664,9 +664,9 @@ const
   cYVector: TAffineVector = (0, 1, 0);      { native $008F4A74 }
 
 
-{ ---- vector helpers: the native code calls the engine's vector-geometry library (unported); these routines
-  reproduce the FPU paths of the routines it calls (VectorAdd/Subtract/Scale, VectorLength, VectorNormalize,
-  NormalizeVector, RotateY, VectorAngleCosine, DegToRad, 2-D segment intersection). ---- }
+{ ---- vector helpers: short names for the routines of the vector library the original calls here; all of them are
+  compared with the original (port/tests). The few with a body of their own work on each part of the vector alone,
+  rounded once. ---- }
 
 procedure SetVec3(out V: TAffineVector; X, Y, Z: Single); inline;
 begin
@@ -688,77 +688,52 @@ begin
   Result[0] := A[0] * S; Result[1] := A[1] * S; Result[2] := A[2] * S;
 end;
 
-function VLength(const A: TAffineVector): Single;
+function VLength(const A: TAffineVector): Extended;
 begin
-  Result := Sqrt(A[0] * A[0] + A[1] * A[1] + A[2] * A[2]);
+  Result := Sub_004A31FC(A);
 end;
 
 function VNormalize(const A: TAffineVector): TAffineVector;
-var F: Extended;
 begin
-  F := 1 / Sqrt(A[0] * A[0] + A[1] * A[1] + A[2] * A[2]);
-  Result[0] := F * A[0]; Result[1] := F * A[1]; Result[2] := F * A[2];
+  Result := Sub_004A3308(A);
 end;
 
 procedure NormalizeV(var A: TAffineVector);
 begin
-  A := VNormalize(A);
+  Sub_004A328C(A);
 end;
 
 function RotateY3(const V: TAffineVector; Alpha: Single): TAffineVector;
-var S, C: Extended;
 begin
-  S := Sin(Alpha); C := Cos(Alpha);
-  Result[1] := V[1];
-  Result[0] := C * V[0] + S * V[2];
-  Result[2] := C * V[2] - S * V[0];
+  Result := Sub_004A3C30(V, Alpha);
 end;
 
-function VAngleCosine(const V1, V2: TAffineVector): Single;
+function VAngleCosine(const V1, V2: TAffineVector): Extended;
 begin
-  Result := (V1[0] * V2[0] + V1[1] * V2[1] + V1[2] * V2[2]) /
-    Sqrt((V1[0] * V1[0] + V1[1] * V1[1] + V1[2] * V1[2]) * (V2[0] * V2[0] + V2[1] * V2[1] + V2[2] * V2[2]));
+  Result := Sub_004A3528(V1, V2);
 end;
 
-function VDistance(const A, B: TAffineVector): Single;
+function VDistance(const A, B: TAffineVector): Extended;
 begin
-  Result := VLength(VSub(A, B));
-end;
-
-function Cross2D(A, B, C, D: Single): Single; inline;
-begin
-  Result := A * D - B * C;
+  Result := Sub_004A3910(A, B);
 end;
 
 { native _Unit117 $0050DFF8: intersection of the segments (X1,Z1)-(X2,Z2) and (X3,Z3)-(X4,Z4) }
-function Segments2DIntersect(X1, Z1, X2, Z2, X3, Z3, X4, Z4: Single; out HX, HZ: Single): Boolean;
-var Den, T, U: Single;
+function Segments2DIntersect(X1, Z1, X2, Z2, X3, Z3, X4, Z4: Single; var HX, HZ: Single): Boolean;
 begin
-  Result := False;
-  Den := Cross2D(X2 - X1, Z2 - Z1, X3 - X4, Z3 - Z4);
-  if NotTrue(1E-10 >= Abs(Den)) then
-  begin
-    T := Cross2D(X3 - X1, Z3 - Z1, X3 - X4, Z3 - Z4) / Den;
-    U := Cross2D(X2 - X1, Z2 - Z1, X3 - X1, Z3 - Z1) / Den;
-    if NotTrue(T >= 0) or (T > 1) or NotTrue(U >= 0) or (U > 1) then Exit;   { NaN too (0x50E0E6, 0x50E102, jb) }
-    HX := (1 - T) * X1 + T * X2;
-    HZ := (1 - T) * Z1 + T * Z2;
-    Result := True;
-  end;
+  Result := XMath.Sub_0050DFF8(HX, HZ, X1, Z1, X2, Z2, X3, Z3, X4, Z4);
 end;
 
 { native _Unit117 $00510414: P lies inside the cone of half-angle AngleDeg around Dir from Origin }
 function PointInCone(const Origin, Dir, P: TAffineVector; AngleDeg: Single): Boolean;
-var C: Single;
 begin
-  C := VAngleCosine(Dir, VSub(P, Origin));
-  Result := NotTrue(Cos(AngleDeg * Single(0.01745329238474369)) > C);
+  Result := XMath.Sub_00510414(Origin, Dir, AngleDeg, P);
 end;
 
 { native _Unit117 $0050FD4C }
 function VSameEps(const A, B: TAffineVector): Boolean;
 begin
-  Result := (Abs(A[0] - B[0]) < 1E-5) and (Abs(A[1] - B[1]) < 1E-5) and (Abs(A[2] - B[2]) < 1E-5);
+  Result := XMath.Sub_0050FD4C(A, B);
 end;
 
 procedure ScaleV(var A: TAffineVector; S: Single); inline;
@@ -773,48 +748,40 @@ end;
 
 function Weighted3(const V1, V2: TAffineVector; F1, F2: Single): TAffineVector; inline;
 begin
-  Result[0] := F1 * V1[0] + F2 * V2[0];
-  Result[1] := F1 * V1[1] + F2 * V2[1];
-  Result[2] := F1 * V1[2] + F2 * V2[2];
+  Result := Sub_004A27D0(V1, V2, F1, F2);
 end;
 
 function Lerp3(const A, B: TAffineVector; T: Single): TAffineVector; inline;
 begin
-  Result[0] := (B[0] - A[0]) * T + A[0];
-  Result[1] := (B[1] - A[1]) * T + A[1];
-  Result[2] := (B[2] - A[2]) * T + A[2];
+  Result := Sub_004A2C00(A, B, T);
 end;
 
 function Cross3(const A, B: TAffineVector): TAffineVector; inline;
 begin
-  Result[0] := A[1] * B[2] - A[2] * B[1];
-  Result[1] := A[2] * B[0] - A[0] * B[2];
-  Result[2] := A[0] * B[1] - A[1] * B[0];
+  Result := Sub_004A2A60(A, B);
 end;
 
-function ArcCosS(X: Single): Single;
+function ArcCosS(X: Single): Extended;
 begin
-  Result := ArcTan2(Sqrt(1 - X * X), X);
+  Result := Sub_004A67B8(X);
 end;
 
-function RadToDegS(X: Single): Single; inline;
+function RadToDegS(X: Single): Extended; inline;
 begin
-  Result := X * Single(57.295780181884766);
+  Result := Sub_004A6520(X);
 end;
 
 { native XMath $0051058C: normalised A - B }
 function NormDir(const A, B: TAffineVector): TAffineVector;
-var S: Single;
 begin
-  Result := VSub(A, B);
-  S := 1 / Sqrt(Result[0] * Result[0] + Result[1] * Result[1] + Result[2] * Result[2]);
-  ScaleV(Result, S);
+  { the compared routine: it rounds the squared length to Single before the root (0x5105C2) }
+  XMath.Sub_0051058C(A, B, Result);
 end;
 
 { native XMath $005103E0: distance in the XZ plane }
 function Distance2D(const A, B: TAffineVector): Single;
 begin
-  Result := Sqrt(Sqr(A[0] - B[0]) + Sqr(A[2] - B[2]));
+  Result := XMath.Sub_005103E0(A, B);
 end;
 
 { angle (degrees, 0..360) of V around Y from the reference axis cZNegVector }
@@ -824,34 +791,25 @@ begin
   A := ArcCosS(VAngleCosine(cZNegVector, V));
   C := Cross3(cZNegVector, V);
   if NotTrue(C[1] >= 0) then  { 7B4611, 7B4693, 7B4894, 7B4909 }
-    A := 6.283185307179586 - A;
+    A := 2 * Pi - A;                { 0x7B4638: the Extended constant }
   Result := RadToDegS(A);
 end;
 
-function VDot(const A, B: TAffineVector): Single; inline;
+function VDot(const A, B: TAffineVector): Extended; inline;
 begin
-  Result := A[0] * B[0] + A[1] * B[1] + A[2] * B[2];
+  Result := Sub_004A29D0(A, B);
 end;
 
 { native XMath $00510674: unit vector of the heading AngleDeg (degrees) in the XZ plane }
 function AngleToDirection(AngleDeg: Single): TAffineVector;
-var R: Single;
 begin
-  R := AngleDeg * Single(0.01745329238474369);
-  SetVec3(Result, Sin(R), 0, Cos(R));
+  XMath.Sub_00510674(Result, AngleDeg);
 end;
 
 { native XMath $0050E43C: intersection of the lines (X1,Z1)-(X2,Z2) and (X3,Z3)-(X4,Z4), on the second line }
-function LineIntersection(out HX, HZ: Single; X1, Z1, X2, Z2, X3, Z3, X4, Z4: Single): Boolean;
-var Den, T: Single;
+function LineIntersection(var HX, HZ: Single; X1, Z1, X2, Z2, X3, Z3, X4, Z4: Single): Boolean;
 begin
-  Den := (X2 - X1) * (Z3 - Z4) - (Z2 - Z1) * (X3 - X4);
-  if 1E-10 >= Abs(Den) then
-    Exit(False);
-  T := ((X2 - X1) * (Z3 - Z1) - (Z2 - Z1) * (X3 - X1)) / Den;
-  HX := (1 - T) * X3 + T * X4;
-  HZ := (1 - T) * Z3 + T * Z4;
-  Result := True;
+  Result := XMath.Sub_0050E43C(HX, HZ, X1, Z1, X2, Z2, X3, Z3, X4, Z4);
 end;
 
 function VDist2XZ(const A, B: TAffineVector): Single; inline;
@@ -861,7 +819,7 @@ end;
 
 function LerpS(A, B, T: Single): Single; inline;
 begin
-  Result := (B - A) * T + A;
+  Result := Sub_004A2B6C(A, B, T);
 end;
 
 type
@@ -876,17 +834,17 @@ end;
   rounded to Single before the conversion }
 function TruncS(X: Single): Integer; inline;
 begin
-  Result := Trunc(X);
+  Result := Sub_004A698C(X);
 end;
 
 function RoundS(X: Single): Integer; inline;
 begin
-  Result := Round(X);
+  Result := Sub_004A6A5C(X);
 end;
 
 function FloorS(X: Single): Integer; inline;
 begin
-  Result := Floor(X);
+  Result := Sub_004A6AA0(X);
 end;
 
 function VNegate(const A: TAffineVector): TAffineVector; inline;

@@ -230,7 +230,7 @@ var
 implementation
 
 uses
-  Types, D7Compare, OC3Random, OSWGeometry, OSWMisc, OSWScene, OSWApplicationFileIO, ValueReader, XMath, XDateTimeManager,
+  D7Math, Types, D7Compare, OC3Random, OSWGeometry, OSWMisc, OSWScene, OSWApplicationFileIO, ValueReader, XMath, XDateTimeManager,
   XProject, XResource, XMap, XWorld, XCollisionMask, XTopology, XGroup, XRecordManager, XCastleCollection,
   XLODProxyActor, XAnimation, XBaseActor, XCollisionInertia, XTerrain;
 
@@ -527,7 +527,7 @@ begin
     begin
       A48 := O.Sub_007C770C - O.Sub_007C772C;
       if ((O.Sub_007C770C - O.Sub_007C76EC) div 2) >= A48 then
-        A48 := (O.Sub_007C770C + A48) - O.Sub_007C76EC;
+        A48 := (KeepExt(O.Sub_007C770C) + A48) - O.Sub_007C76EC;
       A48 := TXBaseActor(O.Sub_007C76A8).OrignInterval * A48 / 1000.0;
       A44 := O.Sub_007C770C - O.Sub_007C76EC;
       A44 := TXBaseActor(O.Sub_007C76A8).OrignInterval * (CExt1_6 * A44) / 1000.0;

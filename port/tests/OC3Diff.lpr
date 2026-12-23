@@ -20,11 +20,15 @@ uses
   OC3DiffObj, // no message boxes from here on
   Interfaces, // LCL widgetset: the game units pull in LCL
   Windows, SysUtils, Math, ScktComp, XRecordPackage, XLan, XLanPublicServer, OSWPersistentClasses, OSWSerializer,
-  debug, dsUnit, dsBase, OSWScene, OSWMisc, OSWCadencer, XStateMachine, XGameObject, XGroup, XPlayer, XProject, XRenderer,
+  XPattern, XMapGenerator, XMapCover, OSWVectorLists, debug, dsUnit, dsBase, OSWScene, OSWMisc, OSWCadencer, XStateMachine, XGameObject, XGroup, XPlayer, XProject, XRenderer,
   XMap, XTerrain, XGui, XProperty, XTrackPoint, XGameObjectsGrid, XRecordManager, XDMScript, XDScriptLan, XDScriptMisc, XAnimation, XWallConstructor, XCastleCollection,
   OSWVectorTypes, OSWGeometry, XMath, D7StrFloat, D7Val, D7Math, D7FloatStr, OC3Diag, OC3Random, XHash,
   D7StrUtils, ValueReader, OSWParticleFX, XSpacePartition, OSWUtils, OSWZipFile, ZLib, Classes, XColorTable,
-  XCollisionMask, XWorld, XTopology, XPath, OSWPerlinNoise, OSWSpline, XLODProxyActor, XDateTimeManager, XCollisionInertia;
+  XCollisionMask, XWorld, XTopology, XPath, OSWPerlinNoise, OSWSpline, XLODProxyActor, XDateTimeManager, XCollisionInertia,
+  dsCommon, XDScriptBehaviour, XDScriptCamera, XDScriptDebug, XDScriptEditor, XDScriptEnviroment, XDScriptGameObject,
+  XDScriptGroup, XDScriptGui, XDScriptMap, XDScriptParser, XDScriptPlayer, XDScriptProject, XDScriptQueryMachine,
+  XDScriptSound, XDScriptStateMachine, XDScriptUser, DSTypeClass,
+  XTerrainData, XTerrainDataLite, XTerrainBorders, XHeightField;
 
 const
   cHarnessCW = $133F; { the harness itself: all exceptions masked (printing a NaN input must not raise) }
@@ -85,6 +89,9 @@ var
   CrowdSide: Integer = 0;
   PlaceRuns: Integer = 0;
   CrowdUnits: Integer = 0;
+  FnsFilter: string = '';
+  FnsRuns: Integer = 0;
+  FnsFirst: Integer = 0;
   CrowdSeeds: Integer = 0;
   Show: Integer = 0;      { -show <n>: print the first n results of each routine (both sides) }
   Only: string = '';
@@ -5477,6 +5484,9 @@ end;
 {$I OC3DiffTrack.inc}
 {$I OC3DiffGrid.inc}
 {$I OC3DiffCrowd.inc}
+{$I OC3DiffTerr.inc}
+{$I OC3DiffGen.inc}
+{$I OC3DiffTime.inc}
 
 procedure Register;
 begin
@@ -5486,6 +5496,9 @@ begin
   RegisterTrack;
   RegisterGrid;
   RegisterCrowd;
+  RegisterTerr;
+  RegisterGen;
+  RegisterTime;
   Register6;
   Register7;
   Register8;
@@ -6021,6 +6034,8 @@ begin
   end;
 end;
 
+{$I OC3DiffFns.inc}
+
 procedure SetOrigGlobals;
 begin
   SetOrigMemory;
@@ -6094,6 +6109,13 @@ begin
       PlaceRuns := StrToInt(ParamStr(K + 2));
       Inc(K, 2);
     end
+    else if ParamStr(K) = '-fns' then        { <unit, part of a name or *> <runs> <first>: see OC3DiffFns.inc }
+    begin
+      FnsFilter := ParamStr(K + 1);
+      FnsRuns := StrToInt(ParamStr(K + 2));
+      FnsFirst := StrToInt(ParamStr(K + 3));
+      Inc(K, 3);
+    end
     else if ParamStr(K) = '-crowd' then      { <side> <units> <crowds> <ms> <first scene> <stuck limit>: see OC3DiffCrowd.inc }
     begin
       CrowdSide := StrToInt(ParamStr(K + 1));
@@ -6118,6 +6140,12 @@ begin
   if PlaceRuns > 0 then
   begin
     GridMeasure(CrowdSide, PlaceRuns);
+    Halt(0);
+  end;
+  if FnsRuns > 0 then
+  begin
+    CollectFns;
+    FnsMeasure(FnsFilter, FnsRuns, FnsFirst);
     Halt(0);
   end;
   if CrowdUnits > 0 then

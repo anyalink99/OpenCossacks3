@@ -43,8 +43,13 @@ begin
   SetV(AMax, 0.25, 0.9, 0.25);
 end;
 
+var
+  ActorStepLog: procedure(Self, Times: Pointer);      { set by the test of the state's progress }
+
 procedure HkActorStep(Self, Times: Pointer);
 begin
+  if Assigned(ActorStepLog) then
+    ActorStepLog(Self, Times);
 end;
 
 function SpF(Ofs: Integer): Pointer;

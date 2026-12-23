@@ -175,7 +175,7 @@ procedure Sub_005922D4(var rci: TRenderContextInfo; const Viewport: TRectangle; 
 implementation
 
 uses
-  D7StrFloat, OSWOpenGL, OSWState, OSWApplicationFileIO, ValueReader;
+  D7Math, D7StrFloat, OSWOpenGL, OSWState, OSWApplicationFileIO, ValueReader;
 
 const
   G008F7098: Single = 1e-4;                      { 0x8F7098 infinite perspective epsilon }
@@ -653,7 +653,7 @@ begin
   for I := 0 to N - 1 do
     if TXCloud(Sub_004C9D70(I)).FActive then
     begin
-      R := TXCloud(Sub_004C9D70(I)).FDepth / 4 + TXCloud(Sub_004C9D70(I)).FWidth / 4;
+      R := KeepExt(TXCloud(Sub_004C9D70(I)).FDepth) / 4 + TXCloud(Sub_004C9D70(I)).FWidth / 4;
       if Sub_004A7E28(PAffineVector(@Sub_004C9D70(I).FPosition.FCoords)^, RCCI, R) then
       begin
         Sub_004C9D70(I).Sub_004CBF58(rci, ARenderSelf, ARenderChildren);

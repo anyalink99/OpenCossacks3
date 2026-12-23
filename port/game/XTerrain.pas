@@ -119,7 +119,7 @@ type
 implementation
 
 uses
-  D7Compare, OSWGeometry, XMath, OSWOpenGL, OSWPersistentClasses, OSWVectorFileObjects, XCliff, XWaterField,
+  D7Math, D7Compare, OSWGeometry, XMath, OSWOpenGL, OSWPersistentClasses, OSWVectorFileObjects, XCliff, XWaterField,
   XSpacePartition, XRenderPool, XTerrainDataLite, XMap, XProject;
 
 { 0x80D584: a plain pattern (no H/L split) whose length byte and first three letters are equal (the native compares
@@ -1415,7 +1415,7 @@ begin
   if FCC.Sub_0081348C(IX * 2, IZ * 2) then
   begin
     Cell := FC8.Sub_0082ED00(IX, FD8 - IZ);
-    Result := Sub_0082E10C(Cell) + FC8.Sub_0082EDCC(IX, IZ) + 0.5;
+    Result := KeepExt(Sub_0082E10C(Cell)) + FC8.Sub_0082EDCC(IX, IZ) + 0.5;
   end
   else
   begin

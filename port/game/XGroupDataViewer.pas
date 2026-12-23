@@ -10,7 +10,7 @@ unit XGroupDataViewer;
 interface
 
 uses
-  Classes, SysUtils, Math, OSWVectorTypes, OSWGeometry, OSWOpenGL, OSWXOpenGL, OSWMisc, OSWTexture, OSWScene,
+  D7Math, Classes, SysUtils, Math, OSWVectorTypes, OSWGeometry, OSWOpenGL, OSWXOpenGL, OSWMisc, OSWTexture, OSWScene,
   OSWState, OSWPersistentClasses, OSWVectorLists, XMaterialLibraryInterface, XGroup, XGameObject, XPlayer,
   XStretchBrush, XProperty, XShadowMap, ValueReader;
 
@@ -261,7 +261,7 @@ begin
       if (ASize > 0) or not G.Sub_007B1D58(J).FObjectData.SelectionProperty.FEnabled then
         W := ASize
       else
-        W := G.Sub_007B1D58(J).FObjectData.SelectionProperty.SelectionSize * 2.0 *
+        W := KeepExt(G.Sub_007B1D58(J).FObjectData.SelectionProperty.SelectionSize) * 2.0 *
           G.Sub_007B1D58(J).FScaling.FCoords[0];
       Dir := G.Sub_007B1D58(J).Sub_007CC45C;
       VF := Sub_004A368C(Dir, 0.5 * W);

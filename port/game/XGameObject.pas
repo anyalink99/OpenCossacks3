@@ -463,7 +463,7 @@ var
 implementation
 
 uses
-  D7Compare, Math, OSWGeometry, OSWCadencer, ValueReader, XPlayer, XGroup, XProject, XSpacePartition, XDecal, XRace,
+  D7Math, D7Compare, Math, OSWGeometry, OSWCadencer, ValueReader, XPlayer, XGroup, XProject, XSpacePartition, XDecal, XRace,
   XTrackPoint,
   XLightShader, XObjectCollection, XDateTimeManager, XLODActorLibrary, XBaseActor, XResource, OSWVectorFileObjects, XTerrain, XMaterialLibraryInterface, OSWSound, XTerrainData, XCliff, XCollisionInertia, XWorld, XRenderPool, OSWState, OSWOpenGL, OSWPersistentClasses, OSWImposter, XShadowMap, XSeason, OSWCollection, OSWSerializer, XParticleFX, Types, XMath, XSoundLibrary, XRenderer, XPath, XDScriptMisc, OC3Handles;
 
@@ -1323,7 +1323,7 @@ begin
     if FObjectData.StateMachineProperty.Active and (Ord(FObjectData.StateMachineProperty.ProgressOption) <> 3) then
     begin
       // 0x872CE4/0x872DBC: interval factor (Single) * (deltaTime * 1000), x87 extended, / interval + accumulator
-      FField0801 := Sub_00872CE4.GetCurrentIntervalFactor * (ProgressTime.deltaTime * 1000) / Sub_007C3384 + FField0801;
+      FField0801 := KeepExt(Sub_00872CE4.GetCurrentIntervalFactor) * (ProgressTime.deltaTime * 1000) / Sub_007C3384 + FField0801;
       if FField0801 > 1 then
       begin
         L := Sub_004A69FC(FField0801);
@@ -1335,8 +1335,8 @@ begin
     Sub_007C4EEC(ProgressTime, False);
     Sub_004CBB74(ProgressTime);
     FField0418 := ProgressTime.newTime;
-    FActor.Sub_00890850(ProgressTime);
   end;
+  FActor.Sub_00890850(ProgressTime);  { 0x7C4CAB: also for an object that is not active or was moved already }
 end;
 
 procedure TXGameObject.Sub_007C4CC8(const ProgressTime: TProgressTimes);
@@ -1348,7 +1348,7 @@ begin
     if FObjectData.StateMachineProperty.Active then
     begin
       // 0x872CE4/0x872DBC: interval factor (Single) * (deltaTime * 1000), x87 extended, / interval + accumulator
-      FField0801 := Sub_00872CE4.GetCurrentIntervalFactor * (ProgressTime.deltaTime * 1000) / Sub_007C3384 + FField0801;
+      FField0801 := KeepExt(Sub_00872CE4.GetCurrentIntervalFactor) * (ProgressTime.deltaTime * 1000) / Sub_007C3384 + FField0801;
       if FField0801 > 1 then
       begin
         L := Sub_004A69FC(FField0801);
@@ -1373,7 +1373,7 @@ begin
     if FObjectData.StateMachineProperty.Active and (Ord(FObjectData.StateMachineProperty.ProgressOption) <> 3) then
     begin
       // 0x872CE4/0x872DBC: interval factor (Single) * (deltaTime * 1000), x87 extended, / interval + accumulator
-      FField0801 := Sub_00872CE4.GetCurrentIntervalFactor * (ProgressTime.deltaTime * 1000) / Sub_007C3384 + FField0801;
+      FField0801 := KeepExt(Sub_00872CE4.GetCurrentIntervalFactor) * (ProgressTime.deltaTime * 1000) / Sub_007C3384 + FField0801;
       if FField0801 > 1 then
       begin
         L := Sub_004A69FC(FField0801);
