@@ -188,7 +188,7 @@ const
   { move step, its interval, turn step, its interval: moveproperty and rotateproperty of the unit files, the
     intervals as the script changes them for faster units }
   Steps: array[0..3] of Single = (0.03, 0.01, 0.06, 0.0225);
-  Intervals: array[0..5] of Single = (25, 20, 17, 33, 12, 100);
+  Intervals: array[0..5] of Integer = (25, 20, 17, 33, 12, 100);
   Turns: array[0..4] of Single = (10, 5, 1, 45, 0);
 var
   G, T, C: Pointer;
@@ -250,9 +250,9 @@ begin
   if Rnd mod 5 = 0 then
   begin
     PutF(T, $30, RndF(0, 0.5));
-    PutF(T, $2C, RndF(1, 200));
+    PutL(T, $2C, 1 + Rnd mod 200);
     PutF(T, $38, RndF(0, 90));
-    PutF(T, $34, RndF(1, 200));
+    PutL(T, $34, 1 + Rnd mod 200);
     PutF(T, $3C, RndF(0, 1));
     PutF(T, $40, RndF(-1, 1));
     PutF(T, $54, RndF(0, 2));
@@ -260,11 +260,14 @@ begin
   else
   begin
     PutF(T, $30, Steps[Rnd mod 4]);
-    PutF(T, $2C, Intervals[Rnd mod 6]);
+    PutL(T, $2C, Intervals[Rnd mod 6]);
     PutF(T, $38, Turns[Rnd mod 5]);
-    PutF(T, $34, Intervals[Rnd mod 6] * 2);
+    PutL(T, $34, Intervals[Rnd mod 6] * 2);
     PutF(T, $3C, 0.25);
-    PutF(T, $40, Cos(10 * Pi / 180));
+    if Rnd and 1 = 0 then
+      PutF(T, $40, 10)          { as in refunit.prop: a cosine is always below it, so the unit turns step by step }
+    else
+      PutF(T, $40, Cos(10 * Pi / 180));
     PutF(T, $54, Rnd mod 2);
   end;
   PutF(T, $110, PSingle(PByte(T) + $30)^);

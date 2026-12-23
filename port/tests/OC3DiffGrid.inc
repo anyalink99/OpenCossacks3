@@ -423,6 +423,141 @@ begin
   O.Text := LogText;
 end;
 
+{ ---- the option -places: how much the places of a move order depend on where the units stand ----
+  As WriteMove of the scripts does it for a selection: the grid of the group is sorted by the place of the units
+  (0x7C0FF8), then every cell is a place on the map. Two copies that would each do this for themselves are compared.
+  The distance between two places is 4 times the radius of a unit, 0.75 for infantry. }
+procedure GridMeasure(Side, Runs: Integer);
+const
+  cGap = 0.75;
+  cCases = 8;
+  cMoved: array[0..cCases - 1] of Double = (0, 0, 0.00001, 0.01, 0.05, 0.1, 0.25, 0.5);
+  cSizes: array[0..2] of Integer = (16, 36, 120);
+  cStands: array[0..2] of string = ('in rows, 0.05 off', 'in rows, exactly, order along the rows', 'a loose crowd');
+var
+  Pos: array[0..cGridUnits - 1, 0..1] of Single;
+  First, Second: array[0..cGridUnits - 1, 0..1] of Integer;
+  N, Z, Stand, Run, K, C, Cols, Rows, Lx, Ly, Other, Total: Integer;
+  Angle, A, D, Sum, Big, X, Y: Double;
+  Far1, Far2, Far4: Integer;
+  G: Pointer;
+  Mix: array[0..cGridUnits - 1] of Integer;
+
+  procedure Places(Moved: Double; Mixed: Boolean; Res: PLongInt);
+  var
+    I, J, R, U: Integer;
+  begin
+    TN_P0(NM($89DE2C, @TPersistentObjectList.Sub_0089DE2C))(GS^.List);
+    for I := 0 to N - 1 do
+    begin
+      U := I;
+      if Mixed then
+        U := Mix[I];
+      ListAdd(GS^.List, GS^.Units[U]);
+      A := RndF(-Pi, Pi);
+      SetV(CoordsF(PPointer(FA(GS^.Units[I], $44, kSC))^), Pos[I, 0] + Moved * Cos(A), 0, Pos[I, 1] + Moved * Sin(A));
+    end;
+    if NetSide = 0 then
+      G := OCreate('TXGameObjectsGrid', $7C0448)
+    else
+      G := TXGameObjectsGrid.Create;
+    GS^.Grid := G;
+    PutP(G, $20, GS^.Group);
+    PPointer(GrF(GS^.Group, $14))^ := G;
+    TN_PI(NM($7C2544, @TXGameObjectsGrid.Sub_007C2544))(G, Cols);
+    TT_Orient(NM($7C0FF8, @TXGameObjectsGrid.Sub_007C0FF8))(G, 0, 0, 0, 0);
+    TT_Orient(NM($7C0FF8, @TXGameObjectsGrid.Sub_007C0FF8))(G, 15 * Cos(Angle), 15 * Sin(Angle), Cos(Angle), Sin(Angle));
+    Rows := GridL($18)^;
+    for R := 0 to Rows - 1 do
+      for J := 0 to GridL($14)^ - 1 do
+        if CellAt(R, J) <> nil then
+        begin
+          U := GoId(CellAt(R, J)) - 1;
+          Res[2 * U] := R;
+          Res[2 * U + 1] := J;
+        end;
+    TT_Free(NM($7C04BC, @TXGameObjectsGrid.Destroy))(G, 1);
+  end;
+
+begin
+  NetSide := Side;
+  StrPoolReset;
+  DetourSelect(dgLog or dgGrid);
+  NeedGrid;
+  PutByte(W^.Rec, $F1, 0);
+  Seed := 4711;
+  for K := 0 to cGridUnits - 1 do
+    PPointer(GoF(GS^.Units[K], $C8))^ := GS^.Props[0];
+  WriteLn('side ', Side, ', ', Runs, ' orders; distance of the places of the same unit in world units');
+  for Z := 0 to 2 do
+    for Stand := 0 to 2 do
+    begin
+      N := cSizes[Z];
+      WriteLn(N, ' units, ', cStands[Stand]);
+      { _group_CalcColsRows of the scripts for these numbers }
+      case N of
+        16: begin Lx := 2; Ly := 8; end;
+        36: begin Lx := 3; Ly := 12; end;
+      else
+        begin Lx := 7; Ly := 22; while Lx * Ly - Ly >= N do Dec(Lx); while Lx * Ly - Lx >= N do Dec(Ly); end;
+      end;
+      Cols := Ly;
+      for C := 0 to cCases - 1 do
+      begin
+        Seed := 4711;
+        Other := 0; Far1 := 0; Far2 := 0; Far4 := 0; Sum := 0; Big := 0;
+        Total := Runs * N;
+        for Run := 1 to Runs do
+        begin
+          Angle := RndF(-Pi, Pi);
+          if Stand = 1 then
+            Angle := (Rnd and 3) * Pi / 2;      { along the rows: units at the same distance }
+          for K := 0 to N - 1 do
+          begin
+            Mix[K] := K;
+            if Stand = 2 then
+            begin
+              Pos[K, 0] := RndF(-0.4, 0.4) * Sqrt(N);
+              Pos[K, 1] := RndF(-0.4, 0.4) * Sqrt(N);
+            end
+            else
+            begin
+              Pos[K, 0] := (K mod Cols) * cGap + RndF(-0.05, 0.05) * Ord(Stand = 0);
+              Pos[K, 1] := (K div Cols) * cGap + RndF(-0.05, 0.05) * Ord(Stand = 0);
+            end;
+          end;
+          for K := N - 1 downto 1 do
+          begin
+            Lx := Rnd mod LongWord(K + 1);
+            Ly := Mix[K];
+            Mix[K] := Mix[Lx];
+            Mix[Lx] := Ly;
+          end;
+          Places(0, False, @First);
+          Places(cMoved[C], C = 1, @Second);
+          for K := 0 to N - 1 do
+          begin
+            X := First[K, 0] - Second[K, 0];
+            Y := First[K, 1] - Second[K, 1];
+            D := Sqrt(X * X + Y * Y) * cGap;
+            Inc(Other, Ord(D > 0));
+            Inc(Far1, Ord(D > 1));
+            Inc(Far2, Ord(D > 2));
+            Inc(Far4, Ord(D > 4));
+            Sum := Sum + D;
+            Big := Math.Max(Big, D);
+          end;
+        end;
+        if C = 1 then
+          Write('  other order of the list ')
+        else
+          Write(Format('  moved by %7.5f        ', [cMoved[C]]));
+        WriteLn(Format('other place %5.1f%%  mean %5.2f  >1 %5.1f%%  >2 %5.1f%%  >4 %5.2f%%  max %5.2f',
+          [Other * 100 / Total, Sum / Total, Far1 * 100 / Total, Far2 * 100 / Total, Far4 * 100 / Total, Big]));
+      end;
+    end;
+end;
+
 procedure RegisterGrid;
 begin
   CheckDelta('TXGameObjectsGrid', kGrid, [@TXGameObjectsGrid(nil).Formation, @TXGameObjectsGrid(nil).MinX,

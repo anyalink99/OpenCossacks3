@@ -425,7 +425,7 @@ function WaterManager(Partition: TXSpacePartition): TObject;
 implementation
 
 uses
-  D7Compare, D7Math, OSWOpenGL, OSWState, XGameObject, XPlayer, XRace, XDecal, XShadowMap, XLightShader,
+  D7Compare, D7Math, XMath, OSWOpenGL, OSWState, XGameObject, XPlayer, XRace, XDecal, XShadowMap, XLightShader,
   XViewFrustum, XWaterShader, XWater, XRenderPool,
   XCollisionInertia, XProject, XLODActor, XMeshObjectsLibrary, XRenderer, XHorizonRender, XTerrainBorders, XTerrain,
   OSWImposter, XBaseActor;
@@ -724,31 +724,16 @@ begin
   Result := NotTrue(Sqr(X1 - X2) + Sqr(Y1 - Y2) > Sqr(R1 + R2));  { 51007F }
 end;
 
-{ XMath 0x50FF64: the circle (X, Y, Radius) meets the rectangle: its centre lies in the rectangle's quad (XMath
-  0x50EF78 = 1), or one of the four edges is closer than Radius (OSWGeometry PointSegmentDistance 0x4A5AD4).
-  The native builds the quad's corners from the record pairs (0,4) (4,8) (8,C) (C,0) as (x, 0, z). }
+{ XMath 0x50FF64: the circle (X, Y, Radius) meets the rectangle }
 function CircleIntersectsRect(const R: TXSpaceRect; X, Y, ARadius: Single): Boolean;
 var
-  F: array[0..3] of Single;
-  C: array[0..3] of TAffineVector;
-  P, T: TAffineVector;
-  I: Integer;
+  T: TXFloatRect;
 begin
-  F[0] := R.Left; F[1] := R.Top; F[2] := R.Right; F[3] := R.Bottom;
-  for I := 0 to 3 do
-    C[I] := AffineVectorMake(F[I], 0, F[(I + 1) mod 4]);
-  Result := PointInRect(R, X, Y);  // PORT: XMath 0x50EF78 point-in-quad (area test) approximated by the box test
-  if Result then Exit;
-  P := AffineVectorMake(X, 0, Y);
-  for I := 0 to 3 do
-  begin
-    T := PointSegmentClosestPoint(P, C[I], C[(I + 1) mod 4]);
-    if NotTrue(VectorDistance(P, T) >= ARadius) then  { 51002D }
-    begin
-      Result := True;
-      Exit;
-    end;
-  end;
+  T.Left := R.Left;
+  T.Top := R.Top;
+  T.Right := R.Right;
+  T.Bottom := R.Bottom;
+  Result := XMath.Sub_0050FF64(X, Y, ARadius, T);
 end;
 
 { OSWGeometryBB.BBIntersectsRay 0x4C5798 }

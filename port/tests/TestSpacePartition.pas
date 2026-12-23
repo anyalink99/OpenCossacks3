@@ -32,9 +32,13 @@ type
     procedure TestBorderRectHorizonOff;
     procedure TestWaterManager;
     procedure TestFrustumCorners;
+    procedure TestCircleQuery;
   end;
 
 implementation
+
+uses
+  OSWPersistentClasses;
 
 procedure TTestSpacePartition.SetUp;
 begin
@@ -179,6 +183,63 @@ begin
   finally
     FShadow.FFrustum := nil;
     F.FreeInstance;
+  end;
+end;
+
+{ 0x50FF64: a circle meets a box when its centre is inside or an edge is nearer than the radius; the corners are
+  (left, top), (right, top), (right, bottom), (left, bottom). The port once mixed left/top of one corner with
+  right/bottom of another, so boxes away from the middle of the map were missed or found by mistake. }
+procedure TTestSpacePartition.TestCircleQuery;
+var
+  P: TXSpacePartition;
+  O: TOSWBaseSceneObject;
+  C: TXSpaceChild;
+  L: TPersistentObjectList;
+  B: TXSpaceAABB;
+
+  function Hits(X, Y, R: Single): Integer;
+  begin
+    L.Clear;
+    P.QueryDecalsCircle(L, X, Y, R);
+    Result := L.Count;
+  end;
+
+  procedure Place(X, Z: Single);
+  begin
+    O.Position.Sub_00890CA4(X, 0, Z);
+    C.SetEnabled(False);
+    C.SetEnabled(True);
+  end;
+
+begin
+  P := TXSpacePartition.Create(nil);
+  O := TOSWBaseSceneObject.Create(nil);
+  L := TPersistentObjectList.Create;
+  try
+    L.OwnsItems := False;
+    P.SetDimensions(64, 64, 2, 2);
+    O.Position.Sub_00890CA4(20, 0, 5);
+    C := P.AddSpaceChild(O);
+    C.FBoundingData := 1;
+    B.Min[0] := -0.25; B.Min[1] := -0.25; B.Min[2] := -0.25;
+    B.Max[0] := 0.25; B.Max[1] := 0.25; B.Max[2] := 0.25;
+    C.SetBox(B);
+    C.SetCustomBoxAndRefresh(True);
+    C.SetEnabled(True);
+    AssertEquals('inside', 1, Hits(20.1, 5.1, 0.01));
+    AssertEquals('right of it, near', 1, Hits(20.75, 5, 0.6));
+    AssertEquals('left of it, near', 1, Hits(19.25, 5, 0.6));
+    AssertEquals('below it, near', 1, Hits(20, 5.75, 0.6));
+    AssertEquals('above it, near', 1, Hits(20, 4.25, 0.6));
+    AssertEquals('right of it, too far', 0, Hits(20.95, 5, 0.6));
+    Place(10, -10);
+    AssertEquals('on the other diagonal, too far', 0, Hits(8.5, -8.5, 1));
+    AssertEquals('at the corner, near', 1, Hits(9.5, -9.5, 0.4));
+  finally
+    L.Free;
+    P.FreeSpaceChildren;
+    O.Free;
+    P.Free;
   end;
 end;
 

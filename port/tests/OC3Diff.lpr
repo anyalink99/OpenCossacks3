@@ -82,6 +82,10 @@ var
   Seed: LongWord;
   Count: Integer = 4000;
   Verbose: Boolean = False;
+  CrowdSide: Integer = 0;
+  PlaceRuns: Integer = 0;
+  CrowdUnits: Integer = 0;
+  CrowdSeeds: Integer = 0;
   Show: Integer = 0;      { -show <n>: print the first n results of each routine (both sides) }
   Only: string = '';
 
@@ -5472,6 +5476,7 @@ end;
 {$I OC3DiffPath.inc}
 {$I OC3DiffTrack.inc}
 {$I OC3DiffGrid.inc}
+{$I OC3DiffCrowd.inc}
 
 procedure Register;
 begin
@@ -5480,6 +5485,7 @@ begin
   RegisterPath;
   RegisterTrack;
   RegisterGrid;
+  RegisterCrowd;
   Register6;
   Register7;
   Register8;
@@ -6081,6 +6087,22 @@ begin
     begin
       Inc(K);
       Only := LowerCase(ParamStr(K));
+    end
+    else if ParamStr(K) = '-places' then     { <side> <orders>: see OC3DiffGrid.inc }
+    begin
+      CrowdSide := StrToInt(ParamStr(K + 1));
+      PlaceRuns := StrToInt(ParamStr(K + 2));
+      Inc(K, 2);
+    end
+    else if ParamStr(K) = '-crowd' then      { <side> <units> <crowds> <ms> <first scene> <stuck limit>: see OC3DiffCrowd.inc }
+    begin
+      CrowdSide := StrToInt(ParamStr(K + 1));
+      CrowdUnits := StrToInt(ParamStr(K + 2));
+      CrowdSeeds := StrToInt(ParamStr(K + 3));
+      CrowdPace := StrToInt(ParamStr(K + 4));
+      CrowdFrom := StrToInt(ParamStr(K + 5));
+      CrowdStuck := StrToInt(ParamStr(K + 6));
+      Inc(K, 6);
     end;
     Inc(K);
   end;
@@ -6093,6 +6115,16 @@ begin
   SetOrigGlobals;
   AddVectoredExceptionHandler(1, @VehHandler);
   Register;
+  if PlaceRuns > 0 then
+  begin
+    GridMeasure(CrowdSide, PlaceRuns);
+    Halt(0);
+  end;
+  if CrowdUnits > 0 then
+  begin
+    CrowdMeasure(CrowdSide, CrowdUnits, CrowdSeeds);
+    Halt(0);
+  end;
   Total := 0;
   BadTests := 0;
   T0 := GetTickCount64;
