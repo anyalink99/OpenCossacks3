@@ -17,13 +17,19 @@ program OC3Diff;
 
 uses
   OC3DiffImage, // first: maps the image before anything else grows into its range
+  OC3DiffObj, // no message boxes from here on
   Interfaces, // LCL widgetset: the game units pull in LCL
-  Windows, SysUtils, Math, OSWVectorTypes, OSWGeometry, XMath, D7StrFloat, D7Val, D7Math, D7FloatStr, OC3Diag, OC3Random, XHash,
-  D7StrUtils, ValueReader, OSWParticleFX, XSpacePartition, OSWScene, OSWUtils, OSWZipFile, ZLib, Classes, XColorTable, XCollisionMask, OSWPerlinNoise, OSWSpline;
+  Windows, SysUtils, Math, ScktComp, XRecordPackage, XLan, XLanPublicServer, OSWPersistentClasses, OSWSerializer,
+  debug, dsUnit, dsBase, OSWScene, OSWMisc, OSWCadencer, XStateMachine, XGameObject, XGroup, XPlayer, XProject, XRenderer,
+  XMap, XTerrain, XGui, XProperty, XTrackPoint, XGameObjectsGrid, XRecordManager, XDMScript, XDScriptLan, XDScriptMisc, XAnimation, XWallConstructor, XCastleCollection,
+  OSWVectorTypes, OSWGeometry, XMath, D7StrFloat, D7Val, D7Math, D7FloatStr, OC3Diag, OC3Random, XHash,
+  D7StrUtils, ValueReader, OSWParticleFX, XSpacePartition, OSWUtils, OSWZipFile, ZLib, Classes, XColorTable,
+  XCollisionMask, XWorld, XTopology, XPath, OSWPerlinNoise, OSWSpline;
 
 const
   cHarnessCW = $133F; { the harness itself: all exceptions masked (printing a NaN input must not raise) }
   MaxItems = 24;
+  cHangCode = $E0000077; { raised by a detour of a test: the routine does not come to an end }
 
 var
   CallCW: Word = $1372;  { the control word around the calls of both sides (-cw) }
@@ -42,6 +48,7 @@ type
     Items: array[0..MaxItems - 1] of TItem;
     Text: AnsiString;
     Exc: AnsiString;
+    Trace: AnsiString;   { the log up to the exception; shown with a difference, not compared }
   end;
 
   TInp = record
@@ -65,6 +72,8 @@ type
     Run: TRunProc;
     Port: Pointer;   { the port's routine of the generic kinds (R_K*) }
     Known: TKnownProc;
+    Defect: string;  { set: the known differences of this test are an open error of the port, described here }
+    Share: Integer;  { a scenario test: only every Share-th of the Count inputs (0: all) }
   end;
 
 var
@@ -2904,7 +2913,8 @@ end;
   whatever lies there in the port); undefined in both }
 function KnownValExt(const I: TInp; const O0, O1: TOut): Boolean;
 begin
-  Result := (Pos('214748364', I.S) > 0) and (O0.Exc <> '');
+  { mostly an access violation; when something is mapped there, any number }
+  Result := Pos('214748364', I.S) > 0;
 end;
 
 procedure AddK(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; const PortFn; NI: Integer = 0;
@@ -5456,8 +5466,16 @@ begin
   Tests[High(Tests)].Known := KnownZRead;
 end;
 
+{$I OC3DiffNet.inc}
+{$I OC3DiffWorld.inc}
+{$I OC3DiffRec.inc}
+{$I OC3DiffPath.inc}
+
 procedure Register;
 begin
+  RegisterNet;
+  RegisterRec;
+  RegisterPath;
   Register6;
   Register7;
   Register8;
@@ -5817,7 +5835,7 @@ begin
   { a fault in the original's code, or a Pascal exception (raise of an import stub) while the original runs:
     its SEH frames would be walked }
   if ((Ip >= PtrUInt(OA(cOrigBase))) and (Ip < PtrUInt(OA(cOrigBase)) + OrigSize)) or
-    ((GSide = 0) and (P^.Rec^.ExceptionCode = $E0465043)) then
+    ((GSide = 0) and (P^.Rec^.ExceptionCode = $E0465043)) or (P^.Rec^.ExceptionCode = cHangCode) then
   begin
     if GuardCode = 0 then
       GuardCode := P^.Rec^.ExceptionCode;
@@ -5854,6 +5872,7 @@ begin
     $C0000094: Result := 'EDivByZero';
     $C0000095: Result := 'EIntOverflow';
     $E0465043: Result := 'PascalException';
+    cHangCode: Result := 'endless loop';
   else
     Result := 'SEH_' + IntToHex(C, 8);
   end;
@@ -5888,6 +5907,9 @@ begin
     O.Exc := AnsiString(SehName(C))
   else
     O.Exc := GPasExc;
+  O.Trace := '';
+  if O.Exc <> '' then
+    O.Trace := LogText;
   if O.Exc <> '' then
     O.N := 0;           { an exception is the result: the outputs written before it are not compared }
   ResetFPU(cHarnessCW);
@@ -5896,9 +5918,31 @@ end;
 var
   KnownCount: Integer;
 
+{ long logs (scenario tests): only the place of the first difference }
+procedure WriteTextDiff(const O0, O1: TOut);
+var
+  P, Q: Integer;
+begin
+  P := 1;
+  while (P <= Length(O0.Text)) and (P <= Length(O1.Text)) and (O0.Text[P] = O1.Text[P]) do
+    Inc(P);
+  Q := P - 60;
+  if Q < 1 then
+    Q := 1;
+  WriteLn('    begin: ', Esc(Copy(O1.Text, 1, 300)));
+  WriteLn('    first difference at ', P, ' of ', Length(O0.Text), ' / ', Length(O1.Text), ' after: ',
+    Esc(Copy(O0.Text, Q, P - Q)));
+  WriteLn('    orig: ', Esc(Copy(O0.Text, P, 80)), ' ', string(O0.Exc));
+  WriteLn('    port: ', Esc(Copy(O1.Text, P, 80)), ' ', string(O1.Exc));
+  if (O0.Exc <> '') and (O0.Trace <> '') then
+    WriteLn('    orig, end of the log before the exception: ', Esc(Copy(O0.Trace, Length(O0.Trace) - 100, 101)));
+  if (O1.Exc <> '') and (O1.Trace <> '') then
+    WriteLn('    port, end of the log before the exception: ', Esc(Copy(O1.Trace, Length(O1.Trace) - 100, 101)));
+end;
+
 function RunTest(const T: TTest): Integer;
 var
-  K, Shown: Integer;
+  K, N, Shown: Integer;
   I, I0: TInp;
   O0, O1: TOut;
   S: LongWord;
@@ -5908,7 +5952,10 @@ begin
   Seed := $2545F491 xor T.Addr xor SeedOption;
   if Seed = 0 then
     Seed := 1;                { xorshift stays at 0 }
-  for K := 0 to Count - 1 do
+  N := Count;
+  if T.Share > 1 then
+    N := (Count + T.Share - 1) div T.Share;
+  for K := 0 to N - 1 do
   begin
     FillChar(I.F, SizeOf(I.F), 0);
     FillChar(I.E, SizeOf(I.E), 0);
@@ -5948,6 +5995,11 @@ begin
       begin
         Inc(Shown);
         WriteLn('  MISMATCH #', K, ' in:', InpStr(T, I));
+        if Length(O0.Text) + Length(O1.Text) > 200 then
+        begin
+          WriteTextDiff(O0, O1);
+          Continue;
+        end;
         WriteLn('    orig:', OutStr(O0));
         WriteLn('    port:', OutStr(O1));
       end;
@@ -6045,7 +6097,9 @@ begin
     WriteLn(Format('%-34s 0x%.6X', [Tests[K].Name, Tests[K].Addr]));
     KnownCount := 0;
     Bad := RunTest(Tests[K]);
-    if KnownCount > 0 then
+    if (KnownCount > 0) and (Tests[K].Defect <> '') then
+      WriteLn(Format('  (%d differences from an open error of the port: %s)', [KnownCount, Tests[K].Defect]))
+    else if KnownCount > 0 then
       WriteLn(Format('  (%d known differences, not translation errors)', [KnownCount]));
     Inc(Total);
     if Bad > 0 then

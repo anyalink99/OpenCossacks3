@@ -144,17 +144,6 @@ uses SysUtils, debug, OSWSerializer, OSWMisc, OSWScene, OSWCadencer, OSWApplicat
   XGroup, XGameObject, XGameObjectsGrid, XPlayer, XSpacePartition, XAnimation, XDateTimeManager, XDScriptMisc,
   XGui, XTrackPoint, XWallConstructor, XCastleCollection, OC3Diag;
 
-{ PORT: raw access to fields of classes whose declaration has no named field there yet (32-bit layout). }
-function RawPtr(Obj: Pointer; Ofs: Integer): Pointer; inline;
-begin
-  Result := PPointer(PByte(Obj) + Ofs)^;
-end;
-
-function RawAddr(Obj: Pointer; Ofs: Integer): Pointer; inline;
-begin
-  Result := PByte(Obj) + Ofs;
-end;
-
 function Prj(Self: TXRecordManager): TXProject; inline;
 begin
   Result := TXProject(Self.FProject);
@@ -653,7 +642,7 @@ var
   B: Byte;
   I: Integer;
   P: TXGroup;
-  T: Pointer;
+  Cell: TXCastleWallCell;
 begin
   Result := True;
   if (FField0328 <> 0) and FField0681 and FField0682 then
@@ -700,16 +689,14 @@ begin
       FWriter.Sub_005B479C(SmallInt(P.GetCountGameObjects));
       for I := 0 to P.GetCountGameObjects - 1 do
       begin
-        { PORT: game object +$CC (track point) +$164 (wall section): 32-bit layout }
-        T := RawPtr(RawPtr(P.Sub_007B1D58(I), $CC), $164);
-        if T = nil then
+        Cell := TXCastleWallCell(TXTrackPoint(TXGameObject(P.Sub_007B1D58(I)).FField0495).F164);
+        if Cell = nil then
           FWriter.Sub_005B47F4('')
         else
         begin
-          FWriter.Sub_005B47F4(PAnsiString(RawAddr(RawPtr(RawPtr(
-            RawPtr(RawPtr(P.Sub_007B1D58(I), $CC), $164), $1C), $10), $2C))^);
-          FWriter.Sub_005B479C(PSmallInt(RawAddr(RawPtr(RawPtr(P.Sub_007B1D58(I), $CC), $164), $8))^);
-          FWriter.Sub_005B479C(PSmallInt(RawAddr(RawPtr(RawPtr(P.Sub_007B1D58(I), $CC), $164), $C))^);
+          FWriter.Sub_005B47F4(Cell.FWall.FBlock.FObjectName);
+          FWriter.Sub_005B479C(SmallInt(Cell.FX));
+          FWriter.Sub_005B479C(SmallInt(Cell.FY));
         end;
       end;
     end;
@@ -797,7 +784,7 @@ begin
       S := XMath.Sub_0050DBF0(A.FUp.FCoords[0], A.FUp.FCoords[2]);
       if FField0563 > 0 then FWriter.Sub_005B46E0(S, FField0577, FField0576)
       else FWriter.Sub_005B468C(S);
-      FWriter.Sub_005B4838(PByte(RawAddr(A.FField0495, $44))^);   { PORT: track point +$44 }
+      FWriter.Sub_005B4838(Byte(TXTrackPoint(A.FField0495).F44));   { the game writes the low byte }
       if FField0563 > 0 then
       begin
         FWriter.Sub_005B46E0(A.FPosition.FCoords[0], FField0577, FField0576);
@@ -1820,7 +1807,7 @@ begin
     if B <> nil then Obj := TXPlayer(B).FStateMachine;
   end
   else if Kind = 4 then Obj := Prj(Self).GetGuiBaseControl.FStateMachine
-  else if Kind = 5 then Obj := TXStateMachine(RawPtr(Prj(Self).FMap, $58))   { PORT: TXMap +$58 }
+  else if Kind = 5 then Obj := Prj(Self).FMap.FStateMachine
   else Obj := nil;
   if Obj = nil then Exit;
   if FField0563 > 0 then

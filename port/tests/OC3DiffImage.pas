@@ -37,7 +37,9 @@ procedure OrigPokeLong(Addr: LongWord; L: LongWord);
 implementation
 
 const
-  cPureImports: array[0..5] of AnsiString = ('CompareStringA', 'CharUpperBuffA', 'CharLowerBuffA', 'CharUpperA',
+  { and the memory of a TMemoryStream, the addresses of a text }
+  cPureImports: array[0..13] of AnsiString = ('GlobalAlloc', 'GlobalReAlloc', 'GlobalFree', 'GlobalLock', 'GlobalUnlock',
+    'GlobalHandle', 'inet_addr', 'inet_ntoa', 'CompareStringA', 'CharUpperBuffA', 'CharLowerBuffA', 'CharUpperA',
     'CharLowerA', 'lstrlenA');
 
 procedure ImportStubArgs(Code: LongWord; Args: PPointer; Ret: LongWord);

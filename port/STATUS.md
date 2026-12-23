@@ -1,4 +1,4 @@
-# FPC port status (2026-12-22)
+# FPC port status (2026-12-23)
 
 | Item | State |
 | --- | --- |
@@ -6,7 +6,7 @@
 | Full program `OpenCossacks3.lpr` (`OpenCossacks3.exe`, settings in `OpenCossacks3.ini`) | builds and links for `i386-win32` (release, `--debug`, `--checks`, `--heaptrc`); `x86_64-win64` is a compile check |
 | Runs | from a copy of the game data without the Steam DLLs: the main menu, the settings, the editor (units, buildings, ships, minimap; the object tour of 892 objects runs clean), the start of a single player game with computer players |
 | Unit tests `port/tests` | 357, all pass (`build.py --tests`; one test with each fix) |
-| Differential harness | 434 routines of the original exe against the port's, 0 differ under both control words (`build.py --diff`) |
+| Differential harness | 449 routines of the original exe against the port's, 0 differ under both control words (`build.py --diff`). New: network packages (57 % of the lines of the network units run in it), the recorder's tick, replay files, path search |
 | Performance | slower than the original, most with many objects on the map; `tools/port/BENCH.md` |
 | Compatibility layer `port/compat` | sockets, UDP, OpenAL, Ogg Vorbis, FMOD 3, zlib, Unicode controls, Delphi 7 `Random` |
 | Original forms `port/forms` | 14 `.lfm`, all stream into LCL |
@@ -28,8 +28,8 @@
 - The 3DNow! detection in `OSWGeometry` is not ported, so the scalar paths always run. The original uses 3DNow!
   only on old AMD CPUs.
 - At the exit the original leaves about 98 MB in 24,000 blocks and the port the same (see "Script handles, freed
-  memory and leaks"). Each new game leaves the zones of the path topology of the map before, about 1 KB each, also
-  in both.
+  memory and leaks"). The port left the zones of the path topology of the map before in
+  memory with each new game, because `TXTopology.Destroy` had no `override` (corrected, not measured again).
 
 ## Next steps
 

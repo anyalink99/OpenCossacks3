@@ -65,7 +65,7 @@ type
     FRoute: TXTopTrackPoints;                 { 5C }
     FAlternative: TXTopTrackPoints;           { 60 }
     constructor Create(ATopology: TXTopology);
-    destructor Destroy;
+    destructor Destroy; override;
     procedure Sub_007DA198(AZone, AX0, AY0, AX1, AY1: LongInt);          { AddNeighbour }
     function Sub_007DA334(ATarget: LongInt): LongInt;                     { GetLinkIndex }
     function Sub_007DA370(ATarget: LongInt): Boolean;                     { CheckTrace }
@@ -99,7 +99,7 @@ type
     FZones: array of TXTopZone;               { 4C }
     FCells: array of array of TXTopologyCell; { 50 }
     constructor Create(AWorld: TObject; AWidth, AHeight: LongInt);
-    destructor Destroy;
+    destructor Destroy; override;
     function Sub_007DAFB8(X, Y: LongInt): LongInt;                       { GetTopZonesMap }
     procedure Sub_007DAFF8(X, Y, Value: LongInt);                        { SetTopZonesMap }
     function Sub_007DB03C(X, Y: LongInt): LongInt;                       { GetTopDistMap }
@@ -2786,7 +2786,9 @@ begin
                 { Trim the tail using the target group's previous visibility boundary. }
                 if TailLimit <= 0 then
                 begin
-                  for First := Move.Sub_007D1E20 - 2 downto 0 do
+                  { the counter is used after the loop: Delphi leaves -1 when no point stops it (0x7E1B6E) }
+                  First := Move.Sub_007D1E20 - 2;
+                  while First >= 0 do
                   begin
                     RoutePoint := PointPos(First);
                     if not Sub_007DB414(AMode, Point[0], Point[2], RoutePoint[0], RoutePoint[2]) then
@@ -2794,6 +2796,7 @@ begin
                       UnusedFlag := False;
                       Break;
                     end;
+                    Dec(First);
                   end;
                   Inc(First);
                   if TailLimit < 0 then
@@ -2980,11 +2983,14 @@ begin
                 { Trim or repair the path head with an independent cached visibility boundary. }
                 if HeadLimit < 0 then
                 begin
-                  for First := 1 to Move.Sub_007D1E20 - 1 do
+                  { the counter is used after the loop: Delphi leaves the count when no point stops it (0x7E277C) }
+                  First := 1;
+                  while First < Move.Sub_007D1E20 do
                   begin
                     RoutePoint := PointPos(First);
                     if not Sub_007DB414(AMode, CurrentPoint[0], CurrentPoint[2], RoutePoint[0], RoutePoint[2]) then
                       Break;
+                    Inc(First);
                   end;
                   Dec(First);
                   HeadLimit := First;
@@ -3187,8 +3193,8 @@ begin
                 end;
               end;
             end;
+            I := Sub_007DAFB8(X, Y);      { only for a unit that has a route (0x7E3468); others jump over it }
           end;
-          I := Sub_007DAFB8(X, Y);
           MoveOf(Work(J)).Sub_007D1D34(-1);
         end;
       end;
