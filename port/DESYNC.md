@@ -1399,3 +1399,63 @@ was then made on purpose with the original alone (2026-12-23, twice), with sampl
 - A client that hangs this way leaves the others playing; a host that hangs stops the game for all (**inferred**).
 - The port has the same code and would hang too. A guard needs no change of the rules: end the loop when a step no
   longer moves the point. Not done.
+
+### 11.13 The endless walk round an obstacle, and large matches with a mod of the players (2026-12-24)
+
+Two or three armies of 700 to 4,000 men a player, palisades, gates, production, one client on a bad line (ping 240 to
+480 ms, 120 kB/s, 3 s of silence every 40 s), originals only, with the shipped scripts and with the mod "Renaissance
+0.42" (`match.py --gamemod`). Each pair has the same seed and orders.
+
+**What happens.** The planner walks round an obstacle and never comes back to its start (0x7DFE14 -> 0x7DF3FC ->
+0x7DF0F4). The list of the way grows until "Out of memory" (1.9 to 2.9 GB, 2 to 5 s), the frame is given up, and the
+next plan at this obstacle does the same.
+
+- Cause: the outline of the obstacle lacks a cell. **Seen** in every outline that was read (number 2, once 3 too). How
+  it is lost is **read**: `Trace` (0x7DF9D0) takes a failed outline back by the number of the cells alone and so
+  erases cells of a neighbour.
+- The numbers stay until something is built or destroyed there, so it can last: in one match of 18.7 min client 2 had
+  80 halts of 2.6 s (227 s together) from minute 8 to the end, and 68 to 96 % of its units were more than 4 units
+  away. An order to 2,992 men moved them by 10.0 on the host and by 0 on that client.
+- How often: in 10 of 24 large matches with the shipped scripts and in 3 of 24 with the mod. The matches are not of
+  one kind, so this does not tell scripts and mod apart. With three armies of 4,000 and the shipped scripts it came in
+  7 of 7 matches (one of them with the refresh below).
+- The port ends such a walk (`WalkSegment` in port/game/XTopology.pas). It is a program of its own, so original
+  clients of a port host are not protected.
+
+**A script can end it.** `_misc_UpdateTopology` over the whole map numbers every outline anew (0.4 to 0.5 s with
+12,000 units, 4.1 s once on a copy that was caught). A trial: two halts of more than 1.5 s within 20 s, then refresh
+once, at most once a minute.
+
+| three armies of 4,000, the same orders, client 1 on a fast line | halts in a row | > 4 before | most after | 20 s later |
+|---|---|---|---|---|
+| shipped scripts | 3 of 5 s, then the match ended | 11 % | 84 % | - |
+| shipped scripts | 5 of 2.7 s, then the stand stopped the match (memory) | 9 % | 80 % | - |
+| with the refresh | 2, none after it; the same again 150 s later | 12 % | 77 % | 18 % |
+
+The match of 18.7 min once more with the refresh: the walk came at the same minute, 2 halts instead of 80.
+Between minute 8.5 and 13, 20 % of the units of client 2 were more than 4 units away instead of 89 % (14 % in the same
+match with the shipped scripts, where no walk came).
+
+`GetCurrentTime` leaves such a halt out; a script must take `_misc_GetRealTime`.
+
+**The order that is too short (11.4, case 1), made on purpose.** On the host one to three men of a squad of the client
+die and the squad is filled in the same tick: 4 of 4 fills left the client with one to three men without a place, and
+8 of 8 orders to these squads opened the window on the host. The same with the mod. When `writemove.inc` announces the
+men that have a place instead of all members, 0 of 8.
+
+**A slow computer** (a pause of 100 ms after each frame, 1,500 men a player, one match each; > 4 units, client 1 / 2):
+
+| slow copy | shipped scripts | with the mod |
+|---|---|---|
+| none | 5.8 / 6.9 % | 4.8 / 5.2 % |
+| client 1 | 14.3 / 3.7 % | 17.4 / 3.9 % |
+| host | 16.8 / 16.8 % | 15.3 / 15.8 % |
+| host, seed 8 | 23.6 / 23.1 % | 22.2 / 21.2 % |
+| all three | 13.2 / 14.0 % | 16.6 / 16.1 % |
+
+A slow client is wrong only for itself, a slow host for everybody. It is the length of the frame that counts, not the
+difference between the computers (4.2).
+
+**One request can be too large.** The answer to a client that lacks an object (3.3) lists every number since the gap,
+about 62 bytes each. With numbers raised by hand it had 2.5 MB, and the test server closed the connection of the
+host. In play 12,400 numbers were used in 19 min.

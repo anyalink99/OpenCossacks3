@@ -34,7 +34,7 @@ type
 
 const
   EvNew = 1; EvDead = 2; EvGone = 3; EvOrder = 4; EvWalk = 5; EvSecond = 6; EvJump = 7;
-  TObjSize = 172 + 2 * 56;     { up to the second order of the list }
+  TObjMax = 400;               { room for the record up to the second order of the list }
   TagWalk = 1 shl 4;
 
 var
@@ -51,6 +51,9 @@ var
   Prj, OStart, OSize: Cardinal;
   aDms, aPrj, aRecM, aTime, aDt, aRender, aTree, aPart, aObjs, aLPtr, aLCnt, aSto, aStp, aData, aUid, aTag, aPos, aXyz,
     aSmp, aMach, aArgs, aVals, aPList, aReplay, aBuf, First: Cardinal;
+  { the record TObj of the scripts: dead, built, insideofuid, squad, the orders, the size of one, its bexecute. A mod can
+    have it otherwise (gamemod.py); a layout file without these names means the record as shipped }
+  oDead, oBuilt, oIn, oSquad, oOrd, oNext, oExec, TObjSize: Integer;
 
 procedure GetSystemTimePreciseAsFileTime(var T: TFileTime); stdcall; external 'kernel32.dll';
 function timeBeginPeriod(P: DWORD): DWORD; stdcall; external 'winmm.dll';
@@ -66,6 +69,11 @@ function V(const Name: string): Cardinal;
 begin
   if L.IndexOfName(Name) < 0 then begin WriteLn('no ', Name, ' in the layout'); Halt(2); end;
   Result := StrToInt64(L.Values[Name]);
+end;
+
+function VO(const Name: string; Shipped: Integer): Integer;
+begin
+  if L.IndexOfName(Name) < 0 then Result := Shipped else Result := StrToInt(L.Values[Name]);
 end;
 
 function Get(A: Cardinal; var B; N: PtrUInt): Boolean;
@@ -98,7 +106,7 @@ var
   N, I, K: Integer;
   Lst, Obj, Part: Cardinal;
   W: array[0..1023] of Byte;
-  T: array[0..TObjSize - 1] of Byte;
+  T: array[0..TObjMax - 1] of Byte;
   P: array[0..2] of Single;
   R: ^TRec;
   function WU(Off: Cardinal): Cardinal; begin Result := PCardinal(@W[Off - OStart])^; end;
@@ -151,31 +159,31 @@ begin
       Known[I].State := 1;
       if not Quiet then Ev(EvNew, I, TI(12), TI(16) * 1000 + TI(4), P[0], P[2], 0, 0);
       Known[I].Dead := False;
-      Known[I].OType := TI(172); Known[I].OX := TS(180); Known[I].OZ := TS(184); Known[I].OTrg := TI(176);
+      Known[I].OType := TI(oOrd); Known[I].OX := TS(oOrd + 8); Known[I].OZ := TS(oOrd + 12); Known[I].OTrg := TI(oOrd + 4);
     end;
-    if (T[40] <> 0) and not Known[I].Dead then begin
+    if (T[oDead] <> 0) and not Known[I].Dead then begin
       Known[I].Dead := True;
       Ev(EvDead, I, TI(12), TI(16) * 1000 + TI(4), P[0], P[2], WU(aTag), TI(20));
     end;
-    if (TI(172) <> Known[I].OType) or (TS(180) <> Known[I].OX) or (TS(184) <> Known[I].OZ) or (TI(176) <> Known[I].OTrg) then
+    if (TI(oOrd) <> Known[I].OType) or (TS(oOrd + 8) <> Known[I].OX) or (TS(oOrd + 12) <> Known[I].OZ) or (TI(oOrd + 4) <> Known[I].OTrg) then
     begin
-      Known[I].OType := TI(172); Known[I].OX := TS(180); Known[I].OZ := TS(184); Known[I].OTrg := TI(176);
-      if T[40] = 0 then Ev(EvOrder, I, TI(172), TI(12), TS(180), TS(184), WU(aTag), T[172 + 52]);
+      Known[I].OType := TI(oOrd); Known[I].OX := TS(oOrd + 8); Known[I].OZ := TS(oOrd + 12); Known[I].OTrg := TI(oOrd + 4);
+      if T[oDead] = 0 then Ev(EvOrder, I, TI(oOrd), TI(12), TS(oOrd + 8), TS(oOrd + 12), WU(aTag), T[oOrd + oExec]);
     end;
     { more than one cell since the last look: matchdata.py tells whether the unit can run that far }
-    if (Known[I].PG > 0) and (T[40] = 0) and (Sqr(P[0] - Known[I].PX) + Sqr(P[2] - Known[I].PZ) > 1) then
+    if (Known[I].PG > 0) and (T[oDead] = 0) and (Sqr(P[0] - Known[I].PX) + Sqr(P[2] - Known[I].PZ) > 1) then
       Ev(EvJump, I, TI(12), TI(16) * 1000 + TI(4), Sqrt(Sqr(P[0] - Known[I].PX) + Sqr(P[2] - Known[I].PZ)),
         Gt - Known[I].PG, WU(aTag), 0);
     Known[I].PX := P[0]; Known[I].PZ := P[2]; Known[I].PG := Gt;
     { a player's move that waits behind an order of the host itself }
-    if (TI(228) = 1) and ((TS(236) <> Known[I].NX) or (TS(240) <> Known[I].NZ)) then begin
-      Known[I].NX := TS(236); Known[I].NZ := TS(240);
-      if T[40] = 0 then Ev(EvSecond, I, 1, TI(12), TS(236), TS(240), WU(aTag), TI(172));
+    if (TI(oOrd + oNext) = 1) and ((TS(oOrd + oNext + 8) <> Known[I].NX) or (TS(oOrd + oNext + 12) <> Known[I].NZ)) then begin
+      Known[I].NX := TS(oOrd + oNext + 8); Known[I].NZ := TS(oOrd + oNext + 12);
+      if T[oDead] = 0 then Ev(EvSecond, I, 1, TI(12), TS(oOrd + oNext + 8), TS(oOrd + oNext + 12), WU(aTag), TI(oOrd));
     end;
     if (WU(aTag) and TagWalk) <> 0 then begin
       if not Known[I].Walk or (Known[I].SX <> WS(aStp)) or (Known[I].SZ <> WS(aStp + 8)) then begin
         Known[I].Walk := True; Known[I].SX := WS(aStp); Known[I].SZ := WS(aStp + 8);
-        if T[40] = 0 then Ev(EvWalk, I, TI(172), TI(12), Known[I].SX, Known[I].SZ, WU(aTag), 0);
+        if T[oDead] = 0 then Ev(EvWalk, I, TI(oOrd), TI(12), Known[I].SX, Known[I].SZ, WU(aTag), 0);
       end;
     end
     else Known[I].Walk := False;
@@ -184,8 +192,8 @@ begin
       R.Uid := I; R.X := P[0]; R.Z := P[2]; R.Hp := TI(20); R.Tag := WU(aTag);
       if WU(aSto) = 0 then R.Sto := 0 else R.Sto := Integer(U(WU(aSto) + aUid));
       R.SX := WS(aStp); R.SZ := WS(aStp + 8);
-      R.Squad := TI(52); R.Id := TI(4); R.Pl := TI(12); R.Cid := TI(16); R.Order := TI(172);
-      R.Flags := Ord(T[40] <> 0) or (Ord(T[41] <> 0) shl 1) or (Ord(TI(44) > 0) shl 2);
+      R.Squad := TI(oSquad); R.Id := TI(4); R.Pl := TI(12); R.Cid := TI(16); R.Order := TI(oOrd);
+      R.Flags := Ord(T[oDead] <> 0) or (Ord(T[oBuilt] <> 0) shl 1) or (Ord(TI(oIn) > 0) shl 2);
     end;
   end;
 end;
@@ -233,6 +241,9 @@ begin
   aStp := V('stp'); aData := V('data'); aUid := V('uid'); aTag := V('tag'); aPos := V('pos'); aXyz := V('xyz');
   aSmp := V('sm'); aMach := V('mach'); aArgs := V('args'); aVals := V('vals'); aPList := V('plist'); aReplay := V('replay');
   aBuf := V('buf'); First := V('first');
+  oDead := VO('o_dead', 40); oBuilt := VO('o_built', 41); oIn := VO('o_inside', 44); oSquad := VO('o_squad', 52);
+  oOrd := VO('o_order', 172); oNext := VO('o_next', 56); oExec := VO('o_exec', 52);
+  TObjSize := oOrd + 2 * oNext; if TObjSize > TObjMax then Halt(3);
   Fast := V('fast') / 1000; FullEvery := V('full');
   OStart := aSto; if aData < OStart then OStart := aData; if aStp < OStart then OStart := aStp;
   OSize := aTag + 4 - OStart;

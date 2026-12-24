@@ -18,12 +18,15 @@ var
   Prj, OStart, OSize, First: Cardinal;
   aDms, aPrj, aRecM, aTime, aRender, aTree, aPart, aObjs, aLPtr, aLCnt, aSto, aStp, aData, aUid, aTag, aPos, aXyz, aSmp, aMach, aArgs,
     aVals, aPList, aTP, aDir, aAng, tPts, tCur, tF20, tExt, tSpeed, tTurn, tMode, tTMode, tEnd, pPos: Cardinal;
+  oDead, oSquad, oOrd: Integer;                             { the record of a unit, see sampler.lpr }
 procedure GetSystemTimePreciseAsFileTime(var T: TFileTime); stdcall; external 'kernel32.dll';
 function timeBeginPeriod(P: DWORD): DWORD; stdcall; external 'winmm.dll';
 function Now_: Double; var T: TFileTime;
 begin GetSystemTimePreciseAsFileTime(T); Result := (Int64(T) - Int64(116444736000000000)) / 1e7; end;
 function V(const N: string): Cardinal;
 begin if L.IndexOfName(N) < 0 then begin WriteLn('no ', N); Halt(2); end; Result := StrToInt64(L.Values[N]); end;
+function VO(const N: string; Shipped: Integer): Integer;
+begin if L.IndexOfName(N) < 0 then Result := Shipped else Result := StrToInt(L.Values[N]); end;
 function Get(A: Cardinal; var B; N: PtrUInt): Boolean; var G: PtrUInt;
 begin G := 0; Result := (A > $FFFF) and ReadProcessMemory(H, Pointer(PtrUInt(A)), @B, N, G) and (G = N); end;
 function U(A: Cardinal): Cardinal; begin if not Get(A, Result, 4) then Result := 0; end;
@@ -31,7 +34,7 @@ function D(A: Cardinal): Double; begin if not Get(A, Result, 8) then Result := 0
 
 procedure Look;
 var
-  N, I, K, Cnt: Integer; Lst, Ob, FCO: Cardinal; W: array[0..1023] of Byte; T: array[0..207] of Byte; R: array[0..511] of Byte;
+  N, I, K, Cnt: Integer; Lst, Ob, FCO: Cardinal; W: array[0..1023] of Byte; T: array[0..399] of Byte; R: array[0..511] of Byte;
   C: array[0..2] of Single; X: TState; LC: array[0..31] of Byte; NPt: array of Cardinal; New: Boolean; DX, DZ: Single;
   function WU(A: Cardinal): Cardinal; begin Result := PCardinal(@W[A - OStart])^; end;
   function WS(A: Cardinal): Single; begin Result := PSingle(@W[A - OStart])^; end;
@@ -59,21 +62,21 @@ begin
     if Known[I].Obj = 0 then begin
       TObj := U(U(U(U(U(U(WU(aData) + aSmp) + aMach) + aArgs) + aVals) + aPList));
       Pos := U(Ob + aPos) + aXyz; TP := WU(aTP);
-      if (TObj = 0) or not Get(TObj, T[0], 208) or (TI(0) <> 1) or (TP < $10000) then begin
+      if (TObj = 0) or not Get(TObj, T[0], oOrd + 16) or (TI(0) <> 1) or (TP < $10000) then begin
         Inc(Tries); if (Tries > 20) then State := 2; Continue; end;
       Known[I].Obj := Ob; State := 1; FillChar(Known[I].Last, SizeOf(TState), 0);
     end;
-    if not Get(TObj, T[0], 208) or not Get(Pos, C, 12) or not Get(TP, R[0], tEnd) then Continue;
+    if not Get(TObj, T[0], oOrd + 16) or not Get(Pos, C, 12) or not Get(TP, R[0], tEnd) then Continue;
     DX := WS(aDir); DZ := WS(aDir + 8);
     with P[NPos] do begin
       Uid := I; X := C[0]; Z := C[2]; Dir := Round(ArcTan2(DX, DZ) * (180 / Pi) * 10); Mv := R[tMode];
-      Fl := Ord(T[40] <> 0) or (Ord(R[tExt] <> 0) shl 1) or (Ord(R[tTMode] <> 0) shl 2);
+      Fl := Ord(T[oDead] <> 0) or (Ord(R[tExt] <> 0) shl 1) or (Ord(R[tTMode] <> 0) shl 2);
     end;
     Inc(NPos);
     FillChar(X, SizeOf(X), 0);
     X.Uid := I; X.Tag := WU(aTag); if WU(aSto) <> 0 then X.Sto := Integer(U(WU(aSto) + aUid)); X.SX := WS(aStp); X.SZ := WS(aStp + 8);
     X.TX := RS(tF20); X.TZ := RS(tF20 + 8); X.Speed := RS(tSpeed); X.Turn := RS(tTurn); X.Cur := RI(tCur);
-    X.OType := TI(172); X.OTrg := TI(176); X.OX := TS(180); X.OZ := TS(184); X.Hp := TI(20); X.Squad := TI(52); X.Pl := TI(12); X.Cid := TI(16);
+    X.OType := TI(oOrd); X.OTrg := TI(oOrd + 4); X.OX := TS(oOrd + 8); X.OZ := TS(oOrd + 12); X.Hp := TI(20); X.Squad := TI(oSquad); X.Pl := TI(12); X.Cid := TI(16);
     X.Id := TI(4); X.TMode := R[tTMode]; X.Ext := R[tExt]; X.Angle := WS(aAng);
     { the points: new objects, or a goal that is not the stored point }
     FCO := PCardinal(@R[tPts])^; New := False; Cnt := 0;
@@ -111,6 +114,7 @@ begin
   aPList := V('plist'); First := V('first'); aTP := V('tp'); aDir := V('vdir'); aAng := V('ang'); tPts := V('t_pts'); tCur := V('t_cur');
   tF20 := V('t_goal'); tExt := V('t_ext'); tSpeed := V('t_speed'); tTurn := V('t_turn'); tMode := V('t_mode'); tTMode := V('t_tmode');
   pPos := V('p_pos'); tEnd := tTMode + 4; if tPts + 4 > tEnd then tEnd := tPts + 4;
+  oDead := VO('o_dead', 40); oSquad := VO('o_squad', 52); oOrd := VO('o_order', 172); if oOrd > 380 then Halt(3);
   Fast := V('trace') / 1000;
   OStart := aSto; if aData < OStart then OStart := aData; if aStp < OStart then OStart := aStp; if aTP < OStart then OStart := aTP;
   if aDir < OStart then OStart := aDir; if aAng < OStart then OStart := aAng;

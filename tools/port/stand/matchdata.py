@@ -490,6 +490,32 @@ def numbers(t):
     return {int(x.split(':')[0]): [int(v) for v in x.split(':')[1].split(',')] for x in t['res'].split(';') if ':' in x}
 
 
+def memory(rows, marks, short):
+    """the least that was free in the match, and what each copy took (private MB) in the menu, at the start and the end of the
+    battle and at most"""
+    def at(t):
+        near = min(rows, key=lambda x: abs(x[0] - t))
+        return [x and x[1] for x in near[3]]
+    n = max(len(x[3]) for x in rows)
+    out = {'least free, MB': min(x[1] for x in rows), 'least the system could promise, MB': min(x[2] for x in rows), 'ran out': short,
+           'most of each copy, MB': [max([x[3][i][1] for x in rows if len(x[3]) > i and x[3][i]], default=None) for i in range(n)]}
+    out.update({'each copy, %s, MB' % k: at(marks[k]) for k in ('menu', 'battle', 'calm', 'end') if k in marks})
+    return out
+
+
+def players_end(answers):
+    """{player: {name of the number: its value on every copy, host first}}, from the answers to scripts.ENDING"""
+    import scripts
+    out = {}
+    for i, a in enumerate(answers):
+        for x in (a or {}).get('pl', '').split(';'):
+            if ':' in x:
+                p, v = x.split(':')
+                for k, y in zip(scripts.PLAYER, v.split(',')):
+                    out.setdefault(p, {}).setdefault(k, [None] * len(answers))[i] = int(y)
+    return out
+
+
 def summary(raw):
     raw = Path(raw)
     meta = json.loads((raw / 'meta.json').read_text())
@@ -498,6 +524,10 @@ def summary(raw):
          'orders version': meta.get('orders version', 1), 'line': o['line'],
          'sync': o.get('sync', '').replace('none', ''), 'nations': o['nations'][:meta['players']], 'failed': meta.get('failed'), 'alive': meta['alive'],
          'game stands at the end': meta.get('stands')}
+    if o.get('gamemod'):
+        r['mod of the players'], r['checksums'] = o['gamemod'], meta.get('checksums')
+    if meta.get('memory'):
+        r['memory'] = memory(meta['memory'], m, meta.get('memory short'))
     k = ('start', 'menu', 'game', 'built', 'spawned', 'battle', 'calm', 'end')
     r['seconds of the parts'] = {b: round(m[b] - m[a], 1) for a, b in zip(k, k[1:]) if a in m and b in m}
     if 'battle' not in m or 'calm' not in m:
@@ -542,6 +572,10 @@ def summary(raw):
             str(i): max([abs(a - b) for p in f[0] for a, b in zip(f[0][p][:6], f[i][p][:6])]) if f[i] and f[0] else None
             for i in range(1, n)}
         r['squads at the end'] = [{str(p): v[6] for p, v in x.items()} for x in f]
+    if meta.get('players_end'):
+        r['players at the end'] = players_end(meta['players_end'])
+    if meta.get('players_over'):
+        r['players after the surrender'] = players_end(meta['players_over'])
     r['sampler against script'] = verify(raw, n)
     c = [x for x in meta.get('cpu') or [] if isinstance(x, (int, float))]      # older matches: a list of wrong values
     r['load of the computer, %'] = round(sum(c) / len(c), 1) if c else None
@@ -551,15 +585,26 @@ def summary(raw):
         r['spawn'] = {'units': sum(a for a, _ in s), 'calls': len(s), 'seconds': round(sum(b for _, b in s), 1),
                       'longest call': max(b for _, b in s)}
     r['squads made'] = meta.get('squads')
-    f = raw / 'relay.jsonl'
-    if f.exists():
-        v = [json.loads(x) for x in f.read_text().splitlines()]
-        v = [x for x in v if m['battle'] <= x[0] <= m['calm']]
-        if len(v) > 1:
-            d = v[-1][0] - v[0][0]
-            r['relay kB/s up, down'] = [round((v[-1][k] - v[0][k]) / d / 1000, 2) for k in (1, 2)]
-            r['relay largest queue kB up, down'] = [round(max(x[k] for x in v) / 1000, 1) for k in (3, 4)]
+    r['bad lines'] = {f.stem[5:] or 'one copy': relay([json.loads(x) for x in f.read_text().splitlines()], m)
+                      for f in sorted(raw.glob('relay*.jsonl'))}
     return r
+
+
+def relay(rows, m):
+    """what a line did during the battle: ROWS of the log of relay.py, M the marks of the match"""
+    v = [x for x in rows if m['battle'] <= x[0] <= m['calm']]
+    if len(v) < 2:
+        return None
+    d = v[-1][0] - v[0][0]
+    out = {'kB/s up, down': [round((v[-1][k] - v[0][k]) / d / 1000, 2) for k in (1, 2)],
+           'largest queue kB up, down': [round(max(x[k] for x in v) / 1000, 1) for k in (3, 4)],
+           'queue kB at the end up, down': [round(v[-1][k] / 1000, 1) for k in (3, 4)]}
+    if len(v[0]) > 5:                                      # the longest of each second
+        for k, name in ((5, 'up'), (6, 'down')):
+            t = sorted(x[k] for x in v if x[k])
+            if t:
+                out['ms in the line, ' + name] = {'median': t[len(t) // 2], 'p90': t[int(.9 * len(t))], 'max': t[-1]}
+    return out
 
 
 def show(r):

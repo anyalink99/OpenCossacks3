@@ -1,0 +1,6542 @@
+{
+ "name": "R-drop-cut-mod",
+ "exe": [
+  "original",
+  "original",
+  "original",
+  "original",
+  "original",
+  "original",
+  "original",
+  "original"
+ ],
+ "teams": "4x4",
+ "units per player": 300,
+ "seed": 7,
+ "orders version": 2,
+ "line": "open",
+ "sync": "",
+ "nations": [
+  "pol",
+  "rus",
+  "fra",
+  "aus",
+  "tur",
+  "swe",
+  "pol",
+  "rus"
+ ],
+ "failed": null,
+ "alive": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "game stands at the end": [],
+ "mod of the players": "Renaissance_0.42",
+ "checksums": [
+  [
+   "F188A42FF041CFFE6A6A6B737BD76DC8",
+   "MapStart: build=loading-diag-20261021-v1 version=420 checksum=F1C8"
+  ],
+  [
+   "F188A42FF041CFFE6A6A6B737BD76DC8",
+   "MapStart: build=loading-diag-20261021-v1 version=420 checksum=F1C8"
+  ],
+  [
+   "F188A42FF041CFFE6A6A6B737BD76DC8",
+   "MapStart: build=loading-diag-20261021-v1 version=420 checksum=F1C8"
+  ],
+  [
+   "F188A42FF041CFFE6A6A6B737BD76DC8",
+   "MapStart: build=loading-diag-20261021-v1 version=420 checksum=F1C8"
+  ],
+  [
+   "F188A42FF041CFFE6A6A6B737BD76DC8",
+   "MapStart: build=loading-diag-20261021-v1 version=420 checksum=F1C8"
+  ],
+  [
+   "F188A42FF041CFFE6A6A6B737BD76DC8",
+   "MapStart: build=loading-diag-20261021-v1 version=420 checksum=F1C8"
+  ],
+  [
+   "F188A42FF041CFFE6A6A6B737BD76DC8",
+   "MapStart: build=loading-diag-20261021-v1 version=420 checksum=F1C8"
+  ],
+  [
+   "F188A42FF041CFFE6A6A6B737BD76DC8",
+   "MapStart: build=loading-diag-20261021-v1 version=420 checksum=F1C8"
+  ]
+ ],
+ "memory": {
+  "least free, MB": 23881,
+  "least the system could promise, MB": 29291,
+  "ran out": null,
+  "most of each copy, MB": [
+   1553,
+   1483,
+   1480,
+   1485,
+   1460,
+   1485,
+   1486,
+   1485
+  ],
+  "each copy, menu, MB": [
+   745,
+   637,
+   637,
+   637,
+   610,
+   653,
+   654,
+   635
+  ],
+  "each copy, battle, MB": [
+   1542,
+   1472,
+   1480,
+   1485,
+   1419,
+   1443,
+   1445,
+   1454
+  ],
+  "each copy, calm, MB": [
+   1553,
+   1483,
+   1480,
+   1485,
+   1460,
+   1485,
+   1486,
+   1485
+  ],
+  "each copy, end, MB": [
+   1553,
+   1483,
+   1478,
+   1483,
+   1460,
+   1485,
+   1486,
+   1485
+  ]
+ },
+ "seconds of the parts": {
+  "menu": 39.8,
+  "game": 124.8,
+  "built": 57.9,
+  "spawned": 18.9,
+  "battle": 4.8,
+  "calm": 12.9,
+  "end": 24.1
+ },
+ "copies": [
+  {
+   "spawn": {
+    "frame ms mean": 30.6,
+    "p90 of the longest in 0.2 s": 46.882,
+    "longest ms": 78,
+    "stalls over 1 s": 0,
+    "game time": 26.3,
+    "seconds": 18.8,
+    "packages kB/s by sender": {
+     "0": 13.11
+    },
+    "look ms": 5.9
+   },
+   "fight": {
+    "frame ms mean": 37.5,
+    "p90 of the longest in 0.2 s": 143.67,
+    "longest ms": 170,
+    "stalls over 1 s": 0,
+    "game time": 17.4,
+    "seconds": 12.6,
+    "packages kB/s by sender": {
+     "0": 19.72
+    },
+    "look ms": 16.7
+   },
+   "calm": {
+    "frame ms mean": 32.1,
+    "p90 of the longest in 0.2 s": 61.155,
+    "longest ms": 120,
+    "stalls over 1 s": 0,
+    "game time": 33.3,
+    "seconds": 24.0,
+    "packages kB/s by sender": {
+     "0": 18.56
+    },
+    "look ms": 16.8
+   },
+   "replay MB": 1.28,
+   "units made": 15094,
+   "ended": null,
+   "exe": "original"
+  },
+  {
+   "spawn": {
+    "frame ms mean": 30.1,
+    "p90 of the longest in 0.2 s": 48.263,
+    "longest ms": 64,
+    "stalls over 1 s": 0,
+    "game time": 26.4,
+    "seconds": 18.8,
+    "packages kB/s by sender": {
+     "150171": 13.1,
+     "0": 0.81
+    },
+    "look ms": 6.1
+   },
+   "fight": {
+    "frame ms mean": 34.2,
+    "p90 of the longest in 0.2 s": 114.821,
+    "longest ms": 158,
+    "stalls over 1 s": 0,
+    "game time": 17.4,
+    "seconds": 12.6,
+    "packages kB/s by sender": {
+     "150171": 19.62,
+     "0": 0.57
+    },
+    "look ms": 18.0
+   },
+   "calm": {
+    "frame ms mean": 31.8,
+    "p90 of the longest in 0.2 s": 59.785,
+    "longest ms": 115,
+    "stalls over 1 s": 0,
+    "game time": 33.3,
+    "seconds": 24.0,
+    "packages kB/s by sender": {
+     "150171": 18.56,
+     "0": 0.21
+    },
+    "look ms": 15.9
+   },
+   "replay MB": 1.15,
+   "units made": 15094,
+   "ended": null,
+   "exe": "original"
+  },
+  {
+   "spawn": {
+    "frame ms mean": 29.1,
+    "p90 of the longest in 0.2 s": 50.53,
+    "longest ms": 79,
+    "stalls over 1 s": 0,
+    "game time": 26.3,
+    "seconds": 18.8,
+    "packages kB/s by sender": {
+     "150171": 13.1,
+     "0": 0.81
+    },
+    "look ms": 5.9
+   },
+   "fight": {
+    "frame ms mean": 35.3,
+    "p90 of the longest in 0.2 s": 119.375,
+    "longest ms": 164,
+    "stalls over 1 s": 0,
+    "game time": 17.3,
+    "seconds": 12.6,
+    "packages kB/s by sender": {
+     "150171": 19.56,
+     "0": 0.53
+    },
+    "look ms": 15.8
+   },
+   "calm": {
+    "frame ms mean": 31.7,
+    "p90 of the longest in 0.2 s": 66.722,
+    "longest ms": 105,
+    "stalls over 1 s": 0,
+    "game time": 33.3,
+    "seconds": 24.0,
+    "packages kB/s by sender": {
+     "150171": 18.61,
+     "0": 0.22
+    },
+    "look ms": 15.0
+   },
+   "replay MB": 1.15,
+   "units made": 15094,
+   "ended": null,
+   "exe": "original"
+  },
+  {
+   "spawn": {
+    "frame ms mean": 29.8,
+    "p90 of the longest in 0.2 s": 51.781,
+    "longest ms": 79,
+    "stalls over 1 s": 0,
+    "game time": 26.3,
+    "seconds": 18.8,
+    "packages kB/s by sender": {
+     "150171": 13.1,
+     "0": 0.81
+    },
+    "look ms": 6.0
+   },
+   "fight": {
+    "frame ms mean": 36.8,
+    "p90 of the longest in 0.2 s": 118.919,
+    "longest ms": 176,
+    "stalls over 1 s": 0,
+    "game time": 17.4,
+    "seconds": 12.6,
+    "packages kB/s by sender": {
+     "150171": 19.64,
+     "0": 0.46
+    },
+    "look ms": 17.6
+   },
+   "calm": {
+    "frame ms mean": 31.9,
+    "p90 of the longest in 0.2 s": 58.228,
+    "longest ms": 104,
+    "stalls over 1 s": 0,
+    "game time": 33.3,
+    "seconds": 24.0,
+    "packages kB/s by sender": {
+     "150171": 18.6,
+     "0": 0.18
+    },
+    "look ms": 16.3
+   },
+   "replay MB": 1.15,
+   "units made": 15094,
+   "ended": null,
+   "exe": "original"
+  },
+  {
+   "spawn": {
+    "frame ms mean": 30.3,
+    "p90 of the longest in 0.2 s": 50.29,
+    "longest ms": 79,
+    "stalls over 1 s": 0,
+    "game time": 26.3,
+    "seconds": 18.8,
+    "packages kB/s by sender": {
+     "150171": 13.11,
+     "0": 0.81
+    },
+    "look ms": 6.0
+   },
+   "fight": {
+    "frame ms mean": 36.2,
+    "p90 of the longest in 0.2 s": 109.379,
+    "longest ms": 166,
+    "stalls over 1 s": 0,
+    "game time": 17.3,
+    "seconds": 12.6,
+    "packages kB/s by sender": {
+     "150171": 19.62,
+     "0": 0.51
+    },
+    "look ms": 17.8
+   },
+   "calm": {
+    "frame ms mean": 31.7,
+    "p90 of the longest in 0.2 s": 61.628,
+    "longest ms": 119,
+    "stalls over 1 s": 0,
+    "game time": 33.4,
+    "seconds": 24.0,
+    "packages kB/s by sender": {
+     "150171": 18.59,
+     "0": 0.18
+    },
+    "look ms": 16.0
+   },
+   "replay MB": 1.15,
+   "units made": 15094,
+   "ended": null,
+   "exe": "original"
+  },
+  {
+   "spawn": {
+    "frame ms mean": 29.8,
+    "p90 of the longest in 0.2 s": 46.671,
+    "longest ms": 61,
+    "stalls over 1 s": 0,
+    "game time": 26.3,
+    "seconds": 18.8,
+    "packages kB/s by sender": {
+     "150171": 13.09,
+     "0": 0.81
+    },
+    "look ms": 6.0
+   },
+   "fight": {
+    "frame ms mean": 36.0,
+    "p90 of the longest in 0.2 s": 115.143,
+    "longest ms": 265,
+    "stalls over 1 s": 0,
+    "game time": 17.4,
+    "seconds": 12.6,
+    "packages kB/s by sender": {
+     "150171": 19.62,
+     "0": 0.42
+    },
+    "look ms": 16.6
+   },
+   "calm": {
+    "frame ms mean": 31.6,
+    "p90 of the longest in 0.2 s": 61.186,
+    "longest ms": 110,
+    "stalls over 1 s": 0,
+    "game time": 33.3,
+    "seconds": 24.0,
+    "packages kB/s by sender": {
+     "150171": 18.56,
+     "0": 0.19
+    },
+    "look ms": 15.7
+   },
+   "replay MB": 1.15,
+   "units made": 15093,
+   "ended": null,
+   "exe": "original"
+  },
+  {
+   "spawn": {
+    "frame ms mean": 29.2,
+    "p90 of the longest in 0.2 s": 47.106,
+    "longest ms": 79,
+    "stalls over 1 s": 0,
+    "game time": 26.4,
+    "seconds": 18.8,
+    "packages kB/s by sender": {
+     "150171": 13.1,
+     "0": 0.81
+    },
+    "look ms": 6.4
+   },
+   "fight": {
+    "frame ms mean": 36.6,
+    "p90 of the longest in 0.2 s": 137.802,
+    "longest ms": 209,
+    "stalls over 1 s": 0,
+    "game time": 17.4,
+    "seconds": 12.6,
+    "packages kB/s by sender": {
+     "150171": 19.69,
+     "0": 0.44
+    },
+    "look ms": 18.7
+   },
+   "calm": {
+    "frame ms mean": 31.6,
+    "p90 of the longest in 0.2 s": 60.595,
+    "longest ms": 120,
+    "stalls over 1 s": 0,
+    "game time": 33.3,
+    "seconds": 24.0,
+    "packages kB/s by sender": {
+     "150171": 18.61,
+     "0": 0.15
+    },
+    "look ms": 15.7
+   },
+   "replay MB": 1.14,
+   "units made": 15094,
+   "ended": null,
+   "exe": "original"
+  },
+  {
+   "spawn": {
+    "frame ms mean": 30.5,
+    "p90 of the longest in 0.2 s": 46.875,
+    "longest ms": 79,
+    "stalls over 1 s": 0,
+    "game time": 26.3,
+    "seconds": 18.8,
+    "packages kB/s by sender": {
+     "150171": 13.09,
+     "0": 0.81
+    },
+    "look ms": 6.2
+   },
+   "fight": {
+    "frame ms mean": 34.8,
+    "p90 of the longest in 0.2 s": 113.879,
+    "longest ms": 252,
+    "stalls over 1 s": 0,
+    "game time": 17.4,
+    "seconds": 12.6,
+    "packages kB/s by sender": {
+     "150171": 19.67,
+     "0": 0.78
+    },
+    "look ms": 19.1
+   },
+   "calm": {
+    "frame ms mean": 31.7,
+    "p90 of the longest in 0.2 s": 60.734,
+    "longest ms": 121,
+    "stalls over 1 s": 0,
+    "game time": 33.3,
+    "seconds": 24.0,
+    "packages kB/s by sender": {
+     "150171": 18.61,
+     "0": 0.0
+    },
+    "look ms": 15.8
+   },
+   "replay MB": 1.15,
+   "units made": 15094,
+   "ended": null,
+   "exe": "original"
+  }
+ ],
+ "clients": {
+  "1": {
+   "looks": 39,
+   "deaths": {
+    "host": 81,
+    "delay": {
+     "n": 81,
+     "median": 0.001,
+     "p90": 0.202,
+     "p99": 0.238,
+     "max": 0.238
+    },
+    "later than 1 s": 0,
+    "never on the client": 0,
+    "only on the client": 0,
+    "dead on the host only, looks (s)": {
+     "n": 3,
+     "median": 0.987,
+     "p90": 1.015,
+     "p99": 1.015,
+     "max": 1.015
+    },
+    "dead on the client only, looks (s)": {
+     "n": 76,
+     "median": 0.998,
+     "p90": 1.013,
+     "p99": 1.013,
+     "max": 1.013
+    },
+    "still at the end": {
+     "host": 0,
+     "client": 1
+    }
+   },
+   "fight": {
+    "units": 2705,
+    "share walking": 36.07,
+    "> 1": 5.53,
+    "> 1 standing": 1.08,
+    "> 1 walking": 13.43,
+    "> 4": 0.08,
+    "> 4 standing": 0.02,
+    "> 4 walking": 0.18,
+    "> 16": 0.01,
+    "> 16 standing": 0.0,
+    "> 16 walking": 0.03,
+    "> 4, both stand": 0.02,
+    "hit points differ": 0.37,
+    "mean difference where they differ": 14.6,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 0,
+    "other type": 0
+   },
+   "calm": {
+    "units": 3822,
+    "share walking": 60.1,
+    "> 1": 13.05,
+    "> 1 standing": 1.32,
+    "> 1 walking": 20.84,
+    "> 4": 0.72,
+    "> 4 standing": 0.2,
+    "> 4 walking": 1.07,
+    "> 16": 0.06,
+    "> 16 standing": 0.05,
+    "> 16 walking": 0.07,
+    "> 4, both stand": 0.2,
+    "hit points differ": 2.0,
+    "mean difference where they differ": 19.2,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 1,
+    "other type": 0
+   },
+   "end": {
+    "units": 4668,
+    "> 1": 10.95,
+    "> 4": 1.05,
+    "> 16": 0.02,
+    "> 4 count": 49,
+    "both stand and > 4": 7,
+    "hit points differ": 1.86,
+    "buildings with other hit points": 0,
+    "alive on the client only": 0,
+    "dead on the client only": 1,
+    "other owner": 0,
+    "other type": 0,
+    "other squad": 0,
+    "next id": -1,
+    "game time": -0.08
+   },
+   "distance": {
+    "n": 5316,
+    "median": 0.104,
+    "p90": 0.791,
+    "p99": 1.539,
+    "max": 15.234
+   },
+   "steady": {
+    "> 1": 5.534,
+    "> 4": 0.077,
+    "> 16": 0.011,
+    "hit points differ": 0.37,
+    "seconds": 13,
+    "seconds left out": 0
+   },
+   "where": {
+    "at a building": {
+     "> 1": 1.59,
+     "> 4": 0.0,
+     "n": 315
+    },
+    "at a gate or palisade": {
+     "> 1": 3.48,
+     "> 4": 0.52,
+     "n": 775
+    },
+    "open, long way": {
+     "> 1": 13.84,
+     "> 4": 0.05,
+     "n": 7964
+    },
+    "open, standing": {
+     "> 1": 1.11,
+     "> 4": 0.02,
+     "n": 21795
+    },
+    "open, walking": {
+     "> 1": 13.2,
+     "> 4": 0.35,
+     "n": 4317
+    },
+    "same goal, long way": {
+     "> 1": 13.82,
+     "> 4": 0.1,
+     "beside > 1": 2.54,
+     "beside > 3": 0.1,
+     "n": 8019
+    },
+    "same goal, short way": {
+     "> 1": 14.5,
+     "> 4": 0.41,
+     "beside > 1": 2.61,
+     "beside > 3": 0.03,
+     "n": 3634
+    }
+   },
+   "late deaths: s, delay, id, type and place": [],
+   "jumps on the host: second and type": [
+    [
+     "12 s tatar",
+     27
+    ],
+    [
+     "12 s hackapell",
+     24
+    ],
+    [
+     "6 s dragoon",
+     14
+    ],
+    [
+     "6 s cuirassier",
+     13
+    ],
+    [
+     "12 s cuirassier",
+     12
+    ],
+    [
+     "4 s reiterpol",
+     7
+    ],
+    [
+     "4 s cuirassier",
+     7
+    ],
+    [
+     "4 s dragoon",
+     7
+    ],
+    [
+     "6 s hackapell",
+     6
+    ],
+    [
+     "3 s grenadierdip",
+     5
+    ],
+    [
+     "2 s grenadierdip",
+     3
+    ],
+    [
+     "4 s pikemanpol",
+     2
+    ]
+   ],
+   "jumps": {
+    "here": {
+     "all": 19,
+     "> 1": 19,
+     "> 4": 0,
+     "units": 19,
+     "median": 2.158,
+     "max": 3.199
+    },
+    "on the host": {
+     "all": 136,
+     "> 1": 68,
+     "> 4": 0,
+     "units": 119,
+     "median": 1.024,
+     "max": 3.169
+    },
+    "fastest unit, cells per game second": 4.364
+   },
+   "away > 4 for (s)": {
+    "n": 85,
+    "median": 1.997,
+    "p90": 11.995,
+    "p99": 25.023,
+    "max": 25.023,
+    "still": 49
+   },
+   "buildings: largest difference of hit points": {},
+   "palisades": [
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 66,
+     "through here": 67,
+     "not the same units": 3,
+     "where a piece stands, host and here": [
+      3,
+      5
+     ]
+    },
+    {
+     "through on the host": 8,
+     "through here": 4,
+     "not the same units": 6,
+     "where a piece stands, host and here": [
+      1,
+      0
+     ]
+    },
+    {
+     "through on the host": 3,
+     "through here": 2,
+     "not the same units": 3,
+     "where a piece stands, host and here": [
+      2,
+      1
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 36,
+     "through here": 34,
+     "not the same units": 30,
+     "where a piece stands, host and here": [
+      13,
+      17
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 1,
+     "not the same units": 1,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    }
+   ],
+   "castles": {
+    "9827": {
+     "player": 0,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9852": {
+     "player": 1,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9877": {
+     "player": 2,
+     "hp first": 4500,
+     "hp last host": 4500,
+     "hp last client": 4500,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9902": {
+     "player": 3,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9927": {
+     "player": 4,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9952": {
+     "player": 5,
+     "hp first": 5000,
+     "hp last host": 5000,
+     "hp last client": 5000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9977": {
+     "player": 6,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "10002": {
+     "player": 7,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    }
+   },
+   "units that aim at a castle (looks); it lost hit points": [
+    [
+     "host",
+     "order 2, tag 118451",
+     false,
+     269
+    ],
+    [
+     "host",
+     "order 2, tag 114451",
+     false,
+     220
+    ],
+    [
+     "host",
+     "order 2, tag 40118451",
+     false,
+     174
+    ],
+    [
+     "here",
+     "order 2, tag 118451",
+     false,
+     171
+    ],
+    [
+     "here",
+     "order 0, tag 114451",
+     false,
+     131
+    ],
+    [
+     "here",
+     "order 0, tag 40118451",
+     false,
+     102
+    ],
+    [
+     "here",
+     "order 0, tag 118451",
+     false,
+     98
+    ],
+    [
+     "here",
+     "order 2, tag 114451",
+     false,
+     93
+    ],
+    [
+     "host",
+     "order 2, tag 40114451",
+     false,
+     58
+    ],
+    [
+     "here",
+     "order 0, tag 40114451",
+     false,
+     54
+    ],
+    [
+     "here",
+     "order 2, tag 40118451",
+     false,
+     30
+    ],
+    [
+     "host",
+     "order 2, tag 112451",
+     false,
+     28
+    ],
+    [
+     "host",
+     "order 16, tag 111452",
+     false,
+     26
+    ],
+    [
+     "here",
+     "order 2, tag 112451",
+     false,
+     24
+    ],
+    [
+     "here",
+     "order 0, tag 111452",
+     false,
+     24
+    ],
+    [
+     "here",
+     "order 2, tag 60118451",
+     false,
+     24
+    ],
+    [
+     "here",
+     "order 0, tag 60118451",
+     false,
+     15
+    ],
+    [
+     "here",
+     "order 0, tag 60114451",
+     false,
+     4
+    ],
+    [
+     "here",
+     "order 0, tag 112451",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 16, tag 201144a",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 1, tag 114451",
+     false,
+     4
+    ],
+    [
+     "here",
+     "order 0, tag 201144a",
+     false,
+     3
+    ],
+    [
+     "host",
+     "order 16, tag 2011452",
+     false,
+     2
+    ],
+    [
+     "here",
+     "order 0, tag 2011452",
+     false,
+     2
+    ]
+   ],
+   "units that attack on both copies (looks)": {
+    "all": 515,
+    "no target here": 34,
+    "no target on the host": 1,
+    "another target here": 5,
+    "another target, over 8 cells away": 5
+   },
+   "target and place": {
+    "no target on both": {
+     "n": 30414,
+     "> 1": 4.49,
+     "> 4": 0.03,
+     "share of all units": 86.49,
+     "share of the units > 4 away": 29.63
+    },
+    "all": {
+     "n": 35166,
+     "> 4": 0.08,
+     "other target in the last 5 s": 6.12
+    },
+    "same target": {
+     "n": 4040,
+     "> 1": 12.77,
+     "> 4": 0.47,
+     "share of all units": 11.49,
+     "share of the units > 4 away": 70.37
+    },
+    "no target here": {
+     "n": 530,
+     "> 1": 5.66,
+     "> 4": 0.0,
+     "share of all units": 1.51,
+     "share of the units > 4 away": 0.0
+    },
+    "no target on the host": {
+     "n": 145,
+     "> 1": 21.38,
+     "> 4": 0.0,
+     "share of all units": 0.41,
+     "share of the units > 4 away": 0.0
+    },
+    "another target": {
+     "n": 37,
+     "> 1": 5.41,
+     "> 4": 0.0,
+     "share of all units": 0.11,
+     "share of the units > 4 away": 0.0
+    },
+    "come away": {
+     "n": 17,
+     "other target in the last 5 s": 23.53
+    }
+   },
+   "next id": {
+    "largest": 60,
+    "end": -1
+   },
+   "game time": {
+    "least": -0.08,
+    "most": 0.04,
+    "end": -0.08
+   }
+  },
+  "2": {
+   "looks": 39,
+   "deaths": {
+    "host": 81,
+    "delay": {
+     "n": 81,
+     "median": 0.0,
+     "p90": 0.196,
+     "p99": 0.224,
+     "max": 0.224
+    },
+    "later than 1 s": 0,
+    "never on the client": 0,
+    "only on the client": 0,
+    "dead on the host only, looks (s)": {
+     "n": 4,
+     "median": 0.998,
+     "p90": 1.015,
+     "p99": 1.015,
+     "max": 1.015
+    },
+    "dead on the client only, looks (s)": {
+     "n": 120,
+     "median": 1.013,
+     "p90": 1.013,
+     "p99": 1.013,
+     "max": 1.013
+    },
+    "still at the end": {
+     "host": 0,
+     "client": 1
+    }
+   },
+   "fight": {
+    "units": 2705,
+    "share walking": 36.07,
+    "> 1": 3.51,
+    "> 1 standing": 0.64,
+    "> 1 walking": 8.58,
+    "> 4": 0.03,
+    "> 4 standing": 0.01,
+    "> 4 walking": 0.06,
+    "> 16": 0.0,
+    "> 16 standing": 0.0,
+    "> 16 walking": 0.0,
+    "> 4, both stand": 0.01,
+    "hit points differ": 0.41,
+    "mean difference where they differ": 15.6,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 0,
+    "other type": 0
+   },
+   "calm": {
+    "units": 3820,
+    "share walking": 60.12,
+    "> 1": 9.29,
+    "> 1 standing": 1.15,
+    "> 1 walking": 14.69,
+    "> 4": 0.62,
+    "> 4 standing": 0.15,
+    "> 4 walking": 0.94,
+    "> 16": 0.03,
+    "> 16 standing": 0.05,
+    "> 16 walking": 0.03,
+    "> 4, both stand": 0.15,
+    "hit points differ": 2.09,
+    "mean difference where they differ": 19.5,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 1,
+    "other type": 0
+   },
+   "end": {
+    "units": 4668,
+    "> 1": 8.89,
+    "> 4": 0.94,
+    "> 16": 0.0,
+    "> 4 count": 44,
+    "both stand and > 4": 7,
+    "hit points differ": 2.01,
+    "buildings with other hit points": 0,
+    "alive on the client only": 0,
+    "dead on the client only": 1,
+    "other owner": 0,
+    "other type": 0,
+    "other squad": 0,
+    "next id": -1,
+    "game time": -0.06
+   },
+   "distance": {
+    "n": 5316,
+    "median": 0.102,
+    "p90": 0.628,
+    "p99": 1.464,
+    "max": 3.785
+   },
+   "steady": {
+    "> 1": 3.506,
+    "> 4": 0.026,
+    "> 16": 0.0,
+    "hit points differ": 0.407,
+    "seconds": 13,
+    "seconds left out": 0
+   },
+   "where": {
+    "at a building": {
+     "> 1": 3.17,
+     "> 4": 0.0,
+     "n": 315
+    },
+    "at a gate or palisade": {
+     "> 1": 3.61,
+     "> 4": 0.0,
+     "n": 775
+    },
+    "open, long way": {
+     "> 1": 7.19,
+     "> 4": 0.0,
+     "n": 7964
+    },
+    "open, standing": {
+     "> 1": 0.63,
+     "> 4": 0.01,
+     "n": 21795
+    },
+    "open, walking": {
+     "> 1": 11.21,
+     "> 4": 0.16,
+     "n": 4317
+    },
+    "same goal, long way": {
+     "> 1": 7.32,
+     "> 4": 0.0,
+     "beside > 1": 1.59,
+     "beside > 3": 0.0,
+     "n": 8038
+    },
+    "same goal, short way": {
+     "> 1": 11.45,
+     "> 4": 0.19,
+     "beside > 1": 2.15,
+     "beside > 3": 0.0,
+     "n": 3624
+    }
+   },
+   "late deaths: s, delay, id, type and place": [],
+   "jumps on the host: second and type": [
+    [
+     "12 s tatar",
+     27
+    ],
+    [
+     "12 s hackapell",
+     24
+    ],
+    [
+     "6 s dragoon",
+     14
+    ],
+    [
+     "6 s cuirassier",
+     13
+    ],
+    [
+     "12 s cuirassier",
+     12
+    ],
+    [
+     "4 s reiterpol",
+     7
+    ],
+    [
+     "4 s cuirassier",
+     7
+    ],
+    [
+     "4 s dragoon",
+     7
+    ],
+    [
+     "6 s hackapell",
+     6
+    ],
+    [
+     "3 s grenadierdip",
+     5
+    ],
+    [
+     "2 s grenadierdip",
+     3
+    ],
+    [
+     "4 s pikemanpol",
+     2
+    ]
+   ],
+   "jumps": {
+    "here": {
+     "all": 41,
+     "> 1": 40,
+     "> 4": 0,
+     "units": 41,
+     "median": 1.183,
+     "max": 3.14
+    },
+    "on the host": {
+     "all": 136,
+     "> 1": 68,
+     "> 4": 0,
+     "units": 119,
+     "median": 1.024,
+     "max": 3.169
+    },
+    "fastest unit, cells per game second": 4.364
+   },
+   "away > 4 for (s)": {
+    "n": 66,
+    "median": 2.013,
+    "p90": 10.022,
+    "p99": 16.026,
+    "max": 16.026,
+    "still": 44
+   },
+   "buildings: largest difference of hit points": {},
+   "palisades": [
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 66,
+     "through here": 67,
+     "not the same units": 3,
+     "where a piece stands, host and here": [
+      3,
+      4
+     ]
+    },
+    {
+     "through on the host": 8,
+     "through here": 6,
+     "not the same units": 4,
+     "where a piece stands, host and here": [
+      1,
+      1
+     ]
+    },
+    {
+     "through on the host": 3,
+     "through here": 2,
+     "not the same units": 3,
+     "where a piece stands, host and here": [
+      2,
+      2
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 36,
+     "through here": 40,
+     "not the same units": 28,
+     "where a piece stands, host and here": [
+      13,
+      18
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    }
+   ],
+   "castles": {
+    "9827": {
+     "player": 0,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9852": {
+     "player": 1,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9877": {
+     "player": 2,
+     "hp first": 4500,
+     "hp last host": 4500,
+     "hp last client": 4500,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9902": {
+     "player": 3,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9927": {
+     "player": 4,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9952": {
+     "player": 5,
+     "hp first": 5000,
+     "hp last host": 5000,
+     "hp last client": 5000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9977": {
+     "player": 6,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "10002": {
+     "player": 7,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    }
+   },
+   "units that aim at a castle (looks); it lost hit points": [
+    [
+     "host",
+     "order 2, tag 118451",
+     false,
+     269
+    ],
+    [
+     "host",
+     "order 2, tag 114451",
+     false,
+     220
+    ],
+    [
+     "host",
+     "order 2, tag 40118451",
+     false,
+     174
+    ],
+    [
+     "here",
+     "order 0, tag 114451",
+     false,
+     155
+    ],
+    [
+     "here",
+     "order 0, tag 118451",
+     false,
+     154
+    ],
+    [
+     "here",
+     "order 2, tag 118451",
+     false,
+     115
+    ],
+    [
+     "here",
+     "order 0, tag 40118451",
+     false,
+     103
+    ],
+    [
+     "here",
+     "order 2, tag 114451",
+     false,
+     69
+    ],
+    [
+     "host",
+     "order 2, tag 40114451",
+     false,
+     58
+    ],
+    [
+     "here",
+     "order 0, tag 40114451",
+     false,
+     58
+    ],
+    [
+     "here",
+     "order 2, tag 40118451",
+     false,
+     30
+    ],
+    [
+     "host",
+     "order 2, tag 112451",
+     false,
+     28
+    ],
+    [
+     "host",
+     "order 16, tag 111452",
+     false,
+     26
+    ],
+    [
+     "here",
+     "order 0, tag 111452",
+     false,
+     25
+    ],
+    [
+     "here",
+     "order 2, tag 60118451",
+     false,
+     24
+    ],
+    [
+     "here",
+     "order 0, tag 112451",
+     false,
+     20
+    ],
+    [
+     "here",
+     "order 0, tag 60118451",
+     false,
+     17
+    ],
+    [
+     "here",
+     "order 2, tag 112451",
+     false,
+     8
+    ],
+    [
+     "host",
+     "order 16, tag 201144a",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 1, tag 114451",
+     false,
+     4
+    ],
+    [
+     "here",
+     "order 0, tag 201144a",
+     false,
+     3
+    ],
+    [
+     "here",
+     "order 0, tag 2011452",
+     false,
+     3
+    ],
+    [
+     "host",
+     "order 16, tag 2011452",
+     false,
+     2
+    ],
+    [
+     "host",
+     "order 16, tag 6011144a",
+     false,
+     1
+    ]
+   ],
+   "units that attack on both copies (looks)": {
+    "all": 524,
+    "no target here": 34,
+    "no target on the host": 1,
+    "another target here": 5,
+    "another target, over 8 cells away": 5
+   },
+   "target and place": {
+    "no target on both": {
+     "n": 30422,
+     "> 1": 2.61,
+     "> 4": 0.0,
+     "share of all units": 86.51,
+     "share of the units > 4 away": 0.0
+    },
+    "all": {
+     "n": 35166,
+     "> 4": 0.03,
+     "other target in the last 5 s": 5.72
+    },
+    "same target": {
+     "n": 4062,
+     "> 1": 9.8,
+     "> 4": 0.22,
+     "share of all units": 11.55,
+     "share of the units > 4 away": 100.0
+    },
+    "no target here": {
+     "n": 498,
+     "> 1": 5.02,
+     "> 4": 0.0,
+     "share of all units": 1.42,
+     "share of the units > 4 away": 0.0
+    },
+    "no target on the host": {
+     "n": 137,
+     "> 1": 9.49,
+     "> 4": 0.0,
+     "share of all units": 0.39,
+     "share of the units > 4 away": 0.0
+    },
+    "another target": {
+     "n": 47,
+     "> 1": 4.26,
+     "> 4": 0.0,
+     "share of all units": 0.13,
+     "share of the units > 4 away": 0.0
+    },
+    "come away": {
+     "n": 8,
+     "other target in the last 5 s": 12.5
+    }
+   },
+   "next id": {
+    "largest": 60,
+    "end": -1
+   },
+   "game time": {
+    "least": -0.06,
+    "most": 0.05,
+    "end": -0.06
+   }
+  },
+  "3": {
+   "looks": 39,
+   "deaths": {
+    "host": 81,
+    "delay": {
+     "n": 81,
+     "median": 0.001,
+     "p90": 0.192,
+     "p99": 0.218,
+     "max": 0.218
+    },
+    "later than 1 s": 0,
+    "never on the client": 0,
+    "only on the client": 0,
+    "dead on the host only, looks (s)": {
+     "n": 4,
+     "median": 0.998,
+     "p90": 1.015,
+     "p99": 1.015,
+     "max": 1.015
+    },
+    "dead on the client only, looks (s)": {
+     "n": 62,
+     "median": 0.998,
+     "p90": 0.998,
+     "p99": 1.051,
+     "max": 1.051
+    },
+    "still at the end": {
+     "host": 0,
+     "client": 1
+    }
+   },
+   "fight": {
+    "units": 2705,
+    "share walking": 36.08,
+    "> 1": 4.56,
+    "> 1 standing": 0.93,
+    "> 1 walking": 11.0,
+    "> 4": 0.02,
+    "> 4 standing": 0.02,
+    "> 4 walking": 0.02,
+    "> 16": 0.0,
+    "> 16 standing": 0.0,
+    "> 16 walking": 0.0,
+    "> 4, both stand": 0.02,
+    "hit points differ": 0.41,
+    "mean difference where they differ": 15.7,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 0,
+    "other type": 0
+   },
+   "calm": {
+    "units": 3822,
+    "share walking": 60.09,
+    "> 1": 15.61,
+    "> 1 standing": 1.38,
+    "> 1 walking": 25.06,
+    "> 4": 0.83,
+    "> 4 standing": 0.2,
+    "> 4 walking": 1.25,
+    "> 16": 0.06,
+    "> 16 standing": 0.06,
+    "> 16 walking": 0.06,
+    "> 4, both stand": 0.2,
+    "hit points differ": 2.04,
+    "mean difference where they differ": 20.6,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 1,
+    "other type": 0
+   },
+   "end": {
+    "units": 4668,
+    "> 1": 11.12,
+    "> 4": 1.07,
+    "> 16": 0.04,
+    "> 4 count": 50,
+    "both stand and > 4": 7,
+    "hit points differ": 1.91,
+    "buildings with other hit points": 0,
+    "alive on the client only": 0,
+    "dead on the client only": 1,
+    "other owner": 0,
+    "other type": 0,
+    "other squad": 0,
+    "next id": -1,
+    "game time": -0.07
+   },
+   "distance": {
+    "n": 5316,
+    "median": 0.17,
+    "p90": 0.706,
+    "p99": 1.44,
+    "max": 3.053
+   },
+   "steady": {
+    "> 1": 4.564,
+    "> 4": 0.017,
+    "> 16": 0.0,
+    "hit points differ": 0.412,
+    "seconds": 13,
+    "seconds left out": 0
+   },
+   "where": {
+    "at a building": {
+     "> 1": 2.55,
+     "> 4": 0.0,
+     "n": 314
+    },
+    "at a gate or palisade": {
+     "> 1": 2.97,
+     "> 4": 0.0,
+     "n": 775
+    },
+    "open, long way": {
+     "> 1": 9.42,
+     "> 4": 0.0,
+     "n": 7964
+    },
+    "open, standing": {
+     "> 1": 0.96,
+     "> 4": 0.02,
+     "n": 21795
+    },
+    "open, walking": {
+     "> 1": 14.22,
+     "> 4": 0.05,
+     "n": 4317
+    },
+    "same goal, long way": {
+     "> 1": 9.45,
+     "> 4": 0.0,
+     "beside > 1": 1.5,
+     "beside > 3": 0.0,
+     "n": 8045
+    },
+    "same goal, short way": {
+     "> 1": 14.86,
+     "> 4": 0.06,
+     "beside > 1": 1.83,
+     "beside > 3": 0.0,
+     "n": 3559
+    }
+   },
+   "late deaths: s, delay, id, type and place": [],
+   "jumps on the host: second and type": [
+    [
+     "12 s tatar",
+     27
+    ],
+    [
+     "12 s hackapell",
+     24
+    ],
+    [
+     "6 s dragoon",
+     14
+    ],
+    [
+     "6 s cuirassier",
+     13
+    ],
+    [
+     "12 s cuirassier",
+     12
+    ],
+    [
+     "4 s reiterpol",
+     7
+    ],
+    [
+     "4 s cuirassier",
+     7
+    ],
+    [
+     "4 s dragoon",
+     7
+    ],
+    [
+     "6 s hackapell",
+     6
+    ],
+    [
+     "3 s grenadierdip",
+     5
+    ],
+    [
+     "2 s grenadierdip",
+     3
+    ],
+    [
+     "4 s pikemanpol",
+     2
+    ]
+   ],
+   "jumps": {
+    "here": {
+     "all": 39,
+     "> 1": 23,
+     "> 4": 0,
+     "units": 39,
+     "median": 1.028,
+     "max": 3.086
+    },
+    "on the host": {
+     "all": 136,
+     "> 1": 68,
+     "> 4": 0,
+     "units": 119,
+     "median": 1.024,
+     "max": 3.169
+    },
+    "fastest unit, cells per game second": 4.364
+   },
+   "away > 4 for (s)": {
+    "n": 102,
+    "median": 1.983,
+    "p90": 11.007,
+    "p99": 17.01,
+    "max": 19.036,
+    "still": 50
+   },
+   "buildings: largest difference of hit points": {},
+   "palisades": [
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 66,
+     "through here": 68,
+     "not the same units": 2,
+     "where a piece stands, host and here": [
+      3,
+      2
+     ]
+    },
+    {
+     "through on the host": 8,
+     "through here": 4,
+     "not the same units": 8,
+     "where a piece stands, host and here": [
+      1,
+      1
+     ]
+    },
+    {
+     "through on the host": 3,
+     "through here": 3,
+     "not the same units": 2,
+     "where a piece stands, host and here": [
+      2,
+      1
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 36,
+     "through here": 37,
+     "not the same units": 33,
+     "where a piece stands, host and here": [
+      13,
+      22
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    }
+   ],
+   "castles": {
+    "9827": {
+     "player": 0,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9852": {
+     "player": 1,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9877": {
+     "player": 2,
+     "hp first": 4500,
+     "hp last host": 4500,
+     "hp last client": 4500,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9902": {
+     "player": 3,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9927": {
+     "player": 4,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9952": {
+     "player": 5,
+     "hp first": 5000,
+     "hp last host": 5000,
+     "hp last client": 5000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9977": {
+     "player": 6,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "10002": {
+     "player": 7,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    }
+   },
+   "units that aim at a castle (looks); it lost hit points": [
+    [
+     "host",
+     "order 2, tag 118451",
+     false,
+     269
+    ],
+    [
+     "host",
+     "order 2, tag 114451",
+     false,
+     220
+    ],
+    [
+     "host",
+     "order 2, tag 40118451",
+     false,
+     174
+    ],
+    [
+     "here",
+     "order 2, tag 118451",
+     false,
+     141
+    ],
+    [
+     "here",
+     "order 0, tag 114451",
+     false,
+     136
+    ],
+    [
+     "here",
+     "order 0, tag 118451",
+     false,
+     128
+    ],
+    [
+     "here",
+     "order 0, tag 40118451",
+     false,
+     93
+    ],
+    [
+     "here",
+     "order 2, tag 114451",
+     false,
+     84
+    ],
+    [
+     "host",
+     "order 2, tag 40114451",
+     false,
+     58
+    ],
+    [
+     "here",
+     "order 0, tag 40114451",
+     false,
+     54
+    ],
+    [
+     "here",
+     "order 2, tag 40118451",
+     false,
+     34
+    ],
+    [
+     "host",
+     "order 2, tag 112451",
+     false,
+     28
+    ],
+    [
+     "host",
+     "order 16, tag 111452",
+     false,
+     26
+    ],
+    [
+     "here",
+     "order 0, tag 111452",
+     false,
+     26
+    ],
+    [
+     "here",
+     "order 2, tag 60118451",
+     false,
+     24
+    ],
+    [
+     "here",
+     "order 0, tag 60118451",
+     false,
+     20
+    ],
+    [
+     "here",
+     "order 0, tag 112451",
+     false,
+     16
+    ],
+    [
+     "here",
+     "order 2, tag 112451",
+     false,
+     12
+    ],
+    [
+     "here",
+     "order 0, tag 201144a",
+     false,
+     5
+    ],
+    [
+     "here",
+     "order 0, tag 60114451",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 16, tag 201144a",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 1, tag 114451",
+     false,
+     4
+    ],
+    [
+     "here",
+     "order 1, tag 114451",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 16, tag 2011452",
+     false,
+     2
+    ]
+   ],
+   "units that attack on both copies (looks)": {
+    "all": 502,
+    "no target here": 36,
+    "no target on the host": 1
+   },
+   "target and place": {
+    "no target on both": {
+     "n": 30414,
+     "> 1": 3.47,
+     "> 4": 0.0,
+     "share of all units": 86.49,
+     "share of the units > 4 away": 0.0
+    },
+    "all": {
+     "n": 35165,
+     "> 4": 0.02,
+     "other target in the last 5 s": 6.51
+    },
+    "same target": {
+     "n": 3991,
+     "> 1": 12.28,
+     "> 4": 0.15,
+     "share of all units": 11.35,
+     "share of the units > 4 away": 100.0
+    },
+    "no target here": {
+     "n": 593,
+     "> 1": 5.73,
+     "> 4": 0.0,
+     "share of all units": 1.69,
+     "share of the units > 4 away": 0.0
+    },
+    "no target on the host": {
+     "n": 145,
+     "> 1": 17.93,
+     "> 4": 0.0,
+     "share of all units": 0.41,
+     "share of the units > 4 away": 0.0
+    },
+    "another target": {
+     "n": 22,
+     "> 1": 4.55,
+     "> 4": 0.0,
+     "share of all units": 0.06,
+     "share of the units > 4 away": 0.0
+    },
+    "come away": {
+     "n": 4,
+     "other target in the last 5 s": 50.0
+    }
+   },
+   "next id": {
+    "largest": 60,
+    "end": -1
+   },
+   "game time": {
+    "least": -0.09,
+    "most": 0.05,
+    "end": -0.07
+   }
+  },
+  "4": {
+   "looks": 39,
+   "deaths": {
+    "host": 81,
+    "delay": {
+     "n": 81,
+     "median": 0.002,
+     "p90": 0.201,
+     "p99": 0.233,
+     "max": 0.233
+    },
+    "later than 1 s": 0,
+    "never on the client": 0,
+    "only on the client": 0,
+    "dead on the host only, looks (s)": {
+     "n": 4,
+     "median": 0.998,
+     "p90": 1.015,
+     "p99": 1.015,
+     "max": 1.015
+    },
+    "dead on the client only, looks (s)": {
+     "n": 61,
+     "median": 0.998,
+     "p90": 0.998,
+     "p99": 0.999,
+     "max": 0.999
+    },
+    "still at the end": {
+     "host": 0,
+     "client": 1
+    }
+   },
+   "fight": {
+    "units": 2705,
+    "share walking": 36.07,
+    "> 1": 5.15,
+    "> 1 standing": 0.94,
+    "> 1 walking": 12.6,
+    "> 4": 0.03,
+    "> 4 standing": 0.01,
+    "> 4 walking": 0.07,
+    "> 16": 0.01,
+    "> 16 standing": 0.0,
+    "> 16 walking": 0.03,
+    "> 4, both stand": 0.01,
+    "hit points differ": 0.39,
+    "mean difference where they differ": 15.8,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 0,
+    "other type": 0
+   },
+   "calm": {
+    "units": 3822,
+    "share walking": 60.09,
+    "> 1": 14.51,
+    "> 1 standing": 1.37,
+    "> 1 walking": 23.25,
+    "> 4": 0.77,
+    "> 4 standing": 0.18,
+    "> 4 walking": 1.16,
+    "> 16": 0.04,
+    "> 16 standing": 0.04,
+    "> 16 walking": 0.04,
+    "> 4, both stand": 0.18,
+    "hit points differ": 2.04,
+    "mean difference where they differ": 21.9,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 1,
+    "other type": 0
+   },
+   "end": {
+    "units": 4668,
+    "> 1": 11.89,
+    "> 4": 1.16,
+    "> 16": 0.0,
+    "> 4 count": 54,
+    "both stand and > 4": 8,
+    "hit points differ": 1.93,
+    "buildings with other hit points": 0,
+    "alive on the client only": 0,
+    "dead on the client only": 1,
+    "other owner": 0,
+    "other type": 0,
+    "other squad": 0,
+    "next id": -1,
+    "game time": -0.08
+   },
+   "distance": {
+    "n": 5316,
+    "median": 0.173,
+    "p90": 0.812,
+    "p99": 1.558,
+    "max": 14.648
+   },
+   "steady": {
+    "> 1": 5.147,
+    "> 4": 0.034,
+    "> 16": 0.011,
+    "hit points differ": 0.39,
+    "seconds": 13,
+    "seconds left out": 0
+   },
+   "where": {
+    "at a building": {
+     "> 1": 2.86,
+     "> 4": 0.0,
+     "n": 315
+    },
+    "at a gate or palisade": {
+     "> 1": 5.94,
+     "> 4": 0.52,
+     "n": 775
+    },
+    "open, long way": {
+     "> 1": 12.1,
+     "> 4": 0.05,
+     "n": 7964
+    },
+    "open, standing": {
+     "> 1": 0.97,
+     "> 4": 0.01,
+     "n": 21795
+    },
+    "open, walking": {
+     "> 1": 13.44,
+     "> 4": 0.02,
+     "n": 4317
+    },
+    "same goal, long way": {
+     "> 1": 12.33,
+     "> 4": 0.1,
+     "beside > 1": 1.92,
+     "beside > 3": 0.1,
+     "n": 8016
+    },
+    "same goal, short way": {
+     "> 1": 13.31,
+     "> 4": 0.03,
+     "beside > 1": 1.17,
+     "beside > 3": 0.0,
+     "n": 3576
+    }
+   },
+   "late deaths: s, delay, id, type and place": [],
+   "jumps on the host: second and type": [
+    [
+     "12 s tatar",
+     27
+    ],
+    [
+     "12 s hackapell",
+     24
+    ],
+    [
+     "6 s dragoon",
+     14
+    ],
+    [
+     "6 s cuirassier",
+     13
+    ],
+    [
+     "12 s cuirassier",
+     12
+    ],
+    [
+     "4 s reiterpol",
+     7
+    ],
+    [
+     "4 s cuirassier",
+     7
+    ],
+    [
+     "4 s dragoon",
+     7
+    ],
+    [
+     "6 s hackapell",
+     6
+    ],
+    [
+     "3 s grenadierdip",
+     5
+    ],
+    [
+     "2 s grenadierdip",
+     3
+    ],
+    [
+     "4 s pikemanpol",
+     2
+    ]
+   ],
+   "jumps": {
+    "here": {
+     "all": 49,
+     "> 1": 36,
+     "> 4": 0,
+     "units": 49,
+     "median": 1.141,
+     "max": 3.197
+    },
+    "on the host": {
+     "all": 136,
+     "> 1": 68,
+     "> 4": 0,
+     "units": 119,
+     "median": 1.024,
+     "max": 3.169
+    },
+    "fastest unit, cells per game second": 4.364
+   },
+   "away > 4 for (s)": {
+    "n": 75,
+    "median": 1.996,
+    "p90": 13.002,
+    "p99": 23.98,
+    "max": 23.98,
+    "still": 54
+   },
+   "buildings: largest difference of hit points": {},
+   "palisades": [
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 66,
+     "through here": 67,
+     "not the same units": 5,
+     "where a piece stands, host and here": [
+      3,
+      5
+     ]
+    },
+    {
+     "through on the host": 8,
+     "through here": 5,
+     "not the same units": 7,
+     "where a piece stands, host and here": [
+      1,
+      2
+     ]
+    },
+    {
+     "through on the host": 3,
+     "through here": 3,
+     "not the same units": 2,
+     "where a piece stands, host and here": [
+      2,
+      1
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 36,
+     "through here": 37,
+     "not the same units": 23,
+     "where a piece stands, host and here": [
+      13,
+      23
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    }
+   ],
+   "castles": {
+    "9827": {
+     "player": 0,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9852": {
+     "player": 1,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9877": {
+     "player": 2,
+     "hp first": 4500,
+     "hp last host": 4500,
+     "hp last client": 4500,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9902": {
+     "player": 3,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9927": {
+     "player": 4,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9952": {
+     "player": 5,
+     "hp first": 5000,
+     "hp last host": 5000,
+     "hp last client": 5000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9977": {
+     "player": 6,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "10002": {
+     "player": 7,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    }
+   },
+   "units that aim at a castle (looks); it lost hit points": [
+    [
+     "host",
+     "order 2, tag 118451",
+     false,
+     269
+    ],
+    [
+     "host",
+     "order 2, tag 114451",
+     false,
+     220
+    ],
+    [
+     "here",
+     "order 2, tag 118451",
+     false,
+     187
+    ],
+    [
+     "host",
+     "order 2, tag 40118451",
+     false,
+     174
+    ],
+    [
+     "here",
+     "order 2, tag 114451",
+     false,
+     133
+    ],
+    [
+     "here",
+     "order 0, tag 40118451",
+     false,
+     98
+    ],
+    [
+     "here",
+     "order 0, tag 114451",
+     false,
+     91
+    ],
+    [
+     "here",
+     "order 0, tag 118451",
+     false,
+     82
+    ],
+    [
+     "host",
+     "order 2, tag 40114451",
+     false,
+     58
+    ],
+    [
+     "here",
+     "order 2, tag 40114451",
+     false,
+     54
+    ],
+    [
+     "here",
+     "order 2, tag 40118451",
+     false,
+     30
+    ],
+    [
+     "host",
+     "order 2, tag 112451",
+     false,
+     28
+    ],
+    [
+     "host",
+     "order 16, tag 111452",
+     false,
+     26
+    ],
+    [
+     "here",
+     "order 0, tag 111452",
+     false,
+     24
+    ],
+    [
+     "here",
+     "order 2, tag 60118451",
+     false,
+     24
+    ],
+    [
+     "here",
+     "order 0, tag 60118451",
+     false,
+     22
+    ],
+    [
+     "here",
+     "order 0, tag 112451",
+     false,
+     20
+    ],
+    [
+     "here",
+     "order 2, tag 112451",
+     false,
+     8
+    ],
+    [
+     "here",
+     "order 2, tag 60114451",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 16, tag 201144a",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 1, tag 114451",
+     false,
+     4
+    ],
+    [
+     "here",
+     "order 0, tag 201144a",
+     false,
+     3
+    ],
+    [
+     "host",
+     "order 16, tag 2011452",
+     false,
+     2
+    ],
+    [
+     "here",
+     "order 0, tag 2011452",
+     false,
+     2
+    ]
+   ],
+   "units that attack on both copies (looks)": {
+    "all": 517,
+    "no target here": 39,
+    "no target on the host": 1
+   },
+   "target and place": {
+    "no target on both": {
+     "n": 30418,
+     "> 1": 4.24,
+     "> 4": 0.03,
+     "share of all units": 86.5,
+     "share of the units > 4 away": 66.67
+    },
+    "all": {
+     "n": 35166,
+     "> 4": 0.03,
+     "other target in the last 5 s": 6.37
+    },
+    "same target": {
+     "n": 4020,
+     "> 1": 11.67,
+     "> 4": 0.1,
+     "share of all units": 11.43,
+     "share of the units > 4 away": 33.33
+    },
+    "no target here": {
+     "n": 568,
+     "> 1": 6.51,
+     "> 4": 0.0,
+     "share of all units": 1.62,
+     "share of the units > 4 away": 0.0
+    },
+    "no target on the host": {
+     "n": 141,
+     "> 1": 9.93,
+     "> 4": 0.0,
+     "share of all units": 0.4,
+     "share of the units > 4 away": 0.0
+    },
+    "another target": {
+     "n": 19,
+     "> 1": 5.26,
+     "> 4": 0.0,
+     "share of all units": 0.05,
+     "share of the units > 4 away": 0.0
+    },
+    "come away": {
+     "n": 4,
+     "other target in the last 5 s": 25.0
+    }
+   },
+   "next id": {
+    "largest": 60,
+    "end": -1
+   },
+   "game time": {
+    "least": -0.08,
+    "most": 0.04,
+    "end": -0.08
+   }
+  },
+  "5": {
+   "looks": 39,
+   "deaths": {
+    "host": 81,
+    "delay": {
+     "n": 81,
+     "median": 0.003,
+     "p90": 0.202,
+     "p99": 0.224,
+     "max": 0.224
+    },
+    "later than 1 s": 0,
+    "never on the client": 0,
+    "only on the client": 0,
+    "dead on the host only, looks (s)": {
+     "n": 3,
+     "median": 0.987,
+     "p90": 0.998,
+     "p99": 0.998,
+     "max": 0.998
+    },
+    "dead on the client only, looks (s)": {
+     "n": 1,
+     "median": 0.999,
+     "p90": 0.999,
+     "p99": 0.999,
+     "max": 0.999
+    },
+    "still at the end": {
+     "host": 0,
+     "client": 1
+    }
+   },
+   "fight": {
+    "units": 2705,
+    "share walking": 36.07,
+    "> 1": 5.74,
+    "> 1 standing": 0.82,
+    "> 1 walking": 14.46,
+    "> 4": 0.06,
+    "> 4 standing": 0.02,
+    "> 4 walking": 0.14,
+    "> 16": 0.01,
+    "> 16 standing": 0.0,
+    "> 16 walking": 0.03,
+    "> 4, both stand": 0.02,
+    "hit points differ": 0.38,
+    "mean difference where they differ": 16.2,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 0,
+    "other type": 0
+   },
+   "calm": {
+    "units": 3825,
+    "share walking": 60.05,
+    "> 1": 12.97,
+    "> 1 standing": 1.32,
+    "> 1 walking": 20.72,
+    "> 4": 0.78,
+    "> 4 standing": 0.18,
+    "> 4 walking": 1.18,
+    "> 16": 0.06,
+    "> 16 standing": 0.04,
+    "> 16 walking": 0.07,
+    "> 4, both stand": 0.18,
+    "hit points differ": 1.97,
+    "mean difference where they differ": 18.7,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 1,
+    "other type": 0
+   },
+   "end": {
+    "units": 4668,
+    "> 1": 11.23,
+    "> 4": 1.29,
+    "> 16": 0.02,
+    "> 4 count": 60,
+    "both stand and > 4": 8,
+    "hit points differ": 1.91,
+    "buildings with other hit points": 0,
+    "alive on the client only": 0,
+    "dead on the client only": 1,
+    "other owner": 0,
+    "other type": 0,
+    "other squad": 0,
+    "next id": -1,
+    "game time": -0.08
+   },
+   "distance": {
+    "n": 5316,
+    "median": 0.114,
+    "p90": 0.774,
+    "p99": 1.65,
+    "max": 15.614
+   },
+   "steady": {
+    "> 1": 5.744,
+    "> 4": 0.063,
+    "> 16": 0.011,
+    "hit points differ": 0.378,
+    "seconds": 13,
+    "seconds left out": 0
+   },
+   "where": {
+    "at a building": {
+     "> 1": 2.54,
+     "> 4": 0.32,
+     "n": 315
+    },
+    "at a gate or palisade": {
+     "> 1": 6.19,
+     "> 4": 0.52,
+     "n": 775
+    },
+    "open, long way": {
+     "> 1": 15.16,
+     "> 4": 0.06,
+     "n": 7964
+    },
+    "open, standing": {
+     "> 1": 0.85,
+     "> 4": 0.02,
+     "n": 21795
+    },
+    "open, walking": {
+     "> 1": 13.25,
+     "> 4": 0.19,
+     "n": 4317
+    },
+    "same goal, long way": {
+     "> 1": 15.14,
+     "> 4": 0.11,
+     "beside > 1": 2.39,
+     "beside > 3": 0.12,
+     "n": 8109
+    },
+    "same goal, short way": {
+     "> 1": 14.83,
+     "> 4": 0.25,
+     "beside > 1": 2.21,
+     "beside > 3": 0.0,
+     "n": 3568
+    }
+   },
+   "late deaths: s, delay, id, type and place": [],
+   "jumps on the host: second and type": [
+    [
+     "12 s tatar",
+     27
+    ],
+    [
+     "12 s hackapell",
+     24
+    ],
+    [
+     "6 s dragoon",
+     14
+    ],
+    [
+     "6 s cuirassier",
+     13
+    ],
+    [
+     "12 s cuirassier",
+     12
+    ],
+    [
+     "4 s reiterpol",
+     7
+    ],
+    [
+     "4 s cuirassier",
+     7
+    ],
+    [
+     "4 s dragoon",
+     7
+    ],
+    [
+     "6 s hackapell",
+     6
+    ],
+    [
+     "3 s grenadierdip",
+     5
+    ],
+    [
+     "2 s grenadierdip",
+     3
+    ],
+    [
+     "4 s pikemanpol",
+     2
+    ]
+   ],
+   "jumps": {
+    "here": {
+     "all": 82,
+     "> 1": 33,
+     "> 4": 0,
+     "units": 82,
+     "median": 0.995,
+     "max": 3.143
+    },
+    "on the host": {
+     "all": 136,
+     "> 1": 68,
+     "> 4": 0,
+     "units": 119,
+     "median": 1.024,
+     "max": 3.169
+    },
+    "fastest unit, cells per game second": 4.364
+   },
+   "away > 4 for (s)": {
+    "n": 81,
+    "median": 2.008,
+    "p90": 9.019,
+    "p99": 25.023,
+    "max": 25.023,
+    "still": 60
+   },
+   "buildings: largest difference of hit points": {},
+   "palisades": [
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 66,
+     "through here": 69,
+     "not the same units": 7,
+     "where a piece stands, host and here": [
+      3,
+      5
+     ]
+    },
+    {
+     "through on the host": 8,
+     "through here": 6,
+     "not the same units": 4,
+     "where a piece stands, host and here": [
+      1,
+      2
+     ]
+    },
+    {
+     "through on the host": 3,
+     "through here": 3,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      2,
+      2
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 1,
+     "not the same units": 1,
+     "where a piece stands, host and here": [
+      0,
+      1
+     ]
+    },
+    {
+     "through on the host": 36,
+     "through here": 44,
+     "not the same units": 16,
+     "where a piece stands, host and here": [
+      13,
+      25
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    }
+   ],
+   "castles": {
+    "9827": {
+     "player": 0,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9852": {
+     "player": 1,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9877": {
+     "player": 2,
+     "hp first": 4500,
+     "hp last host": 4500,
+     "hp last client": 4500,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9902": {
+     "player": 3,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9927": {
+     "player": 4,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9952": {
+     "player": 5,
+     "hp first": 5000,
+     "hp last host": 5000,
+     "hp last client": 5000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9977": {
+     "player": 6,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "10002": {
+     "player": 7,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    }
+   },
+   "units that aim at a castle (looks); it lost hit points": [
+    [
+     "host",
+     "order 2, tag 118451",
+     false,
+     269
+    ],
+    [
+     "host",
+     "order 2, tag 114451",
+     false,
+     220
+    ],
+    [
+     "host",
+     "order 2, tag 40118451",
+     false,
+     174
+    ],
+    [
+     "here",
+     "order 0, tag 114451",
+     false,
+     155
+    ],
+    [
+     "here",
+     "order 0, tag 118451",
+     false,
+     154
+    ],
+    [
+     "here",
+     "order 2, tag 118451",
+     false,
+     115
+    ],
+    [
+     "here",
+     "order 0, tag 40118451",
+     false,
+     110
+    ],
+    [
+     "here",
+     "order 2, tag 114451",
+     false,
+     69
+    ],
+    [
+     "host",
+     "order 2, tag 40114451",
+     false,
+     58
+    ],
+    [
+     "here",
+     "order 0, tag 40114451",
+     false,
+     58
+    ],
+    [
+     "here",
+     "order 2, tag 40118451",
+     false,
+     36
+    ],
+    [
+     "host",
+     "order 2, tag 112451",
+     false,
+     28
+    ],
+    [
+     "host",
+     "order 16, tag 111452",
+     false,
+     26
+    ],
+    [
+     "here",
+     "order 0, tag 111452",
+     false,
+     25
+    ],
+    [
+     "here",
+     "order 2, tag 60118451",
+     false,
+     24
+    ],
+    [
+     "here",
+     "order 0, tag 112451",
+     false,
+     20
+    ],
+    [
+     "here",
+     "order 2, tag 112451",
+     false,
+     8
+    ],
+    [
+     "here",
+     "order 0, tag 60118451",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 16, tag 201144a",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 1, tag 114451",
+     false,
+     4
+    ],
+    [
+     "here",
+     "order 0, tag 201144a",
+     false,
+     3
+    ],
+    [
+     "host",
+     "order 16, tag 2011452",
+     false,
+     2
+    ],
+    [
+     "here",
+     "order 0, tag 2011452",
+     false,
+     2
+    ],
+    [
+     "here",
+     "order 0, tag 11144a",
+     false,
+     1
+    ]
+   ],
+   "units that attack on both copies (looks)": {
+    "all": 528,
+    "no target here": 39,
+    "no target on the host": 1
+   },
+   "target and place": {
+    "no target on both": {
+     "n": 30424,
+     "> 1": 5.02,
+     "> 4": 0.03,
+     "share of all units": 86.52,
+     "share of the units > 4 away": 40.91
+    },
+    "all": {
+     "n": 35166,
+     "> 4": 0.06,
+     "other target in the last 5 s": 5.84
+    },
+    "same target": {
+     "n": 4055,
+     "> 1": 11.02,
+     "> 4": 0.32,
+     "share of all units": 11.53,
+     "share of the units > 4 away": 59.09
+    },
+    "no target here": {
+     "n": 547,
+     "> 1": 5.85,
+     "> 4": 0.0,
+     "share of all units": 1.56,
+     "share of the units > 4 away": 0.0
+    },
+    "no target on the host": {
+     "n": 135,
+     "> 1": 11.11,
+     "> 4": 0.0,
+     "share of all units": 0.38,
+     "share of the units > 4 away": 0.0
+    },
+    "another target": {
+     "n": 5,
+     "> 1": 0.0,
+     "> 4": 0.0,
+     "share of all units": 0.01,
+     "share of the units > 4 away": 0.0
+    },
+    "come away": {
+     "n": 13,
+     "other target in the last 5 s": 30.77
+    }
+   },
+   "next id": {
+    "largest": 3,
+    "end": -1
+   },
+   "game time": {
+    "least": -0.08,
+    "most": 0.05,
+    "end": -0.08
+   }
+  },
+  "6": {
+   "looks": 39,
+   "deaths": {
+    "host": 81,
+    "delay": {
+     "n": 81,
+     "median": 0.0,
+     "p90": 0.191,
+     "p99": 0.231,
+     "max": 0.231
+    },
+    "later than 1 s": 0,
+    "never on the client": 0,
+    "only on the client": 0,
+    "dead on the host only, looks (s)": {
+     "n": 2,
+     "median": 0.998,
+     "p90": 0.998,
+     "p99": 0.998,
+     "max": 0.998
+    },
+    "dead on the client only, looks (s)": {
+     "n": 62,
+     "median": 0.998,
+     "p90": 0.998,
+     "p99": 1.051,
+     "max": 1.051
+    },
+    "still at the end": {
+     "host": 0,
+     "client": 1
+    }
+   },
+   "fight": {
+    "units": 2705,
+    "share walking": 36.08,
+    "> 1": 5.88,
+    "> 1 standing": 1.09,
+    "> 1 walking": 14.36,
+    "> 4": 0.08,
+    "> 4 standing": 0.01,
+    "> 4 walking": 0.2,
+    "> 16": 0.01,
+    "> 16 standing": 0.0,
+    "> 16 walking": 0.03,
+    "> 4, both stand": 0.01,
+    "hit points differ": 0.39,
+    "mean difference where they differ": 15.5,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 0,
+    "other type": 0
+   },
+   "calm": {
+    "units": 3822,
+    "share walking": 60.09,
+    "> 1": 15.8,
+    "> 1 standing": 1.42,
+    "> 1 walking": 25.35,
+    "> 4": 0.96,
+    "> 4 standing": 0.2,
+    "> 4 walking": 1.46,
+    "> 16": 0.06,
+    "> 16 standing": 0.04,
+    "> 16 walking": 0.08,
+    "> 4, both stand": 0.2,
+    "hit points differ": 2.01,
+    "mean difference where they differ": 20.6,
+    "buildings with other hit points": 0.38,
+    "other squad": 0.0,
+    "other owner": 1,
+    "other type": 0
+   },
+   "end": {
+    "units": 4668,
+    "> 1": 10.95,
+    "> 4": 1.24,
+    "> 16": 0.02,
+    "> 4 count": 58,
+    "both stand and > 4": 6,
+    "hit points differ": 1.95,
+    "buildings with other hit points": 2,
+    "alive on the client only": 0,
+    "dead on the client only": 1,
+    "other owner": 0,
+    "other type": 0,
+    "other squad": 0,
+    "next id": -1,
+    "game time": -0.06
+   },
+   "distance": {
+    "n": 5316,
+    "median": 0.107,
+    "p90": 0.804,
+    "p99": 1.63,
+    "max": 15.325
+   },
+   "steady": {
+    "> 1": 5.878,
+    "> 4": 0.08,
+    "> 16": 0.011,
+    "hit points differ": 0.387,
+    "seconds": 13,
+    "seconds left out": 0
+   },
+   "where": {
+    "at a building": {
+     "> 1": 1.91,
+     "> 4": 0.32,
+     "n": 314
+    },
+    "at a gate or palisade": {
+     "> 1": 8.9,
+     "> 4": 0.52,
+     "n": 775
+    },
+    "open, long way": {
+     "> 1": 14.08,
+     "> 4": 0.05,
+     "n": 7964
+    },
+    "open, standing": {
+     "> 1": 1.1,
+     "> 4": 0.01,
+     "n": 21795
+    },
+    "open, walking": {
+     "> 1": 14.62,
+     "> 4": 0.39,
+     "n": 4317
+    },
+    "same goal, long way": {
+     "> 1": 14.22,
+     "> 4": 0.1,
+     "beside > 1": 1.96,
+     "beside > 3": 0.11,
+     "n": 8107
+    },
+    "same goal, short way": {
+     "> 1": 16.28,
+     "> 4": 0.5,
+     "beside > 1": 2.61,
+     "beside > 3": 0.0,
+     "n": 3569
+    }
+   },
+   "late deaths: s, delay, id, type and place": [],
+   "jumps on the host: second and type": [
+    [
+     "12 s tatar",
+     27
+    ],
+    [
+     "12 s hackapell",
+     24
+    ],
+    [
+     "6 s dragoon",
+     14
+    ],
+    [
+     "6 s cuirassier",
+     13
+    ],
+    [
+     "12 s cuirassier",
+     12
+    ],
+    [
+     "4 s reiterpol",
+     7
+    ],
+    [
+     "4 s cuirassier",
+     7
+    ],
+    [
+     "4 s dragoon",
+     7
+    ],
+    [
+     "6 s hackapell",
+     6
+    ],
+    [
+     "3 s grenadierdip",
+     5
+    ],
+    [
+     "2 s grenadierdip",
+     3
+    ],
+    [
+     "4 s pikemanpol",
+     2
+    ]
+   ],
+   "jumps": {
+    "here": {
+     "all": 50,
+     "> 1": 44,
+     "> 4": 0,
+     "units": 50,
+     "median": 1.144,
+     "max": 3.026
+    },
+    "on the host": {
+     "all": 136,
+     "> 1": 68,
+     "> 4": 0,
+     "units": 119,
+     "median": 1.024,
+     "max": 3.169
+    },
+    "fastest unit, cells per game second": 4.364
+   },
+   "away > 4 for (s)": {
+    "n": 83,
+    "median": 1.996,
+    "p90": 11.007,
+    "p99": 25.023,
+    "max": 25.023,
+    "still": 58
+   },
+   "buildings: largest difference of hit points": {
+    "9938": 430,
+    "9939": 430
+   },
+   "palisades": [
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 66,
+     "through here": 65,
+     "not the same units": 5,
+     "where a piece stands, host and here": [
+      3,
+      1
+     ]
+    },
+    {
+     "through on the host": 8,
+     "through here": 4,
+     "not the same units": 8,
+     "where a piece stands, host and here": [
+      1,
+      1
+     ]
+    },
+    {
+     "through on the host": 3,
+     "through here": 2,
+     "not the same units": 1,
+     "where a piece stands, host and here": [
+      2,
+      1
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 36,
+     "through here": 35,
+     "not the same units": 25,
+     "where a piece stands, host and here": [
+      13,
+      20
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    }
+   ],
+   "castles": {
+    "9827": {
+     "player": 0,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9852": {
+     "player": 1,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9877": {
+     "player": 2,
+     "hp first": 4500,
+     "hp last host": 4500,
+     "hp last client": 4500,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9902": {
+     "player": 3,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9927": {
+     "player": 4,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9952": {
+     "player": 5,
+     "hp first": 5000,
+     "hp last host": 5000,
+     "hp last client": 5000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9977": {
+     "player": 6,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "10002": {
+     "player": 7,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    }
+   },
+   "units that aim at a castle (looks); it lost hit points": [
+    [
+     "host",
+     "order 2, tag 118451",
+     false,
+     269
+    ],
+    [
+     "host",
+     "order 2, tag 114451",
+     false,
+     220
+    ],
+    [
+     "host",
+     "order 2, tag 40118451",
+     false,
+     174
+    ],
+    [
+     "here",
+     "order 0, tag 118451",
+     false,
+     154
+    ],
+    [
+     "here",
+     "order 0, tag 114451",
+     false,
+     152
+    ],
+    [
+     "here",
+     "order 2, tag 118451",
+     false,
+     115
+    ],
+    [
+     "here",
+     "order 0, tag 40118451",
+     false,
+     102
+    ],
+    [
+     "here",
+     "order 2, tag 114451",
+     false,
+     72
+    ],
+    [
+     "host",
+     "order 2, tag 40114451",
+     false,
+     58
+    ],
+    [
+     "here",
+     "order 0, tag 40114451",
+     false,
+     58
+    ],
+    [
+     "here",
+     "order 2, tag 60118451",
+     false,
+     31
+    ],
+    [
+     "here",
+     "order 2, tag 40118451",
+     false,
+     30
+    ],
+    [
+     "host",
+     "order 2, tag 112451",
+     false,
+     28
+    ],
+    [
+     "host",
+     "order 16, tag 111452",
+     false,
+     26
+    ],
+    [
+     "here",
+     "order 0, tag 111452",
+     false,
+     24
+    ],
+    [
+     "here",
+     "order 0, tag 112451",
+     false,
+     20
+    ],
+    [
+     "here",
+     "order 0, tag 60118451",
+     false,
+     8
+    ],
+    [
+     "here",
+     "order 2, tag 112451",
+     false,
+     8
+    ],
+    [
+     "host",
+     "order 16, tag 201144a",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 1, tag 114451",
+     false,
+     4
+    ],
+    [
+     "here",
+     "order 0, tag 201144a",
+     false,
+     3
+    ],
+    [
+     "here",
+     "order 0, tag 2011452",
+     false,
+     3
+    ],
+    [
+     "host",
+     "order 16, tag 2011452",
+     false,
+     2
+    ],
+    [
+     "here",
+     "order 0, tag 11144a",
+     false,
+     1
+    ]
+   ],
+   "units that attack on both copies (looks)": {
+    "all": 524,
+    "no target here": 39
+   },
+   "target and place": {
+    "no target on both": {
+     "n": 30429,
+     "> 1": 4.69,
+     "> 4": 0.03,
+     "share of all units": 86.53,
+     "share of the units > 4 away": 28.57
+    },
+    "all": {
+     "n": 35165,
+     "> 4": 0.08,
+     "other target in the last 5 s": 5.86
+    },
+    "same target": {
+     "n": 4054,
+     "> 1": 14.16,
+     "> 4": 0.49,
+     "share of all units": 11.53,
+     "share of the units > 4 away": 71.43
+    },
+    "no target here": {
+     "n": 549,
+     "> 1": 10.75,
+     "> 4": 0.0,
+     "share of all units": 1.56,
+     "share of the units > 4 away": 0.0
+    },
+    "no target on the host": {
+     "n": 130,
+     "> 1": 3.85,
+     "> 4": 0.0,
+     "share of all units": 0.37,
+     "share of the units > 4 away": 0.0
+    },
+    "another target": {
+     "n": 3,
+     "> 1": 33.33,
+     "> 4": 0.0,
+     "share of all units": 0.01,
+     "share of the units > 4 away": 0.0
+    },
+    "come away": {
+     "n": 15,
+     "other target in the last 5 s": 33.33
+    }
+   },
+   "next id": {
+    "largest": 60,
+    "end": -1
+   },
+   "game time": {
+    "least": -0.08,
+    "most": 0.05,
+    "end": -0.06
+   }
+  },
+  "7": {
+   "looks": 39,
+   "deaths": {
+    "host": 81,
+    "delay": {
+     "n": 81,
+     "median": 0.0,
+     "p90": 0.19,
+     "p99": 0.216,
+     "max": 0.216
+    },
+    "later than 1 s": 0,
+    "never on the client": 0,
+    "only on the client": 0,
+    "dead on the host only, looks (s)": {
+     "n": 3,
+     "median": 0.987,
+     "p90": 0.998,
+     "p99": 0.998,
+     "max": 0.998
+    },
+    "dead on the client only, looks (s)": {
+     "n": 121,
+     "median": 0.999,
+     "p90": 1.013,
+     "p99": 1.013,
+     "max": 1.013
+    },
+    "still at the end": {
+     "host": 0,
+     "client": 1
+    }
+   },
+   "fight": {
+    "units": 2705,
+    "share walking": 36.07,
+    "> 1": 5.41,
+    "> 1 standing": 0.85,
+    "> 1 walking": 13.48,
+    "> 4": 0.04,
+    "> 4 standing": 0.01,
+    "> 4 walking": 0.1,
+    "> 16": 0.0,
+    "> 16 standing": 0.0,
+    "> 16 walking": 0.0,
+    "> 4, both stand": 0.01,
+    "hit points differ": 0.39,
+    "mean difference where they differ": 15.1,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 0,
+    "other type": 0
+   },
+   "calm": {
+    "units": 3820,
+    "share walking": 60.12,
+    "> 1": 16.9,
+    "> 1 standing": 1.39,
+    "> 1 walking": 27.19,
+    "> 4": 0.9,
+    "> 4 standing": 0.18,
+    "> 4 walking": 1.38,
+    "> 16": 0.05,
+    "> 16 standing": 0.05,
+    "> 16 walking": 0.06,
+    "> 4, both stand": 0.18,
+    "hit points differ": 2.01,
+    "mean difference where they differ": 19.0,
+    "buildings with other hit points": 0.0,
+    "other squad": 0.0,
+    "other owner": 1,
+    "other type": 0
+   },
+   "end": {
+    "units": 4668,
+    "> 1": 11.63,
+    "> 4": 1.07,
+    "> 16": 0.02,
+    "> 4 count": 50,
+    "both stand and > 4": 7,
+    "hit points differ": 1.95,
+    "buildings with other hit points": 0,
+    "alive on the client only": 0,
+    "dead on the client only": 1,
+    "other owner": 0,
+    "other type": 0,
+    "other squad": 0,
+    "next id": -1,
+    "game time": -0.03
+   },
+   "distance": {
+    "n": 5316,
+    "median": 0.141,
+    "p90": 0.785,
+    "p99": 1.55,
+    "max": 4.68
+   },
+   "steady": {
+    "> 1": 5.409,
+    "> 4": 0.043,
+    "> 16": 0.0,
+    "hit points differ": 0.392,
+    "seconds": 13,
+    "seconds left out": 0
+   },
+   "where": {
+    "at a building": {
+     "> 1": 4.13,
+     "> 4": 0.32,
+     "n": 315
+    },
+    "at a gate or palisade": {
+     "> 1": 7.61,
+     "> 4": 0.0,
+     "n": 775
+    },
+    "open, long way": {
+     "> 1": 12.42,
+     "> 4": 0.03,
+     "n": 7964
+    },
+    "open, standing": {
+     "> 1": 0.88,
+     "> 4": 0.01,
+     "n": 21795
+    },
+    "open, walking": {
+     "> 1": 15.06,
+     "> 4": 0.23,
+     "n": 4317
+    },
+    "same goal, long way": {
+     "> 1": 12.47,
+     "> 4": 0.02,
+     "beside > 1": 2.35,
+     "beside > 3": 0.0,
+     "n": 8102
+    },
+    "same goal, short way": {
+     "> 1": 16.09,
+     "> 4": 0.31,
+     "beside > 1": 1.93,
+     "beside > 3": 0.0,
+     "n": 3568
+    }
+   },
+   "late deaths: s, delay, id, type and place": [],
+   "jumps on the host: second and type": [
+    [
+     "12 s tatar",
+     27
+    ],
+    [
+     "12 s hackapell",
+     24
+    ],
+    [
+     "6 s dragoon",
+     14
+    ],
+    [
+     "6 s cuirassier",
+     13
+    ],
+    [
+     "12 s cuirassier",
+     12
+    ],
+    [
+     "4 s reiterpol",
+     7
+    ],
+    [
+     "4 s cuirassier",
+     7
+    ],
+    [
+     "4 s dragoon",
+     7
+    ],
+    [
+     "6 s hackapell",
+     6
+    ],
+    [
+     "3 s grenadierdip",
+     5
+    ],
+    [
+     "2 s grenadierdip",
+     3
+    ],
+    [
+     "4 s pikemanpol",
+     2
+    ]
+   ],
+   "jumps": {
+    "here": {
+     "all": 44,
+     "> 1": 43,
+     "> 4": 0,
+     "units": 44,
+     "median": 1.013,
+     "max": 3.137
+    },
+    "on the host": {
+     "all": 136,
+     "> 1": 68,
+     "> 4": 0,
+     "units": 119,
+     "median": 1.024,
+     "max": 3.169
+    },
+    "fastest unit, cells per game second": 4.364
+   },
+   "away > 4 for (s)": {
+    "n": 95,
+    "median": 1.989,
+    "p90": 12.004,
+    "p99": 18.009,
+    "max": 18.009,
+    "still": 50
+   },
+   "buildings: largest difference of hit points": {},
+   "palisades": [
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 66,
+     "through here": 68,
+     "not the same units": 4,
+     "where a piece stands, host and here": [
+      3,
+      3
+     ]
+    },
+    {
+     "through on the host": 8,
+     "through here": 6,
+     "not the same units": 6,
+     "where a piece stands, host and here": [
+      1,
+      2
+     ]
+    },
+    {
+     "through on the host": 3,
+     "through here": 1,
+     "not the same units": 2,
+     "where a piece stands, host and here": [
+      2,
+      0
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 36,
+     "through here": 40,
+     "not the same units": 30,
+     "where a piece stands, host and here": [
+      13,
+      23
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    },
+    {
+     "through on the host": 0,
+     "through here": 0,
+     "not the same units": 0,
+     "where a piece stands, host and here": [
+      0,
+      0
+     ]
+    }
+   ],
+   "castles": {
+    "9827": {
+     "player": 0,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9852": {
+     "player": 1,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9877": {
+     "player": 2,
+     "hp first": 4500,
+     "hp last host": 4500,
+     "hp last client": 4500,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9902": {
+     "player": 3,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9927": {
+     "player": 4,
+     "hp first": 4000,
+     "hp last host": 4000,
+     "hp last client": 4000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9952": {
+     "player": 5,
+     "hp first": 5000,
+     "hp last host": 5000,
+     "hp last client": 5000,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "9977": {
+     "player": 6,
+     "hp first": 4300,
+     "hp last host": 4300,
+     "hp last client": 4300,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    },
+    "10002": {
+     "player": 7,
+     "hp first": 4050,
+     "hp last host": 4050,
+     "hp last client": 4050,
+     "looks that differ": 0.0,
+     "mean difference": 0.0,
+     "max difference": 0,
+     "max after 5 s": 0
+    }
+   },
+   "units that aim at a castle (looks); it lost hit points": [
+    [
+     "host",
+     "order 2, tag 118451",
+     false,
+     269
+    ],
+    [
+     "host",
+     "order 2, tag 114451",
+     false,
+     220
+    ],
+    [
+     "host",
+     "order 2, tag 40118451",
+     false,
+     174
+    ],
+    [
+     "here",
+     "order 0, tag 118451",
+     false,
+     154
+    ],
+    [
+     "here",
+     "order 2, tag 40118451",
+     false,
+     128
+    ],
+    [
+     "here",
+     "order 2, tag 118451",
+     false,
+     115
+    ],
+    [
+     "here",
+     "order 2, tag 114451",
+     false,
+     114
+    ],
+    [
+     "here",
+     "order 0, tag 114451",
+     false,
+     110
+    ],
+    [
+     "host",
+     "order 2, tag 40114451",
+     false,
+     58
+    ],
+    [
+     "here",
+     "order 0, tag 40114451",
+     false,
+     58
+    ],
+    [
+     "host",
+     "order 2, tag 112451",
+     false,
+     28
+    ],
+    [
+     "here",
+     "order 2, tag 60118451",
+     false,
+     26
+    ],
+    [
+     "host",
+     "order 16, tag 111452",
+     false,
+     26
+    ],
+    [
+     "here",
+     "order 0, tag 111452",
+     false,
+     25
+    ],
+    [
+     "here",
+     "order 0, tag 112451",
+     false,
+     20
+    ],
+    [
+     "here",
+     "order 0, tag 60118451",
+     false,
+     13
+    ],
+    [
+     "here",
+     "order 2, tag 112451",
+     false,
+     8
+    ],
+    [
+     "here",
+     "order 0, tag 201144a",
+     false,
+     5
+    ],
+    [
+     "here",
+     "order 0, tag 40118451",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 16, tag 201144a",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 1, tag 114451",
+     false,
+     4
+    ],
+    [
+     "host",
+     "order 16, tag 2011452",
+     false,
+     2
+    ],
+    [
+     "here",
+     "order 0, tag 11144a",
+     false,
+     1
+    ],
+    [
+     "host",
+     "order 16, tag 6011144a",
+     false,
+     1
+    ]
+   ],
+   "units that attack on both copies (looks)": {
+    "all": 523,
+    "no target here": 39,
+    "no target on the host": 1
+   },
+   "target and place": {
+    "no target on both": {
+     "n": 30420,
+     "> 1": 4.66,
+     "> 4": 0.01,
+     "share of all units": 86.5,
+     "share of the units > 4 away": 13.33
+    },
+    "all": {
+     "n": 35166,
+     "> 4": 0.04,
+     "other target in the last 5 s": 5.99
+    },
+    "same target": {
+     "n": 4047,
+     "> 1": 10.9,
+     "> 4": 0.32,
+     "share of all units": 11.51,
+     "share of the units > 4 away": 86.67
+    },
+    "no target here": {
+     "n": 552,
+     "> 1": 6.16,
+     "> 4": 0.0,
+     "share of all units": 1.57,
+     "share of the units > 4 away": 0.0
+    },
+    "no target on the host": {
+     "n": 139,
+     "> 1": 5.04,
+     "> 4": 0.0,
+     "share of all units": 0.4,
+     "share of the units > 4 away": 0.0
+    },
+    "another target": {
+     "n": 8,
+     "> 1": 12.5,
+     "> 4": 0.0,
+     "share of all units": 0.02,
+     "share of the units > 4 away": 0.0
+    },
+    "come away": {
+     "n": 14,
+     "other target in the last 5 s": 7.14
+    }
+   },
+   "next id": {
+    "largest": 60,
+    "end": -1
+   },
+   "game time": {
+    "least": -0.09,
+    "most": 0.04,
+    "end": -0.03
+   }
+  }
+ },
+ "orders": {
+  "0": {
+   "unit orders": 6,
+   "not seen on the host": 0,
+   "behind an order of the host itself": 0,
+   "never walked on the host": 1,
+   "walked on the player's copy": 5,
+   "on the host after (s)": {
+    "n": 6,
+    "median": 0,
+    "p90": 0,
+    "p99": 0,
+    "max": 0
+   },
+   "host walks after (s)": {
+    "n": 5,
+    "median": 0.199,
+    "p90": 0.199,
+    "p99": 0.199,
+    "max": 0.199
+   },
+   "player sees it walk after (s)": {
+    "n": 5,
+    "median": 0.199,
+    "p90": 0.199,
+    "p99": 0.199,
+    "max": 0.199
+   },
+   "held up over 3 s": 0.0
+  },
+  "1": {
+   "unit orders": 622,
+   "not seen on the host": 0,
+   "behind an order of the host itself": 0,
+   "never walked on the host": 0,
+   "walked on the player's copy": 621,
+   "on the host after (s)": {
+    "n": 622,
+    "median": 0.01,
+    "p90": 0.01,
+    "p99": 0.01,
+    "max": 0.01
+   },
+   "host walks after (s)": {
+    "n": 622,
+    "median": 0.01,
+    "p90": 0.22,
+    "p99": 0.592,
+    "max": 0.794
+   },
+   "player sees it walk after (s)": {
+    "n": 621,
+    "median": 0,
+    "p90": 0.217,
+    "p99": 0.593,
+    "max": 0.794
+   },
+   "held up over 3 s": 0.0
+  },
+  "2": {
+   "unit orders": 643,
+   "not seen on the host": 0,
+   "behind an order of the host itself": 7,
+   "never walked on the host": 10,
+   "walked on the player's copy": 634,
+   "on the host after (s)": {
+    "n": 643,
+    "median": 0.221,
+    "p90": 0.221,
+    "p99": 0.221,
+    "max": 0.221
+   },
+   "host walks after (s)": {
+    "n": 633,
+    "median": 0.221,
+    "p90": 0.418,
+    "p99": 0.6,
+    "max": 2.806
+   },
+   "player sees it walk after (s)": {
+    "n": 634,
+    "median": 0.204,
+    "p90": 0.405,
+    "p99": 0.602,
+    "max": 4.78
+   },
+   "held up over 3 s": 0.0
+  },
+  "3": {
+   "unit orders": 441,
+   "not seen on the host": 0,
+   "behind an order of the host itself": 3,
+   "never walked on the host": 16,
+   "walked on the player's copy": 438,
+   "on the host after (s)": {
+    "n": 441,
+    "median": 0,
+    "p90": 0,
+    "p99": 0,
+    "max": 0
+   },
+   "host walks after (s)": {
+    "n": 425,
+    "median": 0,
+    "p90": 0.395,
+    "p99": 1.81,
+    "max": 29.018
+   },
+   "player sees it walk after (s)": {
+    "n": 438,
+    "median": 0,
+    "p90": 0.409,
+    "p99": 1.81,
+    "max": 1.81
+   },
+   "held up over 3 s": 0.24
+  },
+  "4": {
+   "unit orders": 513,
+   "not seen on the host": 0,
+   "behind an order of the host itself": 0,
+   "never walked on the host": 0,
+   "walked on the player's copy": 511,
+   "on the host after (s)": {
+    "n": 513,
+    "median": 0,
+    "p90": 0,
+    "p99": 0.199,
+    "max": 0.199
+   },
+   "host walks after (s)": {
+    "n": 513,
+    "median": 0.173,
+    "p90": 0.375,
+    "p99": 0.791,
+    "max": 1.187
+   },
+   "player sees it walk after (s)": {
+    "n": 511,
+    "median": 0.183,
+    "p90": 0.392,
+    "p99": 0.781,
+    "max": 1.187
+   },
+   "held up over 3 s": 0.0
+  },
+  "5": {
+   "unit orders": 505,
+   "not seen on the host": 0,
+   "behind an order of the host itself": 0,
+   "never walked on the host": 2,
+   "walked on the player's copy": 503,
+   "on the host after (s)": {
+    "n": 505,
+    "median": 0.219,
+    "p90": 0.219,
+    "p99": 0.219,
+    "max": 0.219
+   },
+   "host walks after (s)": {
+    "n": 503,
+    "median": 0.219,
+    "p90": 0.219,
+    "p99": 0.417,
+    "max": 3.233
+   },
+   "player sees it walk after (s)": {
+    "n": 503,
+    "median": 0.212,
+    "p90": 0.212,
+    "p99": 0.429,
+    "max": 3.401
+   },
+   "held up over 3 s": 0.2
+  },
+  "6": {
+   "unit orders": 424,
+   "not seen on the host": 0,
+   "behind an order of the host itself": 1,
+   "never walked on the host": 1,
+   "walked on the player's copy": 408,
+   "on the host after (s)": {
+    "n": 424,
+    "median": 0.004,
+    "p90": 0.013,
+    "p99": 0.013,
+    "max": 0.013
+   },
+   "host walks after (s)": {
+    "n": 423,
+    "median": 0.215,
+    "p90": 0.215,
+    "p99": 0.586,
+    "max": 2.192
+   },
+   "player sees it walk after (s)": {
+    "n": 408,
+    "median": 0.196,
+    "p90": 0.224,
+    "p99": 0.587,
+    "max": 2.202
+   },
+   "held up over 3 s": 0.0
+  },
+  "7": {
+   "unit orders": 446,
+   "not seen on the host": 0,
+   "behind an order of the host itself": 2,
+   "never walked on the host": 6,
+   "walked on the player's copy": 440,
+   "on the host after (s)": {
+    "n": 446,
+    "median": 0.182,
+    "p90": 0.182,
+    "p99": 0.182,
+    "max": 0.182
+   },
+   "host walks after (s)": {
+    "n": 440,
+    "median": 0.182,
+    "p90": 0.213,
+    "p99": 1.01,
+    "max": 3.82
+   },
+   "player sees it walk after (s)": {
+    "n": 440,
+    "median": 0.197,
+    "p90": 0.204,
+    "p99": 1.006,
+    "max": 3.775
+   },
+   "held up over 3 s": 0.45
+  }
+ },
+ "orders given": {
+  "0": {
+   "facts": 1,
+   "fill": 1,
+   "home": 1,
+   "make": 2,
+   "open": 1,
+   "produce": 1,
+   "reserve": 40,
+   "retreat": 3,
+   "shut": 1,
+   "storm": 2
+  },
+  "1": {
+   "facts": 1,
+   "fill": 1,
+   "gateway": 1,
+   "home": 1,
+   "make": 1,
+   "move": 4,
+   "open": 1,
+   "produce": 1,
+   "shut": 1,
+   "storm": 1
+  },
+  "2": {
+   "facts": 1,
+   "fill": 2,
+   "gateway": 2,
+   "home": 1,
+   "make": 1,
+   "move": 3,
+   "open": 1,
+   "produce": 1,
+   "retreat": 1,
+   "shut": 1
+  },
+  "3": {
+   "facts": 1,
+   "fill": 2,
+   "home": 1,
+   "make": 1,
+   "move": 2,
+   "produce": 1,
+   "retreat": 1,
+   "shut": 1,
+   "storm": 2
+  },
+  "4": {
+   "facts": 1,
+   "fill": 1,
+   "form": 1,
+   "gateway": 1,
+   "home": 1,
+   "make": 1,
+   "move": 3,
+   "produce": 1,
+   "shut": 1,
+   "storm": 2
+  },
+  "5": {
+   "facts": 1,
+   "fill": 2,
+   "gateway": 2,
+   "home": 1,
+   "move": 2,
+   "produce": 1,
+   "shut": 1,
+   "storm": 1
+  },
+  "6": {
+   "disband": 1,
+   "facts": 1,
+   "fill": 1,
+   "gateway": 1,
+   "home": 1,
+   "move": 2,
+   "produce": 1,
+   "retreat": 1,
+   "shut": 1,
+   "storm": 1
+  },
+  "7": {
+   "facts": 1,
+   "fill": 2,
+   "home": 1,
+   "move": 3,
+   "produce": 1,
+   "retreat": 1,
+   "shut": 1,
+   "storm": 2
+  }
+ },
+ "orders planned": 139,
+ "script errors": 0,
+ "longest wait for an order (s)": 1.15,
+ "boxes": [],
+ "short orders": [],
+ "logs": [
+  {
+   "size": 115977
+  },
+  {
+   "net error": 1,
+   "size": 99518
+  },
+  {
+   "net error": 1,
+   "size": 93633
+  },
+  {
+   "net error": 1,
+   "size": 93463
+  },
+  {
+   "net error": 1,
+   "size": 97314
+  },
+  {
+   "net error": 1,
+   "size": 92831
+  },
+  {
+   "net error": 1,
+   "size": 92570
+  },
+  {
+   "net error": 1,
+   "size": 98945
+  }
+ ],
+ "protections": [],
+ "log_first": [
+  {},
+  {
+   "net error": [
+    "ERR|1314 | :: NET ERROR :: Progress :: plr(0) :: ReadSquadListAction invalid action(7)"
+   ]
+  },
+  {
+   "net error": [
+    "ERR|1171 | :: NET ERROR :: Progress :: plr(0) :: ReadSquadListAction invalid action(7)"
+   ]
+  },
+  {
+   "net error": [
+    "ERR|1165 | :: NET ERROR :: Progress :: plr(0) :: ReadSquadListAction invalid action(7)"
+   ]
+  },
+  {
+   "net error": [
+    "ERR|1264 | :: NET ERROR :: Progress :: plr(0) :: ReadSquadListAction invalid action(7)"
+   ]
+  },
+  {
+   "net error": [
+    "ERR|1155 | :: NET ERROR :: Progress :: plr(0) :: ReadSquadListAction invalid action(7)"
+   ]
+  },
+  {
+   "net error": [
+    "ERR|1149 | :: NET ERROR :: Progress :: plr(0) :: ReadSquadListAction invalid action(7)"
+   ]
+  },
+  {
+   "net error": [
+    "ERR|1306 | :: NET ERROR :: Progress :: plr(0) :: ReadSquadListAction invalid action(7)"
+   ]
+  }
+ ],
+ "resources at the end, largest difference": {
+  "1": 34,
+  "2": 34,
+  "3": 31,
+  "4": 31,
+  "5": 34,
+  "6": 31,
+  "7": 31
+ },
+ "squads at the end": [
+  {
+   "0": 4,
+   "1": 4,
+   "2": 5,
+   "3": 4,
+   "4": 4,
+   "5": 4,
+   "6": 3,
+   "7": 4
+  },
+  {
+   "0": 4,
+   "1": 4,
+   "2": 5,
+   "3": 4,
+   "4": 4,
+   "5": 4,
+   "6": 3,
+   "7": 4
+  },
+  {
+   "0": 4,
+   "1": 4,
+   "2": 5,
+   "3": 4,
+   "4": 4,
+   "5": 4,
+   "6": 3,
+   "7": 4
+  },
+  {
+   "0": 4,
+   "1": 4,
+   "2": 5,
+   "3": 4,
+   "4": 4,
+   "5": 4,
+   "6": 3,
+   "7": 4
+  },
+  {
+   "0": 4,
+   "1": 4,
+   "2": 5,
+   "3": 4,
+   "4": 4,
+   "5": 4,
+   "6": 3,
+   "7": 4
+  },
+  {
+   "0": 4,
+   "1": 4,
+   "2": 5,
+   "3": 4,
+   "4": 4,
+   "5": 4,
+   "6": 3,
+   "7": 4
+  },
+  {
+   "0": 4,
+   "1": 4,
+   "2": 5,
+   "3": 4,
+   "4": 4,
+   "5": 4,
+   "6": 3,
+   "7": 4
+  },
+  {
+   "0": 4,
+   "1": 4,
+   "2": 5,
+   "3": 4,
+   "4": 4,
+   "5": 4,
+   "6": 3,
+   "7": 4
+  }
+ ],
+ "players at the end": {
+  "0": {
+   "exists": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "left": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "victory": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units and buildings": [
+    456,
+    456,
+    456,
+    456,
+    456,
+    456,
+    456,
+    456
+   ],
+   "places used": [
+    431,
+    431,
+    431,
+    431,
+    431,
+    431,
+    431,
+    431
+   ],
+   "score": [
+    17100,
+    16852,
+    16852,
+    16852,
+    16852,
+    16852,
+    16852,
+    16852
+   ],
+   "idle peasants": [
+    31,
+    31,
+    31,
+    31,
+    31,
+    31,
+    31,
+    31
+   ],
+   "idle mines": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "killed": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "produced": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "gathered": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "spent on units": [
+    741,
+    641,
+    641,
+    641,
+    641,
+    641,
+    641,
+    641
+   ],
+   "spent on buildings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "workers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "squads": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "1": {
+   "exists": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "left": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "victory": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units and buildings": [
+    632,
+    632,
+    632,
+    632,
+    632,
+    632,
+    632,
+    632
+   ],
+   "places used": [
+    607,
+    607,
+    607,
+    607,
+    607,
+    607,
+    607,
+    607
+   ],
+   "score": [
+    14742,
+    14602,
+    14602,
+    14602,
+    14602,
+    14602,
+    14602,
+    14602
+   ],
+   "idle peasants": [
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22
+   ],
+   "idle mines": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "killed": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "produced": [
+    635,
+    635,
+    635,
+    635,
+    635,
+    635,
+    635,
+    635
+   ],
+   "gathered": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "spent on units": [
+    792,
+    692,
+    692,
+    692,
+    692,
+    692,
+    692,
+    692
+   ],
+   "spent on buildings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "workers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "squads": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "2": {
+   "exists": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "left": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "victory": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units and buildings": [
+    630,
+    630,
+    630,
+    630,
+    630,
+    630,
+    630,
+    630
+   ],
+   "places used": [
+    605,
+    605,
+    605,
+    605,
+    605,
+    605,
+    605,
+    605
+   ],
+   "score": [
+    16493,
+    15523,
+    15523,
+    15523,
+    15523,
+    15523,
+    15523,
+    15523
+   ],
+   "idle peasants": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "idle mines": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "killed": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "produced": [
+    650,
+    650,
+    650,
+    650,
+    650,
+    650,
+    650,
+    650
+   ],
+   "gathered": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "spent on units": [
+    748,
+    648,
+    648,
+    648,
+    648,
+    648,
+    648,
+    648
+   ],
+   "spent on buildings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "workers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "squads": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "3": {
+   "exists": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "left": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "victory": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units and buildings": [
+    613,
+    613,
+    613,
+    613,
+    613,
+    613,
+    613,
+    613
+   ],
+   "places used": [
+    588,
+    588,
+    588,
+    588,
+    588,
+    588,
+    588,
+    588
+   ],
+   "score": [
+    15389,
+    14447,
+    14447,
+    14447,
+    14447,
+    14447,
+    14447,
+    14447
+   ],
+   "idle peasants": [
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22
+   ],
+   "idle mines": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "killed": [
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37
+   ],
+   "produced": [
+    650,
+    650,
+    650,
+    650,
+    650,
+    650,
+    650,
+    650
+   ],
+   "gathered": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "spent on units": [
+    748,
+    648,
+    648,
+    648,
+    648,
+    648,
+    648,
+    648
+   ],
+   "spent on buildings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "workers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "squads": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "4": {
+   "exists": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "left": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "victory": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units and buildings": [
+    638,
+    638,
+    638,
+    638,
+    638,
+    638,
+    638,
+    638
+   ],
+   "places used": [
+    613,
+    613,
+    613,
+    613,
+    613,
+    613,
+    613,
+    613
+   ],
+   "score": [
+    10509,
+    10279,
+    10279,
+    10279,
+    10279,
+    10279,
+    10279,
+    10279
+   ],
+   "idle peasants": [
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22
+   ],
+   "idle mines": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "killed": [
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
+   ],
+   "produced": [
+    655,
+    655,
+    655,
+    655,
+    655,
+    655,
+    655,
+    655
+   ],
+   "gathered": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "spent on units": [
+    1227,
+    1036,
+    1036,
+    1036,
+    1036,
+    1036,
+    1036,
+    1036
+   ],
+   "spent on buildings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "workers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "squads": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "5": {
+   "exists": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "left": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "victory": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units and buildings": [
+    645,
+    645,
+    645,
+    645,
+    645,
+    645,
+    645,
+    645
+   ],
+   "places used": [
+    620,
+    620,
+    620,
+    620,
+    620,
+    620,
+    620,
+    620
+   ],
+   "score": [
+    15814,
+    15604,
+    15604,
+    15604,
+    15604,
+    15604,
+    15604,
+    15604
+   ],
+   "idle peasants": [
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22
+   ],
+   "idle mines": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "killed": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "produced": [
+    648,
+    648,
+    648,
+    648,
+    648,
+    648,
+    648,
+    648
+   ],
+   "gathered": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "spent on units": [
+    735,
+    635,
+    635,
+    635,
+    635,
+    635,
+    635,
+    635
+   ],
+   "spent on buildings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "workers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "squads": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "6": {
+   "exists": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "left": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "victory": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units and buildings": [
+    637,
+    637,
+    637,
+    637,
+    637,
+    637,
+    637,
+    637
+   ],
+   "places used": [
+    612,
+    612,
+    612,
+    612,
+    612,
+    612,
+    612,
+    612
+   ],
+   "score": [
+    16823,
+    16579,
+    16579,
+    16579,
+    16579,
+    16579,
+    16579,
+    16579
+   ],
+   "idle peasants": [
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22
+   ],
+   "idle mines": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "killed": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ],
+   "produced": [
+    650,
+    650,
+    650,
+    650,
+    650,
+    650,
+    650,
+    650
+   ],
+   "gathered": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "spent on units": [
+    741,
+    641,
+    641,
+    641,
+    641,
+    641,
+    641,
+    641
+   ],
+   "spent on buildings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "workers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "squads": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "7": {
+   "exists": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "left": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "victory": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "units and buildings": [
+    613,
+    616,
+    617,
+    612,
+    612,
+    615,
+    612,
+    612
+   ],
+   "places used": [
+    588,
+    591,
+    592,
+    587,
+    587,
+    590,
+    587,
+    587
+   ],
+   "score": [
+    14723,
+    12763,
+    12783,
+    12683,
+    12683,
+    12743,
+    12683,
+    12683
+   ],
+   "idle peasants": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "idle mines": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "killed": [
+    19,
+    16,
+    15,
+    20,
+    20,
+    17,
+    20,
+    20
+   ],
+   "produced": [
+    650,
+    650,
+    650,
+    650,
+    650,
+    650,
+    650,
+    650
+   ],
+   "gathered": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "spent on units": [
+    792,
+    692,
+    692,
+    692,
+    692,
+    692,
+    692,
+    692
+   ],
+   "spent on buildings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "workers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "squads": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  }
+ },
+ "sampler against script": null,
+ "load of the computer, %": 100.4,
+ "copies of other matches beside": [
+  0,
+  0
+ ],
+ "spawn": {
+  "units": 2383,
+  "calls": 21,
+  "seconds": 12.7,
+  "longest call": 0.665
+ },
+ "squads made": [
+  4,
+  5,
+  6,
+  6,
+  6,
+  6,
+  6,
+  6
+ ],
+ "bad lines": {
+  "0": {
+   "kB/s up, down": [
+    20.09,
+    2.55
+   ],
+   "largest queue kB up, down": [
+    0.0,
+    0.0
+   ],
+   "queue kB at the end up, down": [
+    0.0,
+    0.0
+   ],
+   "ms in the line, up": {
+    "median": 8,
+    "p90": 16,
+    "max": 16
+   }
+  },
+  "1": {
+   "kB/s up, down": [
+    0.38,
+    20.45
+   ],
+   "largest queue kB up, down": [
+    0.0,
+    0.0
+   ],
+   "queue kB at the end up, down": [
+    0.0,
+    0.0
+   ],
+   "ms in the line, up": {
+    "median": 6,
+    "p90": 6,
+    "max": 6
+   },
+   "ms in the line, down": {
+    "median": 2,
+    "p90": 9,
+    "max": 10
+   }
+  },
+  "2": {
+   "kB/s up, down": [
+    0.43,
+    20.46
+   ],
+   "largest queue kB up, down": [
+    0.0,
+    0.0
+   ],
+   "queue kB at the end up, down": [
+    0.0,
+    0.0
+   ],
+   "ms in the line, down": {
+    "median": 4,
+    "p90": 10,
+    "max": 10
+   }
+  },
+  "3": {
+   "kB/s up, down": [
+    0.35,
+    20.45
+   ],
+   "largest queue kB up, down": [
+    0.0,
+    0.0
+   ],
+   "queue kB at the end up, down": [
+    0.0,
+    0.0
+   ],
+   "ms in the line, up": {
+    "median": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "ms in the line, down": {
+    "median": 3,
+    "p90": 10,
+    "max": 10
+   }
+  },
+  "4": {
+   "kB/s up, down": [
+    0.33,
+    20.45
+   ],
+   "largest queue kB up, down": [
+    0.0,
+    0.0
+   ],
+   "queue kB at the end up, down": [
+    0.0,
+    0.0
+   ],
+   "ms in the line, up": {
+    "median": 2,
+    "p90": 2,
+    "max": 2
+   },
+   "ms in the line, down": {
+    "median": 4,
+    "p90": 8,
+    "max": 10
+   }
+  },
+  "5": {
+   "kB/s up, down": [
+    0.32,
+    20.45
+   ],
+   "largest queue kB up, down": [
+    0.0,
+    0.0
+   ],
+   "queue kB at the end up, down": [
+    0.0,
+    0.0
+   ],
+   "ms in the line, up": {
+    "median": 1,
+    "p90": 4,
+    "max": 4
+   },
+   "ms in the line, down": {
+    "median": 4,
+    "p90": 10,
+    "max": 10
+   }
+  },
+  "6": {
+   "kB/s up, down": [
+    0.29,
+    20.45
+   ],
+   "largest queue kB up, down": [
+    0.0,
+    0.0
+   ],
+   "queue kB at the end up, down": [
+    0.0,
+    0.0
+   ],
+   "ms in the line, up": {
+    "median": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "ms in the line, down": {
+    "median": 4,
+    "p90": 10,
+    "max": 10
+   }
+  },
+  "7": {
+   "kB/s up, down": [
+    0.39,
+    20.46
+   ],
+   "largest queue kB up, down": [
+    0.0,
+    0.0
+   ],
+   "queue kB at the end up, down": [
+    0.0,
+    0.0
+   ],
+   "ms in the line, up": {
+    "median": 7,
+    "p90": 7,
+    "max": 7
+   },
+   "ms in the line, down": {
+    "median": 6,
+    "p90": 10,
+    "max": 10
+   }
+  }
+ }
+}

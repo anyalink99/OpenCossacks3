@@ -368,6 +368,34 @@ begin
 end;
 """
 
+# what a copy knows of every player: the names of the numbers, and how to ask
+PLAYER = ('exists', 'left', 'victory', 'units and buildings', 'places used', 'score', 'idle peasants', 'idle mines', 'killed',
+          'produced', 'gathered', 'spent on units', 'spent on buildings', 'workers', 'squads')
+ENDING = """var i, j, k : Integer;
+res := 'pl=';
+for i:=0 to 7 do
+if gMap.players[i].bexists then
+begin
+   var kill, prod, got, uni, bui, work : Integer;
+   kill := 0; prod := 0; got := 0; uni := 0; bui := 0; work := 0;
+   for j:=0 to gc_MaxCountryCount-1 do
+   for k:=0 to gc_country_maxmembers-1 do
+   begin
+      kill := kill+gPlayer[i].stat.killed[j][k];
+      prod := prod+gPlayer[i].stat.produced[j][k];
+   end;
+   for j:=0 to gc_ResCount-1 do
+   begin
+      got := got+gPlayer[i].stat.restotal[j]; uni := uni+gPlayer[i].stat.resonunits[j];
+      bui := bui+gPlayer[i].stat.resonbuildings[j]; work := work+gPlayer[i].counter.workersonres[j];
+   end;
+   res := res+IntToStr(i)+':'+IntToStr(_misc_SwitchInt(0, 1, gPlayer[i].bexists))+','+IntToStr(_misc_SwitchInt(0, 1, gMap.players[i].bleave))+','+IntToStr(gPlayer[i].victorystate)+','+
+      IntToStr(gPlayer[i].counter.total)+','+IntToStr(gPlayer[i].counter.farmused)+','+IntToStr(gPlayer[i].counter.scores)+','+
+      IntToStr(gPlayer[i].counter.idlepeasants)+','+IntToStr(gPlayer[i].counter.idlemines)+','+IntToStr(kill)+','+IntToStr(prod)+','+
+      IntToStr(got)+','+IntToStr(uni)+','+IntToStr(bui)+','+IntToStr(work)+','+IntToStr(gPlayer[i].squads.GetCount)+';';
+end;
+"""
+
 # id, name, building, kind of use of everything a player has
 TYPES = """var i, k : Integer;
 var s : String;

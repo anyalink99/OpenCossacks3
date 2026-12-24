@@ -114,6 +114,11 @@ class Test(unittest.TestCase):
                         ((5, 4, 4), ''), ((5, 0, 5), 'past the end'), ((3, 3, 0), 'past the end')):
             self.assertEqual(pathcheck.fault(*a), want, a)
 
+    def test_players_at_the_end(self):
+        r = M.players_end([{'pl': '0:1,0,0,12;1:0,1,2,0;'}, None, {'pl': '0:1,0,0,11;'}])
+        self.assertEqual(r['0']['units and buildings'], [12, None, 11])
+        self.assertEqual(r['1']['victory'], [2, None, None])
+
 
 if __name__ == '__main__':
     unittest.main()

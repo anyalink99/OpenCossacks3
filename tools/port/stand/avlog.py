@@ -1,5 +1,6 @@
 """a debugger that only writes down: every exception of a running 32-bit original, with registers and the return
-addresses on its stack, named by the map.   avlog.py <pid> <out file> <stop file>"""
+addresses on its stack, named by the map.   avlog.py <pid> <out file> <stop file> [<address of the game time>]
+With the address it also writes down what all threads do when the game time has not moved for 2 s, and again every 5 s."""
 import bisect, ctypes, os, re, struct, sys, time
 from ctypes import wintypes as wt
 k = ctypes.WinDLL('kernel32', use_last_error=True)
@@ -19,6 +20,7 @@ class CTX(ctypes.Structure):                                   # WOW64_CONTEXT
 k.OpenThread.restype = ctypes.c_void_p; k.OpenProcess.restype = ctypes.c_void_p
 k.Wow64GetThreadContext.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
 k.CloseHandle.argtypes = [ctypes.c_void_p]
+k.SuspendThread.argtypes = k.ResumeThread.argtypes = [ctypes.c_void_p]
 k.ReadProcessMemory.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.POINTER(ctypes.c_size_t)]
 pid, out, stop = int(sys.argv[1]), open(sys.argv[2], 'w', encoding='utf-8', errors='replace'), sys.argv[3]
 h = k.OpenProcess(0x410, 0, pid)
@@ -44,11 +46,62 @@ def obj(a):
 def script():                                                  # the state machine that runs, its state, its owner
     g = u(0x905134); m = u(g + 0x50) if g else 0; st = u(m + 8) if m else 0; o = u(m + 16) if m else 0
     return 'machine %08X state "%s" file "%s" library "%s" owner %s' % (m, text(u(st + 8)), text(u(st + 0x14)), text(u(m + 32)), obj(o) if isobj(o) else '%08X' % o)
+def calls(esp, most=40):                                       # the return addresses on a stack
+    stack, got = rd(esp, 0x1400), []
+    for i in range(0, len(stack) - 3, 4):
+        a = struct.unpack_from('<I', stack, i)[0]
+        if 0x401000 < a < 0x8F8000:
+            b = rd(a - 6, 6)
+            if len(b) == 6 and (b[1] == 0xE8 or b[0] == 0xFF or b[4] == 0xFF or b[3] == 0xFF):
+                got.append((i, name(a)))
+                if len(got) >= most: break
+    return got
+def threads(first):                                            # where every thread is; those that wait only the first time
+    for t in psutil.Process(pid).threads():
+        th = k.OpenThread(0x1FFFFF, 0, t.id)
+        if not th: continue
+        c = CTX(); c.f = 0x10007
+        k.SuspendThread(th)
+        good = k.Wow64GetThreadContext(th, ctypes.byref(c)); got = calls(c.Esp) if good else []
+        k.ResumeThread(th); k.CloseHandle(th)
+        busy = t.user_time + t.system_time - cpu.get(t.id, 0); cpu[t.id] = t.user_time + t.system_time
+        if got and (first or busy > .01):
+            out.write('   thread %d at %s, %.2f s of processor time since the last look\n' % (t.id, name(c.Eip), busy))
+            for i, a in got: out.write('      +%03X %s\n' % (i, a))
+def cells(n):                                                  # the endless walk round an obstacle: the cells it walks in (ring.py)
+    import json, ring
+    got = None
+    for t in psutil.Process(pid).threads():
+        th = k.OpenThread(0x1FFFFF, 0, t.id)
+        if not th or got: continue
+        c = CTX(); c.f = 0x10007
+        k.SuspendThread(th)
+        try:
+            if k.Wow64GetThreadContext(th, ctypes.byref(c)): got = ring.capture(rd, [(c.Esp, rd(c.Esp, 0x4000))])
+        finally: k.ResumeThread(th); k.CloseHandle(th)
+    if got:
+        f = sys.argv[2][:-4] + '-cells%d.json' % n
+        open(f, 'w').write(json.dumps(got)); out.write('   walks round an obstacle: %s, %s\n' % ({x: y for x, y in got.items() if x not in ('cells', 'ring')}, ring.walk(got)[0]))
+at, cpu, still = int(sys.argv[4]) if len(sys.argv) > 4 else 0, {}, [None, time.time(), 0, 0]  # game time, since when, looks at it, files of cells
+if at: import psutil
+def watch():
+    d = rd(at, 8); g = struct.unpack('<d', d)[0] / 10 if len(d) == 8 else None; t = time.time()
+    if g != still[0]:
+        if still[2]: out.write('%.3f FREEZE over: the game time %.2f stood for %.1f s\n' % (t, still[0], t - still[1])); out.flush()
+        still[:3] = [g, t, 0]
+    elif g and t - still[1] > 2 + 5 * still[2] and still[2] < 8:
+        out.write('%.3f FREEZE: the game time %.2f stands for %.1f s\n   script: %s\n' % (t, g, t - still[1], script()))
+        for j in range(3): threads(j == 0 and still[2] == 0); time.sleep(.1)
+        if still[2] < 3 and still[3] < 12:
+            try: cells(still[3]); still[3] += 1
+            except Exception as e: out.write('   no cells: %r\n' % e)
+        still[2] += 1; out.flush()
 if not k.DebugActiveProcess(pid): out.write('no debugger %d\n' % ctypes.get_last_error()); sys.exit(1)
 k.DebugSetProcessKillOnExit(False)
 ev = ctypes.create_string_buffer(256); count = {}
 out.write('attached %.3f\n' % time.time()); out.flush()
 while not os.path.exists(stop):
+    if at: watch()
     if not k.WaitForDebugEvent(ev, 200): continue
     code, p, t = struct.unpack_from('<III', ev, 0)
     how = 0x10002
