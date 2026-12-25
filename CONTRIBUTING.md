@@ -6,8 +6,8 @@ will build a portable Free Pascal engine from those sources.
 ## Ground rules
 
 - **Own sources only.** Work from this project's recovered sources in `decomp/` and from the original binaries you
-  own. Do not copy, translate or consult source code from other reconstruction projects, including
-  pakompom/Cossacks3_decomp, unless its license allows it and the material is recorded in `NOTICE.md`.
+  own. Do not copy, translate or consult source code from other reconstruction projects,
+  unless the license allows it and the material is recorded in `NOTICE.md`.
 - **No game files or private data in Git.** Never commit game executables, game data, compiler binaries,
   reference databases, user or machine names, e-mail addresses or absolute paths of your machine.
 - **Proofs decide.** A recovered body counts only when its build reproduces the original bytes and the receipt
