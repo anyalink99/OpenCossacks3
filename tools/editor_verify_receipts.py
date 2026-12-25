@@ -5,22 +5,28 @@ A row {editor_va, size, sha256, build, compiled_va, pointers:[[offset, editor_ta
   * the compiled bytes at compiled_va in `build` (fresh DCC32 output) equal the editor bytes everywhere except
     the listed 4-byte pointer fields, and every listed field in the editor holds exactly editor_target;
   * every HIGHLOW relocation of the editor inside the row is a listed pointer field.
+A pointer with the evidence method_after_proved or method_between_proved (tools/editor_meta_prove.py) names a routine that
+is not proved itself; its address is derived again from the proved routines next to it (see placed_method).
 Rows without build/compiled_va are 'unverifiable' and are not accepted.
 C-layer receipts (route c-omf-replay-editor-bases-v1: c_data_sections[] and .text functions[]) are re-derived by
 re-running the OMF replay at the receipt's editor bases (output kept in .local/ed2/carrier_build/changed/c_layers/):
 bytes equal editor.exe and the editor HIGHLOW set in each row equals the replay's absolute fields, same targets. Results are cached by
 (receipt sha256, row index) in .local/ed2/verified_rows.json; the build file hash is recorded.
+The program block (tools/editor_program_block.py) is proved and replayed again on every run.
 
     python tools/editor_verify_receipts.py
 """
+import bisect
 import hashlib
 import json
+import re
 import struct
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
+sys.path.insert(0, str(ROOT / 'tools'))
 import address_link as al  # noqa: E402
 
 EDITOR = ROOT / '.local/ed2/editor.exe'
@@ -29,6 +35,146 @@ CACHE = ROOT / '.local/ed2/verified_rows.json'
 
 def va_of(v):
     return v if isinstance(v, int) else int(str(v), 16)
+
+
+PLACED = ('method_after_proved', 'method_between_proved')
+
+
+def map_code(path):
+    """(publics, unit segments) of a carrier MAP: {offset: [names]} and [(start, end, unit)], offsets in CODE."""
+    text = Path(path).read_bytes().decode('cp1252')
+    segs = [(int(a, 16), int(a, 16) + int(n, 16), u) for a, n, u in
+            re.findall(r'^ 0001:([0-9A-F]{8}) ([0-9A-F]{8}) C=CODE\s.*? M=(\S+)', text, re.M)]
+    part = text[text.index('Publics by Value'):]
+    names = {}
+    for a, n in re.findall(r'^ 0001:([0-9A-F]{8})\s+(\S+)', part, re.M):
+        names.setdefault(int(a, 16), []).append(n)
+    return names, sorted(segs)
+
+
+def same_code(a, b, n, cr, er):
+    """Equal instructions of two whole routines outside relocated dwords and rel32 fields that leave them."""
+    import capstone
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    md.detail = True
+    if cr != er:
+        return False
+    a, b, fields, end, last = bytearray(a), bytearray(b), list(cr), 0, ''
+    for i in md.disasm(bytes(a), 0):
+        end, last = i.address + i.size, i.mnemonic
+        rel = i.group(capstone.CS_GRP_CALL) or i.group(capstone.CS_GRP_JUMP)
+        if rel and i.imm_size == 4 and not 0 <= i.operands[0].imm < n:
+            fields.append(i.address + i.imm_offset)
+    for k in fields:
+        a[k:k + 4] = b[k:k + 4] = bytes(4)
+    return end == n and last in ('ret', 'jmp') and a == b
+
+
+def placed_method(row, p, receipt, C, E, code_map):
+    """Derive the editor address of a routine in a VMT again from its proved neighbours; raises ValueError."""
+    off, target, kind, near = p[0], va_of(p[1]), p[2], p[3]
+    cr, er = al.relocation_types(C), al.relocation_types(E)
+    word = lambda a: struct.unpack('<H', al.image_bytes(C, a, 2))[0]  # noqa: E731
+    dword = lambda a: struct.unpack('<I', al.image_bytes(C, a, 4))[0]  # noqa: E731
+    sites = lambda t, a, n: [k for k in range(n) if t.get(a + k) == 3]  # noqa: E731
+    at = va_of(row['compiled_va'])
+    if row.get('kind') != 'vmt' or dword(at) != at + 76 or cr.get(at + off) != 3:
+        raise ValueError(f'{kind} at +{off} outside a VMT record')
+    x = dword(at + off)
+    proved = {}
+    for f in (receipt.get('functions') or []) + (receipt.get('callee_bodies') or []):
+        lp = f.get('link_proof') or {}
+        if f.get('status') == 'proved' and lp.get('native_va'):
+            proved[f['compiled_va']] = (lp['native_va'], lp['size'])
+    names, segs = code_map
+    base = C.OPTIONAL_HEADER.ImageBase + 0x1000              # CODE is the first section of a carrier
+    unit = next((s for s in segs if s[0] <= x - base < s[1]), None)
+    prev, native, size = near[:3]
+    if x - base not in names or not unit or not unit[0] <= prev - base < x - base:
+        raise ValueError(f'{kind}: no routine of the unit at the compiled address')
+    if proved.get(prev) != (native, size) or prev + size > x:
+        raise ValueError(f'{kind}: the routine before it is not proved there')
+    if native + x - prev != target:
+        raise ValueError(f'{kind}: {target:08X} does not follow from the proved routine')
+    if kind == 'method_after_proved':
+        a, b, n = prev + size, native + size, x - prev - size
+        if any(prev < v + base < x for v in names):
+            raise ValueError(f'{kind}: another routine lies between')
+        if n and (al.image_bytes(C, a, n) != al.image_bytes(E, b, n) or sites(cr, a, n) or sites(er, b, n)):
+            raise ValueError(f'{kind}: the bytes between differ')
+        t = dword(at + 76 - 52)                              # the field belongs to an entry of the method table
+        q, entries = t + 2, {}
+        for _ in range(word(t) if t else 0):
+            entries[q + 2] = al.image_bytes(C, q + 7, al.image_bytes(C, q + 6, 1)[0]).decode('latin1')
+            q += word(q)
+        name = entries.get(at + off)
+        if not name or not any(s.casefold().endswith('.' + name.casefold()) for s in names[x - base]):
+            raise ValueError(f'{kind}: no method table entry of that name')
+        return
+    behind, behind_native, n = near[3:]
+    if behind not in proved or proved[behind][0] != behind_native or behind - x != behind_native - target or \
+            x + n > behind or behind - base >= unit[1] or any(x < v + base < x + n for v in names):
+        raise ValueError(f'{kind}: the routine behind it is not proved at the same distance')
+    if not same_code(al.image_bytes(C, x, n), al.image_bytes(E, target, n), n, sites(cr, x, n), sites(er, target, n)):
+        raise ValueError(f'{kind}: the instructions differ')
+
+
+def bound_data(row, receipt, meta, C, E):
+    """A DATA row starts at an address that a proved body of the receipt (or a body in callee_bodies[] of the -meta
+    receipt, replayed here) binds to this editor address and to no other, or lies between two such addresses of the
+    same unit with one displacement. For a cell the body also identified the variable it points to; a cell without a
+    body is one that a table row of the same receipt names. Raises ValueError."""
+    x, y, cell = va_of(row['compiled_va']), va_of(row['editor_va']), row['kind'] == 'cell'
+    bound, targets = {}, set()
+    own = meta.get('callee_bodies') or []
+    for f in (receipt.get('functions') or []) + (receipt.get('callee_bodies') or []) + own:
+        if f.get('status') != 'proved' or not f.get('link_proof'):
+            continue
+        ws = [w for w in f.get('witnesses') or [] if w.get('kind') in ('consistent_data', 'pointer_cell', 'stub_va_marker')]
+        if any(f is o for o in own) and not f['link_proof'].get('cfg_profile'):
+            p, n = f['link_proof'], f['size']
+            code, native = al.image_bytes(C, f['compiled_va'], n), al.image_bytes(E, f['editor_va'], n)
+            if al.replay_link(code, f['compiled_va'], C, f['editor_va'], p) != native:
+                raise ValueError('a body that binds DATA does not replay')
+            fields = {(q['compiled_target'], q['native_target']) for q in p['patches']}
+            ws = [w for w in ws if w['kind'] == 'consistent_data' and (w['compiled'], w['native']) in fields]
+        elif any(f is o for o in own):
+            continue
+        for w in ws:
+            bound.setdefault(w['compiled'], set()).add(w['native'])
+            if w['kind'] == 'pointer_cell':
+                bound.setdefault(w['compiled_target'], set()).add(w['native_target'])
+            if w['kind'] == 'pointer_cell' and w['compiled'] == x:
+                targets.add((w['compiled_target'], w['native_target']))
+    if cell and x not in bound:                              # named by a table of the unit
+        for r in meta.get('data') or []:
+            for p in r.get('pointers') or []:
+                if p[2] == 'pointer_cell' and r['kind'] not in ('cell', 'data') and va_of(p[1]) == y and \
+                        struct.unpack('<I', al.image_bytes(C, va_of(r['compiled_va']) + p[0], 4))[0] == x:
+                    now = struct.unpack('<I', al.image_bytes(C, x, 4))[0]
+                    a, b = (al.resource_string_identity(i, t) for i, t in ((C, now), (E, va_of(row['pointers'][0][1]))))
+                    if row['size'] == 4 and len(row['pointers']) == 1 and a and b and a[1] == b[1]:
+                        return
+        raise ValueError('no proved table names the cell')
+    if x not in bound and not cell:
+        sure = sorted(v for v, ys in bound.items() if len(ys) == 1)
+        i = bisect.bisect_left(sure, x)
+        near = [(v, next(iter(bound[v]))) for v in sure[max(i - 1, 0):i + 1]]
+        text = (ROOT / row['build']).with_name('carrier.map').read_bytes().decode('cp1252')
+        base = next(C.OPTIONAL_HEADER.ImageBase + s.VirtualAddress for s in C.sections if s.Name.rstrip(b'\0').lower() in (b'.data', b'data'))
+        parts = [(base + int(a, 16), base + int(a, 16) + int(n, 16)) for a, n in
+                 re.findall(r'^ 0002:([0-9A-F]{8}) ([0-9A-F]{8}) C=DATA\s', text, re.M)]
+        one = any(lo <= near[0][0] and near[-1][0] < hi for lo, hi in parts) if len(near) == 2 else False
+        if not one or not near[0][0] < x < near[1][0] or {b - a for a, b in near} != {y - x}:
+            raise ValueError('the DATA address does not follow from bound neighbours')
+        return
+    if bound.get(x) != {y}:
+        raise ValueError('no proved body binds the DATA address of the row')
+    if cell:
+        ps = row.get('pointers') or []
+        now = struct.unpack('<I', al.image_bytes(C, x, 4))[0]
+        if row['size'] != 4 or len(ps) != 1 or ps[0][0] or targets != {(now, va_of(ps[0][1]))}:
+            raise ValueError('no proved body identifies the target of the cell')
 
 
 C_ROUTE = 'c-omf-replay-editor-bases-v1'
@@ -149,13 +295,55 @@ def verify_c_layers(E, erel, cache):
     return out
 
 
+def base_receipt(path, receipts, build, csha):
+    """(carrier receipt, map) that a -meta receipt was made from; both must be of the build of the row."""
+    base = path.with_name(path.name.replace('-meta.json', '.json'))
+    if base not in receipts:
+        receipts[base] = (json.loads(base.read_text(encoding='utf-8')), map_code(build.with_name('carrier.map')))
+    if receipts[base][0]['carrier']['dll_sha256'] != csha:
+        raise ValueError('the carrier receipt is of another build')
+    return receipts[base]
+
+
+def verify_programs(E):
+    """Program blocks (link_proof of tools/editor_program_block.py) -> key '<rel>#functions#<j>': proved again on the
+    staged carrier and the editor, with the recorded witnesses as the only bindings, then replayed. Not cached."""
+    import editor_program_block as program
+    out = {}
+    for path in sorted((ROOT / '.local/ed2/carrier_proofs').rglob('*.json')):
+        try:
+            raw = path.read_bytes()
+            d = json.loads(raw) if program.PROFILE.encode() in raw else None
+        except (OSError, ValueError):
+            continue
+        for j, x in enumerate((d.get('functions') if isinstance(d, dict) else None) or []):
+            if x.get('status') != 'proved' or x['link_proof'].get('cfg_profile') != program.PROFILE:
+                continue
+            result, why = 'pass', d['carrier']['dll_sha256']
+            try:
+                dll = (ROOT / '.local/ed2/carrier_build' / d['name'] / 'carrier.dll').read_bytes()
+                if hashlib.sha256(dll).hexdigest() != why:
+                    raise ValueError('the staged carrier is of another build')
+                proof = x['link_proof']
+                if (x['compiled_va'], x['editor_va'], x['size']) != \
+                        (proof['compiled_va'], proof['native_va'], proof['size']):
+                    raise ValueError('row differs from its proof')
+                program.recheck(al.load_pe(dll), E, proof, x['witnesses'])
+            except Exception as e:  # noqa: BLE001
+                result, why = 'fail', str(e)[:160]
+            rel = path.relative_to(ROOT / '.local/ed2/carrier_proofs').as_posix()
+            out[f'{rel}#functions#{j}'] = {'receipt_sha256': hashlib.sha256(raw).hexdigest(), 'result': result,
+                                           'why': why, 'editor_va': x['editor_va'], 'size': x['size']}
+    return out
+
+
 def main():
     import os
     editor = Path(os.environ.get('COSSACKS_EDITOR_EXE', str(EDITOR)))
     E = al.load_pe(editor.read_bytes())
     erel = al.relocation_types(E)
     cache = json.loads(CACHE.read_text(encoding='utf-8')) if CACHE.exists() else {}
-    builds = {}
+    builds, receipts = {}, {}
     stats = {'pass': 0, 'fail': 0, 'unverifiable': 0, 'pass_bytes': 0, 'fail_bytes': 0, 'unverifiable_bytes': 0}
     fails = []
     out = {}
@@ -199,12 +387,17 @@ def main():
                     comp = bytearray(al.image_bytes(C, va_of(x['compiled_va']), n))
                     nat = bytearray(native)
                     fields = set()
+                    if x.get('kind') in ('data', 'cell') and d.get('profile') == 'editor-meta-prove-v1':
+                        bound_data(x, base_receipt(path, receipts, bp, csha)[0], d, C, E)
                     for p in x.get('pointers') or []:
                         off, target = p[0], va_of(p[1])
                         if off < 0 or off + 4 > n:
                             raise ValueError(f'pointer offset {off} outside row')
                         if struct.unpack_from('<I', nat, off)[0] != target:
                             raise ValueError(f'editor field at +{off} is not {target:08X}')
+                        if p[2] in PLACED:
+                            base = base_receipt(path, receipts, bp, csha)
+                            placed_method(x, p, base[0], C, E, base[1])
                         comp[off:off + 4] = nat[off:off + 4] = b'\0\0\0\0'
                         fields.add(off)
                     missing = [a - va for a in range(va, va + n - 3) if a in erel and (a - va) not in fields]
@@ -222,7 +415,7 @@ def main():
             if result == 'fail' and len(fails) < 15:
                 fails.append((key, why))
     # C layers replayed as OMF at editor bases (route c-omf-replay-editor-bases-v1): no DLL, re-run the replay
-    for key, r in verify_c_layers(E, erel, cache).items():
+    for key, r in [*verify_c_layers(E, erel, cache).items(), *verify_programs(E).items()]:
         out[key] = r
         stats[r['result']] += 1
         stats[r['result'] + '_bytes'] += r['size']

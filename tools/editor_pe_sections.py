@@ -253,6 +253,8 @@ def data_transfer(G, E, funcs, spans, binds):
                     if m != pe:
                         bad.add(k)
                         stat['pointer_disagrees_with_map'] += 1
+                    elif G.ansi_literal(pg) is not None and G.ansi_literal(pg) == E.ansi_literal(pe):
+                        literals[pg] = pe     # listed although owned: editor_data_transfer.py reads the pairs again
                     continue
                 gl, el = G.ansi_literal(pg), E.ansi_literal(pe)
                 if gl is not None and gl == el:
@@ -490,6 +492,8 @@ def reloc_source_text(residual_count, residual_sha):
             '# (3 << 12) | (rva & 0xfff) ascending, one ABSOLUTE entry for an odd count; the TLS block closes the table.\n'
             '# Sites: derived from every owner (function body, CODE data span, DATA item, TLS directory) by its Act 1\n'
             '# game counterpart; the rest is the local residual list written by `extract`, pinned here.\n'
+            '# The residual list serves this check only: tools/editor_image_build.py renders the table from the sites that\n'
+            '# the proofs of the owned pieces give (tools/editor_reloc_derive.py).\n'
             '[relocations]\nrule = "delphi7-page-blocks-odd-pad"\nresidual = ".local/ed2/reloc_residual.json"\n'
             'residual_sites = %d\nresidual_sha256 = "%s"\n') % (residual_count, residual_sha)
 

@@ -169,10 +169,10 @@ end;
 
 procedure TFormImageSize.RefreshRectInfo;
 begin
-  TXFrmTools.SetIntValue(EditX, FRect.Left);
-  TXFrmTools.SetIntValue(EditY, FRect.Top);
-  TXFrmTools.SetIntValue(EditW, FRect.Right - FRect.Left);
-  TXFrmTools.SetIntValue(EditH, FRect.Bottom - FRect.Top);
+  TXFrmTools.SetValue(EditX, FRect.Left);
+  TXFrmTools.SetValue(EditY, FRect.Top);
+  TXFrmTools.SetValue(EditW, FRect.Right - FRect.Left);
+  TXFrmTools.SetValue(EditH, FRect.Bottom - FRect.Top);
 end;
 
 procedure TFormImageSize.EditXChange(Sender: TObject);

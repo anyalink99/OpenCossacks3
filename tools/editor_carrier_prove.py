@@ -38,6 +38,7 @@ USAGE (run from the repo root with .local/recovery310 python; keep TEMP/TMP = .l
   Always on: a pointer operand (push/mov offset) to a `jmp [IAT]` thunk is witnessed by the unique DLL!name thunk
   identity, like a branch (unique_named_import_thunk, form = operand kind).
   --targets   JSON {map symbol: editor VA} to pin locations (e.g. from Ghidra / unit layout) instead of search.
+              SYMBOL#2 is the second body of that name in the MAP (overloaded routines).
               Explicit targets inside proved Act 1 transfers are refused only with --accepted.
   --stub-dir DIR  (repeatable, repo-relative) extra unit search directory after the carrier (declaration stubs,
               e.g. recovery-editor/src/<U>/stubs). Routines/variables of units compiled from a --stub-dir or from
@@ -125,6 +126,9 @@ PIPELINE
             real bodies', and the patches must give the real editor body (row key <profile>+<rule> in
             profile_failures).
             --no-profiles restores the v1 behaviour (no profiles, no SEH-only retry, no round 4).
+            Program block (d7-program-block-editor-v1, tools/editor_program_block.py): when the entry is a `program`,
+            the main block of the unit named after it is bounded and proved by the Act 1 rule for `call @Halt0` as the
+            last instruction. Its only location is the PE entry point of the editor; operands need the same witnesses.
   block     when every body of a unit proved at one displacement, the whole unit CODE contribution
             (VMTs, RTTI, method tables, literals) is compared: same relocation offsets, equal bytes
             outside relocated/branch fields, every relocated pointer witnessed (unit_code.<U>.block).
@@ -145,6 +149,7 @@ import os
 import re
 import shutil
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -155,6 +160,24 @@ import capstone  # noqa: E402
 import address_link as al  # noqa: E402
 import recovery_scan_imports as rsi  # noqa: E402
 import d7_case_link as CASE  # noqa: E402  Act 1 guarded dense-case profile (d7-guarded-dense-case-v1)
+import editor_program_block as PROGRAM  # noqa: E402  Act 1 program block rule with the editor identities
+
+
+def _cached_bounded(real=CASE.bounded):
+    """CASE.bounded is a pure function of the image and the bounds; units with many case tables ask for it thousands
+    of times. Remember the results (the image stays referenced, so its id is not reused)."""
+    memo = {}
+
+    def bounded(pe, start, upper, handlers=()):
+        key = (id(pe), start, upper, tuple(handlers))
+        if key not in memo:
+            memo[key] = (pe, real(pe, start, upper, handlers))
+        raw, shape, instructions, targets = memo[key][1]
+        return raw, shape, instructions, list(targets)
+    return bounded
+
+
+CASE.bounded = _cached_bounded()
 
 _spec = importlib.util.spec_from_file_location('_editor_carrier_compile',
                                                ROOT / 'decomp/experiments/save-replay-38/carrier_compile.py')
@@ -1015,6 +1038,8 @@ def catalog_targets(ci, ni, bodies, cunits):
 
 MARK_DECL = re.compile(r'//\s*@(?:VA\s*)?(?:0x)?([0-9A-Fa-f]{8})\b')
 MARK_IMPL = re.compile(r'\{\s*@(?:VA\s*)?(?:0x)?([0-9A-Fa-f]{8})\s*\}')
+MARK_EMPTY = re.compile(r'(?m)^((?:class +)?(?:procedure|function|constructor|destructor) [^\n]*'
+                        r'\{\s*@(?:VA\s*)?(?:0x)?[0-9A-Fa-f]{8}\s*\})\s*\nbegin\s*\nend;', re.I)
 MARK_DEP = re.compile(r'(?:^|\.)dep_([0-9A-Fa-f]{8})$')
 MARK_SOURCE = re.compile(r'\{ editor ([0-9a-fA-F]+), \d+ bytes \}\s*\n\s*(?:class\s+)?'
                          r'(?:procedure|function|constructor|destructor)\s+([\w.]+)')
@@ -1033,7 +1058,8 @@ def map_line_numbers(text):
 def stub_markers(text, ci, contrib, publics, va_of, units, carrier, dirs):
     """compiled VA -> dict(editor_va, form, name, unit, source) of the routines / variables declared by markers in the
     units compiled from ``dirs`` (--stub-dir directories, then _decl; a unit whose source the carrier directory holds,
-    or one of --units, is never a stub). Forms: decl_comment (`// @VA` behind an interface declaration, by MAP name;
+    or one of --units, is never a stub; only routines of a --units source with an empty body and `{@VA}` on the
+    implementation header are bound too, and never proved). Forms: decl_comment (`// @VA` behind an interface declaration, by MAP name;
     overloads in declaration order), impl_header (`{@VA}` on an implementation header, by MAP line numbers; the MAP
     public there must carry the routine's name), dep_name (MAP public `...dep_<VA>`). Disagreeing markers for one
     compiled address are dropped. Returns (markers, info)."""
@@ -1043,6 +1069,10 @@ def stub_markers(text, ci, contrib, publics, va_of, units, carrier, dirs):
     sources, files = {}, {}
     for u in sorted(linked):
         if u.casefold() in mine:
+            p = next((p for p in carrier.glob('*.pas') if p.stem.casefold() == u.casefold()), None)
+            if p is not None and MARK_EMPTY.search(p.read_text(encoding='latin1')):
+                files[u] = p
+                sources[p.relative_to(ROOT).as_posix()] = sha(p.read_bytes())
             continue
         fname = next((f for f, (uu, _) in lines.items() if uu.casefold() == u.casefold()), u.casefold() + '.pas')
         if any(p.name.casefold() == fname for p in carrier.glob('*.pas')):
@@ -1059,7 +1089,9 @@ def stub_markers(text, ci, contrib, publics, va_of, units, carrier, dirs):
         src = p.relative_to(ROOT).as_posix()
         text_ = p.read_text(encoding='latin1')
         cls, decl = None, collections.defaultdict(list)
-        for line in text_.split('\n'):
+        own = u.casefold() in mine
+        empty = {text_.count('\n', 0, m.start(1)) + 1 for m in MARK_EMPTY.finditer(text_)}
+        for line in text_.split('\n') if not own else ():
             if re.match(r'\s*implementation\b', line, re.I):
                 break
             m = re.match(r'\s+(\w+)\s*=\s*class\b(?!\s*;)(?!\s+of\b)', line, re.I)
@@ -1085,7 +1117,7 @@ def stub_markers(text, ci, contrib, publics, va_of, units, carrier, dirs):
         for ln, line in enumerate(text_.split('\n'), 1):
             m = MARK_IMPL.search(line)
             h = re.match(r'\s*(?:class\s+)?(?:procedure|function|constructor|destructor)\s+([\w.]+)', line, re.I)
-            if not m or not h or not rows:
+            if not m or not h or not rows or own and ln not in empty:
                 continue
             after = [l for l, _ in rows if l > ln]
             if not after:
@@ -1100,7 +1132,7 @@ def stub_markers(text, ci, contrib, publics, va_of, units, carrier, dirs):
             m = MARK_DEP.search(n)
             if m:
                 own = [uu for lo, hi, uu in owners if lo <= va < hi]
-                if own and own[0] in files:
+                if own and own[0] in files and own[0].casefold() not in mine:
                     found[va]['dep_name'] = (int(m[1], 16), n, own[0], files[own[0]].relative_to(ROOT).as_posix())
     out, conflicts = {}, []
     for c, forms in found.items():
@@ -1277,6 +1309,42 @@ GEN_BASIC = {'Single', 'Double', 'Extended', 'Integer', 'Cardinal', 'Boolean', '
              'TNotifyEvent', 'Variant', 'TDateTime', 'TCaption', 'TAlign', 'TShortCut', 'TCursor', 'TImageIndex'}
 
 
+def stock_classes():
+    """{class name: [stock units]} of the interface sections under decomp/reference whose DCU the 7.1 library has."""
+    dcu = {p.stem.casefold() for p in (ROOT / 'decomp/recovered/tools/Delphi71/lib').iterdir()
+           if p.suffix.casefold() == '.dcu'}
+    out = collections.defaultdict(list)
+    for base in ('decomp/reference/delphi7-update1', 'decomp/reference/delphi7'):
+        for p in sorted((ROOT / base).rglob('*.pas')):
+            if p.stem.casefold() not in dcu or re.match('Q[A-Z]', p.stem):  # Q*: CLX
+                continue
+            text = re.split(r'(?im)^\s*implementation\b', p.read_text(encoding='latin1'))[0]
+            for m in re.finditer(r'(?im)^\s*(\w+)\s*=\s*class\b(?!\s*;)(?!\s+of\b)', text):
+                if p.stem not in out[m[1]]:
+                    out[m[1]].append(p.stem)
+    return dict(out)
+
+
+def stock_unit(cls, info, stock):
+    """Stock Delphi unit of an editor class, or None: a class whose RTTI names another unit is not the stock one."""
+    units = stock.get(cls, [])
+    if info and info.get('unit'):
+        return next((u for u in units if u.casefold() == info['unit'].casefold()), None)
+    return units[0] if units else None
+
+
+def wrap_uses(units, width=118):
+    """The body of a `uses` clause, wrapped (DCC32 refuses lines over 1023 characters)."""
+    lines, cur = [], ' '
+    for i, u in enumerate(units):
+        t = ' ' + u + (';' if i == len(units) - 1 else ',')
+        if len(cur) + len(t) > width:
+            lines.append(cur)
+            cur = ' '
+        cur += t
+    return '\n'.join(lines + [cur])
+
+
 def gen_stubs(items, outdir, depth=1, ni=None):
     """Declaration stub units for the editor classes of ``items`` (class names, or units: RTTI unit / catalog vmt unit)
     into ``outdir``; p1's gen_units.py semantics (see the --gen-stubs help). Returns a summary dict."""
@@ -1290,6 +1358,9 @@ def gen_stubs(items, outdir, depth=1, ni=None):
     img = _Rtti(ni)
     C = editor_classes(img)
     names = editor_names()
+    declared = stock_classes()
+    stock = {c: u for c, i in C.items() for u in [stock_unit(c, i, declared)] if u}
+    stock.update(GEN_STOCK)
     type_info = lambda ti: rtti_type_info(img, ti)  # noqa: E731
     cat_unit = collections.defaultdict(set)
     for it in json.loads(CATALOG.read_bytes())['items']:
@@ -1370,8 +1441,8 @@ def gen_stubs(items, outdir, depth=1, ni=None):
     def unit_of(cls):
         if cls in OVER:
             return OVER[cls]
-        if cls in GEN_STOCK:
-            return GEN_STOCK[cls]
+        if cls in stock:
+            return stock[cls]
         info = C.get(cls)
         return info['unit'] if info and info['unit'] else None
 
@@ -1380,7 +1451,7 @@ def gen_stubs(items, outdir, depth=1, ni=None):
     q = collections.deque((r, 0) for r in roots)
     while q:
         c, d = q.popleft()
-        if c in want or c in GEN_STOCK or c not in C:
+        if c in want or c in stock or c not in C:
             continue
         want[c] = d
         q.append((C[c]['parent'], d))
@@ -1464,7 +1535,7 @@ def gen_stubs(items, outdir, depth=1, ni=None):
                 n += 1
             return n
         cl.sort(key=lambda c: (depthc(c), C[c]['vmt']))
-        avail = set(GEN_STOCK) | {c2 for c2, uu in declared_in.items() if pos[uu] < pos[u]} | set(cl)
+        avail = set(stock) | {c2 for c2, uu in declared_in.items() if pos[uu] < pos[u]} | set(cl)
         enums, body = [], []
         for c in cl:
             info = C[c]
@@ -1613,14 +1684,16 @@ def gen_stubs(items, outdir, depth=1, ni=None):
             body.append('  end;')
             body.append('')
             declared_in[c] = u
-        uses = ['Windows', 'SysUtils', 'Classes', 'Graphics', 'Controls', 'Forms', 'StdCtrls'] + order[:pos[u]]
+        uses = ['Windows', 'SysUtils', 'Classes', 'Graphics', 'Controls', 'Forms', 'StdCtrls']
+        uses += sorted({stock[x] for c in cl for x in (C[c]['parent'],) if x in stock} - set(uses) - {'System', u})
+        uses += order[:pos[u]]
         uses += [x for x in extra.get(u, {}).get('uses_stock', []) if x not in uses]
         ex = extra.get(u, {})
         txt = ['unit %s;' % u, '',
                '{ Declaration stub (tools/editor_carrier_prove.py --gen-stubs): class layouts and the routines',
                '  carriers call, generated from editor.exe RTTI/VMTs. `// @VA` binds a routine to its editor address. }',
                '',
-               '{$WARNINGS OFF}{$HINTS OFF}', '', 'interface', '', 'uses', '  ' + ', '.join(uses) + ';', ''] + \
+               '{$WARNINGS OFF}{$HINTS OFF}', '', 'interface', '', 'uses', wrap_uses(uses), ''] + \
             (['type'] if cl or enums else [])
         txt += ['  %s = class;' % c for c in cl]
         txt += enums + [''] + body
@@ -1651,7 +1724,7 @@ def gen_stubs(items, outdir, depth=1, ni=None):
         written.append(u)
     (outdir / 'stub_units.json').write_text(json.dumps(order), encoding='utf-8')
     keep = ['unit StubKeep;', '', '{ References every stub class so its VMT is linked. }', '', 'interface', '', 'uses',
-            '  ' + ', '.join(order) + ';', '', 'function KeepStubClass(Index: Integer): TClass;', '', 'implementation',
+            wrap_uses(order), '', 'function KeepStubClass(Index: Integer): TClass;', '', 'implementation',
             '', 'function KeepStubClass(Index: Integer): TClass;', 'begin', '  case Index of']
     allc = [c for u in order for c in ucls.get(u, [])]
     keep += ['    %d: Result := %s;' % (i, c) for i, c in enumerate(allc)]
@@ -1938,8 +2011,10 @@ def main():
     # (--stub-dir, then _decl when the compile needed it)
     lib_dirs = {settings['library_directory'], LIB71} | {t + '/lib' for t in COMPILERS.values()}
     marker_dirs = [(ROOT / d).resolve() for d in settings.get('unit_directories', [])[1:] if d not in lib_dirs]
+    own_stubs = any(p.stem.casefold() in {u.casefold() for u in units}
+                    and MARK_EMPTY.search(p.read_text(encoding='latin1')) for p in carrier.glob('*.pas'))
     stub_va, stub_info = stub_markers(text, ci, contrib, publics, va_of, units, carrier, marker_dirs) \
-        if marker_dirs else ({}, None)
+        if marker_dirs or own_stubs else ({}, None)
 
     explicit = {}
     if a.targets:
@@ -1951,6 +2026,7 @@ def main():
             if k not in explicit:
                 explicit[k] = v
                 marker_targets.add(k)
+    explicit = {k: v for k, v in explicit.items() if len(va_of.get(k, ())) < 2}  # a shared name places no body
     if a.reuse_receipts:
         for k, v in reused_targets(a.name).items():
             explicit.setdefault(k, v)
@@ -1978,6 +2054,16 @@ def main():
                     and ns[0].casefold() not in explicit:
                 owned.add(va)
 
+    # ------------- the main block of a `program` carrier
+    program = None
+    only = lambda name: next(iter(va_of[name])) if len(va_of.get(name, ())) == 1 else None  # noqa: E731
+    halt0, initexe = only('system.@halt0'), only('sysinit.@initexe')
+    if not a.no_profiles and halt0 and initexe and Path(a.entry).stem.casefold() in {u.casefold() for u in units}:
+        try:
+            program = PROGRAM.compiled_block(text, Path(a.entry).stem, ci.pe, halt0, handlers)
+        except al.LinkFailure as e:
+            print('program block:', e)
+
     # ------------- bodies
     bodies = []  # dict(symbol, unit, ca, size) or failure
     failures = []
@@ -1989,8 +2075,14 @@ def main():
         lo, hi = cs[0]['start'], cs[0]['end']
         entries = [va for va in code_starts if lo <= va < hi]
         for i, ca in enumerate(entries):
+            if ca in stub_va:  # empty routine declared by a marker: bound for its callers, not proved
+                continue
             sym = '/'.join(publics[ca])
             upper = entries[i + 1] if i + 1 < len(entries) else hi
+            if program and ca == program['main']:
+                bodies.append(dict(symbol=sym, unit=u, compiled_va=ca, size=program['size'],
+                                   extent_rule='program_block', extent_profile=PROGRAM.PROFILE))
+                continue
             try:
                 end = body_end(ci, ca, upper, handlers)
                 bodies.append(dict(symbol=sym, unit=u, compiled_va=ca, size=end - ca))
@@ -2018,7 +2110,16 @@ def main():
             else:
                 keep.append(b)
         bodies[:] = keep
+    # NAME#N: the Nth body of a name that overloaded routines share in the MAP
+    numbered = {va: explicit[key] for name, vas in va_of.items() if len(vas) > 1
+                for n, va in enumerate(sorted(vas), 1) for key in ['%s#%d' % (name, n)] if key in explicit}
     for b in bodies:
+        if program and b['compiled_va'] == program['main']:  # the rule admits no other place
+            b['editor_va'], b['location'] = PROGRAM.entry_point(ni.pe), 'program_entry'
+            continue
+        if b['compiled_va'] in numbered:
+            b['editor_va'], b['location'] = numbered[b['compiled_va']], 'explicit_target'
+            continue
         if b['symbol'].casefold() in explicit:
             b['editor_va'], b['location'] = explicit[b['symbol'].casefold()], (
                 'source_marker' if b['symbol'].casefold() in marker_targets else 'explicit_target')
@@ -2321,7 +2422,53 @@ def main():
                     profiles.structural[key] = tried[tag]
             return dict(plain, profile_failures=tried) if tried else plain
 
+        def prove_program(ca, nva):
+            """The program block by the Act 1 rule. Every operand is bound by witness(), as in prove_plain; the rule
+            itself binds only the InitTable record and the literals at the end of the section."""
+            code = al.image_bytes(ci.pe, ca, program['size'])
+            bindings, witnesses = {h: E_FINALLY for h in handlers}, []
+
+            def bind(x, y, kind):
+                if x in bindings:
+                    raise al.LinkFailure('conflicting_operand_identity', '%08x -> %08x (%s)' % (x, y, kind))
+                w = witness(x, y, kind, ca, nva)
+                if w is None:
+                    raise al.LinkFailure('unwitnessed_address_identity',
+                                         '%08x -> %08x (%s) %s' % (x, y, kind, name_of.get(x, '')))
+                w.update(compiled=x, native=y)
+                witnesses.append(w)
+                bindings[x] = y
+            try:
+                entry, native = PROGRAM.native_block(ni.pe)
+                if entry != nva or len(native) != len(code):
+                    raise al.LinkFailure('program_block_size_differs', '%d %d' % (len(code), len(native)))
+                bind(halt0, PROGRAM.HALT0, 'relative_branch')
+                bind(initexe, PROGRAM.INITEXE, 'relative_branch')
+                while True:
+                    try:
+                        result = PROGRAM.prove(code, ca, ci.pe, native, nva, ni.pe, bindings, halt0=halt0,
+                                               initexe=initexe, finalization=program['finalization'])
+                        break
+                    except al.LinkFailure as e:
+                        m = re.fullmatch(r'unresolved_address_identity: ([\da-f]+) -> ([\da-f]+) \((\w+)\)', str(e))
+                        if not m:
+                            raise
+                        bind(int(m[1], 16), int(m[2], 16), m[3])
+                proof = dict(schema=1, cfg_profile=PROGRAM.PROFILE, compiled_va=ca, native_va=nva, size=len(code),
+                             compiled_sha256=sha(code), native_sha256=sha(native),
+                             instruction_sizes=[i.size for i in al.decode(code, ca)],
+                             compiled_finally_handlers=[h for h in handlers if h in bindings], **result)
+                proof = json.loads(json.dumps(proof))
+                if PROGRAM.recheck(ci.pe, ni.pe, proof, witnesses) != native:
+                    raise al.LinkFailure('replay_differs')
+                return dict(link_proof=proof, witnesses=witnesses)
+            except al.LinkFailure as e:
+                return dict(failure=str(e))
+
         def prove_one(ca, nva):
+            if program and ca == program['main']:
+                sizes.setdefault(ca, program['size'])
+                return prove_program(ca, nva)
             r = prove_plain(ca, nva)
             return prove_profile(ca, nva, r) if 'failure' in r else r
 
@@ -2423,7 +2570,8 @@ def main():
         return results, pairs, sizes
 
     # unit window: a location inside transferred game code is refused; per unit keep the longest chain of
-    # locations whose editor order follows the compiled order with editor gaps <= compiled gaps (+64): the
+    # locations whose editor order follows the compiled order with editor gaps <= compiled gaps (+64; not checked
+    # in a unit with empty marker stubs): the
     # editor links a subset of the unit's routines, in the same order
     for b in bodies:
         # an explicit target (--targets / --reuse-receipts / --marker-targets) inside a proved transfer is the user's
@@ -2444,11 +2592,13 @@ def main():
                     key=lambda b: b['compiled_va'])
         best = [1] * len(bs)
         prev = [-1] * len(bs)
+        # empty marker stubs of the unit are shorter than the routines they stand for: only the order counts then
+        stubbed = any(sv['unit'].casefold() == u.casefold() for sv in stub_va.values())
         for j in range(len(bs)):
             for i in range(j):
                 dc = bs[j]['compiled_va'] - bs[i]['compiled_va']
                 dn = bs[j]['editor_va'] - bs[i]['editor_va']
-                if 0 < dn <= dc + 64 and best[i] + 1 > best[j]:
+                if 0 < dn and (stubbed or dn <= dc + 64) and best[i] + 1 > best[j]:
                     best[j], prev[j] = best[i] + 1, i
         keep = set()
         if bs:
@@ -2885,6 +3035,8 @@ def carrier_build_spec(settings, read, map_text=None, extra=()):
             r_role = 'include' if kind in ('I', 'INCLUDE') else ('form' if name.lower().endswith('.dfm') else 'resource')
             if r_role == 'include' and '.' not in name.rsplit('/', 1)[-1]:
                 name += '.pas'
+            if r_role == 'resource' and '.' not in name.rsplit('/', 1)[-1]:
+                name += '.res'
             for d in [near] + search:
                 cand = _norm(d + '/' + name)
                 if have(cand):
@@ -2952,12 +3104,29 @@ def build_settings(spec):
                 output_image=spec['output_image'], unit_directories=spec.get('unit_directories', []))
 
 
+_repository = set()
+
+
+def in_repository(path, want):
+    """The file of the repository itself has this content (it is not ignored by git): it needs no pinned copy."""
+    if not _repository:
+        r = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard', '-z', 'recovery-editor', 'decomp', 'src', 'tools', 'port'],
+                           cwd=ROOT, capture_output=True, check=True)
+        _repository.update(r.stdout.decode('utf-8').split('\0'))
+    if path not in _repository:
+        return False
+    try:
+        return hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == want
+    except OSError:
+        return False
+
+
 def pin_build_sources(spec, read):
     """Content-addressed copies of the build spec's sources: recovery-editor/pinned/<sha[:2]>/<sha256><ext>."""
     n = 0
     for s in spec['sources']:
         blob = ROOT / 'recovery-editor/pinned' / s['sha256'][:2] / (s['sha256'] + Path(s['path']).suffix.lower())
-        if blob.exists():
+        if blob.exists() or in_repository(s['path'], s['sha256']):
             continue
         d = read(s['path'])
         if d is None or hashlib.sha256(d).hexdigest() != s['sha256']:

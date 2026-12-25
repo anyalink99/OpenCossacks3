@@ -6,7 +6,7 @@
   {
    "va": "0040ADC4",
    "ident": 65520,
-   "unit": "SysConst",
+   "unit": null,
    "text": "'%s' is not a valid integer value",
    "declaration": {
     "unit": "SysConst",
@@ -18,7 +18,7 @@
   {
    "va": "0040ADCC",
    "ident": 65521,
-   "unit": "SysConst",
+   "unit": null,
    "text": "'%s' is not a valid floating point value",
    "declaration": {
     "unit": "SysConst",
@@ -30,7 +30,7 @@
   {
    "va": "0040ADD4",
    "ident": 65522,
-   "unit": "SysConst",
+   "unit": null,
    "text": "'%s' is not a valid boolean value",
    "declaration": {
     "unit": "SysConst",
@@ -42,7 +42,7 @@
   {
    "va": "0040ADDC",
    "ident": 65523,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid argument to time encode",
    "declaration": {
     "unit": "SysConst",
@@ -54,19 +54,19 @@
   {
    "va": "0040ADE4",
    "ident": 65524,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid argument to date encode",
    "declaration": {
-    "unit": "SysConst",
+    "unit": "Consts",
     "name": "SDateEncodeError",
-    "path": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+    "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 2
    }
   },
   {
    "va": "0040ADEC",
    "ident": 65525,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Out of memory",
    "declaration": {
     "unit": "SysConst",
@@ -78,7 +78,7 @@
   {
    "va": "0040ADF4",
    "ident": 65526,
-   "unit": "SysConst",
+   "unit": null,
    "text": "I/O error %d",
    "declaration": {
     "unit": "SysConst",
@@ -90,7 +90,7 @@
   {
    "va": "0040ADFC",
    "ident": 65527,
-   "unit": "SysConst",
+   "unit": null,
    "text": "File not found",
    "declaration": {
     "unit": "SysConst",
@@ -102,7 +102,7 @@
   {
    "va": "0040AE04",
    "ident": 65528,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid filename",
    "declaration": {
     "unit": "SysConst",
@@ -114,7 +114,7 @@
   {
    "va": "0040AE0C",
    "ident": 65529,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Too many open files",
    "declaration": {
     "unit": "SysConst",
@@ -126,7 +126,7 @@
   {
    "va": "0040AE14",
    "ident": 65530,
-   "unit": "SysConst",
+   "unit": null,
    "text": "File access denied",
    "declaration": {
     "unit": "SysConst",
@@ -138,7 +138,7 @@
   {
    "va": "0040AE1C",
    "ident": 65531,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Read beyond end of file",
    "declaration": {
     "unit": "SysConst",
@@ -150,7 +150,7 @@
   {
    "va": "0040AE24",
    "ident": 65532,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Disk full",
    "declaration": {
     "unit": "SysConst",
@@ -162,7 +162,7 @@
   {
    "va": "0040AE2C",
    "ident": 65533,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid numeric input",
    "declaration": {
     "unit": "SysConst",
@@ -174,7 +174,7 @@
   {
    "va": "0040AE34",
    "ident": 65534,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Division by zero",
    "declaration": {
     "unit": "SysConst",
@@ -186,7 +186,7 @@
   {
    "va": "0040AE3C",
    "ident": 65535,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Range check error",
    "declaration": {
     "unit": "SysConst",
@@ -198,7 +198,7 @@
   {
    "va": "0040AE44",
    "ident": 65504,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Integer overflow",
    "declaration": {
     "unit": "SysConst",
@@ -210,7 +210,7 @@
   {
    "va": "0040AE4C",
    "ident": 65505,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid floating point operation",
    "declaration": {
     "unit": "SysConst",
@@ -222,7 +222,7 @@
   {
    "va": "0040AE54",
    "ident": 65506,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Floating point division by zero",
    "declaration": {
     "unit": "SysConst",
@@ -234,7 +234,7 @@
   {
    "va": "0040AE5C",
    "ident": 65507,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Floating point overflow",
    "declaration": {
     "unit": "SysConst",
@@ -246,7 +246,7 @@
   {
    "va": "0040AE64",
    "ident": 65508,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Floating point underflow",
    "declaration": {
     "unit": "SysConst",
@@ -258,7 +258,7 @@
   {
    "va": "0040AE6C",
    "ident": 65509,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid pointer operation",
    "declaration": {
     "unit": "SysConst",
@@ -270,7 +270,7 @@
   {
    "va": "0040AE74",
    "ident": 65510,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid class typecast",
    "declaration": {
     "unit": "SysConst",
@@ -282,7 +282,7 @@
   {
    "va": "0040AE7C",
    "ident": 65511,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Access violation at address %p. %s of address %p",
    "declaration": {
     "unit": "SysConst",
@@ -294,7 +294,7 @@
   {
    "va": "0040AE84",
    "ident": 65512,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Access violation",
    "declaration": {
     "unit": "SysConst",
@@ -306,7 +306,7 @@
   {
    "va": "0040AE8C",
    "ident": 65513,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Stack overflow",
    "declaration": {
     "unit": "SysConst",
@@ -318,7 +318,7 @@
   {
    "va": "0040AE94",
    "ident": 65514,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Control-C hit",
    "declaration": {
     "unit": "SysConst",
@@ -330,7 +330,7 @@
   {
    "va": "0040AE9C",
    "ident": 65515,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Privileged instruction",
    "declaration": {
     "unit": "SysConst",
@@ -342,7 +342,7 @@
   {
    "va": "0040AEA4",
    "ident": 65516,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Operation aborted",
    "declaration": {
     "unit": "SysConst",
@@ -354,7 +354,7 @@
   {
    "va": "0040AEAC",
    "ident": 65517,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Exception %s in module %s at %p.\r\n%s%s\r\n",
    "declaration": {
     "unit": "SysConst",
@@ -366,7 +366,7 @@
   {
    "va": "0040AEB4",
    "ident": 65518,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Application Error",
    "declaration": {
     "unit": "SysConst",
@@ -378,7 +378,7 @@
   {
    "va": "0040AEBC",
    "ident": 65519,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Format '%s' invalid or incompatible with argument",
    "declaration": {
     "unit": "SysConst",
@@ -390,7 +390,7 @@
   {
    "va": "0040AEC4",
    "ident": 65488,
-   "unit": "SysConst",
+   "unit": null,
    "text": "No argument for format '%s'",
    "declaration": {
     "unit": "SysConst",
@@ -402,7 +402,7 @@
   {
    "va": "0040AECC",
    "ident": 65489,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Variant method calls not supported",
    "declaration": {
     "unit": "SysConst",
@@ -414,7 +414,7 @@
   {
    "va": "0040AED4",
    "ident": 65490,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Read",
    "declaration": {
     "unit": "SysConst",
@@ -426,7 +426,7 @@
   {
    "va": "0040AEDC",
    "ident": 65491,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Write",
    "declaration": {
     "unit": "SysConst",
@@ -438,7 +438,7 @@
   {
    "va": "0040AEE4",
    "ident": 65492,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Format string too long",
    "declaration": {
     "unit": "SysConst",
@@ -450,7 +450,7 @@
   {
    "va": "0040AEEC",
    "ident": 65493,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Error creating variant or safe array",
    "declaration": {
     "unit": "SysConst",
@@ -462,7 +462,7 @@
   {
    "va": "0040AEF4",
    "ident": 65494,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Variant or safe array index out of bounds",
    "declaration": {
     "unit": "SysConst",
@@ -474,7 +474,7 @@
   {
    "va": "0040AEFC",
    "ident": 65495,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Variant or safe array is locked",
    "declaration": {
     "unit": "SysConst",
@@ -486,7 +486,7 @@
   {
    "va": "0040AF04",
    "ident": 65496,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid variant type conversion",
    "declaration": {
     "unit": "SysConst",
@@ -498,7 +498,7 @@
   {
    "va": "0040AF0C",
    "ident": 65497,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid variant operation",
    "declaration": {
     "unit": "SysConst",
@@ -510,7 +510,7 @@
   {
    "va": "0040AF14",
    "ident": 65498,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid NULL variant operation",
    "declaration": {
     "unit": "SysConst",
@@ -522,7 +522,7 @@
   {
    "va": "0040AF1C",
    "ident": 65499,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid variant operation (%s%.8x)\n%s",
    "declaration": {
     "unit": "SysConst",
@@ -534,7 +534,7 @@
   {
    "va": "0040AF24",
    "ident": 65500,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Could not convert variant of type (%s) into type (%s)",
    "declaration": {
     "unit": "SysConst",
@@ -546,7 +546,7 @@
   {
    "va": "0040AF2C",
    "ident": 65501,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Overflow while converting variant of type (%s) into type (%s)",
    "declaration": {
     "unit": "SysConst",
@@ -558,7 +558,7 @@
   {
    "va": "0040AF34",
    "ident": 65502,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Variant overflow",
    "declaration": {
     "unit": "SysConst",
@@ -570,7 +570,7 @@
   {
    "va": "0040AF3C",
    "ident": 65503,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid argument",
    "declaration": {
     "unit": "SysConst",
@@ -582,7 +582,7 @@
   {
    "va": "0040AF44",
    "ident": 65472,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Invalid variant type",
    "declaration": {
     "unit": "SysConst",
@@ -594,7 +594,7 @@
   {
    "va": "0040AF4C",
    "ident": 65473,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Operation not supported",
    "declaration": {
     "unit": "SysConst",
@@ -606,7 +606,7 @@
   {
    "va": "0040AF54",
    "ident": 65474,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Unexpected variant error",
    "declaration": {
     "unit": "SysConst",
@@ -618,7 +618,7 @@
   {
    "va": "0040AF5C",
    "ident": 65475,
-   "unit": "SysConst",
+   "unit": null,
    "text": "External exception %x",
    "declaration": {
     "unit": "SysConst",
@@ -630,7 +630,7 @@
   {
    "va": "0040AF64",
    "ident": 65476,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Assertion failed",
    "declaration": {
     "unit": "SysConst",
@@ -642,7 +642,7 @@
   {
    "va": "0040AF6C",
    "ident": 65477,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Interface not supported",
    "declaration": {
     "unit": "SysConst",
@@ -654,7 +654,7 @@
   {
    "va": "0040AF74",
    "ident": 65478,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Exception in safecall method",
    "declaration": {
     "unit": "SysConst",
@@ -666,7 +666,7 @@
   {
    "va": "0040AF7C",
    "ident": 65479,
-   "unit": "SysConst",
+   "unit": null,
    "text": "%s (%s, line %d)",
    "declaration": {
     "unit": "SysConst",
@@ -678,7 +678,7 @@
   {
    "va": "0040AF84",
    "ident": 65480,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Abstract Error",
    "declaration": {
     "unit": "SysConst",
@@ -690,7 +690,7 @@
   {
    "va": "0040AF8C",
    "ident": 65481,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Access violation at address %p in module '%s'. %s of address %p",
    "declaration": {
     "unit": "SysConst",
@@ -702,7 +702,7 @@
   {
    "va": "0040AF94",
    "ident": 65482,
-   "unit": "SysConst",
+   "unit": null,
    "text": "System Error.  Code: %d.\r\n%s",
    "declaration": {
     "unit": "SysConst",
@@ -714,7 +714,7 @@
   {
    "va": "0040AF9C",
    "ident": 65483,
-   "unit": "SysConst",
+   "unit": null,
    "text": "A call to an OS function failed",
    "declaration": {
     "unit": "SysConst",
@@ -726,7 +726,7 @@
   {
    "va": "0040AFA4",
    "ident": 65484,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Jan",
    "declaration": {
     "unit": "SysConst",
@@ -738,7 +738,7 @@
   {
    "va": "0040AFAC",
    "ident": 65485,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Feb",
    "declaration": {
     "unit": "SysConst",
@@ -750,7 +750,7 @@
   {
    "va": "0040AFB4",
    "ident": 65486,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Mar",
    "declaration": {
     "unit": "SysConst",
@@ -762,7 +762,7 @@
   {
    "va": "0040AFBC",
    "ident": 65487,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Apr",
    "declaration": {
     "unit": "SysConst",
@@ -774,7 +774,7 @@
   {
    "va": "0040AFC4",
    "ident": 65456,
-   "unit": "SysConst",
+   "unit": null,
    "text": "May",
    "declaration": {
     "unit": "SysConst",
@@ -786,7 +786,7 @@
   {
    "va": "0040AFCC",
    "ident": 65457,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Jun",
    "declaration": {
     "unit": "SysConst",
@@ -798,7 +798,7 @@
   {
    "va": "0040AFD4",
    "ident": 65458,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Jul",
    "declaration": {
     "unit": "SysConst",
@@ -810,7 +810,7 @@
   {
    "va": "0040AFDC",
    "ident": 65459,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Aug",
    "declaration": {
     "unit": "SysConst",
@@ -822,7 +822,7 @@
   {
    "va": "0040AFE4",
    "ident": 65460,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Sep",
    "declaration": {
     "unit": "SysConst",
@@ -834,7 +834,7 @@
   {
    "va": "0040AFEC",
    "ident": 65461,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Oct",
    "declaration": {
     "unit": "SysConst",
@@ -846,7 +846,7 @@
   {
    "va": "0040AFF4",
    "ident": 65462,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Nov",
    "declaration": {
     "unit": "SysConst",
@@ -858,7 +858,7 @@
   {
    "va": "0040AFFC",
    "ident": 65463,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Dec",
    "declaration": {
     "unit": "SysConst",
@@ -870,7 +870,7 @@
   {
    "va": "0040B004",
    "ident": 65464,
-   "unit": "SysConst",
+   "unit": null,
    "text": "January",
    "declaration": {
     "unit": "SysConst",
@@ -882,7 +882,7 @@
   {
    "va": "0040B00C",
    "ident": 65465,
-   "unit": "SysConst",
+   "unit": null,
    "text": "February",
    "declaration": {
     "unit": "SysConst",
@@ -894,7 +894,7 @@
   {
    "va": "0040B014",
    "ident": 65466,
-   "unit": "SysConst",
+   "unit": null,
    "text": "March",
    "declaration": {
     "unit": "SysConst",
@@ -906,7 +906,7 @@
   {
    "va": "0040B01C",
    "ident": 65467,
-   "unit": "SysConst",
+   "unit": null,
    "text": "April",
    "declaration": {
     "unit": "SysConst",
@@ -918,7 +918,7 @@
   {
    "va": "0040B024",
    "ident": 65468,
-   "unit": "SysConst",
+   "unit": null,
    "text": "May",
    "declaration": {
     "unit": "SysConst",
@@ -930,7 +930,7 @@
   {
    "va": "0040B02C",
    "ident": 65469,
-   "unit": "SysConst",
+   "unit": null,
    "text": "June",
    "declaration": {
     "unit": "SysConst",
@@ -942,7 +942,7 @@
   {
    "va": "0040B034",
    "ident": 65470,
-   "unit": "SysConst",
+   "unit": null,
    "text": "July",
    "declaration": {
     "unit": "SysConst",
@@ -954,7 +954,7 @@
   {
    "va": "0040B03C",
    "ident": 65471,
-   "unit": "SysConst",
+   "unit": null,
    "text": "August",
    "declaration": {
     "unit": "SysConst",
@@ -966,7 +966,7 @@
   {
    "va": "0040B044",
    "ident": 65440,
-   "unit": "SysConst",
+   "unit": null,
    "text": "September",
    "declaration": {
     "unit": "SysConst",
@@ -978,7 +978,7 @@
   {
    "va": "0040B04C",
    "ident": 65441,
-   "unit": "SysConst",
+   "unit": null,
    "text": "October",
    "declaration": {
     "unit": "SysConst",
@@ -990,7 +990,7 @@
   {
    "va": "0040B054",
    "ident": 65442,
-   "unit": "SysConst",
+   "unit": null,
    "text": "November",
    "declaration": {
     "unit": "SysConst",
@@ -1002,7 +1002,7 @@
   {
    "va": "0040B05C",
    "ident": 65443,
-   "unit": "SysConst",
+   "unit": null,
    "text": "December",
    "declaration": {
     "unit": "SysConst",
@@ -1014,7 +1014,7 @@
   {
    "va": "0040B064",
    "ident": 65444,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Sun",
    "declaration": {
     "unit": "SysConst",
@@ -1026,7 +1026,7 @@
   {
    "va": "0040B06C",
    "ident": 65445,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Mon",
    "declaration": {
     "unit": "SysConst",
@@ -1038,7 +1038,7 @@
   {
    "va": "0040B074",
    "ident": 65446,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Tue",
    "declaration": {
     "unit": "SysConst",
@@ -1050,7 +1050,7 @@
   {
    "va": "0040B07C",
    "ident": 65447,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Wed",
    "declaration": {
     "unit": "SysConst",
@@ -1062,7 +1062,7 @@
   {
    "va": "0040B084",
    "ident": 65448,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Thu",
    "declaration": {
     "unit": "SysConst",
@@ -1074,7 +1074,7 @@
   {
    "va": "0040B08C",
    "ident": 65449,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Fri",
    "declaration": {
     "unit": "SysConst",
@@ -1086,7 +1086,7 @@
   {
    "va": "0040B094",
    "ident": 65450,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Sat",
    "declaration": {
     "unit": "SysConst",
@@ -1098,7 +1098,7 @@
   {
    "va": "0040B09C",
    "ident": 65451,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Sunday",
    "declaration": {
     "unit": "SysConst",
@@ -1110,7 +1110,7 @@
   {
    "va": "0040B0A4",
    "ident": 65452,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Monday",
    "declaration": {
     "unit": "SysConst",
@@ -1122,7 +1122,7 @@
   {
    "va": "0040B0AC",
    "ident": 65453,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Tuesday",
    "declaration": {
     "unit": "SysConst",
@@ -1134,7 +1134,7 @@
   {
    "va": "0040B0B4",
    "ident": 65454,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Wednesday",
    "declaration": {
     "unit": "SysConst",
@@ -1146,7 +1146,7 @@
   {
    "va": "0040B0BC",
    "ident": 65455,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Thursday",
    "declaration": {
     "unit": "SysConst",
@@ -1158,7 +1158,7 @@
   {
    "va": "0040B0C4",
    "ident": 65424,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Friday",
    "declaration": {
     "unit": "SysConst",
@@ -1170,7 +1170,7 @@
   {
    "va": "0040B0CC",
    "ident": 65425,
-   "unit": "SysConst",
+   "unit": null,
    "text": "Saturday",
    "declaration": {
     "unit": "SysConst",
@@ -1182,7 +1182,7 @@
   {
    "va": "0042118C",
    "ident": 65426,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Ancestor for '%s' not found",
    "declaration": {
     "unit": "RTLConsts",
@@ -1194,7 +1194,7 @@
   {
    "va": "00421194",
    "ident": 65427,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Cannot assign a %s to a %s",
    "declaration": {
     "unit": "RTLConsts",
@@ -1206,31 +1206,31 @@
   {
    "va": "0042119C",
    "ident": 65428,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Bits index out of range",
    "declaration": {
-    "unit": "RTLConsts",
+    "unit": "Consts",
     "name": "SBitsIndexError",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+    "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 2
    }
   },
   {
    "va": "004211A4",
    "ident": 65429,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Can't write to a read-only resource stream",
    "declaration": {
-    "unit": "RTLConsts",
+    "unit": "Consts",
     "name": "SCantWriteResourceStreamError",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+    "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 2
    }
   },
   {
    "va": "004211AC",
    "ident": 65430,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "CheckSynchronize called from thread $%x, which is NOT the main thread",
    "declaration": {
     "unit": "RTLConsts",
@@ -1242,7 +1242,7 @@
   {
    "va": "004211B4",
    "ident": 65431,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Class %s not found",
    "declaration": {
     "unit": "RTLConsts",
@@ -1254,7 +1254,7 @@
   {
    "va": "004211BC",
    "ident": 65432,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "A class named %s already exists",
    "declaration": {
     "unit": "RTLConsts",
@@ -1266,19 +1266,19 @@
   {
    "va": "004211C4",
    "ident": 65433,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "List does not allow duplicates ($0%x)",
    "declaration": {
-    "unit": "RTLConsts",
+    "unit": "Consts",
     "name": "SDuplicateItem",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+    "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 2
    }
   },
   {
    "va": "004211CC",
    "ident": 65434,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "A component named %s already exists",
    "declaration": {
     "unit": "RTLConsts",
@@ -1290,7 +1290,7 @@
   {
    "va": "004211D4",
    "ident": 65435,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "String list does not allow duplicates",
    "declaration": {
     "unit": "RTLConsts",
@@ -1302,7 +1302,7 @@
   {
    "va": "004211DC",
    "ident": 65436,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Cannot create file \"%s\". %s",
    "declaration": {
     "unit": "RTLConsts",
@@ -1314,31 +1314,31 @@
   {
    "va": "004211E4",
    "ident": 65437,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Fixed column count must be less than column count",
    "declaration": {
-    "unit": "RTLConsts",
+    "unit": "Consts",
     "name": "SFixedColTooBig",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+    "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 2
    }
   },
   {
    "va": "004211EC",
    "ident": 65438,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Fixed row count must be less than row count",
    "declaration": {
-    "unit": "RTLConsts",
+    "unit": "Consts",
     "name": "SFixedRowTooBig",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+    "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 2
    }
   },
   {
    "va": "004211F4",
    "ident": 65439,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Cannot open file \"%s\". %s",
    "declaration": {
     "unit": "RTLConsts",
@@ -1350,43 +1350,43 @@
   {
    "va": "004211FC",
    "ident": 65408,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Grid too large for operation",
    "declaration": {
-    "unit": "RTLConsts",
+    "unit": "Consts",
     "name": "SGridTooLarge",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+    "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 2
    }
   },
   {
    "va": "00421204",
    "ident": 65409,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Grid index out of range",
    "declaration": {
-    "unit": "RTLConsts",
+    "unit": "Consts",
     "name": "SIndexOutOfRange",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+    "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 2
    }
   },
   {
    "va": "0042120C",
    "ident": 65410,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Invalid stream format",
    "declaration": {
-    "unit": "RTLConsts",
-    "name": "SInvalidImage",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+    "unit": "OleConst",
+    "name": "SInvalidStreamFormat",
+    "path": "decomp/reference/delphi7/Source/Vcl/OleConst.pas",
     "candidates": 2
    }
   },
   {
    "va": "00421214",
    "ident": 65411,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "''%s'' is not a valid component name",
    "declaration": {
     "unit": "RTLConsts",
@@ -1398,11 +1398,11 @@
   {
    "va": "0042121C",
    "ident": 65412,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Invalid property value",
    "declaration": {
     "unit": "RTLConsts",
-    "name": "SInvalidProperty",
+    "name": "SInvalidPropertyValue",
     "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
     "candidates": 2
    }
@@ -1410,7 +1410,7 @@
   {
    "va": "00421224",
    "ident": 65413,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Invalid property path",
    "declaration": {
     "unit": "RTLConsts",
@@ -1422,11 +1422,11 @@
   {
    "va": "0042122C",
    "ident": 65414,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Invalid property value",
    "declaration": {
     "unit": "RTLConsts",
-    "name": "SInvalidProperty",
+    "name": "SInvalidPropertyValue",
     "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
     "candidates": 2
    }
@@ -1434,31 +1434,31 @@
   {
    "va": "00421234",
    "ident": 65415,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Invalid data type for '%s'",
    "declaration": {
-    "unit": "RTLConsts",
+    "unit": "Consts",
     "name": "SInvalidRegType",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+    "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 2
    }
   },
   {
    "va": "0042123C",
    "ident": 65416,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Cannot insert or delete rows from grid",
    "declaration": {
-    "unit": "RTLConsts",
+    "unit": "Consts",
     "name": "SInvalidStringGridOp",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+    "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 2
    }
   },
   {
    "va": "00421244",
    "ident": 65417,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "List capacity out of bounds (%d)",
    "declaration": {
     "unit": "RTLConsts",
@@ -1470,7 +1470,7 @@
   {
    "va": "0042124C",
    "ident": 65418,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "List count out of bounds (%d)",
    "declaration": {
     "unit": "RTLConsts",
@@ -1482,7 +1482,7 @@
   {
    "va": "00421254",
    "ident": 65419,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "List index out of bounds (%d)",
    "declaration": {
     "unit": "RTLConsts",
@@ -1494,7 +1494,7 @@
   {
    "va": "0042125C",
    "ident": 65420,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Out of memory while expanding memory stream",
    "declaration": {
     "unit": "RTLConsts",
@@ -1506,7 +1506,7 @@
   {
    "va": "00421264",
    "ident": 65421,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Error reading %s%s%s: %s",
    "declaration": {
     "unit": "RTLConsts",
@@ -1518,7 +1518,7 @@
   {
    "va": "0042126C",
    "ident": 65422,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Stream read error",
    "declaration": {
     "unit": "RTLConsts",
@@ -1530,7 +1530,7 @@
   {
    "va": "00421274",
    "ident": 65423,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Property is read-only",
    "declaration": {
     "unit": "RTLConsts",
@@ -1542,7 +1542,7 @@
   {
    "va": "0042127C",
    "ident": 65392,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Failed to get data for '%s'",
    "declaration": {
     "unit": "RTLConsts",
@@ -1554,7 +1554,7 @@
   {
    "va": "00421284",
    "ident": 65393,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Failed to set data for '%s'",
    "declaration": {
     "unit": "RTLConsts",
@@ -1566,19 +1566,19 @@
   {
    "va": "0042128C",
    "ident": 65394,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Resource %s not found",
    "declaration": {
-    "unit": "RTLConsts",
-    "name": "SResNotFound",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+    "unit": "WebConst",
+    "name": "sResNotFound",
+    "path": "decomp/reference/delphi7/Source/Internet/WebConst.pas",
     "candidates": 2
    }
   },
   {
    "va": "00421294",
    "ident": 65395,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "%s.Seek not implemented",
    "declaration": {
     "unit": "RTLConsts",
@@ -1590,7 +1590,7 @@
   {
    "va": "0042129C",
    "ident": 65396,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Operation not allowed on sorted list",
    "declaration": {
     "unit": "RTLConsts",
@@ -1602,19 +1602,19 @@
   {
    "va": "004212A4",
    "ident": 65397,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Too many rows or columns deleted",
    "declaration": {
-    "unit": "RTLConsts",
+    "unit": "Consts",
     "name": "STooManyDeleted",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+    "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 2
    }
   },
   {
    "va": "004212AC",
    "ident": 65398,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "%s not in a class registration group",
    "declaration": {
     "unit": "RTLConsts",
@@ -1626,7 +1626,7 @@
   {
    "va": "004212B4",
    "ident": 65399,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Property %s does not exist",
    "declaration": {
     "unit": "RTLConsts",
@@ -1638,7 +1638,7 @@
   {
    "va": "004212BC",
    "ident": 65400,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Stream write error",
    "declaration": {
     "unit": "RTLConsts",
@@ -1650,7 +1650,7 @@
   {
    "va": "004212C4",
    "ident": 65401,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Thread creation error: %s",
    "declaration": {
     "unit": "RTLConsts",
@@ -1662,7 +1662,7 @@
   {
    "va": "004212CC",
    "ident": 65402,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Thread Error: %s (%d)",
    "declaration": {
     "unit": "RTLConsts",
@@ -1674,7 +1674,7 @@
   {
    "va": "004212D4",
    "ident": 65403,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "?",
    "declaration": {
     "unit": "RTLConsts",
@@ -1686,7 +1686,7 @@
   {
    "va": "004212DC",
    "ident": 65404,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Windows socket error: %s (%d), on API '%s'",
    "declaration": {
     "unit": "RTLConsts",
@@ -1698,7 +1698,7 @@
   {
    "va": "004212E4",
    "ident": 65405,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Asynchronous socket error %d",
    "declaration": {
     "unit": "RTLConsts",
@@ -1710,7 +1710,7 @@
   {
    "va": "004212EC",
    "ident": 65406,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "No address specified",
    "declaration": {
     "unit": "RTLConsts",
@@ -1722,7 +1722,7 @@
   {
    "va": "004212F4",
    "ident": 65407,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Can't listen on an open socket",
    "declaration": {
     "unit": "RTLConsts",
@@ -1734,7 +1734,7 @@
   {
    "va": "004212FC",
    "ident": 65376,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Can't create new socket",
    "declaration": {
     "unit": "RTLConsts",
@@ -1746,7 +1746,7 @@
   {
    "va": "00421304",
    "ident": 65377,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Socket already open",
    "declaration": {
     "unit": "RTLConsts",
@@ -1758,7 +1758,7 @@
   {
    "va": "0042130C",
    "ident": 65378,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "Can't change value while socket is active",
    "declaration": {
     "unit": "RTLConsts",
@@ -1770,14 +1770,14 @@
   {
    "va": "00421314",
    "ident": 65379,
-   "unit": "RTLConsts",
+   "unit": null,
    "text": "''%s'' is not a valid date and time",
    "declaration": null
   },
   {
    "va": "0042FE48",
    "ident": 65380,
-   "unit": "Consts",
+   "unit": null,
    "text": "Tab position incompatible with current tab style",
    "declaration": {
     "unit": "Consts",
@@ -1789,7 +1789,7 @@
   {
    "va": "0042FE50",
    "ident": 65381,
-   "unit": "Consts",
+   "unit": null,
    "text": "Tab style incompatible with current tab position",
    "declaration": {
     "unit": "Consts",
@@ -1801,7 +1801,7 @@
   {
    "va": "0042FE58",
    "ident": 65382,
-   "unit": "Consts",
+   "unit": null,
    "text": "Bitmap image is not valid",
    "declaration": {
     "unit": "Consts",
@@ -1813,7 +1813,7 @@
   {
    "va": "0042FE60",
    "ident": 65383,
-   "unit": "Consts",
+   "unit": null,
    "text": "Icon image is not valid",
    "declaration": {
     "unit": "Consts",
@@ -1825,7 +1825,7 @@
   {
    "va": "0042FE68",
    "ident": 65384,
-   "unit": "Consts",
+   "unit": null,
    "text": "Metafile is not valid",
    "declaration": {
     "unit": "Consts",
@@ -1837,7 +1837,7 @@
   {
    "va": "0042FE70",
    "ident": 65385,
-   "unit": "Consts",
+   "unit": null,
    "text": "Invalid pixel format",
    "declaration": {
     "unit": "Consts",
@@ -1849,7 +1849,7 @@
   {
    "va": "0042FE78",
    "ident": 65386,
-   "unit": "Consts",
+   "unit": null,
    "text": "Invalid image",
    "declaration": {
     "unit": "Consts",
@@ -1861,7 +1861,7 @@
   {
    "va": "0042FE80",
    "ident": 65387,
-   "unit": "Consts",
+   "unit": null,
    "text": "Scan line index out of range",
    "declaration": {
     "unit": "Consts",
@@ -1873,7 +1873,7 @@
   {
    "va": "0042FE88",
    "ident": 65388,
-   "unit": "Consts",
+   "unit": null,
    "text": "Cannot change the size of an icon",
    "declaration": {
     "unit": "Consts",
@@ -1885,7 +1885,7 @@
   {
    "va": "0042FE90",
    "ident": 65389,
-   "unit": "Consts",
+   "unit": null,
    "text": "Unknown picture file extension (.%s)",
    "declaration": {
     "unit": "Consts",
@@ -1897,7 +1897,7 @@
   {
    "va": "0042FE98",
    "ident": 65390,
-   "unit": "Consts",
+   "unit": null,
    "text": "Unsupported clipboard format",
    "declaration": {
     "unit": "Consts",
@@ -1909,7 +1909,7 @@
   {
    "va": "0042FEA0",
    "ident": 65391,
-   "unit": "Consts",
+   "unit": null,
    "text": "Out of system resources",
    "declaration": {
     "unit": "Consts",
@@ -1921,7 +1921,7 @@
   {
    "va": "0042FEA8",
    "ident": 65360,
-   "unit": "Consts",
+   "unit": null,
    "text": "Canvas does not allow drawing",
    "declaration": {
     "unit": "Consts",
@@ -1933,7 +1933,7 @@
   {
    "va": "0042FEB0",
    "ident": 65361,
-   "unit": "Consts",
+   "unit": null,
    "text": "Invalid image size",
    "declaration": {
     "unit": "Consts",
@@ -1945,7 +1945,7 @@
   {
    "va": "0042FEB8",
    "ident": 65362,
-   "unit": "Consts",
+   "unit": null,
    "text": "Invalid ImageList",
    "declaration": {
     "unit": "Consts",
@@ -1957,7 +1957,7 @@
   {
    "va": "0042FEC0",
    "ident": 65363,
-   "unit": "Consts",
+   "unit": null,
    "text": "Unable to Replace Image",
    "declaration": {
     "unit": "Consts",
@@ -1969,7 +1969,7 @@
   {
    "va": "0042FEC8",
    "ident": 65364,
-   "unit": "Consts",
+   "unit": null,
    "text": "Invalid ImageList Index",
    "declaration": {
     "unit": "Consts",
@@ -1981,7 +1981,7 @@
   {
    "va": "0042FED0",
    "ident": 65365,
-   "unit": "Consts",
+   "unit": null,
    "text": "Failed to read ImageList data from stream",
    "declaration": {
     "unit": "Consts",
@@ -1993,7 +1993,7 @@
   {
    "va": "0042FED8",
    "ident": 65366,
-   "unit": "Consts",
+   "unit": null,
    "text": "Failed to write ImageList data to stream",
    "declaration": {
     "unit": "Consts",
@@ -2005,7 +2005,7 @@
   {
    "va": "0042FEE0",
    "ident": 65367,
-   "unit": "Consts",
+   "unit": null,
    "text": "Error creating window device context",
    "declaration": {
     "unit": "Consts",
@@ -2017,7 +2017,7 @@
   {
    "va": "0042FEE8",
    "ident": 65368,
-   "unit": "Consts",
+   "unit": null,
    "text": "Error creating window class",
    "declaration": {
     "unit": "Consts",
@@ -2029,7 +2029,7 @@
   {
    "va": "0042FEF0",
    "ident": 65369,
-   "unit": "Consts",
+   "unit": null,
    "text": "Cannot focus a disabled or invisible window",
    "declaration": {
     "unit": "Consts",
@@ -2041,7 +2041,7 @@
   {
    "va": "0042FEF8",
    "ident": 65370,
-   "unit": "Consts",
+   "unit": null,
    "text": "Control '%s' has no parent window",
    "declaration": {
     "unit": "Consts",
@@ -2053,7 +2053,7 @@
   {
    "va": "0042FF00",
    "ident": 65371,
-   "unit": "Consts",
+   "unit": null,
    "text": "Parent given is not a parent of '%s'",
    "declaration": {
     "unit": "Consts",
@@ -2065,7 +2065,7 @@
   {
    "va": "0042FF08",
    "ident": 65372,
-   "unit": "Consts",
+   "unit": null,
    "text": "Cannot hide an MDI Child Form",
    "declaration": {
     "unit": "Consts",
@@ -2077,7 +2077,7 @@
   {
    "va": "0042FF10",
    "ident": 65373,
-   "unit": "Consts",
+   "unit": null,
    "text": "Cannot change Visible in OnShow or OnHide",
    "declaration": {
     "unit": "Consts",
@@ -2089,7 +2089,7 @@
   {
    "va": "0042FF18",
    "ident": 65374,
-   "unit": "Consts",
+   "unit": null,
    "text": "Cannot make a visible window modal",
    "declaration": {
     "unit": "Consts",
@@ -2101,7 +2101,7 @@
   {
    "va": "0042FF20",
    "ident": 65375,
-   "unit": "Consts",
+   "unit": null,
    "text": "Scrollbar property out of range",
    "declaration": {
     "unit": "Consts",
@@ -2113,7 +2113,7 @@
   {
    "va": "0042FF28",
    "ident": 65344,
-   "unit": "Consts",
+   "unit": null,
    "text": "%s property out of range",
    "declaration": {
     "unit": "Consts",
@@ -2125,7 +2125,7 @@
   {
    "va": "0042FF30",
    "ident": 65345,
-   "unit": "Consts",
+   "unit": null,
    "text": "Menu index out of range",
    "declaration": {
     "unit": "Consts",
@@ -2137,7 +2137,7 @@
   {
    "va": "0042FF38",
    "ident": 65346,
-   "unit": "Consts",
+   "unit": null,
    "text": "Menu inserted twice",
    "declaration": {
     "unit": "Consts",
@@ -2149,7 +2149,7 @@
   {
    "va": "0042FF40",
    "ident": 65347,
-   "unit": "Consts",
+   "unit": null,
    "text": "Sub-menu is not in menu",
    "declaration": {
     "unit": "Consts",
@@ -2161,7 +2161,7 @@
   {
    "va": "0042FF48",
    "ident": 65348,
-   "unit": "Consts",
+   "unit": null,
    "text": "Not enough timers available",
    "declaration": {
     "unit": "Consts",
@@ -2173,7 +2173,7 @@
   {
    "va": "0042FF50",
    "ident": 65349,
-   "unit": "Consts",
+   "unit": null,
    "text": "Printer is not currently printing",
    "declaration": {
     "unit": "Consts",
@@ -2185,7 +2185,7 @@
   {
    "va": "0042FF58",
    "ident": 65350,
-   "unit": "Consts",
+   "unit": null,
    "text": "Printing in progress",
    "declaration": {
     "unit": "Consts",
@@ -2197,7 +2197,7 @@
   {
    "va": "0042FF60",
    "ident": 65351,
-   "unit": "Consts",
+   "unit": null,
    "text": "Printer selected is not valid",
    "declaration": {
     "unit": "Consts",
@@ -2209,7 +2209,7 @@
   {
    "va": "0042FF68",
    "ident": 65352,
-   "unit": "Consts",
+   "unit": null,
    "text": "%s on %s",
    "declaration": {
     "unit": "Consts",
@@ -2221,7 +2221,7 @@
   {
    "va": "0042FF70",
    "ident": 65353,
-   "unit": "Consts",
+   "unit": null,
    "text": "GroupIndex cannot be less than a previous menu item's GroupIndex",
    "declaration": {
     "unit": "Consts",
@@ -2233,7 +2233,7 @@
   {
    "va": "0042FF78",
    "ident": 65354,
-   "unit": "Consts",
+   "unit": null,
    "text": "Cannot create form. No MDI forms are currently active",
    "declaration": {
     "unit": "Consts",
@@ -2245,7 +2245,7 @@
   {
    "va": "0042FF80",
    "ident": 65355,
-   "unit": "Consts",
+   "unit": null,
    "text": "Can only modify an image if it contains a bitmap",
    "declaration": {
     "unit": "Consts",
@@ -2257,7 +2257,7 @@
   {
    "va": "0042FF88",
    "ident": 65356,
-   "unit": "Consts",
+   "unit": null,
    "text": "A control cannot have itself as its parent",
    "declaration": {
     "unit": "Consts",
@@ -2269,7 +2269,7 @@
   {
    "va": "0042FF90",
    "ident": 65357,
-   "unit": "Consts",
+   "unit": null,
    "text": "OK",
    "declaration": {
     "unit": "Consts",
@@ -2281,11 +2281,11 @@
   {
    "va": "0042FF98",
    "ident": 65358,
-   "unit": "Consts",
+   "unit": null,
    "text": "Cancel",
    "declaration": {
     "unit": "Consts",
-    "name": "SMsgDlgCancel",
+    "name": "SCancelButton",
     "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 12
    }
@@ -2293,11 +2293,11 @@
   {
    "va": "0042FFA0",
    "ident": 65359,
-   "unit": "Consts",
+   "unit": null,
    "text": "&Yes",
    "declaration": {
     "unit": "Consts",
-    "name": "SMsgDlgYes",
+    "name": "SYesButton",
     "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 6
    }
@@ -2305,7 +2305,7 @@
   {
    "va": "0042FFA8",
    "ident": 65328,
-   "unit": "Consts",
+   "unit": null,
    "text": "&No",
    "declaration": {
     "unit": "Consts",
@@ -2317,11 +2317,11 @@
   {
    "va": "0042FFB0",
    "ident": 65329,
-   "unit": "Consts",
+   "unit": null,
    "text": "&Help",
    "declaration": {
     "unit": "Consts",
-    "name": "SHelpButton",
+    "name": "SMsgDlgHelp",
     "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 6
    }
@@ -2329,7 +2329,7 @@
   {
    "va": "0042FFB8",
    "ident": 65330,
-   "unit": "Consts",
+   "unit": null,
    "text": "&Close",
    "declaration": {
     "unit": "Consts",
@@ -2341,7 +2341,7 @@
   {
    "va": "0042FFC0",
    "ident": 65331,
-   "unit": "Consts",
+   "unit": null,
    "text": "&Ignore",
    "declaration": {
     "unit": "Consts",
@@ -2353,7 +2353,7 @@
   {
    "va": "0042FFC8",
    "ident": 65332,
-   "unit": "Consts",
+   "unit": null,
    "text": "&Retry",
    "declaration": {
     "unit": "Consts",
@@ -2365,7 +2365,7 @@
   {
    "va": "0042FFD0",
    "ident": 65333,
-   "unit": "Consts",
+   "unit": null,
    "text": "Abort",
    "declaration": {
     "unit": "Consts",
@@ -2377,7 +2377,7 @@
   {
    "va": "0042FFD8",
    "ident": 65334,
-   "unit": "Consts",
+   "unit": null,
    "text": "&All",
    "declaration": {
     "unit": "Consts",
@@ -2389,7 +2389,7 @@
   {
    "va": "0042FFE0",
    "ident": 65335,
-   "unit": "Consts",
+   "unit": null,
    "text": "Cannot drag a form",
    "declaration": {
     "unit": "Consts",
@@ -2401,7 +2401,7 @@
   {
    "va": "0042FFE8",
    "ident": 65336,
-   "unit": "Consts",
+   "unit": null,
    "text": "Metafiles",
    "declaration": {
     "unit": "Consts",
@@ -2413,7 +2413,7 @@
   {
    "va": "0042FFF0",
    "ident": 65337,
-   "unit": "Consts",
+   "unit": null,
    "text": "Enhanced Metafiles",
    "declaration": {
     "unit": "Consts",
@@ -2425,7 +2425,7 @@
   {
    "va": "0042FFF8",
    "ident": 65338,
-   "unit": "Consts",
+   "unit": null,
    "text": "Icons",
    "declaration": {
     "unit": "Consts",
@@ -2437,7 +2437,7 @@
   {
    "va": "00430000",
    "ident": 65339,
-   "unit": "Consts",
+   "unit": null,
    "text": "Bitmaps",
    "declaration": {
     "unit": "Consts",
@@ -2449,7 +2449,7 @@
   {
    "va": "00430008",
    "ident": 65340,
-   "unit": "Consts",
+   "unit": null,
    "text": "Invalid input value",
    "declaration": {
     "unit": "Consts",
@@ -2461,7 +2461,7 @@
   {
    "va": "00430010",
    "ident": 65341,
-   "unit": "Consts",
+   "unit": null,
    "text": "Invalid input value.  Use escape key to abandon changes",
    "declaration": {
     "unit": "Consts",
@@ -2473,7 +2473,7 @@
   {
    "va": "00430018",
    "ident": 65342,
-   "unit": "Consts",
+   "unit": null,
    "text": "Warning",
    "declaration": {
     "unit": "Consts",
@@ -2485,7 +2485,7 @@
   {
    "va": "00430020",
    "ident": 65343,
-   "unit": "Consts",
+   "unit": null,
    "text": "Error",
    "declaration": {
     "unit": "Consts",
@@ -2497,7 +2497,7 @@
   {
    "va": "00430028",
    "ident": 65312,
-   "unit": "Consts",
+   "unit": null,
    "text": "Information",
    "declaration": {
     "unit": "Consts",
@@ -2509,7 +2509,7 @@
   {
    "va": "00430030",
    "ident": 65313,
-   "unit": "Consts",
+   "unit": null,
    "text": "Confirm",
    "declaration": {
     "unit": "Consts",
@@ -2521,11 +2521,11 @@
   {
    "va": "00430038",
    "ident": 65314,
-   "unit": "Consts",
+   "unit": null,
    "text": "&Yes",
    "declaration": {
     "unit": "Consts",
-    "name": "SMsgDlgYes",
+    "name": "SYesButton",
     "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 6
    }
@@ -2533,7 +2533,7 @@
   {
    "va": "00430040",
    "ident": 65315,
-   "unit": "Consts",
+   "unit": null,
    "text": "&No",
    "declaration": {
     "unit": "Consts",
@@ -2545,7 +2545,7 @@
   {
    "va": "00430048",
    "ident": 65316,
-   "unit": "Consts",
+   "unit": null,
    "text": "OK",
    "declaration": {
     "unit": "Consts",
@@ -2557,11 +2557,11 @@
   {
    "va": "00430050",
    "ident": 65317,
-   "unit": "Consts",
+   "unit": null,
    "text": "Cancel",
    "declaration": {
     "unit": "Consts",
-    "name": "SMsgDlgCancel",
+    "name": "SCancelButton",
     "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 12
    }
@@ -2569,11 +2569,11 @@
   {
    "va": "00430058",
    "ident": 65318,
-   "unit": "Consts",
+   "unit": null,
    "text": "&Help",
    "declaration": {
     "unit": "Consts",
-    "name": "SHelpButton",
+    "name": "SMsgDlgHelp",
     "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 6
    }
@@ -2581,7 +2581,7 @@
   {
    "va": "00430060",
    "ident": 65319,
-   "unit": "Consts",
+   "unit": null,
    "text": "&Abort",
    "declaration": {
     "unit": "Consts",
@@ -2593,7 +2593,7 @@
   {
    "va": "00430068",
    "ident": 65320,
-   "unit": "Consts",
+   "unit": null,
    "text": "&Retry",
    "declaration": {
     "unit": "Consts",
@@ -2605,7 +2605,7 @@
   {
    "va": "00430070",
    "ident": 65321,
-   "unit": "Consts",
+   "unit": null,
    "text": "&Ignore",
    "declaration": {
     "unit": "Consts",
@@ -2617,7 +2617,7 @@
   {
    "va": "00430078",
    "ident": 65322,
-   "unit": "Consts",
+   "unit": null,
    "text": "&All",
    "declaration": {
     "unit": "Consts",
@@ -2629,7 +2629,7 @@
   {
    "va": "00430080",
    "ident": 65323,
-   "unit": "Consts",
+   "unit": null,
    "text": "N&o to All",
    "declaration": {
     "unit": "Consts",
@@ -2641,7 +2641,7 @@
   {
    "va": "00430088",
    "ident": 65324,
-   "unit": "Consts",
+   "unit": null,
    "text": "Yes to &All",
    "declaration": {
     "unit": "Consts",
@@ -2653,7 +2653,7 @@
   {
    "va": "00430090",
    "ident": 65325,
-   "unit": "Consts",
+   "unit": null,
    "text": "BkSp",
    "declaration": {
     "unit": "Consts",
@@ -2665,7 +2665,7 @@
   {
    "va": "00430098",
    "ident": 65326,
-   "unit": "Consts",
+   "unit": null,
    "text": "Tab",
    "declaration": {
     "unit": "Consts",
@@ -2677,7 +2677,7 @@
   {
    "va": "004300A0",
    "ident": 65327,
-   "unit": "Consts",
+   "unit": null,
    "text": "Esc",
    "declaration": {
     "unit": "Consts",
@@ -2689,7 +2689,7 @@
   {
    "va": "004300A8",
    "ident": 65296,
-   "unit": "Consts",
+   "unit": null,
    "text": "Enter",
    "declaration": {
     "unit": "Consts",
@@ -2701,7 +2701,7 @@
   {
    "va": "004300B0",
    "ident": 65297,
-   "unit": "Consts",
+   "unit": null,
    "text": "Space",
    "declaration": {
     "unit": "Consts",
@@ -2713,7 +2713,7 @@
   {
    "va": "004300B8",
    "ident": 65298,
-   "unit": "Consts",
+   "unit": null,
    "text": "PgUp",
    "declaration": {
     "unit": "Consts",
@@ -2725,7 +2725,7 @@
   {
    "va": "004300C0",
    "ident": 65299,
-   "unit": "Consts",
+   "unit": null,
    "text": "PgDn",
    "declaration": {
     "unit": "Consts",
@@ -2737,7 +2737,7 @@
   {
    "va": "004300C8",
    "ident": 65300,
-   "unit": "Consts",
+   "unit": null,
    "text": "End",
    "declaration": {
     "unit": "Consts",
@@ -2749,7 +2749,7 @@
   {
    "va": "004300D0",
    "ident": 65301,
-   "unit": "Consts",
+   "unit": null,
    "text": "Home",
    "declaration": {
     "unit": "Consts",
@@ -2761,7 +2761,7 @@
   {
    "va": "004300D8",
    "ident": 65302,
-   "unit": "Consts",
+   "unit": null,
    "text": "Left",
    "declaration": {
     "unit": "Consts",
@@ -2773,7 +2773,7 @@
   {
    "va": "004300E0",
    "ident": 65303,
-   "unit": "Consts",
+   "unit": null,
    "text": "Up",
    "declaration": {
     "unit": "Consts",
@@ -2785,7 +2785,7 @@
   {
    "va": "004300E8",
    "ident": 65304,
-   "unit": "Consts",
+   "unit": null,
    "text": "Right",
    "declaration": {
     "unit": "Consts",
@@ -2797,7 +2797,7 @@
   {
    "va": "004300F0",
    "ident": 65305,
-   "unit": "Consts",
+   "unit": null,
    "text": "Down",
    "declaration": {
     "unit": "Consts",
@@ -2809,7 +2809,7 @@
   {
    "va": "004300F8",
    "ident": 65306,
-   "unit": "Consts",
+   "unit": null,
    "text": "Ins",
    "declaration": {
     "unit": "Consts",
@@ -2821,7 +2821,7 @@
   {
    "va": "00430100",
    "ident": 65307,
-   "unit": "Consts",
+   "unit": null,
    "text": "Del",
    "declaration": {
     "unit": "Consts",
@@ -2833,7 +2833,7 @@
   {
    "va": "00430108",
    "ident": 65308,
-   "unit": "Consts",
+   "unit": null,
    "text": "Shift+",
    "declaration": {
     "unit": "Consts",
@@ -2845,7 +2845,7 @@
   {
    "va": "00430110",
    "ident": 65309,
-   "unit": "Consts",
+   "unit": null,
    "text": "Ctrl+",
    "declaration": {
     "unit": "Consts",
@@ -2857,7 +2857,7 @@
   {
    "va": "00430118",
    "ident": 65310,
-   "unit": "Consts",
+   "unit": null,
    "text": "Alt+",
    "declaration": {
     "unit": "Consts",
@@ -2869,7 +2869,7 @@
   {
    "va": "00430120",
    "ident": 65311,
-   "unit": "Consts",
+   "unit": null,
    "text": "(None)",
    "declaration": {
     "unit": "Consts",
@@ -2881,7 +2881,7 @@
   {
    "va": "00430128",
    "ident": 65280,
-   "unit": "Consts",
+   "unit": null,
    "text": "Value must be between %d and %d",
    "declaration": {
     "unit": "Consts",
@@ -2893,7 +2893,7 @@
   {
    "va": "00430130",
    "ident": 65281,
-   "unit": "Consts",
+   "unit": null,
    "text": "All",
    "declaration": {
     "unit": "Consts",
@@ -2905,7 +2905,7 @@
   {
    "va": "00430138",
    "ident": 65282,
-   "unit": "Consts",
+   "unit": null,
    "text": "Unable to insert a line",
    "declaration": {
     "unit": "Consts",
@@ -2917,7 +2917,7 @@
   {
    "va": "00430140",
    "ident": 65283,
-   "unit": "Consts",
+   "unit": null,
    "text": "Invalid clipboard format",
    "declaration": {
     "unit": "Consts",
@@ -2929,7 +2929,7 @@
   {
    "va": "00430148",
    "ident": 65284,
-   "unit": "Consts",
+   "unit": null,
    "text": "Clipboard does not support Icons",
    "declaration": {
     "unit": "Consts",
@@ -2941,7 +2941,7 @@
   {
    "va": "00430150",
    "ident": 65285,
-   "unit": "Consts",
+   "unit": null,
    "text": "Cannot open clipboard",
    "declaration": {
     "unit": "Consts",
@@ -2953,7 +2953,7 @@
   {
    "va": "00430158",
    "ident": 65286,
-   "unit": "Consts",
+   "unit": null,
    "text": "Text exceeds memo capacity",
    "declaration": {
     "unit": "Consts",
@@ -2965,7 +2965,7 @@
   {
    "va": "00430160",
    "ident": 65287,
-   "unit": "Consts",
+   "unit": null,
    "text": "There is no default printer currently selected",
    "declaration": {
     "unit": "Consts",
@@ -2977,7 +2977,7 @@
   {
    "va": "00430168",
    "ident": 65288,
-   "unit": "Consts",
+   "unit": null,
    "text": "Menu '%s' is already being used by another form",
    "declaration": {
     "unit": "Consts",
@@ -2989,7 +2989,7 @@
   {
    "va": "00430170",
    "ident": 65289,
-   "unit": "Consts",
+   "unit": null,
    "text": "Picture:",
    "declaration": {
     "unit": "Consts",
@@ -3001,7 +3001,7 @@
   {
    "va": "00430178",
    "ident": 65290,
-   "unit": "Consts",
+   "unit": null,
    "text": " (%dx%d)",
    "declaration": {
     "unit": "Consts",
@@ -3013,7 +3013,7 @@
   {
    "va": "00430180",
    "ident": 65291,
-   "unit": "Consts",
+   "unit": null,
    "text": "Preview",
    "declaration": {
     "unit": "Consts",
@@ -3025,7 +3025,7 @@
   {
    "va": "00430188",
    "ident": 65292,
-   "unit": "Consts",
+   "unit": null,
    "text": "Docked control must have a name",
    "declaration": {
     "unit": "Consts",
@@ -3037,7 +3037,7 @@
   {
    "va": "00430190",
    "ident": 65293,
-   "unit": "Consts",
+   "unit": null,
    "text": "Error removing control from dock tree",
    "declaration": {
     "unit": "Consts",
@@ -3049,7 +3049,7 @@
   {
    "va": "00430198",
    "ident": 65294,
-   "unit": "Consts",
+   "unit": null,
    "text": " - Dock zone not found",
    "declaration": {
     "unit": "Consts",
@@ -3061,7 +3061,7 @@
   {
    "va": "004301A0",
    "ident": 65295,
-   "unit": "Consts",
+   "unit": null,
    "text": " - Dock zone has no control",
    "declaration": {
     "unit": "Consts",
@@ -3073,7 +3073,7 @@
   {
    "va": "004301A8",
    "ident": 65264,
-   "unit": "Consts",
+   "unit": null,
    "text": "Multiselect mode must be on for this feature",
    "declaration": {
     "unit": "Consts",
@@ -3085,7 +3085,7 @@
   {
    "va": "004301B0",
    "ident": 65265,
-   "unit": "Consts",
+   "unit": null,
    "text": "Separator",
    "declaration": {
     "unit": "Consts",
@@ -3097,7 +3097,7 @@
   {
    "va": "004301B8",
    "ident": 65266,
-   "unit": "Consts",
+   "unit": null,
    "text": "Error setting %s.Count",
    "declaration": {
     "unit": "Consts",
@@ -3109,7 +3109,7 @@
   {
    "va": "004301C0",
    "ident": 65267,
-   "unit": "Consts",
+   "unit": null,
    "text": "Listbox (%s) style must be virtual in order to set Count",
    "declaration": {
     "unit": "Consts",
@@ -3121,7 +3121,7 @@
   {
    "va": "004301C8",
    "ident": 65268,
-   "unit": "Consts",
+   "unit": null,
    "text": "No OnGetItem event handler assigned",
    "declaration": {
     "unit": "Consts",
@@ -3133,7 +3133,7 @@
   {
    "va": "0043BDD8",
    "ident": 65269,
-   "unit": "HelpIntfs",
+   "unit": null,
    "text": "Unable to find a Table of Contents",
    "declaration": {
     "unit": "HelpIntfs",
@@ -3145,7 +3145,7 @@
   {
    "va": "0043BDE0",
    "ident": 65270,
-   "unit": "HelpIntfs",
+   "unit": null,
    "text": "No help found for %s",
    "declaration": {
     "unit": "HelpIntfs",
@@ -3157,7 +3157,7 @@
   {
    "va": "0043BDE8",
    "ident": 65271,
-   "unit": "HelpIntfs",
+   "unit": null,
    "text": "No context-sensitive help installed",
    "declaration": {
     "unit": "HelpIntfs",
@@ -3169,7 +3169,7 @@
   {
    "va": "0043BDF0",
    "ident": 65272,
-   "unit": "HelpIntfs",
+   "unit": null,
    "text": "No topic-based help system installed",
    "declaration": {
     "unit": "HelpIntfs",
@@ -3181,7 +3181,7 @@
   {
    "va": "00449704",
    "ident": 65273,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Black",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3193,7 +3193,7 @@
   {
    "va": "0044970C",
    "ident": 65274,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Maroon",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3205,7 +3205,7 @@
   {
    "va": "00449714",
    "ident": 65275,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Green",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3217,7 +3217,7 @@
   {
    "va": "0044971C",
    "ident": 65276,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Olive",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3229,7 +3229,7 @@
   {
    "va": "00449724",
    "ident": 65277,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Navy",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3241,7 +3241,7 @@
   {
    "va": "0044972C",
    "ident": 65278,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Purple",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3253,7 +3253,7 @@
   {
    "va": "00449734",
    "ident": 65279,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Teal",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3265,7 +3265,7 @@
   {
    "va": "0044973C",
    "ident": 65248,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Gray",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3277,7 +3277,7 @@
   {
    "va": "00449744",
    "ident": 65249,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Silver",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3289,7 +3289,7 @@
   {
    "va": "0044974C",
    "ident": 65250,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Red",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3301,7 +3301,7 @@
   {
    "va": "00449754",
    "ident": 65251,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Lime",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3313,7 +3313,7 @@
   {
    "va": "0044975C",
    "ident": 65252,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Yellow",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3325,7 +3325,7 @@
   {
    "va": "00449764",
    "ident": 65253,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Blue",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3337,7 +3337,7 @@
   {
    "va": "0044976C",
    "ident": 65254,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Fuchsia",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3349,7 +3349,7 @@
   {
    "va": "00449774",
    "ident": 65255,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Aqua",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3361,7 +3361,7 @@
   {
    "va": "0044977C",
    "ident": 65256,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "White",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3373,7 +3373,7 @@
   {
    "va": "00449784",
    "ident": 65257,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Money Green",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3385,7 +3385,7 @@
   {
    "va": "0044978C",
    "ident": 65258,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Sky Blue",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3397,7 +3397,7 @@
   {
    "va": "00449794",
    "ident": 65259,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Cream",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3409,7 +3409,7 @@
   {
    "va": "0044979C",
    "ident": 65260,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Medium Gray",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3421,7 +3421,7 @@
   {
    "va": "004497A4",
    "ident": 65261,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Active Border",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3433,7 +3433,7 @@
   {
    "va": "004497AC",
    "ident": 65262,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Active Caption",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3445,7 +3445,7 @@
   {
    "va": "004497B4",
    "ident": 65263,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Application Workspace",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3457,7 +3457,7 @@
   {
    "va": "004497BC",
    "ident": 65232,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Background",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3469,7 +3469,7 @@
   {
    "va": "004497C4",
    "ident": 65233,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Button Face",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3481,7 +3481,7 @@
   {
    "va": "004497CC",
    "ident": 65234,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Button Highlight",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3493,7 +3493,7 @@
   {
    "va": "004497D4",
    "ident": 65235,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Button Shadow",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3505,7 +3505,7 @@
   {
    "va": "004497DC",
    "ident": 65236,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Button Text",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3517,7 +3517,7 @@
   {
    "va": "004497E4",
    "ident": 65237,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Caption Text",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3529,7 +3529,7 @@
   {
    "va": "004497EC",
    "ident": 65238,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Default",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3541,7 +3541,7 @@
   {
    "va": "004497F4",
    "ident": 65239,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Gray Text",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3553,7 +3553,7 @@
   {
    "va": "004497FC",
    "ident": 65240,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Highlight Background",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3565,7 +3565,7 @@
   {
    "va": "00449804",
    "ident": 65241,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Highlight Text",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3577,7 +3577,7 @@
   {
    "va": "0044980C",
    "ident": 65242,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Inactive Border",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3589,7 +3589,7 @@
   {
    "va": "00449814",
    "ident": 65243,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Inactive Caption",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3601,7 +3601,7 @@
   {
    "va": "0044981C",
    "ident": 65244,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Inactive Caption Text",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3613,7 +3613,7 @@
   {
    "va": "00449824",
    "ident": 65245,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Info Background",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3625,7 +3625,7 @@
   {
    "va": "0044982C",
    "ident": 65246,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Info Text",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3637,7 +3637,7 @@
   {
    "va": "00449834",
    "ident": 65247,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Menu Background",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3649,7 +3649,7 @@
   {
    "va": "0044983C",
    "ident": 65216,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Menu Text",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3661,7 +3661,7 @@
   {
    "va": "00449844",
    "ident": 65217,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "None",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3673,7 +3673,7 @@
   {
    "va": "0044984C",
    "ident": 65218,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Scroll Bar",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3685,7 +3685,7 @@
   {
    "va": "00449854",
    "ident": 65219,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "3D Dark Shadow",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3697,7 +3697,7 @@
   {
    "va": "0044985C",
    "ident": 65220,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "3D Light",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3709,7 +3709,7 @@
   {
    "va": "00449864",
    "ident": 65221,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Window Background",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3721,7 +3721,7 @@
   {
    "va": "0044986C",
    "ident": 65222,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Window Frame",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3733,7 +3733,7 @@
   {
    "va": "00449874",
    "ident": 65223,
-   "unit": "ExtCtrls",
+   "unit": null,
    "text": "Window Text",
    "declaration": {
     "unit": "ExtCtrls",
@@ -3745,7 +3745,7 @@
   {
    "va": "00449A70",
    "ident": 65224,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "Failed to clear tab control",
    "declaration": {
     "unit": "ComStrs",
@@ -3757,19 +3757,19 @@
   {
    "va": "00449A78",
    "ident": 65225,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "Failed to delete tab at index %d",
    "declaration": {
-    "unit": "ComStrs",
+    "unit": "QConsts",
     "name": "sTabFailDelete",
-    "path": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+    "path": "decomp/reference/delphi7/Source/Clx/QConsts.pas",
     "candidates": 3
    }
   },
   {
    "va": "00449A80",
    "ident": 65226,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "Failed to retrieve tab at index %d",
    "declaration": {
     "unit": "ComStrs",
@@ -3781,7 +3781,7 @@
   {
    "va": "00449A88",
    "ident": 65227,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "Failed to get object at index %d",
    "declaration": {
     "unit": "ComStrs",
@@ -3793,7 +3793,7 @@
   {
    "va": "00449A90",
    "ident": 65228,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "Failed to set tab \"%s\" at index %d",
    "declaration": {
     "unit": "ComStrs",
@@ -3805,7 +3805,7 @@
   {
    "va": "00449A98",
    "ident": 65229,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "Failed to set object at index %d",
    "declaration": {
     "unit": "ComStrs",
@@ -3817,19 +3817,19 @@
   {
    "va": "00449AA0",
    "ident": 65230,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "MultiLine must be True when TabPosition is tpLeft or tpRight",
    "declaration": {
-    "unit": "ComStrs",
+    "unit": "QConsts",
     "name": "sTabMustBeMultiLine",
-    "path": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+    "path": "decomp/reference/delphi7/Source/Clx/QConsts.pas",
     "candidates": 3
    }
   },
   {
    "va": "00449AA8",
    "ident": 65231,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "Invalid index",
    "declaration": {
     "unit": "ComStrs",
@@ -3841,7 +3841,7 @@
   {
    "va": "00449AB0",
    "ident": 65200,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "Unable to insert an item",
    "declaration": {
     "unit": "ComStrs",
@@ -3853,7 +3853,7 @@
   {
    "va": "00449AB8",
    "ident": 65201,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "Invalid owner",
    "declaration": {
     "unit": "ComStrs",
@@ -3865,7 +3865,7 @@
   {
    "va": "00449AC0",
    "ident": 65202,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "%s is already associated with %s",
    "declaration": {
     "unit": "ComStrs",
@@ -3877,19 +3877,19 @@
   {
    "va": "00449AC8",
    "ident": 65203,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "%d is an invalid PageIndex value.  PageIndex must be between 0 and %d",
    "declaration": {
-    "unit": "ComStrs",
+    "unit": "QConsts",
     "name": "sPageIndexError",
-    "path": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+    "path": "decomp/reference/delphi7/Source/Clx/QConsts.pas",
     "candidates": 3
    }
   },
   {
    "va": "00449AD0",
    "ident": 65204,
-   "unit": "ComStrs",
+   "unit": null,
    "text": "This control requires version 4.70 or greater of COMCTL32.DLL",
    "declaration": {
     "unit": "ComStrs",
@@ -3901,7 +3901,7 @@
   {
    "va": "0047E538",
    "ident": 65205,
-   "unit": "WinHelpViewer",
+   "unit": null,
    "text": "No help keyword specified.",
    "declaration": {
     "unit": "WinHelpViewer",
@@ -3913,7 +3913,7 @@
   {
    "va": "004A858C",
    "ident": 65206,
-   "unit": "ZLibConst",
+   "unit": null,
    "text": "Invalid stream operation",
    "declaration": {
     "unit": "ZLibConst",
@@ -3925,19 +3925,19 @@
   {
    "va": "004A8594",
    "ident": 65207,
-   "unit": "ZLibConst",
+   "unit": null,
    "text": "Error",
    "declaration": {
-    "unit": "ZLibConst",
-    "name": "sError",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/ZLibConst.pas",
+    "unit": "Consts",
+    "name": "SMsgDlgError",
+    "path": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
     "candidates": 4
    }
   },
   {
    "va": "004D0CC0",
    "ident": 65208,
-   "unit": "OSWContext",
+   "unit": null,
    "text": "Cannot alter an active context",
    "declaration": {
     "unit": "C3GLContext",
@@ -3949,7 +3949,7 @@
   {
    "va": "004D0CC8",
    "ident": 65209,
-   "unit": "OSWContext",
+   "unit": null,
    "text": "Invalid context registration",
    "declaration": {
     "unit": "C3GLContext",
@@ -3961,7 +3961,7 @@
   {
    "va": "004D0CD0",
    "ident": 65210,
-   "unit": "OSWContext",
+   "unit": null,
    "text": "Context already created",
    "declaration": {
     "unit": "C3GLContext",
@@ -3973,7 +3973,7 @@
   {
    "va": "004D0CD8",
    "ident": 65211,
-   "unit": "OSWContext",
+   "unit": null,
    "text": "Context not created",
    "declaration": {
     "unit": "C3GLContext",
@@ -3985,7 +3985,7 @@
   {
    "va": "004D76C0",
    "ident": 65212,
-   "unit": "_Unit105",
+   "unit": null,
    "text": "Need at least OpenGL version 1.1",
    "declaration": {
     "unit": "GLStrings",
@@ -3997,7 +3997,7 @@
   {
    "va": "004D76C8",
    "ident": 65213,
-   "unit": "_Unit105",
+   "unit": null,
    "text": "Could not open file: %s",
    "declaration": {
     "unit": "GLStrings",
@@ -4009,7 +4009,7 @@
   {
    "va": "004D76D0",
    "ident": 65214,
-   "unit": "_Unit105",
+   "unit": null,
    "text": "Unknown file extension (%s), maybe you forgot to add the support unit to your uses? (%s?)",
    "declaration": {
     "unit": "GLStrings",
@@ -4021,7 +4021,7 @@
   {
    "va": "004E48C4",
    "ident": 65215,
-   "unit": "JConsts",
+   "unit": null,
    "text": "Cannot change the size of a JPEG image",
    "declaration": {
     "unit": "JConsts",
@@ -4033,7 +4033,7 @@
   {
    "va": "004E48CC",
    "ident": 65184,
-   "unit": "JConsts",
+   "unit": null,
    "text": "JPEG error #%d",
    "declaration": {
     "unit": "JConsts",
@@ -4045,7 +4045,7 @@
   {
    "va": "004E48D4",
    "ident": 65185,
-   "unit": "JConsts",
+   "unit": null,
    "text": "JPEG Image File",
    "declaration": {
     "unit": "JConsts",
@@ -4057,7 +4057,7 @@
   {
    "va": "0055B7F0",
    "ident": 65186,
-   "unit": "_Unit130",
+   "unit": null,
    "text": "Not enough memory to complete operation.",
    "declaration": {
     "unit": "C3Const3DS",
@@ -4069,7 +4069,7 @@
   {
    "va": "0055B7F8",
    "ident": 65187,
-   "unit": "_Unit130",
+   "unit": null,
    "text": "An invalid Chunk structure was encountered while reading\rthe database. Usually caused by a corrupt database or file.",
    "declaration": {
     "unit": "C3Const3DS",
@@ -4081,7 +4081,7 @@
   {
    "va": "0055B800",
    "ident": 65188,
-   "unit": "_Unit130",
+   "unit": null,
    "text": "The database passed as an argument has not be created yet.",
    "declaration": {
     "unit": "C3Const3DS",
@@ -4093,7 +4093,7 @@
   {
    "va": "0055B808",
    "ident": 65189,
-   "unit": "_Unit130",
+   "unit": null,
    "text": "The database passed as an argument is the wrong kind of\rdatabase for this function.",
    "declaration": {
     "unit": "C3Const3DS",
@@ -4105,7 +4105,7 @@
   {
    "va": "0055B810",
    "ident": 65190,
-   "unit": "_Unit130",
+   "unit": null,
    "text": "The Name passed to the functions exists but is not the type of object asked for.\rFor example asking for a mesh object with the GetCameraByName3DS function.",
    "declaration": {
     "unit": "C3Const3DS",
@@ -4117,7 +4117,7 @@
   {
    "va": "0055B818",
    "ident": 65191,
-   "unit": "_Unit130",
+   "unit": null,
    "text": "Invalid index %d.",
    "declaration": {
     "unit": "C3Const3DS",
@@ -4129,35 +4129,35 @@
   {
    "va": "0058C720",
    "ident": 65192,
-   "unit": "OSWWin32Context",
+   "unit": null,
    "text": "Incompatible contexts",
    "declaration": null
   },
   {
    "va": "0058C728",
    "ident": 65193,
-   "unit": "OSWWin32Context",
+   "unit": null,
    "text": "Delete context failed",
    "declaration": null
   },
   {
    "va": "0058C730",
    "ident": 65194,
-   "unit": "OSWWin32Context",
+   "unit": null,
    "text": "Context activation failed: %X, %s",
    "declaration": null
   },
   {
    "va": "0058C738",
    "ident": 65195,
-   "unit": "OSWWin32Context",
+   "unit": null,
    "text": "Context deactivation failed",
    "declaration": null
   },
   {
    "va": "005C74EC",
    "ident": 65196,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Cannot allocate socket.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4169,7 +4169,7 @@
   {
    "va": "005C74F4",
    "ident": 65197,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Could not bind socket. Address and port are already in use.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4181,7 +4181,7 @@
   {
    "va": "005C74FC",
    "ident": 65198,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Not all bytes sent.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4193,7 +4193,7 @@
   {
    "va": "005C7504",
    "ident": 65199,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Package Size Too Big.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4205,7 +4205,7 @@
   {
    "va": "005C750C",
    "ident": 65168,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Winsock Initialization Error.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4217,7 +4217,7 @@
   {
    "va": "005C7514",
    "ident": 65169,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Set Size Exceeded.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4229,7 +4229,7 @@
   {
    "va": "005C751C",
    "ident": 65170,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Can not bind in port range (%d - %d)",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4241,7 +4241,7 @@
   {
    "va": "005C7524",
    "ident": 65171,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Invalid Port Range (%d - %d)",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4253,7 +4253,7 @@
   {
    "va": "005C752C",
    "ident": 65172,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Error on call Winsock2 library function %s",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4265,7 +4265,7 @@
   {
    "va": "005C7534",
    "ident": 65173,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Error on loading Winsock2 library (%s)",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4277,7 +4277,7 @@
   {
    "va": "005C753C",
    "ident": 65174,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Resolving hostname %s.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4289,7 +4289,7 @@
   {
    "va": "005C7544",
    "ident": 65175,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Connecting to %s.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4301,7 +4301,7 @@
   {
    "va": "005C754C",
    "ident": 65176,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Connected.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4313,7 +4313,7 @@
   {
    "va": "005C7554",
    "ident": 65177,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Disconnecting.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4325,11 +4325,11 @@
   {
    "va": "005C755C",
    "ident": 65178,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Disconnected.",
    "declaration": {
     "unit": "IdResourceStrings",
-    "name": "RSLogDisconnected",
+    "name": "RSStatusDisconnected",
     "path": "decomp/reference/delphi7/Source/Indy/IdResourceStrings.pas",
     "candidates": 6
    }
@@ -4337,7 +4337,7 @@
   {
    "va": "005C7564",
    "ident": 65179,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "%s",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4349,7 +4349,7 @@
   {
    "va": "005C756C",
    "ident": 65180,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "%s is not a valid service.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4361,7 +4361,7 @@
   {
    "va": "005C7574",
    "ident": 65181,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Socket Error # %d\r\n%s",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4373,7 +4373,7 @@
   {
    "va": "005C757C",
    "ident": 65182,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Interrupted system call.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4385,7 +4385,7 @@
   {
    "va": "005C7584",
    "ident": 65183,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Bad file number.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4397,7 +4397,7 @@
   {
    "va": "005C758C",
    "ident": 65152,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Access denied.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4409,7 +4409,7 @@
   {
    "va": "005C7594",
    "ident": 65153,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Bad address.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4421,7 +4421,7 @@
   {
    "va": "005C759C",
    "ident": 65154,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Invalid argument.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4433,7 +4433,7 @@
   {
    "va": "005C75A4",
    "ident": 65155,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Too many open files.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4445,7 +4445,7 @@
   {
    "va": "005C75AC",
    "ident": 65156,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Operation would block. ",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4457,7 +4457,7 @@
   {
    "va": "005C75B4",
    "ident": 65157,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Operation now in progress.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4469,7 +4469,7 @@
   {
    "va": "005C75BC",
    "ident": 65158,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Operation already in progress.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4481,7 +4481,7 @@
   {
    "va": "005C75C4",
    "ident": 65159,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Socket operation on non-socket.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4493,7 +4493,7 @@
   {
    "va": "005C75CC",
    "ident": 65160,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Destination address required.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4505,7 +4505,7 @@
   {
    "va": "005C75D4",
    "ident": 65161,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Message too long.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4517,7 +4517,7 @@
   {
    "va": "005C75DC",
    "ident": 65162,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Protocol wrong type for socket.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4529,7 +4529,7 @@
   {
    "va": "005C75E4",
    "ident": 65163,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Bad protocol option.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4541,7 +4541,7 @@
   {
    "va": "005C75EC",
    "ident": 65164,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Protocol not supported.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4553,7 +4553,7 @@
   {
    "va": "005C75F4",
    "ident": 65165,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Socket type not supported.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4565,7 +4565,7 @@
   {
    "va": "005C75FC",
    "ident": 65166,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Operation not supported on socket.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4577,7 +4577,7 @@
   {
    "va": "005C7604",
    "ident": 65167,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Protocol family not supported.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4589,7 +4589,7 @@
   {
    "va": "005C760C",
    "ident": 65136,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Address family not supported by protocol family.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4601,7 +4601,7 @@
   {
    "va": "005C7614",
    "ident": 65137,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Address already in use.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4613,7 +4613,7 @@
   {
    "va": "005C761C",
    "ident": 65138,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Cannot assign requested address.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4625,7 +4625,7 @@
   {
    "va": "005C7624",
    "ident": 65139,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Network is down.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4637,7 +4637,7 @@
   {
    "va": "005C762C",
    "ident": 65140,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Network is unreachable.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4649,7 +4649,7 @@
   {
    "va": "005C7634",
    "ident": 65141,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Net dropped connection or reset.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4661,7 +4661,7 @@
   {
    "va": "005C763C",
    "ident": 65142,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Software caused connection abort.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4673,7 +4673,7 @@
   {
    "va": "005C7644",
    "ident": 65143,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Connection reset by peer.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4685,7 +4685,7 @@
   {
    "va": "005C764C",
    "ident": 65144,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "No buffer space available.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4697,7 +4697,7 @@
   {
    "va": "005C7654",
    "ident": 65145,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Socket is already connected.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4709,7 +4709,7 @@
   {
    "va": "005C765C",
    "ident": 65146,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Socket is not connected.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4721,7 +4721,7 @@
   {
    "va": "005C7664",
    "ident": 65147,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Cannot send or receive after socket is closed.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4733,7 +4733,7 @@
   {
    "va": "005C766C",
    "ident": 65148,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Too many references, cannot splice.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4745,7 +4745,7 @@
   {
    "va": "005C7674",
    "ident": 65149,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Connection timed out.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4757,7 +4757,7 @@
   {
    "va": "005C767C",
    "ident": 65150,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Connection refused.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4769,7 +4769,7 @@
   {
    "va": "005C7684",
    "ident": 65151,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Too many levels of symbolic links.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4781,7 +4781,7 @@
   {
    "va": "005C768C",
    "ident": 65120,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "File name too long.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4793,7 +4793,7 @@
   {
    "va": "005C7694",
    "ident": 65121,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Host is down.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4805,7 +4805,7 @@
   {
    "va": "005C769C",
    "ident": 65122,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "No route to host.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4817,7 +4817,7 @@
   {
    "va": "005C76A4",
    "ident": 65123,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Directory not empty",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4829,7 +4829,7 @@
   {
    "va": "005C76AC",
    "ident": 65124,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Host not found.",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4841,7 +4841,7 @@
   {
    "va": "005C76B4",
    "ident": 65125,
-   "unit": "IdResourceStrings",
+   "unit": null,
    "text": "Cannot call TerminateAndWaitFor on FreeAndTerminate threads",
    "declaration": {
     "unit": "IdResourceStrings",
@@ -4853,91 +4853,96 @@
   {
    "va": "00620F68",
    "ident": 65126,
-   "unit": "frmMaterialLibraryInterfaceCollection",
+   "unit": null,
    "text": "Save changes to project ?",
-   "declaration": null
+   "declaration": {
+    "unit": "frmProject",
+    "name": "SSaveChanges",
+    "path": "recovery-editor/src/frmProject/frmProject.pas",
+    "candidates": 5
+   }
   },
   {
    "va": "00635B94",
    "ident": 65127,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Assembler",
    "declaration": null
   },
   {
    "va": "00635B9C",
    "ident": 65128,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Character",
    "declaration": null
   },
   {
    "va": "00635BA4",
    "ident": 65129,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Comment",
    "declaration": null
   },
   {
    "va": "00635BAC",
    "ident": 65130,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Float",
    "declaration": null
   },
   {
    "va": "00635BB4",
    "ident": 65131,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Hexadecimal",
    "declaration": null
   },
   {
    "va": "00635BBC",
    "ident": 65132,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Identifier",
    "declaration": null
   },
   {
    "va": "00635BC4",
    "ident": 65133,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Illegal Char",
    "declaration": null
   },
   {
    "va": "00635BCC",
    "ident": 65134,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Number",
    "declaration": null
   },
   {
    "va": "00635BD4",
    "ident": 65135,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Octal",
    "declaration": null
   },
   {
    "va": "00635BDC",
    "ident": 65104,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Preprocessor",
    "declaration": null
   },
   {
    "va": "00635BE4",
    "ident": 65105,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Reserved Word",
    "declaration": null
   },
   {
    "va": "00635BEC",
    "ident": 65106,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Space",
    "declaration": {
     "unit": "Consts",
@@ -4949,7 +4954,7 @@
   {
    "va": "00635BF4",
    "ident": 65107,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "String",
    "declaration": {
     "unit": "DesignConst",
@@ -4961,89 +4966,89 @@
   {
    "va": "00635BFC",
    "ident": 65108,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Symbol",
    "declaration": null
   },
   {
    "va": "00635C04",
    "ident": 65109,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "%d - %d",
    "declaration": null
   },
   {
    "va": "00635C0C",
    "ident": 65110,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Top Line: %d",
    "declaration": null
   },
   {
    "va": "00635C14",
    "ident": 65111,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Shortcut already exists",
    "declaration": null
   },
   {
    "va": "00635C1C",
    "ident": 65112,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Pascal Files (*.pas;*.pp;*.dpr;*.dpk;*.inc)|*.pas;*.pp;*.dpr;*.dpk;*.inc",
    "declaration": null
   },
   {
    "va": "00635C24",
    "ident": 65113,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "C/C++ Files (*.c;*.cpp;*.h;*.hpp)|*.c;*.cpp;*.h;*.hpp",
    "declaration": null
   },
   {
    "va": "00635C2C",
    "ident": 65114,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "C/C++",
    "declaration": null
   },
   {
    "va": "00635C34",
    "ident": 65115,
-   "unit": "_Unit416",
+   "unit": null,
    "text": "Object Pascal",
    "declaration": null
   },
   {
    "va": "00638464",
    "ident": 65116,
-   "unit": "SynEditTextBuffer",
+   "unit": null,
    "text": "Invalid stringlist index %d",
    "declaration": null
   },
   {
    "va": "0063846C",
    "ident": 65117,
-   "unit": "SynEditTextBuffer",
+   "unit": null,
    "text": "Stringlist capacity cannot be smaller than count",
    "declaration": null
   },
   {
    "va": "006A9C5C",
    "ident": 65118,
-   "unit": "ComConst",
+   "unit": null,
    "text": "OLE error %.8x",
    "declaration": {
-    "unit": "ComConst",
+    "unit": "OleConst",
     "name": "SOleError",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/ComConst.pas",
+    "path": "decomp/reference/delphi7/Source/Vcl/OleConst.pas",
     "candidates": 2
    }
   },
   {
    "va": "006A9C64",
    "ident": 65119,
-   "unit": "ComConst",
+   "unit": null,
    "text": "Method '%s' not supported by automation object",
    "declaration": {
     "unit": "ComConst",
@@ -5055,19 +5060,19 @@
   {
    "va": "006A9C6C",
    "ident": 65088,
-   "unit": "ComConst",
+   "unit": null,
    "text": "Variant does not reference an automation object",
    "declaration": {
-    "unit": "ComConst",
-    "name": "SVarNotObject",
-    "path": "decomp/reference/delphi7/Source/Rtl/Common/ComConst.pas",
+    "unit": "OleConst",
+    "name": "SVarNotAutoObject",
+    "path": "decomp/reference/delphi7/Source/Vcl/OleConst.pas",
     "candidates": 2
    }
   },
   {
    "va": "006A9C74",
    "ident": 65089,
-   "unit": "ComConst",
+   "unit": null,
    "text": "Dispatch methods do not support more than 64 parameters",
    "declaration": {
     "unit": "ComConst",
@@ -5079,7 +5084,7 @@
   {
    "va": "006A9C7C",
    "ident": 65090,
-   "unit": "ComConst",
+   "unit": null,
    "text": "DCOM not installed",
    "declaration": {
     "unit": "ComConst",
@@ -5091,56 +5096,91 @@
   {
    "va": "006DDDE4",
    "ident": 65091,
-   "unit": "frmProject",
+   "unit": null,
    "text": "Save changes to project ?",
-   "declaration": null
+   "declaration": {
+    "unit": "frmProject",
+    "name": "SSaveChanges",
+    "path": "recovery-editor/src/frmProject/frmProject.pas",
+    "candidates": 5
+   }
   },
   {
    "va": "006F76F8",
    "ident": 65092,
-   "unit": "frmLODActorLibrary",
+   "unit": null,
    "text": "Save changes to project ?",
-   "declaration": null
+   "declaration": {
+    "unit": "frmProject",
+    "name": "SSaveChanges",
+    "path": "recovery-editor/src/frmProject/frmProject.pas",
+    "candidates": 5
+   }
   },
   {
    "va": "006FC230",
    "ident": 65093,
-   "unit": "frmResource",
+   "unit": null,
    "text": "Save changes to project ?",
-   "declaration": null
+   "declaration": {
+    "unit": "frmProject",
+    "name": "SSaveChanges",
+    "path": "recovery-editor/src/frmProject/frmProject.pas",
+    "candidates": 5
+   }
   },
   {
    "va": "006FE9AC",
    "ident": 65094,
-   "unit": "frmNewMap",
+   "unit": null,
    "text": "Create New Map",
-   "declaration": null
+   "declaration": {
+    "unit": "frmNewMap",
+    "name": "SCreateNewMap",
+    "path": "recovery-editor/src/frmNewMap/frmNewMap.pas",
+    "candidates": 1
+   }
   },
   {
    "va": "006FE9B4",
    "ident": 65095,
-   "unit": "frmNewMap",
+   "unit": null,
    "text": "Edit Map",
-   "declaration": null
+   "declaration": {
+    "unit": "frmNewMap",
+    "name": "SEditMap",
+    "path": "recovery-editor/src/frmNewMap/frmNewMap.pas",
+    "candidates": 1
+   }
   },
   {
    "va": "00707CA4",
    "ident": 65096,
-   "unit": "frmPalette",
+   "unit": null,
    "text": "Failed to delete camera",
-   "declaration": null
+   "declaration": {
+    "unit": "frmPalette",
+    "name": "rsDeleteCameraFailed",
+    "path": "recovery-editor/src/frmPalette/frmPalette.pas",
+    "candidates": 1
+   }
   },
   {
    "va": "00707CAC",
    "ident": 65097,
-   "unit": "frmPalette",
+   "unit": null,
    "text": "Duplicate camera indentifier",
-   "declaration": null
+   "declaration": {
+    "unit": "frmPalette",
+    "name": "rsDuplicateCamera",
+    "path": "recovery-editor/src/frmPalette/frmPalette.pas",
+    "candidates": 1
+   }
   },
   {
    "va": "0075C6A4",
    "ident": 65098,
-   "unit": "_Unit453",
+   "unit": null,
    "text": "Buffer overflow",
    "declaration": {
     "unit": "TntSystem",
@@ -5152,7 +5192,7 @@
   {
    "va": "0075C6AC",
    "ident": 65099,
-   "unit": "_Unit453",
+   "unit": null,
    "text": "Invalid UTF7",
    "declaration": {
     "unit": "TntSystem",
@@ -5164,7 +5204,7 @@
   {
    "va": "0075E3B8",
    "ident": 65100,
-   "unit": "OleConst",
+   "unit": null,
    "text": "Unable to retrieve a pointer to a running object registered with OLE for %s/%s",
    "declaration": {
     "unit": "OleConst",
@@ -5176,49 +5216,79 @@
   {
    "va": "0078C2D8",
    "ident": 65101,
-   "unit": "WinMain",
+   "unit": null,
    "text": "Untitled",
-   "declaration": null
+   "declaration": {
+    "unit": "WinMain",
+    "name": "sUntitled",
+    "path": "recovery-editor/src/WinMain/WinMain.pas",
+    "candidates": 1
+   }
   },
   {
    "va": "0078C2E0",
    "ident": 65102,
-   "unit": "WinMain",
+   "unit": null,
    "text": "OK to overwrite %s",
-   "declaration": null
+   "declaration": {
+    "unit": "WinMain",
+    "name": "sOverwrite",
+    "path": "recovery-editor/src/WinMain/WinMain.pas",
+    "candidates": 1
+   }
   },
   {
    "va": "0078C2E8",
    "ident": 65103,
-   "unit": "WinMain",
+   "unit": null,
    "text": "Cossacks III Editor",
-   "declaration": null
+   "declaration": {
+    "unit": "WinMain",
+    "name": "sCaption",
+    "path": "recovery-editor/src/WinMain/WinMain.pas",
+    "candidates": 1
+   }
   },
   {
    "va": "0078C2F0",
    "ident": 65072,
-   "unit": "WinMain",
+   "unit": null,
    "text": "data\\maps",
-   "declaration": null
+   "declaration": {
+    "unit": "WinMain",
+    "name": "sDefaultSaveLocation",
+    "path": "recovery-editor/src/WinMain/WinMain.pas",
+    "candidates": 2
+   }
   },
   {
    "va": "0078C2F8",
    "ident": 65073,
-   "unit": "WinMain",
+   "unit": null,
    "text": "data\\maps",
-   "declaration": null
+   "declaration": {
+    "unit": "WinMain",
+    "name": "sDefaultSaveLocation",
+    "path": "recovery-editor/src/WinMain/WinMain.pas",
+    "candidates": 2
+   }
   },
   {
    "va": "0078C300",
    "ident": 65074,
-   "unit": "WinMain",
+   "unit": null,
    "text": "Save changes to %s ?",
-   "declaration": null
+   "declaration": {
+    "unit": "WinMain",
+    "name": "sSaveChanges",
+    "path": "recovery-editor/src/WinMain/WinMain.pas",
+    "candidates": 1
+   }
   },
   {
    "va": "00A1F3D8",
    "ident": 65075,
-   "unit": "OSWPersistentClasses",
+   "unit": null,
    "text": "Invalid file signature",
    "declaration": {
     "unit": "OSWPersistentClasses",
@@ -5230,7 +5300,7 @@
   {
    "va": "00A1F3E0",
    "ident": 65076,
-   "unit": "OSWPersistentClasses",
+   "unit": null,
    "text": ": unknown archive version ",
    "declaration": {
     "unit": "PersistentClasses",
@@ -5242,7 +5312,7 @@
   {
    "va": "00A1F3E8",
    "ident": 65077,
-   "unit": "OSWPersistentClasses",
+   "unit": null,
    "text": "Broken ObjectList archive",
    "declaration": {
     "unit": "PersistentClasses",
@@ -5254,7 +5324,7 @@
   {
    "va": "00A1F3F0",
    "ident": 65078,
-   "unit": "OSWPersistentClasses",
+   "unit": null,
    "text": "Invalid list index",
    "declaration": {
     "unit": "PersistentClasses",

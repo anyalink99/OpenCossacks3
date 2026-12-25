@@ -1,0 +1,940 @@
+# Corrections and additions for tools/editor_decl.py; they win over the derived declarations.
+# unit U | class C (of that unit; also gives a class without a known unit its unit)
+#   +OFFSET Name: Type            field             Name: Type               type of a derived field
+#   @ADDRESS declaration          method, or routine of the unit when no class is open
+#   property declaration          without Name      leaves a derived property out
+#   library                       (after unit) Delphi's own unit is used, no declarations are written
+#   protected Name                method that callers in other units do not see
+#   first Name, Name              static methods that the class lists before all others (this changes the code of callers)
+#   type SIZE declaration         new type, or the text of a type of the Linux type information
+#   member TRecord.Old = New      name of a record member
+#   var @ADDRESS Name: Type       const Name = Value       uses Unit
+
+unit OSWApplicationFileIO
+  @004D46A0 function CreateFileStream(const FileName: string; Mode: Word = fmOpenRead or fmShareDenyWrite; InMemory: Boolean = False): TStream
+  @004D453C function OSWFindFirst(const Path: string; Attr: Integer; out F: TSearchRec): Integer
+  @004D4568 function OSWFindNext(var F: TSearchRec): Integer
+  @004D4570 procedure OSWFindClose(var F: TSearchRec)
+  var @00A28EA4 vApplicationFileIO: TOSWApplicationFileIO
+
+unit OSWBaseMeshSilhouette
+  class TFaceGroupConnectivity
+    @00507C98 constructor Create(PrecomputeFaceNormal: Boolean)
+  class TOSWBaseMeshConnectivity
+    @00507F14 constructor Create(PrecomputeFaceNormal: Boolean)
+    @0050803C procedure CreateSilhouette(const SilhouetteParameters: TOSWSilhouetteParameters; var ASilhouette: TOSWSilhouette; AddToSilhouette: Boolean)
+
+unit OSWBitmapFont
+  class TOSWCustomBitmapFont
+    property MaxChar: Integer read FGlyphCount write SetMaxChar
+
+unit OSWCadencer
+  class TASAPHandler
+    +C FTimer: Cardinal
+
+unit OSWConversions
+  class TOSWDC_Boolean
+    @00A1DC08 class function ToData(const S: string; const AValue): Boolean
+    @00A1DC98 class function ToString(const AValue; out S: string): Boolean
+  class TOSWDC_Byte
+    @00A1DCF4 class function ToData(const S: string; const AValue): Boolean
+    @00A1DD10 class function ToString(const AValue; out S: string): Boolean
+  class TOSWDC_Double
+    @00A1DD44 class function ToData(const S: string; const AValue): Boolean
+    @00A1DD64 class function ToString(const AValue; out S: string): Boolean
+  class TOSWDC_Integer
+    @00A1DACC class function ToData(const S: string; const AValue): Boolean
+    @00A1DB10 class function ToString(const AValue; out S: string): Boolean
+  class TOSWDC_LongWord
+    @00A1DE88 class function ToData(const S: string; const AValue): Boolean
+    @00A1DECC class function ToString(const AValue; out S: string): Boolean
+  class TOSWDC_Single
+    @00A1DB78 class function ToData(const S: string; const AValue): Boolean
+    @00A1DB98 class function ToString(const AValue; out S: string): Boolean
+  class TOSWDC_String
+    @00A1DA98 class function ToData(const S: string; const AValue): Boolean
+    @00A1DAAC class function ToString(const AValue; out S: string): Boolean
+  class TOSWDC_Word
+    @00A1DDD4 class function ToData(const S: string; const AValue): Boolean
+    @00A1DE1C class function ToString(const AValue; out S: string): Boolean
+  class TOSWDataConvertor_Base
+    @00A1DA8C class function ToString(const AValue; out S: string): Boolean
+    @00A1DA94 class function ToData(const S: string; const AValue): Boolean
+
+unit OSWCrossPlatform
+  @00A13FAC function Int64ToKStringFormatted(const AValue: Int64): string
+  @00A14048 function ProcessMemory: Integer
+  @00A13AE8 function OSWGetFileVersion(S: string; var Index, Index2, Index3, Index4: Integer): Boolean
+
+unit OSWGeometry
+  var @00A28BA8 XTexPoint: TTexPoint
+  var @00A28BB0 YTexPoint: TTexPoint
+  var @00A28BB8 XYTexPoint: TTexPoint
+  var @00A28BC0 NullTexPoint: TTexPoint
+  var @00A28BF8 NullVector: TAffineVector
+  @004B7A80 function Tan(const X: Extended): Extended
+  type 48 TXQuadrangle = array[0..3] of TAffineVector
+  @004B7D80 function MaxFloat(const AValue, AValue2: Double): Double
+  @004B7E70 function MaxFloat(const AValue, AValue2, AValue3: Extended): Extended
+  @004B7660 function RadToDeg(const Radians: Extended): Extended
+  @004B7940 function ArcSin(const Value: Extended): Extended
+  @004B4C30 procedure RotateVector(var V: TVector; const Axis: TVector; const Angle: Single)
+  @004B3478 procedure MakeVector(var V: TVector; const V2: TVector)
+  var @00A28D70 cZero: Single
+  var @00A28D74 cOne: Single
+
+unit OSWGeometryBB
+  type 128 THmgBoundingBox = array[0..7] of TVector
+
+unit OSWGraphics
+  class TOSWBitmap32
+    @004D3DC0 procedure ReadPixels(const Area: TRect)
+
+unit OSWGraphicsFormats
+  class TOSWGraphicFormats
+    @004F80CC class function LoadPictureFromFileStream(const FileName: string; Picture: TPicture; Stream: TStream = nil): Boolean
+
+unit OSWGui
+  type 1 TOSWControlEvent = (ceMouse, ceKeyPress, ceFocuseAble, ceDrag)
+  type 1 TOSWControlEvents = set of TOSWControlEvent
+  class TOSWBaseGuiControl
+    +170 FEvents: TOSWControlEvents
+    property Events: TOSWControlEvents read FEvents write FEvents
+
+unit OSWKeyboard
+  class TOSWKeyboard
+    @005BB6C8 class function IsKeyDown(Key: Word): Boolean
+
+unit OSWLensFlare
+  class TOSWTextureLensFlare
+    @00598A7C procedure Lerp(ALensFlare, ALensFlare2: TOSWTextureLensFlare; Value: Single; ATextures: Boolean)
+
+unit OSWMisc
+  type 8 TProgressEvent = procedure(const ProgressTime: TProgressTimes) of object
+  class TOSWCadenceAbleComponentProxy
+    +30 FOnProgress: TProgressEvent
+  class TOSWCoordinates
+    +1C FCoords: TVector
+    property X: Single index 0 read FCoords[0] write SetCoordinate
+    property Y: Single index 1 read FCoords[1] write SetCoordinate
+    property Z: Single index 2 read FCoords[2] write SetCoordinate
+    property AsString: string read GetAsString
+    property W: Single index 3 read FCoords[3] write SetCoordinate
+  class TOSWNodes
+    @00A12B0C procedure Update(Item: TCollectionItem)
+    @00A12B80 procedure EndUpdate
+
+unit OSWObjects
+  type 56 TPlaneVertexData = record Position, Normal, Tangent, Binormal: TAffineVector; TexCoord: TVector2f; end
+  class TOSWCube
+    +A8 FCubeSize: TAffineVector
+    property CubeWidth: Single read FCubeSize[0] write SetCubeWidth
+    property CubeHeight: Single read FCubeSize[1] write SetCubeHeight
+    property CubeDepth: Single read FCubeSize[2] write SetCubeDepth
+  class TOSWPlane
+    +CC FMesh: array of array of TPlaneVertexData
+
+unit OSWOpenGLTokens
+  const GL_TEXTURE_2D = $0DE1
+
+unit OSWParticleFX
+  class TOSWParticleList
+    FOwner: TOSWParticleFXManager
+
+unit OSWScene
+  class TOSWBaseSceneObject
+    first Get, GetCount, RecAbsoluteMatrixChanged, GetUseIdentityMatrix, SetUseIdentityMatrix, SetChildrenUseIdentityMatrix
+    first GetUseNoChildrenRecTransformationChanged, SetUseNoChildrenRecTransformationChanged, GetOrCreateChildren
+    first GetOrCreateBehaviour, AddNewBehaviour, GetOrCreateEffect, AddNewEffect, RebuildMatrix, BuildMatrix, BuildAbsoluteMatrix
+    first ForceLocalMatrix, ForceAbsoluteMatrix, AbsoluteMatrix, AbsoluteMatrixAsAddress, UnscaleMatrix, UnscaleAbsoluteMatrix
+    first GetAbsoluteScale, InvAbsoluteMatrix, InvAbsoluteMatrixAsAddress, GetAbsoluteDirection, SetAbsoluteDirection
+    first GetAbsoluteUp, SetAbsoluteUp, AbsoluteRight, GetAbsolutePosition, SetAbsolutePosition, AbsolutePositionAsAddress
+    first AbsolutexVector, AbsoluteYVector, AbsoluteZVector, AbsoluteToLocal, LocalToAbsolute, Right, LeftVector
+  class TOSWSceneBuffer
+    +123 FContextOptions: TContextOptions
+    FCamera: TOSWCamera
+    property ContextOptions: TContextOptions read FContextOptions write SetContextOptions
+
+unit OSWSerializer
+  class TOSWParserStruct
+    @00A18768 function ReadAsColor(Name: string; const Default: TVector; Components: Byte = 4): TVector
+    @00A18B68 function ReadAsVector(Name: string; const Default: TVector; Components: Byte = 4): TVector
+    @00A18E3C procedure WriteAsColor(Name: string; const Value: TVector; Components: Byte = 4)
+    @00A191FC procedure WriteAsVector(Name: string; const Value: TVector; Components: Byte = 4)
+    @00A19414 function ReadAsAffineVector(Name: string; const Def: TAffineVector; Count: Byte = 3): TAffineVector
+    @00A19520 procedure WriteAsAffineVector(Name: string; const Value: TAffineVector; Count: Byte = 3)
+    @00A18DB0 procedure WriteAsByte(Name: string; Value: Byte)
+    @00A196D8 procedure WriteAsVector2f(Name: string; Value: TVector2f)
+
+unit OSWSilhouette
+  class TBaseConnectivity
+    @004D7058 constructor Create(PrecomputeFaceNormal: Boolean)
+    @004D707C procedure CreateSilhouette(const SilhouetteParameters: TOSWSilhouetteParameters; var ASilhouette: TOSWSilhouette; AddToSilhouette: Boolean)
+  class TConnectivity
+    @004D708C constructor Create(PrecomputeFaceNormal: Boolean)
+    @004D71DC procedure CreateSilhouette(const SilhouetteParameters: TOSWSilhouetteParameters; var ASilhouette: TOSWSilhouette; AddToSilhouette: Boolean)
+  class TOSWSilhouette
+    +4 FVertices: TVectorList
+
+unit OSWSound
+  var @00A2A018 cOSWSoundVolumeGroupNames: array[TOSWSoundVolumeGroup] of string
+
+unit OSWState
+  var @00A2F778 vBindTextureCount: Integer
+
+unit OSWTexture
+  var @00A37EC0 vOSWTextureImageClasses: TList
+  var @00A37EC8 vTIEClass: TList
+  var @00A37ECC vTIEEditor: TList
+  @005049CC function ConvertWinColor(AColor: TColor; Alpha: Single = 1): TVector
+  class TOSWColor
+    +18 FColor: TVector
+    property Red: Single index 0 read FColor[0] write SetColorComponent
+    property Green: Single index 1 read FColor[1] write SetColorComponent
+    property Blue: Single index 2 read FColor[2] write SetColorComponent
+    property Alpha: Single index 3 read FColor[3] write SetColorComponent
+    property Color: TVector read FColor write SetColorVector
+  class TOSWCubeMapImage
+    +30 FPicture: array[0..5] of TPicture
+    +48 PictureFileName: array[0..5] of string
+  class TOSWPictureImage
+    FBitmap: TOSWBitmap32
+
+unit OSWVectorFileObjects
+  var @00A29DCC vSkinnedMeshesCount: Integer
+  var @00A29DD0 vSkinnedMeshesLerpCount: Integer
+  var @00A29DD4 vSkinnedMeshesBlendCount: Integer
+  var @00A29DD8 vSkinnedMeshesLerpBlendCount: Integer
+  var @00A29DDC vBonesCount: Integer
+  var @00A29DE0 vGPUSkinnedMeshesCount: Integer
+  var @00A29DE4 vGPUSkinnedMeshesLerpCount: Integer
+  var @00A29DE8 vGPUBonesCount: Integer
+  var @00A29DC8 vGLVectorFileObjectsAllocateMaterials: Boolean
+  class TFaceGroup
+    FOwner: TFaceGroups
+  class TOSWBaseMesh
+    first SetUseMeshMaterials, SetMaterialLibrary, SetLightmapLibrary, SetNormalsOrientation, SetOverlaySkeleton, SetAutoScaling
+
+unit OSWVectorTypes
+  type 64 TMatrix4f = array[0..3] of TVector4f
+
+unit OSWWin32Viewer
+  class TOSWSceneViewer
+    @0058ECA4 procedure WMPaint(var Message: TWMPaint); message WM_PAINT
+    property OnMouseDown
+    property OnMouseMove
+    property OnMouseUp
+
+unit OSWWindowsFont
+  class TOSWWindowsBitmapFont
+    +54 FBitmap: TBitmap
+    @00554CE0 procedure LoadWindowsFont(AFont: TFont; const CharList: string; FixWidth, FixHeight, CharX, CharY: Integer)
+    property Bitmap: TBitmap read FBitmap
+
+unit OSWXOpenGL
+  var @00A37E0C xglTexCoord2f: procedure(s, t: Single); stdcall
+  var @00A37E10 xglTexCoord2fv: procedure(v: Pointer); stdcall
+
+unit SynEdit
+  uses SynEditTypes
+  type 1 TSynEditorOption = (eoAltSetsColumnMode, eoAutoIndent, eoAutoSizeMaxScrollWidth, eoDisableScrollArrows, eoDragDropEditing, eoDropFiles, eoEnhanceHomeKey, eoEnhanceEndKey, eoGroupUndo, eoHalfPageScroll, eoHideShowScrollbars, eoKeepCaretX, eoNoCaret, eoNoSelection, eoRightMouseMovesCursor, eoScrollByOneLess, eoScrollHintFollows, eoScrollPastEof, eoScrollPastEol, eoShowScrollHint, eoShowSpecialChars, eoSmartTabDelete, eoSmartTabs, eoSpecialLineDefaultFg, eoTabIndent, eoTabsToSpaces, eoTrimTrailingSpaces)
+  type 4 TSynEditorOptions = set of TSynEditorOption
+  type 1 TSynReplaceAction = (raCancel, raSkip, raReplace, raReplaceAll)
+  type 1 TSynStatusChange = (scAll, scCaretX, scCaretY, scLeftChar, scTopLine, scInsertMode, scModified, scSelection, scReadOnly)
+  type 2 TSynStatusChanges = set of TSynStatusChange
+  type 8 TGutterClickEvent = procedure(Sender: TObject; Button: TMouseButton; X, Y, Line: Integer; Mark: TSynEditMark) of object
+  type 8 TReplaceTextEvent = procedure(Sender: TObject; const ASearch, AReplace: string; Line, Column: Integer; var Action: TSynReplaceAction) of object
+  type 8 TSpecialLineColorsEvent = procedure(Sender: TObject; Line: Integer; var Special: Boolean; var FG, BG: TColor) of object
+  type 8 TStatusChangeEvent = procedure(Sender: TObject; Changes: TSynStatusChanges) of object
+  class TCustomSynEdit
+    +224 FCaretX: Integer
+    +228 FLastCaretX: Integer
+    +22C FCaretY: Integer
+    +244 FLines: TStrings
+    +254 FLinesInWindow: Integer
+    +258 FLeftChar: Integer
+    +278 FTextHeight: Integer
+    +280 FTopLine: Integer
+    +284 FHighlighter: TSynCustomHighlighter
+    +290 FUndoList: TSynEditUndoList
+    +2F2 FWantReturns: Boolean
+    +2F3 FWantTabs: Boolean
+    +300 FGutter: TSynGutter
+    +304 FTabWidth: Integer
+    +328 FSearchEngine: TSynEditSearchCustom
+    +348 FOnChange: TNotifyEvent
+    +368 FOnGutterClick: TGutterClickEvent
+    +398 FOnReplaceText: TReplaceTextEvent
+    +3A0 FOnSpecialLineColors: TSpecialLineColorsEvent
+    +3D0 FOnStatusChange: TStatusChangeEvent
+    @0063F078 function GetSelAvail: Boolean
+    @0063F700 function GetSynText: string
+    @0063F030 function GetFont: TFont
+    @006434BC procedure SetCaretX(Value: Integer)
+    @006434DC procedure SetCaretY(Value: Integer)
+    @0064353C function GetCaretXY: TBufferCoord
+    @00643594 function GetDisplayXY: TDisplayCoord
+    @00643B08 procedure SetLeftChar(Value: Integer)
+    @00644C84 procedure SetTopLine(Value: Integer)
+    @00643C68 procedure SetLines(Value: TStrings)
+    @006464B8 function GetCanUndo: Boolean
+    @006464E0 function GetCanRedo: Boolean
+    @00646508 function GetCanPaste: Boolean
+    @00648184 procedure SetHighlighter(const Value: TSynCustomHighlighter)
+    @0064B2C8 function GetSelStart: Integer
+    @0064B420 procedure SetSelStart(const Value: Integer)
+    @0064B4A8 procedure SetSelTextExternal(const Value: string)
+    @0064B7EC procedure SetTabWidth(Value: Integer)
+    @0064C078 function GetOptions: TSynEditorOptions
+    @0064C084 procedure SetOptions(Value: TSynEditorOptions)
+    @0064F2B8 procedure SetSearchEngine(Value: TSynEditSearchCustom)
+    @0064F54C procedure SetSelLength(const Value: Integer)
+    @0064FD80 procedure SetWantReturns(Value: Boolean)
+    @0064FD88 procedure SetWantTabs(Value: Boolean)
+    @006435EC procedure SetCaretXY(const Value: TBufferCoord)
+    @0064ADC0 procedure ClearSelection
+    @0063E6F0 procedure CopyToClipboard
+    @0063E7C0 procedure CutToClipboard
+    @0064E55C procedure InvalidateLine(Line: Integer)
+    @00642A58 procedure PasteFromClipboard
+    @00646638 procedure Redo
+    @0063E3B4 function RowColumnToPixels(const RowCol: TDisplayCoord): TPoint
+    @0064B8D4 function SearchReplace(const ASearch, AReplace: string; AOptions: TSynSearchOptions): Integer
+    @00642FC0 procedure SelectAll
+    @00646EC0 procedure Undo
+    @0064F378 function GetPositionOfMouse(out APos: TBufferCoord): Boolean
+    property CanPaste: Boolean read GetCanPaste
+    property CanRedo: Boolean read GetCanRedo
+    property CanUndo: Boolean read GetCanUndo
+    property CaretX: Integer read FCaretX write SetCaretX
+    property CaretXY: TBufferCoord read GetCaretXY write SetCaretXY
+    property CaretY: Integer read FCaretY write SetCaretY
+    property DisplayXY: TDisplayCoord read GetDisplayXY
+    property Font: TFont read GetFont write SetFont
+    property Gutter: TSynGutter read FGutter
+    property Highlighter: TSynCustomHighlighter read FHighlighter write SetHighlighter
+    property LeftChar: Integer read FLeftChar write SetLeftChar
+    property LineHeight: Integer read FTextHeight
+    property LinesInWindow: Integer read FLinesInWindow
+    property TopLine: Integer read FTopLine write SetTopLine
+    property Lines: TStrings read FLines write SetLines
+    property Options: TSynEditorOptions read GetOptions write SetOptions
+    property SearchEngine: TSynEditSearchCustom read FSearchEngine write SetSearchEngine
+    property SelAvail: Boolean read GetSelAvail
+    property SelLength: Integer write SetSelLength
+    property SelStart: Integer read GetSelStart write SetSelStart
+    property SelText: string write SetSelTextExternal
+    property TabWidth: Integer read FTabWidth write SetTabWidth
+    property Text: string read GetSynText write SetText
+    property UndoList: TSynEditUndoList read FUndoList
+    property WantReturns: Boolean read FWantReturns write SetWantReturns
+    property WantTabs: Boolean read FWantTabs write SetWantTabs
+    property OnChange: TNotifyEvent read FOnChange write FOnChange
+    property OnGutterClick: TGutterClickEvent read FOnGutterClick write FOnGutterClick
+    property OnReplaceText: TReplaceTextEvent read FOnReplaceText write FOnReplaceText
+    property OnSpecialLineColors: TSpecialLineColorsEvent read FOnSpecialLineColors write FOnSpecialLineColors
+    property OnStatusChange: TStatusChangeEvent read FOnStatusChange write FOnStatusChange
+    @00644C78 procedure SetText(const Value: string)
+    @006481E4 procedure SetBorderStyle(Value: TBorderStyle)
+    property BorderStyle: TBorderStyle read FBorderStyle write SetBorderStyle
+    property OnEnter
+    property OnExit
+    property PopupMenu
+    @00643974 procedure SetFont(const Value: TFont)
+    @0063F71C procedure SetSynText(const Value: string)
+    property OnKeyDown
+    property OnKeyPress
+    property OnKeyUp
+    property OnMouseDown
+    property OnMouseMove
+    property OnMouseUp
+  class TSynEditMark
+
+unit SynEditTextBuffer
+  class TSynEditUndoList
+    @00639AE0 procedure SetMaxUndoActions(const Value: Integer)
+    property MaxUndoActions: Integer write SetMaxUndoActions
+
+unit SynEditTypes
+  type 1 TSynSearchOption = (ssoMatchCase, ssoWholeWord, ssoBackwards, ssoEntireScope, ssoSelectedOnly, ssoReplace, ssoReplaceAll, ssoPrompt)
+  type 1 TSynSearchOptions = set of TSynSearchOption
+  type 8 TBufferCoord = record Char: Integer; Line: Integer; end
+  type 8 TDisplayCoord = record Column: Integer; Row: Integer; end
+
+unit XAnimation
+  type 1 TXAnimationCyclesOption = (acoSkipActions, acoRandomCycle, acoRandomFrame, acoSmoothAnimation)
+  type 1 TXAnimationCyclesOptions = set of TXAnimationCyclesOption
+  class TXAnimationCycles
+    +50 FOptions: TXAnimationCyclesOptions
+  class TXAnimationsLibrary
+    FTrackPointLibrary: TXTrackPointLibrary
+    @009EEB8C function Count: Integer
+
+unit XBaseActor
+  var @00A2A35C vMeshesTriangleCount: Integer
+  var @00A2A360 vMeshesRenderCount: Integer
+  var @00A2A364 vTransformMeshesBlendCount: Integer
+  var @00A2A368 vTransformMeshesLerpBlendCount: Integer
+
+unit XBrush
+  type 1 TXHeightBrushMode = (hbmNone, hbmRaise, hbmLower, hbmSmooth, hbmPlateau, hbmRandom)
+  type 1 TXMaskBrushMode = (mbmNone, mbmDraw, mbmClear, mbmFill)
+  type 20 TXBrushColorPaint = record Smooth: Boolean; Mode: TXBrushColorOp; Color: TVector; end
+  type 16 TXBrushDecalPaint = record Name: string; Angle: Single; Width: Single; Height: Single; end
+  type 4 TXBrushPatternPaint = record Name: string; end
+
+unit XButton
+  class TXButtonCollection
+    property MaterialLibrary: TXMaterialLibraryInterface read FMaterialLibraryInterface write FMaterialLibraryInterface
+    @005935F4 procedure Exchange(Index1, Index2: Cardinal)
+
+unit XCamera
+  member TXCameraRestrictInfo.Member1074 = SphereHeightMin
+  member TXCameraRestrictInfo.Member1075 = SphereLengthMin
+  member TXCameraInfo.Member1078 = MoveSpeedToMark
+  member TXCameraInfo.Member1140 = TurnSpeedToMark
+  member TXCameraInfo.Member0535 = TrackingDistance
+  member TXCameraInfo.Member0538 = MarkObjectName
+  member TXCameraInfo.Member0537 = MarkObjectPlayerName
+  member TXCameraInfo.Member0536 = AutoRayCast
+
+unit XCameraTrack
+  type 1 TXRotationMode = (rmNone, rmBeforeMove, rmAfterMove, rmSameTimeMove)
+  type 1 TXLerpMode = (lmLerp, lmSpline)
+  type 1 TXAccelerationMode = (amLinear, amSin, amSqr, amSqrt)
+  class TXCameraTrack
+    +10 FMovementMode: TXMovementMode
+  class TXCameraTrackList
+    @005B0D98 procedure SetCamera(Value: TXCamera)
+    property Camera: TXCamera read FCamera write SetCamera
+  class TXCameraTrackPoint
+    +8 FRotationMode: TXRotationMode
+    +9 FLerpModeMove: TXLerpMode
+    +A FLerpModeLocalMove: TXLerpMode
+    +B FAccelerationModeMove: TXAccelerationMode
+    +C FAccelerationModeLocalMove: TXAccelerationMode
+
+unit XCliff
+  member TXCliffInf.Field6 = Changed
+
+unit XColorTable
+  class TXColorTableItem
+    +4 FSkyDomeHorizon: TColorVector4b
+    +8 FSkyDomeTop: TColorVector4b
+    +C FFog: TColorVector4b
+    +10 FAmbient: TColorVector4b
+    +14 FCloudFogColor: TColorVector4b
+    +18 FCloudColor: TColorVector4b
+    +1C FLSAmbient: TColorVector4b
+    +20 FLSDiffuse: TColorVector4b
+    +24 FLSSpecular: TColorVector4b
+    +28 FMoonAmbient: TColorVector4b
+    +2C FMoonDiffuse: TColorVector4b
+    +30 FMoonSpecular: TColorVector4b
+    +34 FShadowBlendingDiffuse: TColorVector4b
+    +4C FCloudFogBackColor: TColorVector4b
+    FFogMode: TFogMode
+    FHFogMode: TFogMode
+    +41 FFogBack: TColorVector4b
+    property FogBack: TColorVector4b read FFogBack write FFogBack
+
+unit XConst
+  var @00A2A2E0 vConstLODFactor: Single
+
+unit XCover
+  class TXCoverManager
+    +18 Meshes: TXCoverMeshLibrary
+  class TXCoverMeshLibrary
+    +C RenderMeshCount: Integer
+    +10 RenderTrisCount: Integer
+  class TXCoverObj
+    +4 MeshIndices: TIntegerList
+    +8 MeshFreqs: TSingleList
+    +C MaterialIndices: TIntegerList
+    +10 MaxFreq: Single
+    +14 AverageFreq: Single
+    +18 MinFreq: Single
+    +1C LerpPower: Single
+    +20 Depth: Single
+    +24 AverageDist: Single
+    +28 Rand: Single
+    +2C Season: Integer
+    +30 NumCells: Integer
+
+unit XDMScript
+  class TXDMScript
+    +50 FCurrentMachine: TXStateMachine
+    +70 ParserSelectGlobal: TOSWParserStruct
+    +94 FFrameworkProgram: TDSProgram
+    property FrameworkProgram: TDSProgram read FFrameworkProgram
+
+unit XDecal
+  class TXDecalCollection
+    @00987664 procedure LoadFromFile(const S: string)
+  class TXDecalManager
+    @00987C4C function AddNewDecal: TXDecal
+    @00987CFC function AddNewDecal(AName: string): TXDecal
+    @00987DA4 function AddNewDecal(AParent: TOSWBaseSceneObject; AName: string): TXDecal
+
+unit XDecalSet
+  class TXDecalSetManager
+    @0097E3BC procedure BuildConnections(AName: string; List: TAffineVectorList; ADecal: TObject; AInfo: TXDecalInfo; Switched, ModifyPattern: Boolean)
+    @0097F500 function BuildConnectionsAndBridges(AName: string; APoints: TAffineVectorList; AStartDecal: TXDecal; AStartDecalInfo: TXDecalInfo; const ADirection: TAffineVector; ASwitched, AEnd: Boolean; AStraightDistance: Single; ACheck: Boolean): Boolean
+    @00981C04 procedure BuildRiverConnections(AName: string; APoints: TAffineVectorList; AStartDecal: TXDecal; AStartDecalInfo: TXRiverDecalInfo; AStart, ADelta, AEndStart, AEndDelta, ASwitched, AParam: Boolean)
+  class TXRiverDecalSubset
+    +38 FBridges: TXBridgePatternFreqs
+    property Bridges: TXBridgePatternFreqs read FBridges write FBridges
+
+unit XEnvironment
+  class TXEnvironment
+    @005BAAD0 function LensFlareCoordsEx(SunriseHour, SunriseMinute, SunriseSecond, DawnHour, DawnMinute, DawnSecond: Word; ZOffset, Angle: Single): TVector
+
+unit XGameObject
+  type 1 TXGameObjectTagUpdate = (gotuSTO, gotuSTP, gotuSTA, gotuTagStates, gotuNeedToRecord)
+  type 1 TXGameObjectTagUpdates = set of TXGameObjectTagUpdate
+  class TXGameObject
+    @00938AD4 procedure AddNewGameObject(const AName, ARace: string; A1, A2, A3, A4, A5, A6, A7: TXBaseProperty)
+    @0093A6C4 procedure SetRunProperties(AProperties: TXProperties; const APosition: TAffineVector; A1, A2, A3, A4, A5, A6, A7: TXBaseProperty)
+    +190 FTagUpdates: TXGameObjectTagUpdates
+
+unit XGameObjectsGrid
+  class TXGameObjectsGrid
+    +1C FGridFormat: TXGridFormat
+    @0093582C procedure HeightReflect
+    property GridFormat: TXGridFormat read FGridFormat write SetGridFormatChanged
+    without GridFormatChanged
+    property MinCols: Integer read Member1072 write Member1072
+    property MaxCols: Integer read Member1062 write Member1062
+    property NeedDefragmentation: Boolean read FField0529 write FField0529
+
+unit XGlobalCover
+  uses XPattern
+  uses XDecal
+  class TXAngleRange
+    +4 FMinAngle: Single
+    +8 FMaxAngle: Single
+    +C FPatterns: TXGlobalPatternList
+    property MinAngle: Single read FMinAngle write FMinAngle
+    property MaxAngle: Single read FMaxAngle write FMaxAngle
+    property GlobalPatternList: TXGlobalPatternList read FPatterns write FPatterns
+  class TXGlobalPattern
+    +4 FPatternName: string
+    +8 FPattern: TXPattern
+    +C FDecalName: string
+    +10 FDecal: TXDecal
+    +14 FFrequency: Single
+    property PatternName: string read FPatternName write FPatternName
+    property Pattern: TXPattern read FPattern write FPattern
+    property DecalName: string read FDecalName write FDecalName
+    property Decal: TXDecal read FDecal write FDecal
+    property Frequency: Single read FFrequency write FFrequency
+  class TXGlobalTile
+    +4 FTileName: string
+    +8 FTileIndex: Integer
+    +C FAngleRanges: TXAngleRangeList
+    property TileName: string read FTileName write FTileName
+    property TileIndex: Integer read FTileIndex write FTileIndex
+    property AngleRangeList: TXAngleRangeList read FAngleRanges write FAngleRanges
+
+unit XGlobalMap
+  class TXBridgeInfo
+    +4 Position: TAffineVector
+    +10 Direction: TAffineVector
+    +1C FRiverDecal: TXDecal
+    +20 FNeedDecal: Boolean
+    +24 FRiverSubsetIndex: Integer
+    +28 FBridgeIndex: Integer
+    property RiverDecal: TXDecal read FRiverDecal write FRiverDecal
+    property NeedDecal: Boolean read FNeedDecal write FNeedDecal
+    property RiverSubsetIndex: Integer read FRiverSubsetIndex write FRiverSubsetIndex
+    property BridgeIndex: Integer read FBridgeIndex write FBridgeIndex
+
+unit XGroup
+  class TXGroup
+    +E4 FStretchBrushCols: Integer
+    +E8 FStretchBrushTrgPos: TAffineVector
+    +F4 FStretchBrushTrgAngle: Single
+    +F8 FStretchBrushHDir: TAffineVector
+    +108 FStretchBrushTag: Integer
+    property StretchBrushCols: Integer read FStretchBrushCols write FStretchBrushCols
+    property StretchBrushTrgPos: TAffineVector read FStretchBrushTrgPos write FStretchBrushTrgPos
+    property StretchBrushTrgAngle: Single read FStretchBrushTrgAngle write FStretchBrushTrgAngle
+    property StretchBrushHDir: TAffineVector read FStretchBrushHDir write FStretchBrushHDir
+    property StretchBrushTag: Integer read FStretchBrushTag write FStretchBrushTag
+
+unit XGroupDataViewer
+  class TXGroupDataViewerCollection
+    FOwner: TXGroupDataViewer
+
+unit XHeightField
+  type 1 THeightFieldCacheFlag = (cfSectors, cfCoordinates)
+  type 1 THeightFieldCacheFlags = set of THeightFieldCacheFlag
+  class TXHeightField
+    +148 FCacheFlags: THeightFieldCacheFlags
+
+unit XLODActor
+  class TXLODActor
+    @00579840 procedure RemoveLOD(Index, Index2: Integer)
+    protected SaveToFile
+
+unit XLODProxyActor
+  class TXLODProxyActor
+    +AC FStartFrame: Integer
+    +B0 FEndFrame: Integer
+    +C8 FStartFrameBlend: Integer
+    +CC FEndFrameBlend: Integer
+    +F0 FAnimationIndex: Integer
+    FMasterObject: TXLODActor
+
+unit XLan
+  type 1 TXLanMode = (lmNone, lmClient, lmOpenServer, lmCloseServer)
+  class TXLan
+    +1C FMode: TXLanMode
+
+unit XLightPatterns
+  class TXLensFlareDataList
+    @0095CF7C constructor Create
+    @0095D014 procedure Clear
+  class TXLightPatterns
+    @00960260 procedure DoProgress(const DT: TProgressTimes)
+
+unit XLightShader
+  type 1 TXShaderRegister = (srShadowColor, srEyePos, srCameraMVM, srFogMode, srShadowed, srVertexColor, srTexShadow, srNewTime, srTexGen, srShadowSize, srPostProc)
+  type 2 TXShaderRegisters = set of TXShaderRegister
+  class TXCustomShader
+    +10 FFlags: TXShaderRegisters
+    property ShaderRegisters: TXShaderRegisters read FFlags write FFlags
+    property UsedTexLevels: TIntegerList read FIntegers
+    property TangentSpace: Boolean read F28 write F28
+    property BoneMatrices: Boolean read F29 write F29
+    property BoneMatricesCount: Integer read F2C write F2C
+    without Integers
+  class TXCustomShaderLibrary
+    @009D7F80 constructor Create
+    @009D7FBC destructor Destroy
+
+unit XLocaleTable
+  class TXLocaleTable
+    property ID: string read FID write FID
+
+unit XMMPrimitives
+  class TXMMPrimitiveItem
+    +2C CriticalColor: TVector
+
+unit XManager
+  class TXEditManager
+    +128 FField0128: Single
+    +12C FField012C: Single
+    +10 FSelectionX1: Integer
+    property PickedObjects: TXPickedObjects read FField0164
+    +14 FSelectionY1: Integer
+    +18 FSelectionX2: Integer
+    +1C FSelectionY2: Integer
+    @008AA7EC procedure SetBrushGameObject(const ABrushGameObject: TXBrushGameObject)
+    @008AA810 function GetBrushGameObject: TXBrushGameObject
+    property BrushGameObject: TXBrushGameObject read GetBrushGameObject write SetBrushGameObject
+    property X1: Integer read FSelectionX1 write FSelectionX1
+    property Y1: Integer read FSelectionY1 write FSelectionY1
+    property X2: Integer read FSelectionX2 write FSelectionX2
+    property Y2: Integer read FSelectionY2 write FSelectionY2
+  class TXGameManager
+    +108 FPlayer: TXPlayer
+    property Player: TXPlayer read FPlayer write SetPlayer
+
+unit XMap
+  uses XWaterField
+  class TXMap
+    +10 FProject: TObject
+    FParserSelectMap: TOSWParserStruct
+    property Project: TObject read FProject write FProject
+    +24 FWaterFields: TXWaterFields
+
+unit XMapCover
+  class TXLightPatternItem
+    property ID: string read FID write FID
+
+unit XMapGenerator
+  type 4 TXLocalParamsMap = array of array of TXTerrainLocalParamsItem
+  type 4 TXBoolMap = array of array of Boolean
+  class TXMapGenerator
+    +8C FLocalMap: TXLocalParamsMap
+    +90 FCurve1: array of Single
+    +94 FCurve2: array of Single
+    property LocalMap: TXLocalParamsMap read FLocalMap write FLocalMap
+    +B0 FMask1: TXBoolMap
+    +B4 FMask2: TXBoolMap
+    +B8 FMask3: TXBoolMap
+
+unit XMaterialLibraryInterface
+  class TXMaterialLibraryInterface
+  class TXMaterialLibraryInterfaceCollection
+    @009F03CC function GetItems(Index: Integer): TXMaterialLibraryInterfaceItem
+    @009F03F4 function GetItemsByName(const Name: string): TXMaterialLibraryInterfaceItem
+
+unit XMath
+  var @00A29E24 cXMathEpsilon: Single
+
+unit XMisc
+  @009C38E8 function VectorAsString(const V: TAffineVector): string
+  @009C2C78 procedure SeekStrStream(Stream: TStream)
+
+unit XParticleFX
+  var @00A2EB88 cPFXTypeNames: array[TXPFXType] of string
+
+unit XPattern
+  class TXPattern
+    @008C4F44 procedure LoadFromArea(V1, V2: TAffineVector)
+    +4 FOwner: TXPatternCollection
+  class TXPatternCollection
+    +8 FPatternMask: TXPatternMask
+    +C FSpacePartition: TXSpacePartition
+
+unit XPatternFreqs
+  class TXPatternFreq
+    +4 PatternName: string
+    +8 Pattern: TXPattern
+
+unit XPlayer
+  class TXArmies
+    +8 Player: TXPlayer
+  class TXArmy
+    +C FRectangle: TXQuadrangle
+    +3C FPrevRectangle: TXQuadrangle
+    property Rectangle: TXQuadrangle read FRectangle write SetRectangle
+  class TXPlayer
+    FGroups: TXGroups
+    +8 FRace: TXRace
+    @009008E0 function AddNewGameObject(const ARaceName, ABaseName: string; APosition: TAffineVector; A1: Integer = 0; A2: Integer = 0; A3: Integer = 0; A4: Integer = 0; A5: Integer = 0; A6: Integer = 0; A7: Integer = 0): TXGameObject
+    +1C FControlMode: TXControlMode
+    +20 FPriority: Integer
+    +2D FGroupsStateMachineEnabled: Boolean
+    +34 FGlobalStateMachineInterval: Integer
+    +38 FGroupsStateMachineInterval: Integer
+    property Race: TXRace read FRace write SetPlayerRace
+    property ControlMode: TXControlMode read FControlMode write SetControlMode
+    property Enabled: Boolean read GetEnabled write FEnabled
+    property GlobalStateMachineInterval: Integer read FGlobalStateMachineInterval write SetGlobalStateMachineInterval
+    property GroupsStateMachineInterval: Integer read FGroupsStateMachineInterval write SetGroupsStateMachineInterval
+
+unit XProject
+  var @00A2EB60 cBuildVersion: string
+  var @00A2EB64 gProject: TXProject
+  class TXProject
+    +80 FVersion: string
+
+unit XRecordManager
+  class TXRecordManager
+    FParserSelectRecordManager: TOSWParserStruct
+
+unit XRecordPackage
+  class TXPackage
+    +4 FTime: Single
+
+unit XScenario
+  class TXAction
+    FScenario: TXScenario
+  class TXScenario
+    FState: TXScenarioProgressMode
+    @00917550 procedure DoOffsetDeltaTime(AFrom, ATo: Integer; ADelta: Double)
+    @009174E0 function AddAction(AClass: TXActionClass): TXAction
+    @0091750C function InsertAction(Index: Integer; AActionClass: TXActionClass): TXAction
+
+unit XSeason
+  class TXSeasonSet
+    FSeasonIndex: TXSeasonType
+
+unit XSedimentInterface
+  class TXParticleCubeManager
+    @005ADBA4 function AddParticleCube: TXParticleCube
+
+unit XShadowMap
+  class TXShadowMap
+    FHorizonRender: TOSWBaseSceneObject
+    +198 FTerrain: TOSWBaseSceneObject
+
+unit XSound
+  class TXAmbientThreadItem
+    +18 FDeferredDestroying: Boolean
+    +30 FRangeLow: Single
+    +34 FRangeHigh: Single
+    property DeferredDestroying: Boolean read FDeferredDestroying write FDeferredDestroying
+    property RangeLow: Single read FRangeLow write FRangeLow
+    property RangeHigh: Single read FRangeHigh write FRangeHigh
+  class TXSoundVolume
+    +C8 FVolumeName: string
+    property VolumeName: string read FVolumeName write FVolumeName
+
+unit XSpacePartition
+  var @00A2ED50 vImposterRenderCount: Integer
+  var @00A2ED54 vImposterUniqCount: Integer
+  var @00A2ED58 vMeshPoolCount: Integer
+  var @00A2ED5C vMeshPoolTotalCount: Integer
+  var @00A2ED60 vMeshPoolRenderCount: Integer
+  var @00A2ED64 vMatPoolCount: Integer
+  var @00A2ED68 vMatPoolTotalCount: Integer
+  var @00A2ED6C vMatPoolRenderCount: Integer
+
+unit XStateMachine
+  type 4 TXBreakpoints = array of Integer
+  type 1 TXStateConfig = (scScenarioRecord, scLanServerRecord, scLanClientRecord, scLanClientExecute, scUsedFile, scDebugger, scRangeChecking)
+  type 1 TXStateConfigs = set of TXStateConfig
+  class TXBaseState
+    +10 FHasErrors: Boolean
+    +12 FConfig: TXStateConfigs
+    property Config: TXStateConfigs read FConfig write FConfig
+    property HasErrors: Boolean read FHasErrors
+  class TXDWSState
+    +24 FProg: TDSProgram
+    property Prog: TDSProgram read FProg write SetProg
+  class TXStateMachine
+    +1C FArgs: TXStateMachineArgs
+    property Args: TXStateMachineArgs read FArgs
+    +10 FOwner: TObject
+    property Owner: TObject read FOwner write FOwner
+
+unit XStretchBrush
+  class TXStretchBrush
+    +B4 FMatUnitPosName: string
+    +D8 FTargetArrow: TXArrowBrush
+    +F8 FArrowAttackMatName: string
+    +FC FArrowMoveMatName: string
+    FBorder: TOSWLineBase
+    FArrow: TXArrowBrush
+  class TXStretchLogicLinesCollection
+    FLine: TXStretchLogicLine
+
+unit XTerrain
+  class TXTerrain
+    +CC FHeightField: TXHeightField
+
+unit XTerrainBorders
+  var @00A2EBC8 vBordersTriangleCount: Integer
+  var @00A2EBCC vBordersMeshCount: Integer
+  class TXTerrainBorders
+    FTerrain: TOSWCameraInvariantObject
+
+unit XTerrainData
+  var @00A2EDB8 cMapSizeN: array[0..15] of Integer
+  var @00A2EDEC cMapSizeIndex: array[0..12] of Byte
+  class TXTerrainData
+    @009AA56C procedure SetTileInf(Index, Index2: Integer; const ATileInf: TXTileInf)
+    property TileInf[Index, Index2: Integer]: TXTileInf read GetTileInf write SetTileInf
+    @009AA2F0 destructor Destroy
+
+unit XTerrainDataLite
+  class TXTerrainDataLite
+    @005B30B0 procedure SetTileInf(Index, Index2: Integer; const ATileInf: TXTileInf)
+    property TileInf[Index, Index2: Integer]: TXTileInf read GetTileInf write SetTileInf
+
+unit XTile
+  type 20 TXTileInf = record Tiles: array[0..1, 0..1] of Byte; Field1: Byte; Field2: TVector; end
+
+unit XTracerFX
+  type 1 TXTracerFXRenderMode = (tfxLineMode, tfxBillboardMode, tfxQuadMode)
+  var @00A2F610 XTracerFXRenderModeNames: array[TXTracerFXRenderMode] of string
+  class TXTracerFXManager
+    +58 FRenderMode: TXTracerFXRenderMode
+
+unit XTrackNode
+  class TXDecalTrackNode
+    +68 Decal: TObject
+    +6C DecalInfo: TObject
+    +70 SwitchedDecal: Boolean
+  class TXRiverKeyPoint
+    +74 RiverDecalInfo: TObject
+    +78 FStart: Boolean
+    +79 FDelta: Boolean
+    property NeighbourNode[Index: Integer]: TXRiverKeyPoint read GetNeighbourNode
+
+unit XTrackPoint
+  type 1 TXTrackPointOption = (tpoUseAnimationCycles, tpoOption1, tpoOption2, tpoOption3)
+  type 1 TXTrackPointOptions = set of TXTrackPointOption
+  class TXTrackPoint
+    +49 F49: TXTrackPointOptions
+    property Visible: Boolean read F4 write F4
+    property MoveStepInterval: Integer read F2C write F2C
+    property TurnStepInterval: Integer read F34 write F34
+    property TurnStep: Single read F38 write F38
+    property EpsilonDistance: Single read F3C write F3C
+    property EpsilonAngle: Single read F40 write F40
+    property Options: TXTrackPointOptions read F49 write F49
+    property AnimationNameMove: string read F4C write F4C
+    property AnimationNameStand: string read F50 write F50
+    property CurrentPointIndex: Integer read F44 write SetCurrentPointIndex
+    property EXTPoint: TAffineVector read F10 write SetEXTPoint
+
+unit XTypes
+  var @00A29ECC cMovementMode: array[TXMovementMode] of string
+
+unit XUserProfile
+  class TXUserProfile
+    +4 FName: string
+
+unit XWallConstructor
+  class TXWallConstructor
+    FCastleTypes: TXCastleCollection
+    FCurrentCastle: TXCastleItem
+
+unit XWater
+  class TXWaterManager
+    +8 Collection: TXWaterCollection
+    +C Current: TXWaterItem
+    +4 FReflectionMode: TXWaterReflectionMode
+    property ReflectionMode: TXWaterReflectionMode read FReflectionMode write SetReflectionMode
+
+unit XWaterField
+  class TXWaterField
+    +A0 FFieldName: string
+    property FieldName: string read FFieldName write FFieldName
+    property Height: Single read FFieldA4 write SetHeight
+    property Width: Single read FFieldA8 write SetWidth
+
+unit XWorld
+  type 4 TXWorldCells = array of array of TXCell
+
+unit debug
+  var @00A3B958 gLogFileRoot: Boolean
+  var @00A3B95C gLogFileName: string
+
+unit dsBase
+  class TDSTypeCompileBase
+    +44 FSource: string
+
+unit dsDebugger
+  type 4 IDSDebugger = interface procedure EnterProgram(Watcher: TDSWatcher); procedure SourcePoint(Watcher: TDSWatcher); procedure LeaveProgram(Watcher: TDSWatcher); end
+  @0052E4C0 procedure SetDScriptDebuger(Value: IDSDebugger)
+
+unit dsManager
+  class TDSManager
+    +44 FErrors: TStringList
+    +48 FHasErrors: Boolean
+    +49 FAllowRedeclare: Boolean
+    property AllowRedeclare: Boolean read FAllowRedeclare write FAllowRedeclare
+    property Errors: TStringList read FErrors
+    property HasErrors: Boolean read FHasErrors
+
+unit dsProgram
+  class TDSProgram
+    +60 FTagObject: TObject
+
+unit frmAnimationEditor
+  var @00A39AB8 FrmAnimations: TFrmAnimations
+
+unit frmCollisionMask
+  class TFormCollisionMask
+    +320 FClassCollisionMask: TXCollisionMask
+    +324 FModified: Boolean
+
+unit frmScriptFieldsList
+  type 8 TSetTextEvent = procedure(Text, Hint: string) of object
+  class TFrmScriptFields
+    +308 FOnSetText: TSetTextEvent
+    property OnSetText: TSetTextEvent read FOnSetText write FOnSetText
+
+unit frmTools
+  class TXFrmTools
+    @0061BB5C class function GetValue(AControl: TControl; Default: Double): Double
+    @0061C2D0 class procedure SetValue(AControl: TControl; AValue: Double; AFormat: string)
+
+unit jpeg
+  library

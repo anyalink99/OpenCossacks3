@@ -180,6 +180,8 @@ class Catalog:
         self.owned = Intervals(own)
         gaps, cur = [], CS
         for s, e in zip(self.owned.s, self.owned.e):
+            if s >= CE:  # rows of the DATA section
+                break
             if s > cur:
                 gaps.append((cur, s))
             cur = max(cur, e)

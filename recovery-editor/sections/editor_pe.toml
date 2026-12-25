@@ -506,8 +506,10 @@ functions = [
 # (3 << 12) | (rva & 0xfff) ascending, one ABSOLUTE entry for an odd count; the TLS block closes the table.
 # Sites: derived from every owner (function body, CODE data span, DATA item, TLS directory) by its Act 1
 # game counterpart; the rest is the local residual list written by `extract`, pinned here.
+# The residual list serves this check only: tools/editor_image_build.py renders the table from the sites that
+# the proofs of the owned pieces give (tools/editor_reloc_derive.py).
 [relocations]
 rule = "delphi7-page-blocks-odd-pad"
 residual = ".local/ed2/reloc_residual.json"
-residual_sites = 55750
-residual_sha256 = "377761849fe967eb533b63f58ca3e377a5d2f350d48bcd4271a8ec24520b98fa"
+residual_sites = 50471
+residual_sha256 = "be66b43e4ab61138f5db3a8e0072267db7903c648607501741654eff9ee2ad03"

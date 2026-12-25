@@ -4,6 +4,10 @@ Goal: source code of the *Cossacks 3* editor that compiles with Delphi 7 back to
 byte. Target: GOG build, file version 2.0.0.2843, 7,727,616 bytes; its SHA-256 is pinned in `reference.json`. The
 binary itself is never committed. The tools read it from `.local/ed2/editor.exe` or `COSSACKS_EDITOR_EXE`.
 
+The resource section of this image is stamped 2018-09-18 17:04, six minutes after the `cossacks.exe` of the same set. It
+fits GOG version 2.2.3.92.6008 (2018-09-25), the last one listed for Windows. The other builds at hand are older:
+2018-05-20 (GOG) and 2016-09-20 (Steam depot). All carry the same file version, so the stamp tells them apart.
+
 ## Sources of knowledge
 
 Allowed:
@@ -31,6 +35,26 @@ sources. A name without such evidence is descriptive and is chosen here.
 - Data, resources and PE structures count when they are derived from tracked sources.
 - The ledger (`accepted.json`) is the sum of receipts. The recovery is finished only when the whole file, built from
   tracked sources without any byte taken from the original, has the pinned SHA-256.
+
+## State
+
+The ledger owns every byte, and `tools/editor_image_build.py build` gives a file with the pinned SHA-256. The builder
+first inverts every owned byte of its working copy, so a byte that is not rebuilt cannot be equal by accident. What the
+result does not claim:
+
+- 10,272 bytes of data (0.13%) are not described by sources: they come from `cossacks.exe`, where the first recovery holds
+  them as opaque data. The report of the builder counts them (`act1-opaque-game-bytes`, `pe-data-section-game-bytes`).
+- Forms, pictures and other resources are the original's own content, kept as files under `resources/`.
+- The build needs the original `editor.exe` and `cossacks.exe`, the Delphi 7 tools and the working files of the provers under
+  `.local/ed2` (address maps, compiled carriers). It is a proof, not yet a build of a program from one project.
+- The unit `System` is compared with the library's compiled `System.dcu`, not compiled from its source.
+- Bytes do not prove names. Names such as `FField0128` or `FPad10`, local variables, and parameters without a witness are
+  descriptive. The unused locals in `FindRiverKeyPoints` and `GenerateRivers` are proved by the frame size only, and
+  four helper classes of `OSWContext` by their number only.
+- `_decl` holds generated declarations with empty bodies. They serve the compilation of other units and are not
+  recovered source.
+- DCC32 is not deterministic: on rare runs it chooses another form of the same code (seen in `SynHighlighterCpp` and `OSWMod`).
+  The builder compiles such a unit again, at most five times, from the same files.
 
 ## Rules of work
 

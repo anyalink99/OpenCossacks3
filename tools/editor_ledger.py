@@ -95,15 +95,20 @@ def receipt_sources(d):
             if not str(k).lower().endswith(outputs) and str(k).replace('\\', '/') not in derived_inputs}
 
 
+def in_repository(path, want):
+    import editor_carrier_prove
+    return editor_carrier_prove.in_repository(path, want)
+
+
 def pin_sources(srcs):
     """Content-addressed snapshot of exactly the source versions a receipt proved.
 
-    A source counts when its current file has the recorded sha256 (it is copied to recovery-editor/pinned/) or
-    that version was pinned earlier. Returns the list of missing paths (empty = rebuildable)."""
+    A source counts when its current file has the recorded sha256 (a file that the repository does not hold is copied
+    to recovery-editor/pinned/) or that version was pinned earlier. Returns the list of missing paths (empty = rebuildable)."""
     missing = []
     for path, want in srcs.items():
         blob = PINNED / want[:2] / (want + Path(path).suffix.lower())
-        if blob.exists():
+        if blob.exists() or in_repository(path, want):
             continue
         f = ROOT / path
         try:
@@ -272,7 +277,6 @@ def carrier_pieces(funcs, data, receipts_sha):
                 va = x['editor_va'] if isinstance(x['editor_va'], int) else int(str(x['editor_va']), 16)
                 blocks.append((va, x['size'], {'route': 'editor-carrier-data-v1', 'kind': x.get('kind'),
                                                'proof_sources': [key]}))
-    taken = sorted([(f['va'], f['va'] + f['size']) for f in funcs] + [(x['va'], x['va'] + x['size']) for x in data])
     # carrier bodies must not overlap transfer bodies (whole body or nothing)
     tb = sorted((f['va'], f['va'] + f['size']) for f in funcs)
     seen, cf = set(), []
@@ -283,8 +287,15 @@ def carrier_pieces(funcs, data, receipts_sha):
             continue
         seen.add(va)
         cf.append(dict(va=va, ranges=[[va, va + n]], size=n, **row))
-    taken = sorted(taken + [(f['va'], f['va'] + f['size']) for f in cf])
-    blocks = sorted(blocks, key=lambda b: b[0])
+    # subtract() needs disjoint intervals. An Act 1 data span that holds a carrier function is cut around it by main();
+    # the carrier's own rows (which name their pointers to that function) then come before the rest of the span.
+    own = sorted((f['va'], f['va'] + f['size']) for f in cf)
+    split = {x['va'] for x in data if subtract([(x['va'], x['size'], None)], own) != [(x['va'], x['size'], None)]}
+    taken = sorted([(f['va'], f['va'] + f['size']) for f in funcs] + own +
+                   [(x['va'], x['va'] + x['size']) for x in data if x['va'] not in split])
+    # rule-derived glue comes last: a compiled row that holds the same fill bytes proves them itself
+    glue = 'recovery-editor/proofs/carrier/glue/'
+    blocks = sorted(blocks, key=lambda b: (b[2]['proof_sources'][0].startswith(glue), b[0]))
     # each block is cut around everything taken so far, including the pieces of earlier blocks (a unit block and
     # the metadata rows that start at the same VMT must not shadow each other's later bytes)
     import bisect
@@ -368,10 +379,9 @@ def main():
         if clash:
             raise SystemExit(f'data spans overlap bodies: {clash[:5]}')
     carrier_funcs, carrier_data = carrier_pieces(funcs, data, receipts_sha)
-    carrier_data += transfer_literals(proofs, funcs + carrier_funcs, data + carrier_data)
     # an Act 1 data-transfer span (game bytes between transferred bodies) may hold an editor function that a carrier
-    # proved as code: the body proof wins, the span is cut around it
-    cft = sorted((f['va'], f['va'] + f['size']) for f in carrier_funcs)
+    # proved as code: the body proof wins, the span is cut around it and around the carrier rows next to it
+    cft = sorted((f['va'], f['va'] + f['size']) for f in carrier_funcs + carrier_data)
     cut = []
     for x in data:
         for va, n, _ in subtract([(x['va'], x['size'], None)], cft):
@@ -380,6 +390,7 @@ def main():
                 y['game_va'] = x['game_va'] + (va - x['va'])
             cut.append(y)
     data = cut
+    carrier_data += transfer_literals(proofs, funcs + carrier_funcs, data + carrier_data)
     funcs = sorted(funcs + carrier_funcs, key=lambda f: f['va'])
     data = sorted(data + carrier_data, key=lambda d: d['va'])
     # PE-structure items (DATA items, directories, padding: tools/editor_pe_sections.py) are counted as regions; any
@@ -397,6 +408,10 @@ def main():
                     y['game_va'] = x['game_va'] + (va - x['va'])
                 cut.append(y)
         data = cut
+    # every glue row must follow from this ledger, not only from the one before it
+    import editor_glue
+    lost = editor_glue.underivable({'functions': funcs, 'data': data})
+    data = [x for x in data if (x.get('kind'), x['va']) not in lost]
     owned_code = sum(f['size'] for f in funcs)
     owned_data = sum(d['size'] for d in data)
     regions = json.loads((ROOT / 'recovery-editor/regions.json').read_text(encoding='utf-8'))['regions']

@@ -396,9 +396,9 @@ def derive(funcs, data, sec_rows, extra_regions=('.rsrc',)):
     return Derivation().run(funcs, data, sec_rows, extra_regions)
 
 
-def table_from_derived(D):
+def derived_table(D):
     """The .reloc table rendered from the derived sites (rule of tools/editor_pe_sections.py: page blocks, odd pad,
-    TLS block of the pe_linker description last). Returns its sha256."""
+    TLS block of the pe_linker description last)."""
     import copy
     ps = D.ps
     desc = ps.load_desc()
@@ -410,7 +410,11 @@ def table_from_derived(D):
     tls = {rd + k for k in (0, 4, 8, 12)}
     table = ps.reloc_table(img.base, set(D.claims) - tls, bytes(img.tls_relocation_block().data),
                            img.section('.rdata')['va'] & ~0xFFF)
-    return ps.sha(table)
+    return table
+
+
+def table_from_derived(D):
+    return D.ps.sha(derived_table(D))
 
 
 def gate(funcs, data, sec_rows, extra_regions=('.rsrc',)):

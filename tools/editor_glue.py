@@ -18,7 +18,9 @@ Kinds (rows in .local/ed2/carrier_proofs/glue/*.json, ledger data-row format wit
   align      Delphi 7 alignment fill (Act 1 linker-alignment-fill*, literal-pool-zero-fill*, typed*):
              a 1-3 byte gap ending on a 4-byte boundary, between two owned items of declared kind, is
              zero bytes when either neighbour is a literal-pool item (AnsiString literal / read-only constant),
-             else the code fill 90 | 8B C0 | 8D 40 00 (code, type info, VMT, TResStringRec, InitTable).
+             else the code fill 90 | 8B C0 | 8D 40 00 (code, type info, VMT, interface table, import thunk,
+             TResStringRec, InitTable; a proved unit block only as the item behind the gap: it never starts
+             with a literal, but may end with one).
 
     python tools/editor_glue.py generate     # discover from ledger + image, write sources and receipts
     python tools/editor_glue.py verify       # re-derive every row from sources + rules + ledger, then compare
@@ -136,9 +138,9 @@ def load_editor():
 class Ledger:
     """Owned spans of recovery-editor/accepted.json with the neighbour kind used by the alignment rule."""
 
-    def __init__(self):
-        led = json.loads(LEDGER.read_text(encoding='utf-8'))
-        self.sha = fsha(LEDGER)
+    def __init__(self, led=None):
+        self.sha = fsha(LEDGER) if led is None else None
+        led = led or json.loads(LEDGER.read_text(encoding='utf-8'))
         self.funcs = {}
         self.by_name = {}
         self.by_game = {}
@@ -172,7 +174,10 @@ def data_kind(x):
     if route in ('editor-literal-v1', 'act1-transfer-literal-v1'):   # AnsiString literals proved by content
         return 'literal'
     if route == 'editor-carrier-data-v1':
-        return {'string': 'literal', 'const': 'literal', 'typeinfo': 'struct', 'vmt': 'struct'}.get(kind, 'other')
+        return {'string': 'literal', 'const': 'literal', 'typeinfo': 'struct', 'vmt': 'struct',
+                'interfaces': 'struct', 'import_thunk': 'code'}.get(kind, 'other')
+    if route == 'editor-carrier-block-v1':
+        return 'block'      # a whole unit: starts with type info, a VMT or code, its last item is not declared
     if route == 'editor-glue-v1':
         return glue_kind(kind)
     return 'other'          # act1 data transfer spans, unit blocks, ...: kind not declared, no fill rule
@@ -555,7 +560,7 @@ def derive_align(led, base_rows, lo, hi):
             skipped['neighbour not owned'] += n
             continue
         kinds = (p[0], q[0])
-        if 'other' in kinds or 'align' in kinds:
+        if 'other' in kinds or 'align' in kinds or p[0] == 'block':
             skipped['neighbour kind not declared'] += n
             continue
         zero = 'literal' in kinds
@@ -650,6 +655,18 @@ def generate():
     (OUT / 'pending.txt').write_text(json.dumps(info['inittable_pending'] + info['resstring_pending'], indent=1)
                                      + '\n', encoding='utf-8', newline='\n')
     print(json.dumps(report, indent=1))
+
+
+def underivable(led):
+    """[(kind, editor_va)] of the glue rows of a ledger that do not follow from that same ledger. A row is derived from
+    the ledger before it; a neighbour that changed its owner since (a literal now held by a carrier's `tail` row, whose
+    kind the rule does not know) takes the ground from it."""
+    img = load_editor()   # bounds only
+    module, uses = hinstance_cell(img)
+    derived, _ = derive_all((img.cs, img.ce), Ledger(led), idr_names(), module, uses)
+    have = {(k, r['editor_va'], r['size']) for k, rows in derived.items() for r in rows}
+    return {(x['kind'], x['va']) for x in led['data'] if x.get('proof_sources') and
+            all(str(s).startswith(GLUE_PROOFS) for s in x['proof_sources']) and (x['kind'], x['va'], x['size']) not in have}
 
 
 def verify_rows():

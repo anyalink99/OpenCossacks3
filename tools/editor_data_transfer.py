@@ -10,6 +10,15 @@ proofs). A gap transfers to the editor when:
     is one-to-one over all function proofs and gaps.
 Gaps whose pointers do not map are dropped and the check repeats until nothing changes.
 
+Own literals: where the next function moved (other delta) or the gap differs later on, the literals of the function in
+front of the gap still transfer. The gap's start up to the end of the last literal that the function itself addresses
+(a proved operand pair at the function's own delta: a constant of the operand's width, or a printable text with its
+NUL, one behind the other) transfers when both images hold equal bytes there without a relocation, and nothing else
+owns the place.
+AnsiString literals that transferred DATA items point to (.local/ed2/data_section.json, literals: pairs admitted by
+equal content) transfer in the same way: header, text and NUL. Both kinds include the zero fill up to the next dword
+boundary when it is there in both images.
+
 Output (local): .local/ed2/data_transfer.json {spans: [[editor_va, size, game_va]], stats}
 """
 import bisect
@@ -38,6 +47,78 @@ class Map:
             if g <= t < g + n:
                 return e + t - g
         return None
+
+
+def literal_end(G, E, g, e, k, limit):
+    """Length k of a literal item, up to the dword boundary when only zero bytes follow in both images."""
+    n = -(e + k) % 4
+    if (g - e) % 4 or g + k + n > limit:
+        return k
+    try:
+        return k + n if not any(al.image_bytes(G, g + k, n) + al.image_bytes(E, e + k, n)) else k
+    except al.LinkFailure:
+        return k
+
+
+def own_literals(proofs, funcs, spans, G, E, rg, re_):
+    taken = sorted([(e, e + n) for _, n, e in funcs] + [(e, e + n) for e, n, _ in spans])
+    starts = [a for a, _ in taken]
+    after = {a[0]: b[0] for a, b in zip(funcs, funcs[1:])}
+    done, out = {(s[0], s[2]) for s in spans}, []
+    for p in proofs.values():
+        ga, ea, n = p['game_va'], p['editor_va'], p['size']
+        gs, es, stop = ga + n, ea + n, after.get(ga, 0)
+        if (es, gs) in done:
+            continue
+        parts = set()
+        for x in p.get('patches', []):
+            g, e = x.get('game_target'), x.get('editor_target')
+            if x.get('relative') or not g or not gs <= g < stop or e - g != ea - ga:
+                continue
+            size = x.get('access_width') or 0
+            if not size and x.get('kind') == 'image_immediate':
+                try:
+                    text = al.image_bytes(G, g, min(stop - g, 512)).split(b'\0')[0]
+                except al.LinkFailure:
+                    continue
+                if text and g + len(text) < stop and all(32 <= c < 127 or c in (9, 10, 13) for c in text):
+                    size = len(text) + 1
+            if size:
+                parts.add((g, g + size))
+        end = gs
+        for a, b in sorted(parts):                       # one behind the other, at most the fill of a dword between
+            if a - end > 3:
+                break
+            end = max(end, b)
+        if not gs < end <= stop:
+            continue
+        k = literal_end(G, E, gs, es, end - gs, stop)
+        i = bisect.bisect_right(starts, es + k - 1) - 1
+        if i >= 0 and taken[i][1] > es:                  # something else is proved there
+            continue
+        try:
+            same = al.image_bytes(G, gs, k) == al.image_bytes(E, es, k)
+        except al.LinkFailure:
+            continue
+        if same and not any(gs + o in rg or es + o in re_ for o in range(-3, k)):
+            out.append([es, k, gs])
+    path = ROOT / '.local/ed2/data_section.json'
+    pairs = json.loads(path.read_text(encoding='utf-8'))['literals'] if path.exists() else {}
+    taken = sorted(taken + [(e, e + k) for e, k, _ in out])
+    starts = [a for a, _ in taken]
+    for g, e in sorted((int(g, 16) - 8, int(e, 16) - 8) for g, e in pairs.items()):
+        try:
+            refs, size = struct.unpack('<iI', al.image_bytes(G, g, 8))
+            k = literal_end(G, E, g, e, size + 9, g + size + 12)
+            text = al.image_bytes(G, g, k)
+            if refs != -1 or text[-1] or text != al.image_bytes(E, e, k):
+                continue
+        except al.LinkFailure:
+            continue
+        i = bisect.bisect_right(starts, e + k - 1) - 1
+        if (i < 0 or taken[i][1] <= e) and not any(g + o in rg or e + o in re_ for o in range(-3, k)):
+            out.append([e, k, g])
+    return out
 
 
 def main():
@@ -126,6 +207,9 @@ def main():
         cand = keep
     new_binds = {pg: pe for pg, pe in unresolved if pg not in binds}
     spans = sorted([e, n, g] for g, n, e, _ in cand)
+    own = own_literals(proofs, funcs, spans, G, E, rg, re_)
+    stat['own_literal_spans'], stat['own_literal_bytes'] = len(own), sum(s[1] for s in own)
+    spans = sorted(spans + own)
     stats = dict(spans=len(spans), bytes=sum(s[1] for s in spans), rounds=rounds,
                  pointers=sum(len(c[3]) for c in cand), new_data_bindings=len(new_binds), rejected=dict(stat))
     out = ROOT / '.local/ed2/data_transfer.json'

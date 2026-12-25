@@ -894,14 +894,16 @@ PIN_STATS = collections.Counter()
 
 
 def pinned(path, h):
-    """The exact proved version of a receipt source: recovery-editor/pinned/<sha[:2]>/<sha256><ext> (committed)."""
+    """The exact proved version of a receipt source: recovery-editor/pinned/<sha[:2]>/<sha256><ext>, else the
+    committed file itself when it has that hash."""
     for base in (tree(PINNED), ROOT / PINNED) if OVERLAY['on'] else (tree(PINNED),):
         p = base / h[:2] / (h + Path(path).suffix.lower())
         if p.exists():
             d = p.read_bytes()
             if sha(d) == h:
                 return d
-    return None
+    g = tree(path)  # only versions that differ from the committed file need a pinned copy
+    return eol_variant(g.read_bytes(), h) if g.is_file() else None
 
 
 def materialise(root, sources):
@@ -927,6 +929,11 @@ def materialise(root, sources):
 
 
 _compiles = {}
+_attempts = {}
+ATTEMPT = [0]
+# DCC32 is not deterministic: on rare runs it chooses another code form for the same source (seen in SynHighlighterCpp,
+# OSWMod). A receipt whose items differ is compiled again from the same files; the count is reported.
+DCC_ATTEMPTS = 6
 
 
 def _is_junction(p):
@@ -1073,6 +1080,10 @@ def carrier_compile(spec):
         read = legacy_reader(spec, spec.get('rev'))
         ck = sha(json.dumps([spec['directory'], s, sorted(spec['sources'].items()), spec.get('rev')],
                             sort_keys=True).encode())
+    attempt = spec.get('attempt') or ATTEMPT[0]
+    if attempt and not (_compiles.get(ck) and _attempts.get(ck, 0) >= attempt):
+        _compiles.pop(ck, None)  # DCC32 again on the same files (see DCC_ATTEMPTS)
+        _attempts[ck] = attempt
     if ck in _compiles:
         PIN_STATS['compiles_reused'] += 1
         return _compiles[ck][0], sha(_compiles[ck][1]) == spec.get('dll')
@@ -1169,6 +1180,8 @@ def _replays():
     table[head.PROFILE] = head.replay
     for k, v in head._RULES_WAVE:
         table[k] = v
+    import editor_program_block
+    table[editor_program_block.PROFILE] = editor_program_block.replay
     return table
 
 
@@ -1625,6 +1638,8 @@ def run_carriers(acc, act1, view):
 
     def build_of(spec, r):
         k = spec['key'] + '#' + spec.get('variant', '') + '#' + (spec.get('rev') or '')
+        if ATTEMPT[0]:
+            k += '#A%d' % ATTEMPT[0]
         if k not in compiled:
             try:
                 compiled[k] = (c_compile_editor_bases(act1, r) if spec['kind'] == 'c' else carrier_compile(spec))
@@ -1798,6 +1813,25 @@ def run_carriers(acc, act1, view):
                     built[0]._build = spec2['build']
             except Exception as e:  # noqa: BLE001
                 log('root-length retry failed', path, str(e)[:120])
+        for attempt in range(1, DCC_ATTEMPTS):
+            if spec['kind'] not in ('dcc', 'meta') or not any(
+                    k_ in v for v in lfail.values() for k_ in ('compiled_body_changed', 'differs from', 'requires_fresh',
+                                                               'compiled unit block differs')):
+                break
+            try:
+                spec2 = dict(spec, attempt=attempt)
+                metab.clear()
+                ATTEMPT[0] = attempt
+                built2 = build_of(spec2, r) if spec['kind'] == 'dcc' else None
+                lout2, lfail2, ok2 = run_items(spec2, r, built2)
+                PIN_STATS['recompiles_after_difference'] += 1
+                if ok2 > ok:
+                    PIN_STATS['recompiles_better'] += 1
+                    built, lout, lfail, ok = built2, lout2, lfail2, ok2
+            except Exception as e:  # noqa: BLE001
+                log('recompile failed', path, str(e)[:120])
+            finally:
+                ATTEMPT[0] = 0
         if spec['kind'] == 'dcc' and not spec.get('build') and RETRY_AT_RECEIPT_COMMIT[0] and any(
                 k_ in v for v in lfail.values() for k_ in ('compiled_body_changed', 'differs from receipt',
                                                             'compiled unit block differs', 'compiled literal differs')):
@@ -2000,7 +2034,10 @@ def pointer_map(acc):
         if q.exists():
             binds.update({int(k, 16): int(v, 16) for k, v in rjson(q).get(key, {}).items()})
     fixed = SpanMap(segs)
-    return lambda t: (fixed(t) if fixed(t) is not None else binds.get(t))
+    # a target inside a transferred span whose bytes another route of the ledger owns (a VMT proved from a carrier)
+    q = ROOT / '.local/ed2/data_transfer.json'
+    spans = SpanMap([(g, n, e) for e, n, g in rjson(q)['spans']] if q.exists() else [])
+    return lambda t: next((v for v in (fixed(t), binds.get(t), spans(t)) if v is not None), None)
 
 
 def run_data(acc, gsrc, gmask):
@@ -2214,6 +2251,7 @@ def cmd_build(a):
     cfail, cinfo = {}, {}
     # D
     dstat, unmapped, gstats = {}, [], {}
+    gsrc = gmask = None
     if not a.skip_data:
         t = time.perf_counter()
         gsrc, gmask, gstats = build_game_source_image(act1, res)
@@ -2247,12 +2285,36 @@ def cmd_build(a):
     regs1, _rep = run_pe_sections(bytes(orig))
     T['E_pe_sections_pass1_s'] = round(time.perf_counter() - t, 1)
     pe_missing = []
+    reloc_stat = None
+    gbytes = GAME_G.read_bytes()
+    gsec = Sections(gbytes)
+    ds_game = {int(e, 16): int(g_, 16) for e, _n, g_, _r in rjson(ROOT / '.local/ed2/data_section.json')['items']}
     for o, n, r, k in pe_owned:
         g = regs1.get(o)
         if g is None or len(g[0]) != n:
             pe_missing.append(k)
             continue
+        if r == 'editor-reloc-from-sites-v1':
+            # editor_pe_sections renders the table with a list of residual sites read from the native table; the image
+            # gets the table of the sites that the proofs of the owned pieces give (no residual list)
+            import editor_reloc_derive as erd
+            D = erd.Derivation()
+            reloc = D.run(*erd.from_files())
+            table = erd.derived_table(D)
+            reloc_stat = dict(sites=reloc['derived_sites'], complete=reloc['complete'], from_native_table=0)
+            if len(table) != n:
+                pe_missing.append(k)
+                continue
+            put(o, table, 6)
+            continue
         put(o, g[0], 7 if r.startswith('act1-data-section') else 6)
+        if r.startswith('act1-data-section') and gmask is not None:
+            # which of these bytes Act 1 renders from its sources; the others are opaque data of cossacks.exe
+            go = gsec.off(ds_game[int(k.split()[-1], 16)])
+            for i in range(n):
+                if gmask[go + i]:
+                    require(gsrc[go + i] == gbytes[go + i], 'Act 1 source image differs from the game')
+                    cls[o + i] = 3
     # C (after the PE structures: nested-save replays parse the native relocation table through the rebuilt headers)
     if not a.skip_carriers:
         t = time.perf_counter()
@@ -2346,7 +2408,7 @@ def cmd_build(a):
         data=dict(stats=dstat, unmapped_sample=[['%08X' % e, o, '%08X' % p] for e, o, p in unmapped],
                   game_source_image=gstats),
         rsrc={str(k): dict(route=v[1], sha256_equal=v[3]) for k, v in rs.items()},
-        pe_sections=dict(regions_owned=len(pe_owned), not_rendered=len(pe_missing), inductive_pass2=pe_inductive),
+        pe_sections=dict(reloc_sites=reloc_stat, regions_owned=len(pe_owned), not_rendered=len(pe_missing), inductive_pass2=pe_inductive),
         timings=T)
     if BACKFILL['on']:
         rep['backfill'] = write_backfill()
