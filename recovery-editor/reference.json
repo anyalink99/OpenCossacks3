@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "role": "editor.exe recovery reference (GOG). Bytes are NOT in Git: point COSSACKS_EDITOR_EXE at your own copy.",
+  "product": "Cossacks 3 editor (GOG)",
+  "file_version": "2.0.0.2843",
+  "size": 7727616,
+  "sha256": "6501a96b41536dcdb3489ba977bac18c0113093dd3f38404f4a12622a82f2228",
+  "pe": {
+    "machine": "0x14c",
+    "timestamp": 708992537,
+    "linker": "2.25",
+    "magic": "0x10b",
+    "image_base": "0x400000",
+    "entry_point": "0xa259b8",
+    "size_of_image": 7794688,
+    "subsystem": 2,
+    "sections": [
+      {
+        "name": "CODE",
+        "va": "0x401000",
+        "vsize": 6442292,
+        "raw_offset": "0x400",
+        "raw_size": 6442496,
+        "flags": "0x60000020"
+      },
+      {
+        "name": "DATA",
+        "va": "0xa26000",
+        "vsize": 45112,
+        "raw_offset": "0x625200",
+        "raw_size": 45568,
+        "flags": "0xc0000040"
+      },
+      {
+        "name": "BSS",
+        "va": "0xa32000",
+        "vsize": 39317,
+        "raw_offset": "0x630400",
+        "raw_size": 0,
+        "flags": "0xc0000000"
+      },
+      {
+        "name": ".idata",
+        "va": "0xa3c000",
+        "vsize": 17184,
+        "raw_offset": "0x630400",
+        "raw_size": 17408,
+        "flags": "0xc0000040"
+      },
+      {
+        "name": ".edata",
+        "va": "0xa41000",
+        "vsize": 149,
+        "raw_offset": "0x634800",
+        "raw_size": 512,
+        "flags": "0x50000040"
+      },
+      {
+        "name": ".tls",
+        "va": "0xa42000",
+        "vsize": 44,
+        "raw_offset": "0x634a00",
+        "raw_size": 0,
+        "flags": "0xc0000000"
+      },
+      {
+        "name": ".rdata",
+        "va": "0xa43000",
+        "vsize": 24,
+        "raw_offset": "0x634a00",
+        "raw_size": 512,
+        "flags": "0x50000040"
+      },
+      {
+        "name": ".reloc",
+        "va": "0xa44000",
+        "vsize": 312368,
+        "raw_offset": "0x634c00",
+        "raw_size": 312832,
+        "flags": "0x50000040"
+      },
+      {
+        "name": ".rsrc",
+        "va": "0xa91000",
+        "vsize": 907264,
+        "raw_offset": "0x681200",
+        "raw_size": 907264,
+        "flags": "0x50000040"
+      }
+    ]
+  },
+  "denominator_bytes": 7727616,
+  "denominator_note": "GOG build carries no SteamStub .bind section: the whole file (headers + 9 sections) is the recovery denominator. PE timestamp is the fixed Delphi 7 value (1992), not a build date.",
+  "game_build_relation": "Different build from the Act 1 target cossacks.exe 2.0.0.1199 (SHA-256 60cec73b...d178); shared units must be re-proven against this image, not inherited."
+}

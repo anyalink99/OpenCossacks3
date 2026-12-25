@@ -1,0 +1,513 @@
+# Linker structures of the Cossacks 3 editor, GOG build 2.0.0.2843 (`editor.exe`, Delphi 7.1 linker 2.25).
+#
+# Schema of decomp/recovered/pe-linker/cossacks_pe.toml (Act 1); rendered by decomp/toolchain/c3/pe_linker.py.
+# Source of the PE/DOS headers, the section table, the export directory, the TLS directory with its relocation
+# block, the import directory and the file-alignment padding. Every value is a named field of a PE structure, a
+# linker option, an import/export name, or a layout fact of the fixed-address image ([layout]). No byte dumps.
+# tools/editor_pe_sections.py verify renders it and compares every structure with the GOG editor.exe.
+
+schema = 1
+program = "editor"                       # `program editor;` - the program block is the entry symbol
+
+[dos_header]                             # IMAGE_DOS_HEADER of the Borland/Delphi 7 MZ stub (same as Act 1)
+signature = "MZ"
+bytes_on_last_page = 0x50
+pages = 2
+relocations = 0
+header_paragraphs = 4
+min_alloc = 0xf
+max_alloc = 0xffff
+initial_ss = 0
+initial_sp = 0xb8
+checksum = 0
+initial_ip = 0
+initial_cs = 0
+relocation_table = 0x40
+overlay = 0x1a
+pe_header = 0x100
+
+[dos_stub]
+code = ["mov dx, 0x10", "push cs", "pop ds", "mov ah, 9", "int 0x21", "mov ax, 0x4c01", "int 0x21", "nop", "nop"]
+message = "This program must be run under Win32\r\n$"
+trailer = "7"
+
+[coff]
+machine = "I386"
+timestamp = 0x2a425e19                   # fixed TimeDateStamp of the Delphi 7 linker
+symbol_table = 0
+symbols = 0
+characteristics = ["EXECUTABLE_IMAGE", "LINE_NUMS_STRIPPED", "LOCAL_SYMS_STRIPPED", "LARGE_ADDRESS_AWARE", "BYTES_REVERSED_LO", "32BIT_MACHINE", "BYTES_REVERSED_HI"]
+
+[optional_header]
+magic = "PE32"
+linker_version = "2.25"
+entry = "editor"
+base_of_code = "CODE"
+base_of_data = "DATA"
+image_base = 0x400000
+section_alignment = 0x1000
+file_alignment = 0x200
+os_version = "4.0"
+image_version = "0.0"
+subsystem_version = "4.0"
+win32_version_value = 0
+size_of_headers = 0x400
+checksum = 0
+subsystem = "WINDOWS_GUI"
+dll_characteristics = []
+stack_reserve = 0x1000000                # {$MAXSTACKSIZE}
+stack_commit = 0xf00000                 # {$MINSTACKSIZE}
+heap_reserve = 0x100000
+heap_commit = 0x1000
+loader_flags = 0
+rva_and_sizes = 16
+
+[data_directories]
+EXPORT = ".edata"
+IMPORT = ".idata"
+RESOURCE = ".rsrc"
+BASERELOC = ".reloc"
+TLS = ".rdata"
+
+[[sections]]
+name = "CODE"
+characteristics = ["CNT_CODE", "MEM_EXECUTE", "MEM_READ"]
+content = "layout"
+
+[[sections]]
+name = "DATA"
+characteristics = ["CNT_INITIALIZED_DATA", "MEM_READ", "MEM_WRITE"]
+content = "layout"
+
+[[sections]]
+name = "BSS"
+characteristics = ["MEM_READ", "MEM_WRITE"]
+content = "layout"
+raw_data = false
+
+[[sections]]
+name = ".idata"
+characteristics = ["CNT_INITIALIZED_DATA", "MEM_READ", "MEM_WRITE"]
+content = "imports"
+
+[[sections]]
+name = ".edata"
+characteristics = ["CNT_INITIALIZED_DATA", "MEM_SHARED", "MEM_READ"]
+content = "exports"
+
+[[sections]]
+name = ".tls"
+characteristics = ["MEM_READ", "MEM_WRITE"]
+content = "layout"
+raw_data = false
+
+[[sections]]
+name = ".rdata"
+characteristics = ["CNT_INITIALIZED_DATA", "MEM_SHARED", "MEM_READ"]
+content = "tls_directory"
+
+[[sections]]
+name = ".reloc"
+characteristics = ["CNT_INITIALIZED_DATA", "MEM_SHARED", "MEM_READ"]
+content = "layout"
+
+[[sections]]
+name = ".rsrc"
+characteristics = ["CNT_INITIALIZED_DATA", "MEM_SHARED", "MEM_READ"]
+content = "layout"
+
+[reserved_record]
+characteristics = ["CNT_INITIALIZED_DATA", "MEM_SHARED", "MEM_READ"]
+
+[exports]
+module = "editor.exe"
+ordinal_base = 1
+timestamp = 0
+version = "0.0"
+# exports clause in declaration order (the linker numbers them in reverse, names sorted)
+clause = ["NvOptimusEnablement", "AmdPowerXpressRequestHighPerformance", "SFEncodeDT"]
+
+[tls]
+data = ".tls"
+index = "SysInit.TlsIndex"
+callbacks = "own-zero-field"
+size_of_zero_fill = 0
+characteristics = 0
+relocation_padding = 2
+
+[variants.gog]                           # editor.exe class: GOG, no .bind
+entry = "editor"
+
+# Layout facts of the fixed-address image (content sizes produced by other sources, symbol addresses).
+# ".reloc" is not a fact: editor_pe_sections.py computes it from the relocation sites.
+[layout.section_sizes]
+CODE = 0x624D34
+DATA = 0xB038
+BSS = 0x9995
+".tls" = 0x2C
+".rsrc" = 0xDD800
+
+[layout.symbols]
+"editor" = 0xA259B8                       # program block (AddressOfEntryPoint)
+"SysInit.TlsIndex" = 0xA260B4             # TlsIndex: Integer = -1
+"NvOptimusEnablement" = 0xA3B988
+"AmdPowerXpressRequestHighPerformance" = 0xA3B98C
+"SFEncodeDT" = 0x9F2EE0
+
+# Import directory: libraries in descriptor order, routines in thunk order. Hints are 0 (Delphi 7 linker).
+[imports]
+hints = "zero"
+
+[[imports.library]]
+dll = "kernel32.dll"
+functions = [
+  "DeleteCriticalSection", "LeaveCriticalSection", "EnterCriticalSection", "InitializeCriticalSection",
+  "VirtualFree", "VirtualAlloc", "LocalFree", "LocalAlloc",
+  "GetTickCount", "QueryPerformanceCounter", "GetVersion", "GetCurrentThreadId",
+  "InterlockedDecrement", "InterlockedIncrement", "VirtualQuery", "WideCharToMultiByte",
+  "MultiByteToWideChar", "lstrlenA", "lstrcpynA", "LoadLibraryExA",
+  "GetThreadLocale", "GetStartupInfoA", "GetProcAddress", "GetModuleHandleA",
+  "GetModuleFileNameA", "GetLocaleInfoA", "GetLastError", "GetCommandLineA",
+  "FreeLibrary", "FindFirstFileA", "FindClose", "ExitProcess",
+  "ExitThread", "CreateThread", "WriteFile", "UnhandledExceptionFilter",
+  "SetFilePointer", "SetEndOfFile", "RtlUnwind", "ReadFile",
+  "RaiseException", "GetStdHandle", "GetFileSize", "GetFileType",
+  "CreateFileA", "CloseHandle",
+]
+
+[[imports.library]]
+dll = "user32.dll"
+functions = [
+  "GetKeyboardType", "LoadStringA", "MessageBoxA", "CharNextA",
+]
+
+[[imports.library]]
+dll = "advapi32.dll"
+functions = [
+  "RegQueryValueExA", "RegOpenKeyExA", "RegCloseKey",
+]
+
+[[imports.library]]
+dll = "oleaut32.dll"
+functions = [
+  "SysFreeString", "SysReAllocStringLen", "SysAllocStringLen",
+]
+
+[[imports.library]]
+dll = "kernel32.dll"
+functions = [
+  "TlsSetValue", "TlsGetValue", "LocalAlloc", "GetModuleHandleA",
+]
+
+[[imports.library]]
+dll = "advapi32.dll"
+functions = [
+  "RegSetValueExA", "RegQueryValueExA", "RegQueryInfoKeyA", "RegOpenKeyExA",
+  "RegFlushKey", "RegEnumKeyExA", "RegCreateKeyExA", "RegCloseKey",
+]
+
+[[imports.library]]
+dll = "kernel32.dll"
+functions = [
+  "lstrcpyA", "lstrcmpA", "WriteFile", "WinExec",
+  "WideCharToMultiByte", "WaitForSingleObject", "VirtualQuery", "VirtualProtect",
+  "VirtualFree", "VirtualAlloc", "SuspendThread", "Sleep",
+  "SizeofResource", "SetThreadPriority", "SetThreadLocale", "SetLastError",
+  "SetFilePointer", "SetEvent", "SetErrorMode", "SetEndOfFile",
+  "SetCurrentDirectoryA", "SetConsoleCursorPosition", "ResumeThread", "ResetEvent",
+  "ReleaseMutex", "ReadFile", "QueryPerformanceFrequency", "QueryPerformanceCounter",
+  "OpenProcess", "MultiByteToWideChar", "MulDiv", "MoveFileExA",
+  "MoveFileA", "LockResource", "LoadResource", "LoadLibraryA",
+  "LeaveCriticalSection", "InitializeCriticalSection", "GlobalUnlock", "GlobalReAlloc",
+  "GlobalMemoryStatus", "GlobalHandle", "GlobalLock", "GlobalFree",
+  "GlobalFindAtomA", "GlobalDeleteAtom", "GlobalAlloc", "GlobalAddAtomA",
+  "GetVersionExA", "GetVersion", "GetTickCount", "GetThreadPriority",
+  "GetThreadLocale", "GetTempPathA", "GetSystemInfo", "GetStringTypeExA",
+  "GetStdHandle", "GetProfileStringA", "GetProcessWorkingSetSize", "GetProcAddress",
+  "GetModuleHandleA", "GetModuleFileNameA", "GetLocaleInfoA", "GetLocalTime",
+  "GetLastError", "GetFullPathNameW", "GetFullPathNameA", "GetFileSize",
+  "GetFileAttributesA", "GetExitCodeThread", "GetDiskFreeSpaceA", "GetDateFormatA",
+  "GetCurrentThreadId", "GetCurrentProcessId", "GetCurrentProcess", "GetConsoleScreenBufferInfo",
+  "GetComputerNameA", "GetCPInfo", "GetACP", "FreeResource",
+  "InterlockedIncrement", "InterlockedExchange", "InterlockedDecrement", "FreeLibrary",
+  "FormatMessageW", "FormatMessageA", "FlushInstructionCache", "FindResourceA",
+  "FindNextFileA", "FindFirstFileA", "FindClose", "FileTimeToLocalFileTime",
+  "FileTimeToDosDateTime", "EnumCalendarInfoA", "EnterCriticalSection", "DeleteFileA",
+  "DeleteCriticalSection", "CreateThread", "CreateMutexA", "CreateFileW",
+  "CreateFileA", "CreateEventA", "CreateDirectoryA", "CompareStringW",
+  "CompareStringA", "CloseHandle",
+]
+
+[[imports.library]]
+dll = "version.dll"
+functions = [
+  "VerQueryValueA", "GetFileVersionInfoSizeA", "GetFileVersionInfoA",
+]
+
+[[imports.library]]
+dll = "gdi32.dll"
+functions = [
+  "UnrealizeObject", "TextOutA", "SwapBuffers", "StretchBlt",
+  "SetWindowOrgEx", "SetWindowExtEx", "SetWinMetaFileBits", "SetViewportOrgEx",
+  "SetViewportExtEx", "SetTextCharacterExtra", "SetTextColor", "SetStretchBltMode",
+  "SetROP2", "SetPixelFormat", "SetPixel", "SetMapMode",
+  "SetEnhMetaFileBits", "SetDIBColorTable", "SetBrushOrgEx", "SetBkMode",
+  "SetBkColor", "SelectPalette", "SelectObject", "SelectClipRgn",
+  "SaveDC", "RestoreDC", "Rectangle", "RectVisible",
+  "RealizePalette", "Polyline", "PolyPolyline", "PlayEnhMetaFile",
+  "Pie", "PatBlt", "MoveToEx", "MaskBlt",
+  "LineTo", "IntersectClipRect", "GetWindowOrgEx", "GetWinMetaFileBits",
+  "GetTextMetricsA", "GetTextExtentPointA", "GetTextExtentPoint32W", "GetTextExtentPoint32A",
+  "GetSystemPaletteEntries", "GetStockObject", "GetRgnBox", "GetPixelFormat",
+  "GetPixel", "GetPaletteEntries", "GetObjectType", "GetObjectA",
+  "GetGlyphOutlineW", "GetGlyphOutlineA", "GetFontLanguageInfo", "GetEnhMetaFilePaletteEntries",
+  "GetEnhMetaFileHeader", "GetEnhMetaFileBits", "GetDeviceCaps", "GetDIBits",
+  "GetDIBColorTable", "GetDCOrgEx", "GetCurrentPositionEx", "GetClipRgn",
+  "GetClipBox", "GetCharWidthA", "GetCharABCWidthsA", "GetBrushOrgEx",
+  "GetBitmapBits", "GdiFlush", "ExtTextOutW", "ExtTextOutA",
+  "ExtFloodFill", "ExtCreatePen", "ExcludeClipRect", "EndPage",
+  "EndDoc", "Ellipse", "DescribePixelFormat", "DeleteObject",
+  "DeleteEnhMetaFile", "DeleteDC", "CreateSolidBrush", "CreateRectRgn",
+  "CreatePenIndirect", "CreatePalette", "CreateICA", "CreateHalftonePalette",
+  "CreateFontIndirectA", "CreateDIBitmap", "CreateDIBSection", "CreateDCA",
+  "CreateCompatibleDC", "CreateCompatibleBitmap", "CreateBrushIndirect", "CreateBitmap",
+  "CopyEnhMetaFileA", "CombineRgn", "ChoosePixelFormat", "BitBlt",
+  "AddFontResourceA",
+]
+
+[[imports.library]]
+dll = "user32.dll"
+functions = [
+  "CreateWindowExW", "CreateWindowExA", "mouse_event", "keybd_event",
+  "WindowFromPoint", "WindowFromDC", "WinHelpA", "WaitMessage",
+  "VkKeyScanW", "VkKeyScanA", "ValidateRect", "UpdateWindow",
+  "UnregisterHotKey", "UnregisterClassW", "UnregisterClassA", "UnionRect",
+  "UnhookWindowsHookEx", "TranslateMessage", "TranslateMDISysAccel", "TrackPopupMenu",
+  "ToAscii", "SystemParametersInfoA", "ShowWindow", "ShowScrollBar",
+  "ShowOwnedPopups", "ShowCursor", "ShowCaret", "SetWindowRgn",
+  "SetWindowsHookExW", "SetWindowsHookExA", "SetWindowTextW", "SetWindowTextA",
+  "SetWindowPos", "SetWindowPlacement", "SetWindowLongW", "SetWindowLongA",
+  "SetTimer", "SetScrollRange", "SetScrollPos", "SetScrollInfo",
+  "SetRect", "SetPropA", "SetParent", "SetMenuItemInfoW",
+  "SetMenuItemInfoA", "SetMenu", "SetKeyboardState", "SetForegroundWindow",
+  "SetFocus", "SetCursorPos", "SetCursor", "SetClipboardData",
+  "SetClassLongA", "SetCaretPos", "SetCapture", "SetActiveWindow",
+  "SendMessageW", "SendMessageA", "SendDlgItemMessageA", "ScrollWindowEx",
+  "ScrollWindow", "ScreenToClient", "RemovePropA", "RemoveMenu",
+  "ReleaseDC", "ReleaseCapture", "RegisterWindowMessageA", "RegisterHotKey",
+  "RegisterClipboardFormatA", "RegisterClassW", "RegisterClassA", "RedrawWindow",
+  "PtInRect", "PostQuitMessage", "PostMessageW", "PostMessageA",
+  "PeekMessageA", "OpenClipboard", "OffsetRect", "OemToCharA",
+  "MsgWaitForMultipleObjects", "MessageBoxA", "MessageBeep", "MapWindowPoints",
+  "MapVirtualKeyW", "MapVirtualKeyA", "LoadStringW", "LoadStringA",
+  "LoadKeyboardLayoutA", "LoadIconA", "LoadCursorFromFileA", "LoadCursorA",
+  "LoadBitmapA", "KillTimer", "IsZoomed", "IsWindowVisible",
+  "IsWindowUnicode", "IsWindowEnabled", "IsWindow", "IsRectEmpty",
+  "IsIconic", "IsDialogMessageW", "IsDialogMessageA", "IsClipboardFormatAvailable",
+  "IsChild", "IsCharAlphaNumericA", "IsCharAlphaA", "InvalidateRect",
+  "IntersectRect", "InsertMenuItemA", "InsertMenuA", "InflateRect",
+  "HideCaret", "GetWindowThreadProcessId", "GetWindowTextLengthW", "GetWindowTextW",
+  "GetWindowTextA", "GetWindowRect", "GetWindowPlacement", "GetWindowLongW",
+  "GetWindowLongA", "GetWindowDC", "GetTopWindow", "GetSystemMetrics",
+  "GetSystemMenu", "GetSysColorBrush", "GetSysColor", "GetSubMenu",
+  "GetScrollRange", "GetScrollPos", "GetScrollInfo", "GetPropA",
+  "GetParent", "GetWindow", "GetMessageTime", "GetMessagePos",
+  "GetMenuStringW", "GetMenuStringA", "GetMenuState", "GetMenuItemInfoW",
+  "GetMenuItemInfoA", "GetMenuItemID", "GetMenuItemCount", "GetMenu",
+  "GetLastActivePopup", "GetKeyboardState", "GetKeyboardLayoutList", "GetKeyboardLayout",
+  "GetKeyState", "GetKeyNameTextW", "GetKeyNameTextA", "GetIconInfo",
+  "GetForegroundWindow", "GetFocus", "GetDoubleClickTime", "GetDlgItem",
+  "GetDesktopWindow", "GetDCEx", "GetDC", "GetCursorPos",
+  "GetCursor", "GetClipboardData", "GetClientRect", "GetClassNameW",
+  "GetClassNameA", "GetClassInfoW", "GetClassInfoA", "GetCaretPos",
+  "GetCapture", "GetAsyncKeyState", "GetActiveWindow", "FrameRect",
+  "FindWindowA", "FillRect", "EqualRect", "EnumWindows",
+  "EnumThreadWindows", "EnumDisplaySettingsA", "EnumClipboardFormats", "EndPaint",
+  "EndDeferWindowPos", "EnableWindow", "EnableScrollBar", "EnableMenuItem",
+  "EmptyClipboard", "DrawTextW", "DrawTextA", "DrawMenuBar",
+  "DrawIconEx", "DrawIcon", "DrawFrameControl", "DrawFocusRect",
+  "DrawEdge", "DispatchMessageW", "DispatchMessageA", "DestroyWindow",
+  "DestroyMenu", "DestroyIcon", "DestroyCursor", "DestroyCaret",
+  "DeleteMenu", "DeferWindowPos", "DefWindowProcW", "DefWindowProcA",
+  "DefMDIChildProcA", "DefFrameProcA", "CreatePopupMenu", "CreateMenu",
+  "CreateIconIndirect", "CreateIcon", "CreateCaret", "CopyIcon",
+  "CloseClipboard", "ClipCursor", "ClientToScreen", "ChildWindowFromPoint",
+  "CheckMenuItem", "CharUpperBuffW", "ChangeDisplaySettingsA", "CallWindowProcW",
+  "CallWindowProcA", "CallNextHookEx", "BringWindowToTop", "BeginPaint",
+  "BeginDeferWindowPos", "CharNextA", "CharLowerBuffA", "CharLowerA",
+  "CharUpperBuffA", "CharUpperA", "CharToOemA", "AdjustWindowRectEx",
+  "ActivateKeyboardLayout",
+]
+
+[[imports.library]]
+dll = "kernel32.dll"
+functions = [
+  "Sleep",
+]
+
+[[imports.library]]
+dll = "oleaut32.dll"
+functions = [
+  "SafeArrayPtrOfIndex", "SafeArrayGetUBound", "SafeArrayGetLBound", "SafeArrayCreate",
+  "VariantChangeType", "VariantCopyInd", "VariantCopy", "VariantClear",
+  "VariantInit",
+]
+
+[[imports.library]]
+dll = "ole32.dll"
+functions = [
+  "CoTaskMemFree", "CoTaskMemAlloc", "CLSIDFromProgID", "ProgIDFromCLSID",
+  "StringFromCLSID", "CoCreateInstance", "CoUninitialize", "CoInitialize",
+  "IsEqualGUID",
+]
+
+[[imports.library]]
+dll = "oleaut32.dll"
+functions = [
+  "GetErrorInfo", "GetActiveObject", "SysFreeString",
+]
+
+[[imports.library]]
+dll = "comctl32.dll"
+functions = [
+  "ImageList_SetIconSize", "ImageList_GetIconSize", "ImageList_Write", "ImageList_Read",
+  "ImageList_GetDragImage", "ImageList_DragShowNolock", "ImageList_SetDragCursorImage", "ImageList_DragMove",
+  "ImageList_DragLeave", "ImageList_DragEnter", "ImageList_EndDrag", "ImageList_BeginDrag",
+  "ImageList_Remove", "ImageList_DrawEx", "ImageList_Replace", "ImageList_Draw",
+  "ImageList_GetBkColor", "ImageList_SetBkColor", "ImageList_ReplaceIcon", "ImageList_Add",
+  "ImageList_GetImageCount", "ImageList_Destroy", "ImageList_Create", "InitCommonControls",
+]
+
+[[imports.library]]
+dll = "imm32.dll"
+functions = [
+  "ImmSetCompositionWindow", "ImmSetCompositionFontA", "ImmGetCompositionStringA", "ImmReleaseContext",
+  "ImmGetContext",
+]
+
+[[imports.library]]
+dll = "winspool.drv"
+functions = [
+  "OpenPrinterA", "EnumPrintersA", "DocumentPropertiesA", "ClosePrinter",
+]
+
+[[imports.library]]
+dll = "shell32.dll"
+functions = [
+  "ShellExecuteA", "SHFileOperationA", "DragQueryPoint", "DragQueryFileA",
+  "DragFinish", "DragAcceptFiles",
+]
+
+[[imports.library]]
+dll = "wininet.dll"
+functions = [
+  "InternetSetOptionA", "InternetReadFile", "InternetOpenUrlA", "InternetOpenA",
+  "InternetCloseHandle", "HttpQueryInfoA",
+]
+
+[[imports.library]]
+dll = "shell32.dll"
+functions = [
+  "SHGetSpecialFolderPathA", "SHGetPathFromIDListA", "SHGetMalloc", "SHGetDesktopFolder",
+  "SHBrowseForFolderA",
+]
+
+[[imports.library]]
+dll = "comdlg32.dll"
+functions = [
+  "ChooseFontA", "ReplaceTextA", "FindTextA", "ChooseColorA",
+  "GetSaveFileNameA", "GetOpenFileNameA",
+]
+
+[[imports.library]]
+dll = "GLU32.dll"
+functions = [
+  "gluNurbsProperty", "gluNurbsCurve", "gluEndCurve", "gluBeginCurve",
+  "gluDeleteNurbsRenderer", "gluNewNurbsRenderer", "gluBuild2DMipmaps", "gluScaleImage",
+  "gluUnProject", "gluProject", "gluLookAt", "gluPickMatrix",
+  "gluPerspective", "gluOrtho2D", "gluGetString", "gluErrorString",
+]
+
+[[imports.library]]
+dll = "opengl32.dll"
+functions = [
+  "wglUseFontOutlinesW", "wglUseFontBitmapsW", "wglUseFontOutlinesA", "wglUseFontBitmapsA",
+  "wglShareLists", "wglMakeCurrent", "wglGetCurrentDC", "wglDeleteContext",
+  "wglCreateContext", "wglGetProcAddress", "glVertexPointer", "glVertex4fv",
+  "glVertex4f", "glVertex3fv", "glVertex3f", "glVertex3d",
+  "glVertex2fv", "glVertex2f", "glTranslatef", "glTranslated",
+  "glTexGeniv", "glTexGeni", "glTexGenfv", "glTexGenf",
+  "glTexEnvi", "glTexEnvfv", "glTexEnvf", "glTexCoordPointer",
+  "glTexCoord4fv", "glTexCoord4f", "glTexCoord3fv", "glTexCoord3f",
+  "glTexCoord2fv", "glTexCoord2f", "glShadeModel", "glScalef",
+  "glRotatef", "glRotated", "glRasterPos2f", "glPushMatrix",
+  "glPushAttrib", "glPopMatrix", "glPopAttrib", "glPixelTransferf",
+  "glOrtho", "glNormalPointer", "glNormal3fv", "glNormal3f",
+  "glNewList", "glMultMatrixf", "glMatrixMode", "glMateriali",
+  "glMaterialfv", "glMap1f", "glLoadMatrixf", "glLoadIdentity",
+  "glLineStipple", "glLightfv", "glLightf", "glLightModeli",
+  "glLightModelfv", "glInterleavedArrays", "glGetClipPlane", "glGenLists",
+  "glFrustum", "glFogi", "glFogfv", "glFogf",
+  "glEvalCoord1f", "glEndList", "glEnd", "glEnableClientState",
+  "glDisableClientState", "glDeleteLists", "glColorPointer", "glColorMaterial",
+  "glColor4fv", "glColor4f", "glColor3fv", "glColor3f",
+  "glClipPlane", "glCallList", "glBitmap", "glBegin",
+  "glAlphaFunc", "glViewport", "glTexSubImage2D", "glTexParameteri",
+  "glTexParameterfv", "glTexParameterf", "glTexImage2D", "glScissor",
+  "glReadPixels", "glReadBuffer", "glPolygonOffset", "glPolygonMode",
+  "glPointSize", "glPixelStorei", "glLogicOp", "glLineWidth",
+  "glIsEnabled", "glHint", "glGetTexLevelParameteriv", "glGetString",
+  "glGetIntegerv", "glGetFloatv", "glGetError", "glGetBooleanv",
+  "glGenTextures", "glFrontFace", "glFinish", "glEnable",
+  "glDrawElements", "glDrawBuffer", "glDrawArrays", "glDisable",
+  "glDepthMask", "glDepthFunc", "glDeleteTextures", "glCullFace",
+  "glCopyTexSubImage2D", "glCopyTexImage2D", "glColorMask", "glClearDepth",
+  "glClearColor", "glClear", "glBlendFunc", "glBindTexture",
+]
+
+[[imports.library]]
+dll = "winmm.dll"
+functions = [
+  "waveOutWrite", "waveOutPrepareHeader", "waveOutOpen", "waveOutClose",
+  "PlaySoundA", "mmioStringToFOURCCA",
+]
+
+[[imports.library]]
+dll = "wsock32.dll"
+functions = [
+  "WSACleanup", "WSAStartup", "WSAGetLastError", "WSACancelAsyncRequest",
+  "WSAAsyncGetServByName", "WSAAsyncGetHostByName", "WSAAsyncSelect", "gethostname",
+  "getservbyname", "gethostbyname", "socket", "setsockopt",
+  "send", "select", "recv", "ntohs",
+  "listen", "ioctlsocket", "inet_ntoa", "inet_addr",
+  "htons", "getsockopt", "getsockname", "getpeername",
+  "connect", "closesocket", "bind", "accept",
+]
+
+[[imports.library]]
+dll = "kernel32.dll"
+functions = [
+  "MulDiv",
+]
+
+[[imports.library]]
+dll = "PowrProf.dll"
+functions = [
+  "CallNtPowerInformation",
+]
+
+[[imports.library]]
+dll = "d3d9.dll"
+functions = [
+  "Direct3DCreate9",
+]
+
+# Base relocations (.reloc) are generated, not described byte by byte: block per page ascending, entries
+# (3 << 12) | (rva & 0xfff) ascending, one ABSOLUTE entry for an odd count; the TLS block closes the table.
+# Sites: derived from every owner (function body, CODE data span, DATA item, TLS directory) by its Act 1
+# game counterpart; the rest is the local residual list written by `extract`, pinned here.
+[relocations]
+rule = "delphi7-page-blocks-odd-pad"
+residual = ".local/ed2/reloc_residual.json"
+residual_sites = 55750
+residual_sha256 = "377761849fe967eb533b63f58ca3e377a5d2f350d48bcd4271a8ec24520b98fa"

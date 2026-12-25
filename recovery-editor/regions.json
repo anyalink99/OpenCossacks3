@@ -1,0 +1,9 @@
+{
+ "schema": 1,
+ "note": "Whole-file regions owned by source trees (outside CODE function/data spans). Offsets are file offsets in editor.exe.",
+ "regions": [
+  {"name": ".rsrc", "file_offset": 6820352, "size": 907264, "route": "editor-rsrc-source-v1",
+   "sources": "recovery-editor/resources/", "build": "tools/editor_rsrc.py verify",
+   "sha256": "1f79d4d0d390b4254421286c0ba1e64cbbb5da16d17afcfcf1eaaae8711cc602"}
+ ]
+}
