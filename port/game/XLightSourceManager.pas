@@ -23,7 +23,7 @@ type
     FMoonIndex: Integer;                         { 18 }
     FAttached: Boolean;                          { 1C }
   public
-    constructor Create(AScene: TOSWScene);                       { 0x005929CC }
+    constructor Create(TheScene: TOSWScene);                     { 0x005929CC }
     destructor Destroy; override;                                { 0x00592A0C }
     function Sub_00592A34: TOSWLightSource;                      { Add }
     function Sub_00592A6C: TOSWLightSource;                      { main light }
@@ -55,10 +55,10 @@ implementation
 
 uses OSWSerializer, OSWApplicationFileIO, ValueReader;
 
-constructor TXLightSourceManager.Create(AScene: TOSWScene);
+constructor TXLightSourceManager.Create(TheScene: TOSWScene);
 begin
   inherited Create;
-  FScene := AScene;
+  FScene := TheScene;
   FMainIndex := 0;
   FShadowIndex := 0;
   FLensFlareIndex := -1;

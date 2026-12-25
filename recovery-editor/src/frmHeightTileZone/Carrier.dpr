@@ -14,7 +14,7 @@ end;
 
 procedure Use(Form: THeightTileZoneForm); stdcall;
 begin
-  Form.HeightTileZoneItem := nil;
+  Form.HeightZoneEntry := nil;
 end;
 
 exports

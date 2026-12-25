@@ -279,22 +279,22 @@ end;
 
 procedure TXWorld.Sub_007D75D4(Value: Boolean);
 begin
-  if FField0586 <> nil then FField0586.FDynamicPriority := Value;
+  if FField0586 <> nil then FField0586.FAdaptivePriority := Value;
 end;
 
 procedure TXWorld.Sub_007D75E0(Value: TThreadPriority);
 begin
-  if FField0586 <> nil then FField0586.FStaticPriority := Value;
+  if FField0586 <> nil then FField0586.FFixedPriorityValue := Value;
 end;
 
 procedure TXWorld.Sub_007D75EC(Value: TThreadPriority);
 begin
-  if FField0586 <> nil then FField0586.FMinPriority := Value;
+  if FField0586 <> nil then FField0586.FPriorityFloor := Value;
 end;
 
 procedure TXWorld.Sub_007D75F8(Value: TThreadPriority);
 begin
-  if FField0586 <> nil then FField0586.FMaxPriority := Value;
+  if FField0586 <> nil then FField0586.FPriorityCeiling := Value;
 end;
 
 procedure TXWorld.Sub_007D7604(Value: Integer);
@@ -304,7 +304,7 @@ end;
 
 procedure TXWorld.Sub_007D7610(Value: Integer);
 begin
-  if FField0586 <> nil then FField0586.FSleepStep := Value;
+  if FField0586 <> nil then FField0586.FSleepAmount := Value;
 end;
 
 function TXWorld.Sub_007D761C: Integer;

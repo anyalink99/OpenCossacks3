@@ -517,9 +517,9 @@ end;
 
 procedure TAIXEditor.SetStateMachine(Value: TXStateMachine);
 var
-  LastFileName: string;
-  LastStateIndex: Integer;
-  LastStateName: string;
+  PriorFileName: string;
+  PriorStateIndex: Integer;
+  PriorStateName: string;
 begin
   FCodeChanged := False;
   UpdateLabels;
@@ -531,13 +531,13 @@ begin
     FFileName := FStateMachine.FileScript;
     UpdateCaptionBar;
     // Filling the list selects a state, which overwrites the remembered one
-    LastFileName := FLastFileName;
-    LastStateIndex := FLastStateIndex;
-    LastStateName := FLastStateName;
+    PriorFileName := FLastFileName;
+    PriorStateIndex := FLastStateIndex;
+    PriorStateName := FLastStateName;
     DoOnCreateNewStatesList;
-    if (FFileName <> '') and (LastFileName <> '') and SameText(LastFileName, FFileName) and
-      (LastStateIndex >= 0) and (LastStateIndex < ListBoxStates.Count) then
-      SetStateIndex(LastStateIndex);
+    if (FFileName <> '') and (PriorFileName <> '') and SameText(PriorFileName, FFileName) and
+      (PriorStateIndex >= 0) and (PriorStateIndex < ListBoxStates.Count) then
+      SetStateIndex(PriorStateIndex);
   end
   else
     FStateMachine := nil;

@@ -41,7 +41,7 @@ type
   private
     FViewer: TXSecondSceneViewer;
     FCameraTarget: TOSWDummyCube;
-    FSecondCamera: TXCamera;
+    FExtraCamera: TXCamera;
     FProject: TXProject;
     FCamera: TXCamera;
     FDeltaY: Integer;

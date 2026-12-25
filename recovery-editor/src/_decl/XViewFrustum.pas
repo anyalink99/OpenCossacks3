@@ -68,7 +68,7 @@ type
     property ViewportHeight: Integer read FViewportHeight write FViewportHeight; // ?
     property ViewportWidth: Integer read FViewportWidth write FViewportWidth; // ?
     property PlaneWidth: Integer read FViewportWidth write SetPlaneWidth; // ?
-    property PlaneHeight: Integer read FViewportHeight write SetPlaneHeight; // ?
+    property HeightOfPlane: Integer read FViewportHeight write SetPlaneHeight; // ?
   end;
 
 procedure GetQuadrangleExtents(var AQuadrangle: TXQuadrangle; var Mn, Mx: TAffineVector); // @009A46A8

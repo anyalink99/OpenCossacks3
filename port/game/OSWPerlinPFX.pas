@@ -269,14 +269,14 @@ var
   procedure PrepareSubImage(X, Y, S: Integer; Noise: TOSWPerlin3DNoise);
   var
     HalfS, I, J, C: Integer;
-    InvHalf, Scale, Amp, Base, DY, D, F, A, InvGamma: Single;
+    HalfInverse, Scale, Amp, Base, DY, D, F, A, InvGamma: Single;
     DoGamma: Boolean;
     Row: POSWPixel32Array;
     P: PByteArray;
   begin
     HalfS := Integer(LongWord(S) shr 1);
-    InvHalf := 1 / HalfS;
-    Scale := FNoiseScale * 0.05 * InvHalf;
+    HalfInverse := 1 / HalfS;
+    Scale := FNoiseScale * 0.05 * HalfInverse;
     Amp := FNoiseAmplitude * 0.01;
     Base := 1 - Amp * 0.5;
     if 0.1 > FGamma then
@@ -286,11 +286,11 @@ var
     DoGamma := (FGamma <> 1) or (FBrightness <> 1);
     for J := 0 to S - 1 do
     begin
-      DY := Sqr((J + 0.5 - HalfS) * InvHalf);
+      DY := Sqr((J + 0.5 - HalfS) * HalfInverse);
       Row := Bmp32.Sub_004C2750(J + Y);
       for I := 0 to S - 1 do
       begin
-        D := Sqr((I + 0.5 - HalfS) * InvHalf) + DY;
+        D := Sqr((I + 0.5 - HalfS) * HalfInverse) + DY;
         if D < 1 then
         begin
           F := Noise.Sub_0050BA58(I * Scale, J * Scale) * Amp + Base;

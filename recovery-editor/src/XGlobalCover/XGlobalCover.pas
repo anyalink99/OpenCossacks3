@@ -33,7 +33,7 @@ type
     function GetGlobalPattern(Index: Integer): TXGlobalPattern; // @00896ABC
     function AddGlobalPattern: TXGlobalPattern; // @00896AE0
     procedure LoadFromStruct(AParserStruct: TOSWParserStruct); // @00896B00
-    property GlobalPattern[Index: Integer]: TXGlobalPattern read GetGlobalPattern; // ?
+    property PatternOfMap[Index: Integer]: TXGlobalPattern read GetGlobalPattern; // ?
   end;
 
   { InstanceSize 16 }
@@ -293,7 +293,7 @@ begin
     for J := 0 to GlobalTile[I].FAngleRanges.Count - 1 do
       for K := 0 to GlobalTile[I].FAngleRanges.AngleRange[J].FPatterns.Count - 1 do
       begin
-        Pattern := GlobalTile[I].FAngleRanges.AngleRange[J].FPatterns.GlobalPattern[K];
+        Pattern := GlobalTile[I].FAngleRanges.AngleRange[J].FPatterns.PatternOfMap[K];
         Pattern.FPattern := TXProject(FProject).Resource.PatternCollection.PatternByName[Pattern.FPatternName];
         Pattern.FDecal := TXProject(FProject).Resource.DecalCollection.GetDecal(Pattern.FDecalName);
       end;

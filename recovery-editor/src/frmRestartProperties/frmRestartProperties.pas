@@ -62,19 +62,19 @@ uses
 {$R *.dfm}
 
 var
-  vFormRestartProperties: TFormRestartProperties;
+  gTheFormrestartproperties: TFormRestartProperties;
 
 function FormRestartProperties: TFormRestartProperties;
 begin
-  if vFormRestartProperties = nil then
-    vFormRestartProperties := TFormRestartProperties.Create(nil);
-  Result := vFormRestartProperties;
+  if gTheFormrestartproperties = nil then
+    gTheFormrestartproperties := TFormRestartProperties.Create(nil);
+  Result := gTheFormrestartproperties;
 end;
 
 destructor TFormRestartProperties.Destroy;
 begin
-  if Self = vFormRestartProperties then
-    vFormRestartProperties := nil;
+  if Self = gTheFormrestartproperties then
+    gTheFormrestartproperties := nil;
   inherited;
 end;
 

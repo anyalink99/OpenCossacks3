@@ -422,10 +422,10 @@ type
     procedure Sub_004FBF94(var rci: TRenderContextInfo; A: Boolean; B: Boolean); { compile both passes }
     procedure Sub_004FC164(Frame: Integer; var rci: TRenderContextInfo);
     procedure Sub_004FC1B4(Frame1, Frame2: Integer; Delta: Single; var rci: TRenderContextInfo);
-    procedure Sub_004FC21C(BlendFrame, Frame: Integer; T: Single; var rci: TRenderContextInfo);
+    procedure Sub_004FC21C(FrameToBlend, Frame: Integer; T: Single; var rci: TRenderContextInfo);
     procedure Sub_004FC2E4(BlendFrame1, BlendFrame2, Frame1, Frame2: Integer; Delta, T: Single;
       var rci: TRenderContextInfo);
-    procedure Sub_004FC3E0(BlendFrame, Frame: Integer; T: Single; M: PMatrix; AVertices, ANormals, ATexCoords: PAffineVectorArray;
+    procedure Sub_004FC3E0(FrameToBlend, Frame: Integer; T: Single; M: PMatrix; AVertices, ANormals, ATexCoords: PAffineVectorArray;
       var ACount: Integer; var rci: TRenderContextInfo);
     procedure Sub_004FC468(BlendFrame1, BlendFrame2, Frame1, Frame2: Integer; Delta, T: Single; M: PMatrix;
       AVertices, ANormals, ATexCoords: PAffineVectorArray; var ACount: Integer; var rci: TRenderContextInfo);
@@ -1354,11 +1354,11 @@ end;
 { 0x4F862C }
 procedure TSkeletonRootBoneList.Sub_004F862C(var rci: TRenderContextInfo);
 var
-  ColorMaterial, Lighting: Boolean;
+  ColorMatOn, Lighting: Boolean;
   CurColor: TVector;
   I: Integer;
 begin
-  ColorMaterial := stColorMaterial in rci.GLStates.States;
+  ColorMatOn := stColorMaterial in rci.GLStates.States;
   Lighting := stLighting in rci.GLStates.States;
   glGetFloatv(GL_CURRENT_COLOR, @CurColor);
   glColor3f(1, 1, 1);
@@ -1366,7 +1366,7 @@ begin
     Sub_004F8538(I).Sub_004F862C(rci);
   glColor4fv(@CurColor);
   rci.GLStates.Sub_0088F0E0(stLighting, Lighting);
-  rci.GLStates.Sub_0088F0E0(stColorMaterial, ColorMaterial);
+  rci.GLStates.Sub_0088F0E0(stColorMaterial, ColorMatOn);
 end;
 
 { ---------------------------------------------------------------- TSkeletonBone }
@@ -4809,14 +4809,14 @@ begin
 end;
 
 { 0x4FC21C }
-procedure TSkinnedMeshObject.Sub_004FC21C(BlendFrame, Frame: Integer; T: Single; var rci: TRenderContextInfo);
+procedure TSkinnedMeshObject.Sub_004FC21C(FrameToBlend, Frame: Integer; T: Single; var rci: TRenderContextInfo);
 var
   I: Integer;
 begin
   if FBoneMatrices = nil then
     FBoneMatrices := AllocMem(FSkeletonFrames.Count shl 6);
   for I := FSkeletonFrames.Count - 1 downto 0 do
-    FSkeletonFrames.Sub_004F83CC(@FBoneMatrices^[I], I, Frame, BlendFrame, T);
+    FSkeletonFrames.Sub_004F83CC(@FBoneMatrices^[I], I, Frame, FrameToBlend, T);
   RenderWithBoneMatrices(Self, rci);
   Inc(G008F5C74);
 end;
@@ -4841,7 +4841,7 @@ begin
 end;
 
 { 0x4FC3E0 }
-procedure TSkinnedMeshObject.Sub_004FC3E0(BlendFrame, Frame: Integer; T: Single; M: PMatrix; AVertices, ANormals,
+procedure TSkinnedMeshObject.Sub_004FC3E0(FrameToBlend, Frame: Integer; T: Single; M: PMatrix; AVertices, ANormals,
   ATexCoords: PAffineVectorArray; var ACount: Integer; var rci: TRenderContextInfo);
 var
   I: Integer;
@@ -4849,7 +4849,7 @@ begin
   if FBoneMatrices = nil then
     FBoneMatrices := AllocMem(FSkeletonFrames.Count * 64);
   for I := FSkeletonFrames.Count - 1 downto 0 do
-    FSkeletonFrames.Sub_004F83CC(@FBoneMatrices^[I], I, Frame, BlendFrame, T);
+    FSkeletonFrames.Sub_004F83CC(@FBoneMatrices^[I], I, Frame, FrameToBlend, T);
   Sub_004FF2F0(M, AVertices, ANormals, ATexCoords, ACount, rci);
   Inc(G008F5C74);
 end;

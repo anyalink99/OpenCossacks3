@@ -50,7 +50,7 @@ type
     function Sub_0085C8D4(A, B: TObject; GX, GY, N: Integer): Boolean;  { formation quad overlaps }
     procedure Sub_0085D120(X, Y: Integer; var MinX, MinY, MaxX, MaxY: Integer);
     procedure Sub_0085D154(X, Y, D: Integer; var OX, OY: Integer);  { nearest free cell }
-    procedure Sub_0085D598(P1, P2: Integer; var Dist: Integer; MaxDist, MaxIdle: Integer; var RX, RY: Integer;
+    procedure Sub_0085D598(P1, P2: Integer; var Dist: Integer; MaxDist, IdleLimit: Integer; var RX, RY: Integer;
       A, B: TObject; N: Integer; var MinX, MinY, MaxX, MaxY: Integer);
     procedure Sub_0085DB28(const Q: array of TAffineVector; var MinX, MinY, MaxX, MaxY: Integer);  { mark quad }
     function Sub_0085DDF0: Boolean;                                 { find the path FStart -> FGoal }
@@ -578,7 +578,7 @@ begin
 end;
 
 { 0x85D598 }
-procedure TXPath.Sub_0085D598(P1, P2: Integer; var Dist: Integer; MaxDist, MaxIdle: Integer; var RX, RY: Integer;
+procedure TXPath.Sub_0085D598(P1, P2: Integer; var Dist: Integer; MaxDist, IdleLimit: Integer; var RX, RY: Integer;
   A, B: TObject; N: Integer; var MinX, MinY, MaxX, MaxY: Integer);
 var
   W: TXWorld;
@@ -628,7 +628,7 @@ begin
   RX := -1;
   RY := -1;
   Idle := 0;
-  while (Idle < MaxIdle) and (Dist < MaxDist) do
+  while (Idle < IdleLimit) and (Dist < MaxDist) do
   begin
     Grown := False;
     Found := False;
@@ -926,7 +926,7 @@ begin
 end;
 
 { 0x85F558 / 0x85F740: direction code 0..8 from cell A to cell B (8 = not adjacent) }
-function CellStep(const A, B: TXPathCell): Byte;
+function StepOfCell(const A, B: TXPathCell): Byte;
 begin
   if (B.X = A.X) and (B.Y = A.Y - 1) then
     Result := 0
@@ -961,10 +961,10 @@ begin
   B.Sub_007D5A40(P);
   if FCount > 2 then
   begin
-    Prev := CellStep(FCells[0], FCells[1]);
+    Prev := StepOfCell(FCells[0], FCells[1]);
     for I := 2 to FCount - 1 do
     begin
-      Cur := CellStep(FCells[I - 1], FCells[I]);
+      Cur := StepOfCell(FCells[I - 1], FCells[I]);
       if Cur <> Prev then
       begin
         P := TXWorld(FWorld).Sub_007D9440(TPoint(FCells[I - 1]));
@@ -1004,10 +1004,10 @@ begin
   P.Sub_004A9C10(A);
   if FCount > 2 then
   begin
-    C := CellStep(FPath[0], FPath[1]);
+    C := StepOfCell(FPath[0], FPath[1]);
     for I := 1 to FCount - 2 do
     begin
-      K := CellStep(FPath[I], FPath[I + 1]);
+      K := StepOfCell(FPath[I], FPath[I + 1]);
       if K <> C then
       begin
         A := TXWorld(FWorld).Sub_007D9440(TPoint(FPath[I]));

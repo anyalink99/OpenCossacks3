@@ -306,7 +306,7 @@ type
     procedure AttachTexture2d(Attachment, TexTarget, Texture: Cardinal; Level: Integer); // @004D2AD4
     procedure AttachTexture3d(Attachment, TexTarget, Texture: Cardinal; Level, ZOffset: Integer); // @004D2AF4
     procedure Initialize(Target, Texture: Cardinal; Width, Height: Integer; DepthBuffer: TOSWRBOHandle; DepthOnly: Boolean); // @004D2B18
-    procedure InitializeDepthColor(Target: Integer; DepthTexture: Cardinal; ColorTexture, Width, Height, DepthBuffer: Integer); // @004D2C98
+    procedure InitializeDepthColor(Target: Integer; DepthTexture: Cardinal; ColorTexID, Width, Height, DepthBuffer: Integer); // @004D2C98
     procedure DestroyDepthBuffer; // @004D2DDC
     property Bound: Boolean read FBound write FBound;
     property DepthBuffer: TOSWRBOHandle read FDepthBuffer write FDepthBuffer;
@@ -746,7 +746,7 @@ procedure TOSWFBOHandle.Initialize(Target, Texture: Cardinal; Width, Height: Int
 begin
 end;
 
-procedure TOSWFBOHandle.InitializeDepthColor(Target: Integer; DepthTexture: Cardinal; ColorTexture, Width, Height, DepthBuffer: Integer); {@004D2C98}
+procedure TOSWFBOHandle.InitializeDepthColor(Target: Integer; DepthTexture: Cardinal; ColorTexID, Width, Height, DepthBuffer: Integer); {@004D2C98}
 begin
 end;
 

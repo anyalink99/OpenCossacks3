@@ -73,13 +73,13 @@ uses
 {$R *.dfm}
 
 var
-  vFormFontCollection: TFormFontCollection;
+  gTheFormfontcollection: TFormFontCollection;
 
 function FormFontCollection: TFormFontCollection;
 begin
-  if vFormFontCollection = nil then
-    vFormFontCollection := TFormFontCollection.Create(nil);
-  Result := vFormFontCollection;
+  if gTheFormfontcollection = nil then
+    gTheFormfontcollection := TFormFontCollection.Create(nil);
+  Result := gTheFormfontcollection;
 end;
 
 procedure TFormFontCollection.SetFontCollection(Value: TXFontCollection);

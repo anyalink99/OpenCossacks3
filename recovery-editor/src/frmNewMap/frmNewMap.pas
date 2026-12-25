@@ -44,7 +44,7 @@ type
     procedure ButtonExportClick(Sender: TObject);
     procedure ButtonImportClick(Sender: TObject);
   private
-    FEditAllowed: Boolean;
+    FCanEditMap: Boolean;
     FTerrain: TXTerrain;
     FSeasonSet: TXSeasonSet;
     FSeasonSetLibrary: TXSeasonSetLibrary;
@@ -64,7 +64,7 @@ type
     procedure SetSeasonSet(Value: TXSeasonSet);
     procedure SetEditAllowed(Value: Boolean);
     procedure SetMap(Value: TXMap);
-    property EditAllowed: Boolean read FEditAllowed write SetEditAllowed;
+    property CanEditMap: Boolean read FCanEditMap write SetEditAllowed;
     property Terrain: TXTerrain read FTerrain write FTerrain;
     property SeasonSet: TXSeasonSet read FSeasonSet write SetSeasonSet;
     property SeasonSetLibrary: TXSeasonSetLibrary read FSeasonSetLibrary write FSeasonSetLibrary;
@@ -174,7 +174,7 @@ end;
 procedure TNewMapDlg.FormShow(Sender: TObject);
 begin
   ComboBoxInitialTerrainSet.Enabled := False;
-  if FEditAllowed then
+  if FCanEditMap then
   begin
     FSeasonSetLibrary := MainForm.Project.Resource.SeasonSetLibrary;
     SetSeasonSet(MainForm.Project.Map.SeasonSet);
@@ -219,9 +219,9 @@ end;
 
 procedure TNewMapDlg.SetEditAllowed(Value: Boolean);
 begin
-  FEditAllowed := Value;
+  FCanEditMap := Value;
   CheckBoxRandomHeightField.Checked := False;
-  if FEditAllowed then
+  if FCanEditMap then
   begin
     Caption := SEditMap;
     ComboBoxMapWidth.Enabled := False;
@@ -297,7 +297,7 @@ end;
 
 procedure TNewMapDlg.FormCreate(Sender: TObject);
 begin
-  FEditAllowed := False;
+  FCanEditMap := False;
 end;
 
 procedure TNewMapDlg.FormHide(Sender: TObject);

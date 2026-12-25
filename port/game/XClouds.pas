@@ -624,7 +624,7 @@ procedure TXCloudsBlock.Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, A
 var
   Proj, MV, MVP: TMatrix;
   RCCI: TRenderContextClippingInfo;
-  OldDepthMask, ColorMaterial: Boolean;
+  OldDepthMask, ColorMatOn: Boolean;
   I, N: Integer;
   R: Single;
 begin
@@ -646,7 +646,7 @@ begin
   RCCI.frustum := Sub_004A7D00(MVP);
   OldDepthMask := rci.GLStates.DepthWriteMask;
   rci.GLStates.Sub_0088FAF8(False);
-  ColorMaterial := stColorMaterial in rci.GLStates.States;
+  ColorMatOn := stColorMaterial in rci.GLStates.States;
   rci.GLStates.Sub_0088F0F0(stColorMaterial);
   Sub_00590ED8(rci);
   N := Sub_004C9D90;
@@ -662,7 +662,7 @@ begin
     end;
   Sub_00590F18(rci);
   rci.GLStates.Sub_0088F7BC;
-  if ColorMaterial then
+  if ColorMatOn then
     rci.GLStates.Sub_0088F0F0(stColorMaterial)
   else
     rci.GLStates.Sub_0088F148(stColorMaterial);

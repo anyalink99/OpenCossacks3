@@ -1006,9 +1006,9 @@ var
   clrBlue: TVector; // @00A29AEC
 
 function EditOSWTextureImage(ATextureImage: TOSWTextureImage): Boolean; // @004FB314
-procedure RegisterOSWTextureImageEditor(ImageClass: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass); // @004FB3E8
+procedure RegisterOSWTextureImageEditor(ClassOfImage: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass); // @004FB3E8
 procedure UnregisterOSWTextureImageEditor(EditorClass: TOSWTextureImageEditorClass); // @004FB434
-procedure RegisterOSWTextureImageClass(ImageClass: TOSWTextureImageClass); // @004FB46C
+procedure RegisterOSWTextureImageClass(ClassOfImage: TOSWTextureImageClass); // @004FB46C
 function FindOSWTextureImageClass(const AClassName: string): TOSWTextureImageClass; // @004FB498
 procedure SetOSWTextureImageClassesToStrings(Value: TStrings); // @004FB540
 function IncludeTrailingBackslash(const Path: string): string; // @004FB5E4
@@ -1046,7 +1046,7 @@ function EditOSWTextureImage(ATextureImage: TOSWTextureImage): Boolean; {@004FB3
 begin
 end;
 
-procedure RegisterOSWTextureImageEditor(ImageClass: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass); {@004FB3E8}
+procedure RegisterOSWTextureImageEditor(ClassOfImage: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass); {@004FB3E8}
 begin
 end;
 
@@ -1054,7 +1054,7 @@ procedure UnregisterOSWTextureImageEditor(EditorClass: TOSWTextureImageEditorCla
 begin
 end;
 
-procedure RegisterOSWTextureImageClass(ImageClass: TOSWTextureImageClass); {@004FB46C}
+procedure RegisterOSWTextureImageClass(ClassOfImage: TOSWTextureImageClass); {@004FB46C}
 begin
 end;
 

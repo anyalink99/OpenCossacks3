@@ -368,7 +368,7 @@ end;
 
 procedure TFormMapGen.ButtonApplyLocalParamsClick(Sender: TObject);
 var
-  LocalZone: TXPatternLocalZone;
+  ZoneEntry: TXPatternLocalZone;
   PresetParams: TXTerrainLocalParams;
   I, J, Index: Integer;
   LocalParams: TXTerrainLocalParamsCollection;
@@ -380,10 +380,10 @@ begin
     for I := 0 to FProject.MapGen.MapCoverCollection.Count - 1 do
       for J := 0 to FProject.MapGen.MapCoverCollection.ClimaticZoneItem[I].PatternCoverList.Count - 1 do
       begin
-        LocalZone := FProject.MapGen.MapCoverCollection.ClimaticZoneItem[I].PatternCoverList.PatternCover[J].
+        ZoneEntry := FProject.MapGen.MapCoverCollection.ClimaticZoneItem[I].PatternCoverList.CoverOfPattern[J].
           LocalZones.PatternLocalZoneByName(LocalParams.TerrainParamsItem[Index].Name);
-        if LocalZone <> nil then
-          LocalZone.LocalItemName := EditLocalParamsItemName.Text;
+        if ZoneEntry <> nil then
+          ZoneEntry.LocalItemName := EditLocalParamsItemName.Text;
       end;
     for I := 0 to FProject.MapGen.MapCoverCollection.Count - 1 do
       for J := 0 to FProject.MapGen.MapCoverCollection.ClimaticZoneItem[I].TerrainLocalPresetList.Count - 1 do
@@ -784,15 +784,15 @@ end;
 
 procedure TFormMapGen.RefreshStringGridMapCells;
 var
-  ShiftI, ShiftJ, I, N, J: Integer;
+  ShiftRow, ShiftCol, I, N, J: Integer;
 begin
   N := FProject.MapGen.GlobalParams.CellsResolution;
-  ShiftI := FStringGridShiftI;
-  ShiftJ := FStringGridShiftJ;
+  ShiftRow := FStringGridShiftI;
+  ShiftCol := FStringGridShiftJ;
   for I := 0 to N - 1 do
     for J := 0 to N - 1 do
       StringGridParams.Cells[I, J] :=
-        IntToStr(FProject.MapGen.LocalParams.IndexOf(FProject.MapGen.LocalMap[I + ShiftI, ShiftJ + J]));
+        IntToStr(FProject.MapGen.LocalParams.IndexOf(FProject.MapGen.LocalMap[I + ShiftRow, ShiftCol + J]));
 end;
 
 procedure TFormMapGen.RefreshGroupBoxLocalTerrainParams;
@@ -837,8 +837,8 @@ begin
       for J := 0 to ClimaticZoneItem[I].HeightTileZonesCollection.Count - 1 do
       begin
         HeightZoneNode := TreeViewClimaticZones.Items.AddChild(HeightZonesNode,
-          ClimaticZoneItem[I].HeightTileZonesCollection.HeightTileZoneItem[J].Name);
-        for K := 0 to ClimaticZoneItem[I].HeightTileZonesCollection.HeightTileZoneItem[J].TileCovers.Count - 1 do
+          ClimaticZoneItem[I].HeightTileZonesCollection.HeightZoneEntry[J].Name);
+        for K := 0 to ClimaticZoneItem[I].HeightTileZonesCollection.HeightZoneEntry[J].TileCovers.Count - 1 do
           TreeViewClimaticZones.Items.AddChild(HeightZoneNode, IntToStr(K));
       end;
       AngleZonesNode := TreeViewClimaticZones.Items.AddChild(ZoneNode, 'Angle tile zones');
@@ -847,7 +847,7 @@ begin
       PatternCoversNode := TreeViewClimaticZones.Items.AddChild(ZoneNode, 'Pattern covers');
       for J := 0 to ClimaticZoneItem[I].PatternCoverList.Count - 1 do
         TreeViewClimaticZones.Items.AddChild(PatternCoversNode,
-          ClimaticZoneItem[I].PatternCoverList.PatternCover[J].PatternName);
+          ClimaticZoneItem[I].PatternCoverList.CoverOfPattern[J].PatternName);
       Node := TreeViewClimaticZones.Items.AddChild(ZoneNode, 'Local presets');
       for J := 0 to ClimaticZoneItem[I].TerrainLocalPresetList.Count - 1 do
       begin
@@ -1076,8 +1076,8 @@ begin
   Node := TreeViewClimaticZones.Selected;
   ZoneName := Node.Parent.Parent.Text;
   Zone := FProject.MapGen.MapCoverCollection.ClimaticZoneByName(ZoneName);
-  Item := Zone.HeightTileZonesCollection.HeightTileZoneItem[Node.Index];
-  HeightTileZoneForm.HeightTileZoneItem := Item;
+  Item := Zone.HeightTileZonesCollection.HeightZoneEntry[Node.Index];
+  HeightTileZoneForm.HeightZoneEntry := Item;
   HeightTileZoneForm.TreeNode := Node;
   HeightTileZoneForm.Show;
 end;
@@ -1092,9 +1092,9 @@ begin
   Node := TreeViewClimaticZones.Selected;
   ZoneName := Node.Parent.Parent.Text;
   Zone := FProject.MapGen.MapCoverCollection.ClimaticZoneByName(ZoneName);
-  Item := Zone.AngleTileZonesCollection.AngleTileZoneItem[StrToInt(Node.Text)];
+  Item := Zone.AngleTileZonesCollection.AngleZoneEntry[StrToInt(Node.Text)];
   AngleTileZoneForm.Project := FProject;
-  AngleTileZoneForm.AngleTileZoneItem := Item;
+  AngleTileZoneForm.AngleZoneEntry := Item;
   AngleTileZoneForm.Show;
 end;
 
@@ -1108,9 +1108,9 @@ begin
   Node := TreeViewClimaticZones.Selected;
   ZoneName := Node.Parent.Parent.Text;
   Zone := FProject.MapGen.MapCoverCollection.ClimaticZoneByName(ZoneName);
-  Cover := Zone.PatternCoverList.PatternCover[Node.Index];
+  Cover := Zone.PatternCoverList.CoverOfPattern[Node.Index];
   PatternCoverForm.Project := FProject;
-  PatternCoverForm.PatternCover := Cover;
+  PatternCoverForm.CoverOfPattern := Cover;
   PatternCoverForm.Node := Node;
   PatternCoverForm.Show;
 end;
@@ -1126,10 +1126,10 @@ begin
   Node := TreeViewClimaticZones.Selected;
   ZoneName := Node.Parent.Parent.Parent.Text;
   Zone := FProject.MapGen.MapCoverCollection.ClimaticZoneByName(ZoneName);
-  HeightZone := Zone.HeightTileZonesCollection.HeightTileZoneItem[Node.Parent.Index];
-  Cover := HeightZone.TileCovers.TileCoverItem[StrToInt(Node.Text)];
+  HeightZone := Zone.HeightTileZonesCollection.HeightZoneEntry[Node.Parent.Index];
+  Cover := HeightZone.TileCovers.TileCoverEntry[StrToInt(Node.Text)];
   TileCoverForm.Project := FProject;
-  TileCoverForm.TileCoverItem := Cover;
+  TileCoverForm.TileCoverEntry := Cover;
   TileCoverForm.Show;
 end;
 
@@ -1155,9 +1155,9 @@ begin
   ZoneName := Node.Parent.Parent.Parent.Text;
   Zone := FProject.MapGen.MapCoverCollection.ClimaticZoneByName(ZoneName);
   Preset := Zone.TerrainLocalPresetList.GetPresetByName(Node.Parent.Text);
-  Params := Preset.TerrainLocalParams[StrToInt(Node.Text)];
+  Params := Preset.LocalZoneParams[StrToInt(Node.Text)];
   LocalParamsItemForm.Project := FProject;
-  LocalParamsItemForm.TerrainLocalParams := Params;
+  LocalParamsItemForm.LocalZoneParams := Params;
   LocalParamsItemForm.Show;
 end;
 
@@ -1468,7 +1468,7 @@ begin
     Node := TreeViewClimaticZones.Selected;
     ZoneName := Node.Parent.Parent.Text;
     Zone := FProject.MapGen.MapCoverCollection.ClimaticZoneByName(ZoneName);
-    HeightZone := Zone.HeightTileZonesCollection.HeightTileZoneItem[Node.Index];
+    HeightZone := Zone.HeightTileZonesCollection.HeightZoneEntry[Node.Index];
     HeightZone.TileCovers.AddTileCoverItem;
     NewNode := TreeViewClimaticZones.Items.AddChild(Node, IntToStr(Node.Count));
   end
@@ -1488,7 +1488,7 @@ begin
     Cover := Zone.PatternCoverList.AddPatternCover;
     NewNode := TreeViewClimaticZones.Items.AddChild(Node, Cover.PatternName);
     PatternCoverForm.Project := FProject;
-    PatternCoverForm.PatternCover := Cover;
+    PatternCoverForm.CoverOfPattern := Cover;
     PatternCoverForm.Node := NewNode;
     PatternCoverForm.Show;
   end
@@ -1592,7 +1592,7 @@ begin
   begin
     ZoneName := Node.Parent.Parent.Parent.Text;
     Zone := FProject.MapGen.MapCoverCollection.ClimaticZoneByName(ZoneName);
-    HeightZone := Zone.HeightTileZonesCollection.HeightTileZoneItem[Node.Parent.Index];
+    HeightZone := Zone.HeightTileZonesCollection.HeightZoneEntry[Node.Parent.Index];
     HeightZone.TileCovers.Delete(Node.Index);
     Node.Delete;
     TreeViewReplaceIndices(ParentNode);

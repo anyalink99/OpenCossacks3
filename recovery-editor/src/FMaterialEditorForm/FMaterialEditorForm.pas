@@ -47,21 +47,21 @@ implementation
 {$R *.dfm}
 
 var
-  vMaterialEditorForm: TMaterialEditorForm;
+  gTheMaterialeditorform: TMaterialEditorForm;
 
 function MaterialEditorForm: TMaterialEditorForm;
 begin
-  if not Assigned(vMaterialEditorForm) then
-    vMaterialEditorForm := TMaterialEditorForm.Create(nil);
-  Result := vMaterialEditorForm;
+  if not Assigned(gTheMaterialeditorform) then
+    gTheMaterialeditorform := TMaterialEditorForm.Create(nil);
+  Result := gTheMaterialeditorform;
 end;
 
 procedure ReleaseMaterialEditorForm;
 begin
-  if Assigned(vMaterialEditorForm) then
+  if Assigned(gTheMaterialeditorform) then
   begin
-    vMaterialEditorForm.Free;
-    vMaterialEditorForm := nil;
+    gTheMaterialeditorform.Free;
+    gTheMaterialeditorform := nil;
   end;
 end;
 

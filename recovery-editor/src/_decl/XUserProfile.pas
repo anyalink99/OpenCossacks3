@@ -30,7 +30,7 @@ type
     function CheckName(const Name: string): Boolean; // @008A27D0
     function GetProfilesRoot: string; // @008A2844
     function CreateProfile(const Name: string): Boolean; // @008A28F4
-    procedure SaveProfile(SaveConfig, SaveData: Boolean); // @008A2998
+    procedure SaveProfile(WithConfig, WithData: Boolean); // @008A2998
     function DeleteProfile(const Name: string): Boolean; // @008A2B90
     function RenameProfile(const Name: string): Boolean; // @008A2BF0
     function SelectProfile(const S: string): Boolean; // @008A2CC8
@@ -104,7 +104,7 @@ function TXUserProfile.CreateProfile(const Name: string): Boolean; {@008A28F4}
 begin
 end;
 
-procedure TXUserProfile.SaveProfile(SaveConfig, SaveData: Boolean); {@008A2998}
+procedure TXUserProfile.SaveProfile(WithConfig, WithData: Boolean); {@008A2998}
 begin
 end;
 

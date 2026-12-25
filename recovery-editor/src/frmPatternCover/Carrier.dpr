@@ -14,7 +14,7 @@ end;
 
 procedure Use(Form: TPatternCoverForm); stdcall;
 begin
-  Form.PatternCover := nil;
+  Form.CoverOfPattern := nil;
   Form.Project := nil;
 end;
 

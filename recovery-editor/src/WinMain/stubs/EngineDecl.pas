@@ -1945,7 +1945,7 @@ type
     FPad18: array[0..23] of Byte;
   public
     function GetLibItemsByName(const A1: string): TXLODActorLibItem; // @0057C068
-    property LibItemsByName[const A1: string]: TXLODActorLibItem read GetLibItemsByName;
+    property LibraryEntryNamed[const A1: string]: TXLODActorLibItem read GetLibItemsByName;
   end;
 
   TXLan = class(TObject)

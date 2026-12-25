@@ -460,22 +460,22 @@ end;
 
 procedure TOSWMovementPath.SetShowPath(Value: Boolean);
 var
-  OwnerObj: TOSWBaseSceneObject;
+  ObjOfOwner: TOSWBaseSceneObject;
 begin
   if Value = FShowPath then
     Exit;
   FShowPath := Value;
-  OwnerObj := TOSWBehaviours(TOSWMovement((Collection as TOSWMovementPaths).FOwner).Owner).Owner
+  ObjOfOwner := TOSWBehaviours(TOSWMovement((Collection as TOSWMovementPaths).FOwner).Owner).Owner
     as TOSWBaseSceneObject;
   if FShowPath then
   begin
-    FPathLine := OwnerObj.Scene.Objects.Sub_004C9EE4(TOSWLines) as TOSWLines;
+    FPathLine := ObjOfOwner.Scene.Objects.Sub_004C9EE4(TOSWLines) as TOSWLines;
     FPathLine.SetSplineMode(FPathSplineMode);
     Sub_00604EF8;
   end
   else
   begin
-    OwnerObj.Scene.Objects.Sub_004CBC20(FPathLine, False);
+    ObjOfOwner.Scene.Objects.Sub_004CBC20(FPathLine, False);
     FPathLine.Free;
     FPathLine := nil;
   end;

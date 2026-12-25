@@ -31,8 +31,8 @@ type
   public
     FLoaded: Boolean; // +A0
     FMesh: TOSWBaseMesh; // +A4
-    MeshScale: TVector; // +A8
-    MeshOffset: TVector; // +B8
+    CliffMeshSize: TVector; // +A8
+    CliffMeshShift: TVector; // +B8
     CornerHeights: TVector; // +C8
     HeightDelta: TVector; // +D8
     FLibMatName: string; // +E8

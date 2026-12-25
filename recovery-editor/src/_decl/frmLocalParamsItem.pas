@@ -26,13 +26,13 @@ type
     procedure FormDeactivate(Sender: TObject);
     procedure EditBorderFrequencyChange(Sender: TObject);
   private
-    FTerrainLocalParams: TXTerrainLocalParams;
+    FLocalZoneParams: TXTerrainLocalParams;
     FProject: TObject;
     procedure SetTerrainLocalParams(Value: TXTerrainLocalParams);
     procedure SetProject(Value: TObject);
     procedure UpdateData;
   public
-    property TerrainLocalParams: TXTerrainLocalParams read FTerrainLocalParams write SetTerrainLocalParams;
+    property LocalZoneParams: TXTerrainLocalParams read FLocalZoneParams write SetTerrainLocalParams;
     property Project: TObject read FProject write SetProject;
   end;
 

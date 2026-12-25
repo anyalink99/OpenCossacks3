@@ -61,7 +61,7 @@ type
   private
     FLocaleTable: TXLocaleTable;
     FChanged: Boolean;
-    FSearchIndex: Integer;
+    FFindPosition: Integer;
     FSearchText: string;
     procedure SetLocaleTable(Value: TXLocaleTable);
     procedure Refresh;

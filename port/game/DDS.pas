@@ -48,8 +48,8 @@ type
     destructor Destroy; override;                                                { 0x88E448 }
     procedure Sub_0088E474(Target: Cardinal);                                    { RegisterAsOpenGLTexture }
     procedure Sub_0088E770;                                                      { release the local data }
-    procedure Sub_0088E78C(const FileName: AnsiString; IgnoreDetailLevel: Boolean);  { LoadFromFile }
-    procedure Sub_0088E7E0(Stream: TStream; IgnoreDetailLevel: Boolean);         { LoadFromStream }
+    procedure Sub_0088E78C(const FileName: AnsiString; SkipDetailLevel: Boolean);    { LoadFromFile }
+    procedure Sub_0088E7E0(Stream: TStream; SkipDetailLevel: Boolean);           { LoadFromStream }
     function Sub_0088EC6C(Size: Integer): Pointer;                               { data buffer of Size bytes }
     function Sub_0088ECA4: Pointer;                                              { Data }
     property Format: Cardinal read FFormat;
@@ -544,20 +544,20 @@ begin
 end;
 
 { 0x88E78C }
-procedure TDDSImage32.Sub_0088E78C(const FileName: AnsiString; IgnoreDetailLevel: Boolean);
+procedure TDDSImage32.Sub_0088E78C(const FileName: AnsiString; SkipDetailLevel: Boolean);
 var
   fs: TStream;
 begin
   fs := Sub_004C32FC(FileName, 0, False);
   try
-    Sub_0088E7E0(fs, IgnoreDetailLevel);
+    Sub_0088E7E0(fs, SkipDetailLevel);
   finally
     fs.Free;
   end;
 end;
 
 { 0x88E7E0 }
-procedure TDDSImage32.Sub_0088E7E0(Stream: TStream; IgnoreDetailLevel: Boolean);
+procedure TDDSImage32.Sub_0088E7E0(Stream: TStream; SkipDetailLevel: Boolean);
 var
   factor, blockSize, skip, size, w, h, need: Integer;
   magic: AnsiString;
@@ -591,7 +591,7 @@ begin
   else
     blockSize := 16;
   skip := 0;
-  if not IgnoreDetailLevel then
+  if not SkipDetailLevel then
   begin
     h := FHeight;
     w := FWidth;

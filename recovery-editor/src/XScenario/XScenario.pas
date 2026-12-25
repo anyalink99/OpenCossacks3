@@ -254,7 +254,7 @@ type
     procedure LoadFromBinStream(Stream: TStream; Append: Boolean);
     procedure FromParserStruct(AParserStruct: TOSWParserStruct; Append: Boolean);
     procedure ToParserStruct(AParserStruct: TOSWParserStruct);
-    constructor Create(APlayers: TObject);
+    constructor Create(ThePlayers: TObject);
     destructor Destroy; override;
     procedure DoProgress(const ProgressTime: TProgressTimes);
     function AddScenario: TXScenario;
@@ -1356,10 +1356,10 @@ begin
   FStateMachine.Assign(AStateMachine);
 end;
 
-constructor TXScenarioList.Create(APlayers: TObject);
+constructor TXScenarioList.Create(ThePlayers: TObject);
 begin
   FScenarios := TPersistentObjectList.Create;
-  FPlayers := APlayers;
+  FPlayers := ThePlayers;
   FStateMachine := TXStateMachine.Create;
   FCurrentScenarioIndex := -1;
 end;

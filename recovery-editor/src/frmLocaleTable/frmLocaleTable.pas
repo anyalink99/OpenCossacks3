@@ -57,7 +57,7 @@ type
   private
     FLocaleTable: TXLocaleTable;
     FChanged: Boolean;
-    FSearchIndex: Integer;
+    FFindPosition: Integer;
     FSearchText: string;
     procedure SetLocaleTable(Value: TXLocaleTable);
     procedure Refresh;
@@ -77,29 +77,29 @@ uses
 {$R *.dfm}
 
 var
-  vFormLocaleTable: TFormLocaleTable;
+  gTheFormlocaletable: TFormLocaleTable;
 
 function FormLocaleTable(ALocaleTable: TXLocaleTable): TFormLocaleTable;
 begin
-  if vFormLocaleTable = nil then
-    vFormLocaleTable := TFormLocaleTable.Create(Application);
-  vFormLocaleTable.LocaleTable := ALocaleTable;
-  Result := vFormLocaleTable;
+  if gTheFormlocaletable = nil then
+    gTheFormlocaletable := TFormLocaleTable.Create(Application);
+  gTheFormlocaletable.LocaleTable := ALocaleTable;
+  Result := gTheFormlocaletable;
 end;
 
 procedure ReleaseLocaleTable;
 begin
-  if vFormLocaleTable <> nil then
+  if gTheFormlocaletable <> nil then
   begin
-    vFormLocaleTable.Free;
-    vFormLocaleTable := nil;
+    gTheFormlocaletable.Free;
+    gTheFormlocaletable := nil;
   end;
 end;
 
 destructor TFormLocaleTable.Destroy;
 begin
-  if Self = vFormLocaleTable then
-    vFormLocaleTable := nil;
+  if Self = gTheFormlocaletable then
+    gTheFormlocaletable := nil;
   inherited Destroy;
 end;
 
@@ -148,7 +148,7 @@ begin
   ListBoxTable.TopIndex := Top;
   ListBoxTableClick(ListBoxTable);
   ListBoxTable.Items.EndUpdate;
-  FSearchIndex := ListBoxTable.ItemIndex;
+  FFindPosition := ListBoxTable.ItemIndex;
 end;
 
 procedure TFormLocaleTable.ListBoxTableClick(Sender: TObject);
@@ -165,7 +165,7 @@ begin
     MemoValue.Text := '';
   end;
   MemoValue.OnChange := MemoValueChange;
-  FSearchIndex := ListBoxTable.ItemIndex;
+  FFindPosition := ListBoxTable.ItemIndex;
 end;
 
 procedure TFormLocaleTable.ButtonAddClick(Sender: TObject);
@@ -202,12 +202,12 @@ begin
   if (FLocaleTable <> nil) and InputQuery('Search locale item', 'Key (sub)name', FSearchText) and (FSearchText <> '') then
   begin
     S := UpperCase(FSearchText);
-    for I := FSearchIndex + 1 to FLocaleTable.GetCount - 1 do
+    for I := FFindPosition + 1 to FLocaleTable.GetCount - 1 do
       if Pos(S, UpperCase(FLocaleTable.KeyByIndex[I])) > 0 then
       begin
         ListBoxTable.ItemIndex := I;
         ListBoxTableClick(ListBoxTable);
-        FSearchIndex := I;
+        FFindPosition := I;
         Break;
       end;
   end;
@@ -227,12 +227,12 @@ begin
   if (FLocaleTable <> nil) and InputQuery('Search locale item', 'Value (sub)name', FSearchText) and (FSearchText <> '') then
   begin
     S := UpperCase(FSearchText);
-    for I := FSearchIndex + 1 to FLocaleTable.GetCount - 1 do
+    for I := FFindPosition + 1 to FLocaleTable.GetCount - 1 do
       if Pos(S, UpperCase(FLocaleTable.ValueByIndex[I])) > 0 then
       begin
         ListBoxTable.ItemIndex := I;
         ListBoxTableClick(ListBoxTable);
-        FSearchIndex := I;
+        FFindPosition := I;
         Break;
       end;
   end;
@@ -375,7 +375,7 @@ var
   S: string;
 begin
   if FLocaleTable <> nil then
-    for I := FSearchIndex + 1 to FLocaleTable.GetCount - 1 do
+    for I := FFindPosition + 1 to FLocaleTable.GetCount - 1 do
     begin
       S := FLocaleTable.ValueByIndex[I];
       for J := Length(S) downto 1 do
@@ -383,7 +383,7 @@ begin
         begin
           ListBoxTable.ItemIndex := ListBoxTable.Items.IndexOf(FLocaleTable.KeyByIndex[I]);
           ListBoxTableClick(ListBoxTable);
-          FSearchIndex := I;
+          FFindPosition := I;
           Exit;
         end;
     end;

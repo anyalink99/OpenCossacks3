@@ -268,7 +268,7 @@ type
     property Mask3: Pointer read FMask3 write FMask3; // ?
     property MinHeight: Single read FMinHeight write FMinHeight; // ?
     property OnProgress: TNotifyEvent read FOnProgress write FOnProgress; // ?
-    property PatternCover: TXPatternCoverList read FPatternCover write FPatternCover; // ?
+    property CoverOfPattern: TXPatternCoverList read FPatternCover write FPatternCover; // ?
     property PatternPlayer: TXPlayer read FPatternPlayer write FPatternPlayer; // ?
     property Points: TAffineVectorList read FPoints write FPoints; // ?
     property Progress: Integer read FProgress write FProgress; // ?

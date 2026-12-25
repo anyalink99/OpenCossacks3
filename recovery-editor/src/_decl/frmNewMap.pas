@@ -48,7 +48,7 @@ type
     procedure ButtonExportClick(Sender: TObject);
     procedure ButtonImportClick(Sender: TObject);
   private
-    FEditAllowed: Boolean;
+    FCanEditMap: Boolean;
     FTerrain: TXTerrain;
     FSeasonSet: TXSeasonSet;
     FSeasonSetLibrary: TXSeasonSetLibrary;
@@ -68,7 +68,7 @@ type
     procedure SetSeasonSet(Value: TXSeasonSet);
     procedure SetEditAllowed(Value: Boolean);
     procedure SetMap(Value: TXMap);
-    property EditAllowed: Boolean read FEditAllowed write SetEditAllowed;
+    property CanEditMap: Boolean read FCanEditMap write SetEditAllowed;
     property Terrain: TXTerrain read FTerrain write FTerrain;
     property SeasonSet: TXSeasonSet read FSeasonSet write SetSeasonSet;
     property SeasonSetLibrary: TXSeasonSetLibrary read FSeasonSetLibrary write FSeasonSetLibrary;

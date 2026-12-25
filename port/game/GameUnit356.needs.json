@@ -3,5 +3,5 @@
  {"unit": "OSWTexture", "decl": "procedure TOSWTextureImage.LoadFromFile(const FileName: String); virtual; (VMT +$24)  procedure NotifyChange(Sender: TObject); virtual; (VMT +$10)", "why": "TOSWPersistentTIE.Edit 0x4E6AB0"},
  {"unit": "OSWTexture", "decl": "TOSWBlankImage (VMT 0x4E7164): property Width, Height: Integer (setters 0x4EA3E0 / 0x4EA400)", "why": "TOSWBlankTIE.Edit 0x4E6918"},
  {"unit": "OSWTexture", "decl": "TOSWPicFileImage (VMT 0x4E743C): property PictureFileName: String (read +38, write 0x4EABFC); TOSWPersistentImage (VMT 0x4E7344)", "why": "TOSWPicFileTIE.Edit 0x4E6B18, registration"},
- {"unit": "OSWTexture", "decl": "procedure Sub_004E97E4(ImageClass: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass); procedure Sub_004E9830(EditorClass: TOSWTextureImageEditorClass);", "why": "register / unregister a texture image editor (init 0x4E6C14, fini 0x4E6BC4)"}
+ {"unit": "OSWTexture", "decl": "procedure Sub_004E97E4(ClassOfImage: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass); procedure Sub_004E9830(EditorClass: TOSWTextureImageEditorClass);", "why": "register / unregister a texture image editor (init 0x4E6C14, fini 0x4E6BC4)"}
 ]

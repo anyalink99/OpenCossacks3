@@ -18,13 +18,13 @@ type
     procedure FormDeactivate(Sender: TObject);
     procedure EditChange(Sender: TObject);
   private
-    FHeightTileZoneItem: TXHeightTileZoneItem;
+    FHeightZoneEntry: TXHeightTileZoneItem;
     FTreeNode: TTreeNode;
     procedure SetHeightTileZoneItem(Value: TXHeightTileZoneItem);
     procedure UpdateData;
     procedure RestoreEditBackground;
   public
-    property HeightTileZoneItem: TXHeightTileZoneItem read FHeightTileZoneItem write SetHeightTileZoneItem;
+    property HeightZoneEntry: TXHeightTileZoneItem read FHeightZoneEntry write SetHeightTileZoneItem;
     property TreeNode: TTreeNode read FTreeNode write FTreeNode;
   end;
 
@@ -56,25 +56,25 @@ end;
 
 procedure THeightTileZoneForm.SetHeightTileZoneItem(Value: TXHeightTileZoneItem);
 begin
-  FHeightTileZoneItem := Value;
+  FHeightZoneEntry := Value;
   UpdateData;
 end;
 
 procedure THeightTileZoneForm.UpdateData;
 begin
-  EditName.Text := FHeightTileZoneItem.Name;
-  EditMinHeight.Text := FloatToStr(FHeightTileZoneItem.MinHeight);
-  EditMaxHeight.Text := FloatToStr(FHeightTileZoneItem.MaxHeight);
+  EditName.Text := FHeightZoneEntry.Name;
+  EditMinHeight.Text := FloatToStr(FHeightZoneEntry.MinHeight);
+  EditMaxHeight.Text := FloatToStr(FHeightZoneEntry.MaxHeight);
   RestoreEditBackground;
 end;
 
 procedure THeightTileZoneForm.ButtonApplyClick(Sender: TObject);
 begin
-  FHeightTileZoneItem.Name := EditName.Text;
-  FHeightTileZoneItem.MinHeight := StrToFloat(EditMinHeight.Text);
-  FHeightTileZoneItem.MaxHeight := StrToFloat(EditMaxHeight.Text);
+  FHeightZoneEntry.Name := EditName.Text;
+  FHeightZoneEntry.MinHeight := StrToFloat(EditMinHeight.Text);
+  FHeightZoneEntry.MaxHeight := StrToFloat(EditMaxHeight.Text);
   RestoreEditBackground;
-  FTreeNode.Text := FHeightTileZoneItem.Name;
+  FTreeNode.Text := FHeightZoneEntry.Name;
 end;
 
 procedure THeightTileZoneForm.FormDeactivate(Sender: TObject);

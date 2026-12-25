@@ -153,7 +153,7 @@ type
     FActors: TPersistentObjectList;              { 14 TXGameObject }
     FSections: TPersistentObjectList;            { 18 TXProgressSection }
     FSectionNames: TStrings;                     { 1C code object names kept over a reload }
-    FSectionMax: Integer;                        { 20 ProgressSectionMax }
+    FSectionLimit: Integer;                      { 20 ProgressSectionMax }
     constructor Create(AOwner: TXPlayer);
     destructor Destroy; override;
     function Sub_0078DC3C(Index: Integer): TXGameObject;
@@ -304,7 +304,7 @@ type
     FTimes: TProgressTimes;                      { 48 deltaTime, 50 newTime }
     FIndex: Integer;                             { 58 }
     FInCall: Boolean;                            { PORT: the main thread runs a synchronized call of this thread }
-    constructor Create(APlayers: TXPlayers);
+    constructor Create(ThePlayers: TXPlayers);
     destructor Destroy; override;
     procedure Sub_00790FA0;
   protected
@@ -390,7 +390,7 @@ type
   end;
 
 var
-  { DATA 0x8FA5A0: default FSectionMax of new progress partitions (script Get/SetPlayerProgressSectionMax) }
+  { DATA 0x8FA5A0: default FSectionLimit of new progress partitions (script Get/SetPlayerProgressSectionMax) }
   ProgressSectionMax: LongInt = 1000;
   { the byte at 0x8FA5C0 streamed after a player's name and passed to the groups' stream routines is XGroup's
     G_008FA5C0 }
@@ -1875,10 +1875,10 @@ begin
     if (FWorkCount = 0) or (FWorkCount > FActors.Count) then
       FWorkCount := FActors.Count;
     if SyncGuardOn[sgEvenSteps] and (FInterval >= 100) then  { PORT: units and peasants }
-      Start := Sub_004A6D18(0, FWorkCount - SyncSectionMax(FParent.FSectionMax, FActors.Count,
+      Start := Sub_004A6D18(0, FWorkCount - SyncSectionMax(FParent.FSectionLimit, FActors.Count,
         TXDateTimeManager(Sub_0078D84C).GetCurrentIntervalFactor * ProgressTime.deltaTime))
     else
-    Start := Sub_004A6D18(0, FWorkCount - FParent.FSectionMax);
+    Start := Sub_004A6D18(0, FWorkCount - FParent.FSectionLimit);
     if Sub_0078D858 then
     begin
       Start := 0;
@@ -1966,7 +1966,7 @@ begin
   FRefreshInterval := 60000;
   FAccumulator := 0;
   FSectionNames := nil;
-  FSectionMax := ProgressSectionMax;
+  FSectionLimit := ProgressSectionMax;
 end;
 
 destructor TXProgressPartition.Destroy;
@@ -3687,9 +3687,9 @@ end;
 { ---------------------------------------------------------------------------------------------------------------- }
 { TXProgressPlayers }
 
-constructor TXProgressPlayers.Create(APlayers: TXPlayers);
+constructor TXProgressPlayers.Create(ThePlayers: TXPlayers);
 begin
-  FPlayers := APlayers;
+  FPlayers := ThePlayers;
   FreeOnTerminate := False;
   inherited Create(False);
   Priority := tpHigher;

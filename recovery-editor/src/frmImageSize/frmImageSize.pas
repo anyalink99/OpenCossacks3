@@ -6,8 +6,8 @@ uses
   Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs, StdCtrls, ExtCtrls, ComCtrls, ToolWin;
 
 type
-  TRectEdge = (reLeft, reTop, reRight, reBottom);
-  TRectEdges = set of TRectEdge;
+  TRectSide = (rsLeftSide, rsTopSide, rsRightSide, rsBottomSide);
+  TRectSides = set of TRectSide;
 
   TFormImageSize = class(TForm)
     ToolBar: TToolBar;
@@ -35,7 +35,7 @@ type
   private
     FDrawnRect: TRect;
     FRect: TRect;
-    FDragEdges: TRectEdges;
+    FDragEdges: TRectSides;
     FDragPoint: TPoint;
     FCursorPoint: TPoint;
     function GetPicture: TPicture;
@@ -63,15 +63,15 @@ begin
     FDragEdges := [];
     FDrawnRect := FRect;
     if (X > FRect.Left - 5) and (X < FRect.Left + 5) then
-      FDragEdges := FDragEdges + [reLeft]
+      FDragEdges := FDragEdges + [rsLeftSide]
     else if (X > FRect.Right - 5) and (X < FRect.Right + 5) then
-      FDragEdges := FDragEdges + [reRight];
+      FDragEdges := FDragEdges + [rsRightSide];
     if (Y > FRect.Top - 5) and (Y < FRect.Top + 5) then
-      FDragEdges := FDragEdges + [reTop]
+      FDragEdges := FDragEdges + [rsTopSide]
     else if (Y > FRect.Bottom - 5) and (Y < FRect.Bottom + 5) then
-      FDragEdges := FDragEdges + [reBottom];
+      FDragEdges := FDragEdges + [rsBottomSide];
     if (FDragEdges = []) and (X > FRect.Left) and (X < FRect.Right) and (Y > FRect.Top) and (Y < FRect.Bottom) then
-      FDragEdges := FDragEdges + [reLeft, reTop, reRight, reBottom];
+      FDragEdges := FDragEdges + [rsLeftSide, rsTopSide, rsRightSide, rsBottomSide];
     FDragPoint := Point(X, Y);
   end
   else if (Button = mbRight) and (FDragEdges = []) then
@@ -80,7 +80,7 @@ begin
     FRect.Top := Y;
     FRect.Right := X;
     FRect.Bottom := Y;
-    FDragEdges := FDragEdges + [reRight, reBottom];
+    FDragEdges := FDragEdges + [rsRightSide, rsBottomSide];
     FDragPoint := Point(X, Y);
   end;
   FCursorPoint := Mouse.CursorPos;
@@ -91,13 +91,13 @@ procedure TFormImageSize.ImageMouseMove(Sender: TObject; Shift: TShiftState; X, 
 begin
   if FDragEdges <> [] then
   begin
-    if reLeft in FDragEdges then
+    if rsLeftSide in FDragEdges then
       Dec(FRect.Left, FDragPoint.X - X);
-    if reRight in FDragEdges then
+    if rsRightSide in FDragEdges then
       Dec(FRect.Right, FDragPoint.X - X);
-    if reTop in FDragEdges then
+    if rsTopSide in FDragEdges then
       Dec(FRect.Top, FDragPoint.Y - Y);
-    if reBottom in FDragEdges then
+    if rsBottomSide in FDragEdges then
       Dec(FRect.Bottom, FDragPoint.Y - Y);
     Image.Canvas.Pen.Mode := pmNot;
     Image.Canvas.Pen.Color := clWhite;

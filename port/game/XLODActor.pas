@@ -2163,7 +2163,7 @@ var
   L70, LB0, TF0, L130, L170: TMatrix;
 
   { the blend frame range of the current blend (same code at every use in the game) }
-  procedure BlendFrame;
+  procedure FrameToBlend;
   begin
     A20 := (FScaleFrames - 1 + FStartFrameBlend) div FScaleFrames;
     A24 := (FEndFrameBlend - (FScaleFrames - 1)) div FScaleFrames;
@@ -2220,7 +2220,7 @@ begin
       afpSkin:
         if FCurrentFrameBlend > -1 then
         begin
-          BlendFrame;
+          FrameToBlend;
           BlendFactor;
           Skin.Sub_004FC3E0(K, Q, S, @M, Pool.FVertices.List, Pool.FNormals.List, Pool.FTexCoords.List,
             Pool.FCount, rci);
@@ -2234,7 +2234,7 @@ begin
           else if R < Lo then R := Lo;
           if FCurrentFrameBlend > -1 then
           begin
-            BlendFrame;
+            FrameToBlend;
             NextBlendFrame;
             BlendFactor;
             if Q = R then
@@ -2262,7 +2262,7 @@ begin
     begin
       if FCurrentFrameBlend > -1 then
       begin
-        BlendFrame;
+        FrameToBlend;
         BlendFactor;
         TF0 := Sub_004A2C34(FTransformationFrameList.Sub_004F7CC8^[Q], FTransformationFrameList.Sub_004F7CC8^[K], S);
         L70 := Sub_004A405C(TF0, L70);
@@ -2282,7 +2282,7 @@ begin
       else if R < Lo then R := Lo;
       if FCurrentFrameBlend > -1 then
       begin
-        BlendFrame;
+        FrameToBlend;
         NextBlendFrame;
         BlendFactor;
         Sub_00552E8C(Q, R, FCurrentFrameDelta, L130);

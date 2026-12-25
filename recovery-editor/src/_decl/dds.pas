@@ -29,8 +29,8 @@ type
     destructor Destroy; override; // @00A0FE34
     procedure RegisterAsOpenGLTexture(Target: Cardinal); // @00A0FE60
     procedure ReleasePixels; // @00A1015C
-    procedure LoadFromFile(const FileName: string; IgnoreDetailLevel: Boolean); // @00A10178
-    procedure LoadFromStream(Stream: TStream; IgnoreDetailLevel: Boolean); // @00A101CC
+    procedure LoadFromFile(const FileName: string; SkipDetailLevel: Boolean); // @00A10178
+    procedure LoadFromStream(Stream: TStream; SkipDetailLevel: Boolean); // @00A101CC
     procedure SaveToStream(Stream: TStream; AValue: TBitmap);
     function GetOrAlloc(Size: Integer): PByteArray; // @00A10658
     function GetBuffer: PByteArray; // @00A10690
@@ -75,11 +75,11 @@ procedure TDDSImage32.ReleasePixels; {@00A1015C}
 begin
 end;
 
-procedure TDDSImage32.LoadFromFile(const FileName: string; IgnoreDetailLevel: Boolean); {@00A10178}
+procedure TDDSImage32.LoadFromFile(const FileName: string; SkipDetailLevel: Boolean); {@00A10178}
 begin
 end;
 
-procedure TDDSImage32.LoadFromStream(Stream: TStream; IgnoreDetailLevel: Boolean); {@00A101CC}
+procedure TDDSImage32.LoadFromStream(Stream: TStream; SkipDetailLevel: Boolean); {@00A101CC}
 begin
 end;
 

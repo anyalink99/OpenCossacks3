@@ -184,7 +184,7 @@ type
     property PolygonMode: LongWord read FPolygonMode;
     property PolygonBackMode: LongWord read FPolygonBackMode;
     property FrontFaceCCW: Boolean read FFrontFaceCCW;
-    property TextureMappingMode: LongInt read FTextureMappingMode write Sub_0088FACC;
+    property TexGenState: LongInt read FTextureMappingMode write Sub_0088FACC;
     property Prop110: LongInt read F110;
     property SpecialTags: TOSWSpecialTags read FSpecialTags;              { 108 }
     property DepthWriteMask: Boolean read FDepthWriteMask write Sub_0088FAF8;

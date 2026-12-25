@@ -103,8 +103,8 @@ type
     property DummyCollection: TXDummyCollection read FDummyCollection write SetDummyCollection;
     property MaterialLibraryInterfaceCollection: TXMaterialLibraryInterfaceCollection read FMaterialLibraryInterfaceCollection write SetMaterialLibraryInterfaceCollection;
     property MeshObjectsLibrary: TXMeshObjectsLibrary read FMeshObjectsLibrary;
-    property LibItems[Index: Integer]: TXLODActorLibItem read GetLibItems; // ?
-    property LibItemsByName[Name: string]: TXLODActorLibItem read GetLibItemsByName; // ?
+    property LibraryEntries[Index: Integer]: TXLODActorLibItem read GetLibItems; // ?
+    property LibraryEntryNamed[Name: string]: TXLODActorLibItem read GetLibItemsByName; // ?
     property LibItemByAAGroups[Item: TXLODActorLibItem; Level: Integer]: TXLODActorLibItem read GetLibItemByAAGroups; // ?
     property LevelNames: TStringList read FLevelNames write FLevelNames; // ?
     property Names: TStringList read FNames write FNames; // ?

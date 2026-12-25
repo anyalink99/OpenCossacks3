@@ -47,7 +47,7 @@ type
   end;
 
 function FormMaterialLibraryInterfaceCollection: TFormMaterialLibraryInterfaceCollection;
-procedure ReleaseFormMaterialLibraryInterfaceCollection;
+procedure FreeMaterialLibraryForm;
 
 implementation
 
@@ -111,7 +111,7 @@ function FormMaterialLibraryInterfaceCollection: TFormMaterialLibraryInterfaceCo
 begin
 end;
 
-procedure ReleaseFormMaterialLibraryInterfaceCollection; {@00620F94}
+procedure FreeMaterialLibraryForm; {@00620F94}
 begin
 end;
 

@@ -75,8 +75,8 @@ type
   TXBrushData = class(TObject)
   public
     Name: string;
-    BrushType: TXBrushType;
-    TerrainBrush: TXTerrainBrush;
+    BrushKindValue: TXBrushType;
+    GroundBrush: TXTerrainBrush;
     TerrainPaintTiles: Boolean;
     TerrainPaintWater: Boolean;
     ColorPaint: TXBrushColorPaint;
@@ -135,7 +135,7 @@ type
     FDragPoint: TAffineVector;
     FDragState: TXBrushStateType;
     FDragOffset: TAffineVector;
-    FBrushDataList: TPersistentObjectList;
+    FBrushEntries: TPersistentObjectList;
     destructor Destroy; override; // @008A7A70
     constructor Create(AOwner: TObject); // @008A7A18
     function GetIsMouseNavigationMode: Boolean; // @008A7AB0
@@ -219,7 +219,7 @@ type
     property Project: TObject read FProject write FProject; // ?
     property EditBrushType: TXBrushType read FEditBrushType write SetEditBrushType;
     property OnGetAreaNotify: TNotifyEvent write SetOnGetAreaNotify; // ?
-    property TerrainBrush: TXTerrainBrush write SetTerrainBrush; // ?
+    property GroundBrush: TXTerrainBrush write SetTerrainBrush; // ?
     property CameraPosition: TAffineVector write SetCameraPosition; // ?
     property CameraLift: Single write SetCameraLift; // ?
     property CameraDistance: Single write SetCameraDistance; // ?
@@ -473,8 +473,8 @@ begin
   Data := GetBrushDataList(Index);
   if Data <> nil then
   begin
-    SetEditBrushType(Data.BrushType);
-    FTerrainBrush := Data.TerrainBrush;
+    SetEditBrushType(Data.BrushKindValue);
+    FTerrainBrush := Data.GroundBrush;
     FTerrainPaintTiles := Data.TerrainPaintTiles;
     FTerrainPaintWater := Data.TerrainPaintWater;
     FColorPaint := Data.ColorPaint;
@@ -491,8 +491,8 @@ end;
 
 function TXEditManager.GetBrushDataList(Index: Integer): TXBrushData;
 begin
-  if (Index >= 0) and (Index < FBrushDataList.Count) then
-    Result := TXBrushData(FBrushDataList.List[Index])
+  if (Index >= 0) and (Index < FBrushEntries.Count) then
+    Result := TXBrushData(FBrushEntries.List[Index])
   else
     Result := nil;
 end;
@@ -501,8 +501,8 @@ function TXEditManager.AddBrushDataList(const S: string): TXBrushData;
 begin
   Result := TXBrushData.Create;
   Result.Name := S;
-  Result.BrushType := FEditBrushType;
-  Result.TerrainBrush := FTerrainBrush;
+  Result.BrushKindValue := FEditBrushType;
+  Result.GroundBrush := FTerrainBrush;
   Result.TerrainPaintTiles := FTerrainPaintTiles;
   Result.TerrainPaintWater := FTerrainPaintWater;
   Result.ColorPaint := FColorPaint;
@@ -511,14 +511,14 @@ begin
   Result.DecalPaint := FDecalPaint;
   Result.PatternPaint := FPatternPaint;
   Result.GameObject := FEventGameObject;
-  FBrushDataList.Add(Result);
+  FBrushEntries.Add(Result);
 end;
 
 function TXEditManager.DelBrushDataList(Index: Integer): Boolean;
 begin
-  if (Index >= 0) and (Index < FBrushDataList.Count) then
+  if (Index >= 0) and (Index < FBrushEntries.Count) then
   begin
-    FBrushDataList.DeleteAndFree(Index);
+    FBrushEntries.DeleteAndFree(Index);
     Result := True;
   end
   else
@@ -527,7 +527,7 @@ end;
 
 function TXEditManager.NumBrushDataList: Integer;
 begin
-  Result := FBrushDataList.Count;
+  Result := FBrushEntries.Count;
 end;
 
 procedure TXEditManager.UpdatePicked; {@008AA084}

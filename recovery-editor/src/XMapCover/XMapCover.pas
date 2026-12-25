@@ -91,7 +91,7 @@ type
     function AddTileCoverItem: TXTileCoverItem;
     procedure LoadFromStruct(Node: TOSWParserStruct);
     procedure SaveToStruct(AParserStruct: TOSWParserStruct);
-    property TileCoverItem[Index: Integer]: TXTileCoverItem read GetTileCoverItem;
+    property TileCoverEntry[Index: Integer]: TXTileCoverItem read GetTileCoverItem;
   end;
 
   TXHeightTileZoneItem = class(TCollectionItem)
@@ -120,7 +120,7 @@ type
     function AddHeightTileZoneItem: TXHeightTileZoneItem;
     procedure LoadFromStruct(Node: TOSWParserStruct);
     procedure SaveToStruct(AParserStruct: TOSWParserStruct);
-    property HeightTileZoneItem[Index: Integer]: TXHeightTileZoneItem read GetHeightTileZoneItem;
+    property HeightZoneEntry[Index: Integer]: TXHeightTileZoneItem read GetHeightTileZoneItem;
   end;
 
   TXAngleTileZoneItem = class(TCollectionItem)
@@ -147,7 +147,7 @@ type
     function AddAngleTileZoneItem: TXAngleTileZoneItem;
     procedure LoadFromStruct(Node: TOSWParserStruct);
     procedure SaveToStruct(AParserStruct: TOSWParserStruct);
-    property AngleTileZoneItem[Index: Integer]: TXAngleTileZoneItem read GetAngleTileZoneItem;
+    property AngleZoneEntry[Index: Integer]: TXAngleTileZoneItem read GetAngleTileZoneItem;
   end;
 
   TXPatternLocalZone = class
@@ -253,7 +253,7 @@ type
     function AddPatternCover: TXPatternCover;
     function LoadFromStruct(Node: TOSWParserStruct): Boolean;
     function SaveToStruct(AParserStruct: TOSWParserStruct): Boolean;
-    property PatternCover[Index: Integer]: TXPatternCover read GetPatternCover;
+    property CoverOfPattern[Index: Integer]: TXPatternCover read GetPatternCover;
   end;
 
   TXTerrainLocalParams = class
@@ -289,7 +289,7 @@ type
     function AddTerrainLocalParams: TXTerrainLocalParams;
     procedure LoadFromStruct(Node: TOSWParserStruct);
     procedure SaveToStruct(AParserStruct: TOSWParserStruct);
-    property TerrainLocalParams[Index: Integer]: TXTerrainLocalParams read GetTerrainLocalParams;
+    property LocalZoneParams[Index: Integer]: TXTerrainLocalParams read GetTerrainLocalParams;
     property TerrainLocalParamsByName[const S: string]: TXTerrainLocalParams read GetTerrainLocalParamsByName;
   published
     property Name: string read FName write FName;
@@ -747,7 +747,7 @@ begin
     for I := 0 to Count - 1 do
     begin
       ParserStruct := AParserStruct.AddChild('*');
-      TileCoverItem[I].SaveToStruct(ParserStruct);
+      TileCoverEntry[I].SaveToStruct(ParserStruct);
     end;
   end;
 end;
@@ -831,7 +831,7 @@ begin
     for I := 0 to Count - 1 do
     begin
       ParserStruct := AParserStruct.AddChild('*');
-      HeightTileZoneItem[I].SaveToStruct(ParserStruct);
+      HeightZoneEntry[I].SaveToStruct(ParserStruct);
     end;
   end;
 end;
@@ -922,7 +922,7 @@ begin
     for I := 0 to Count - 1 do
     begin
       ParserStruct := AParserStruct.AddChild('*');
-      AngleTileZoneItem[I].SaveToStruct(ParserStruct);
+      AngleZoneEntry[I].SaveToStruct(ParserStruct);
     end;
   end;
 end;
@@ -1189,7 +1189,7 @@ begin
     for I := 0 to Count - 1 do
     begin
       ParserStruct := AParserStruct.AddChild('*');
-      PatternCover[I].SaveToStruct(ParserStruct);
+      CoverOfPattern[I].SaveToStruct(ParserStruct);
     end;
     Result := True;
   end
@@ -1264,9 +1264,9 @@ var
 begin
   Result := nil;
   for I := 0 to Count - 1 do
-    if SameText(TerrainLocalParams[I].FItemName, S) then
+    if SameText(LocalZoneParams[I].FItemName, S) then
     begin
-      Result := TerrainLocalParams[I];
+      Result := LocalZoneParams[I];
       Break;
     end;
 end;
@@ -1308,7 +1308,7 @@ begin
     for I := 0 to Count - 1 do
     begin
       ParserStruct := Params.AddChild('*');
-      TerrainLocalParams[I].SaveToStruct(ParserStruct);
+      LocalZoneParams[I].SaveToStruct(ParserStruct);
     end;
   end;
 end;
@@ -1655,16 +1655,16 @@ begin
   for I := 0 to Count - 1 do
   begin
     for J := 0 to ClimaticZoneItem[I].HeightTileZonesCollection.Count - 1 do
-      for K := 0 to ClimaticZoneItem[I].HeightTileZonesCollection.HeightTileZoneItem[J].TileCovers.Count - 1 do
+      for K := 0 to ClimaticZoneItem[I].HeightTileZonesCollection.HeightZoneEntry[J].TileCovers.Count - 1 do
         for Season := Low(TXSeasonType) to High(TXSeasonType) do
-          ClimaticZoneItem[I].HeightTileZonesCollection.HeightTileZoneItem[J].TileCovers.TileCoverItem[K].Covers[Season].Tile :=
+          ClimaticZoneItem[I].HeightTileZonesCollection.HeightZoneEntry[J].TileCovers.TileCoverEntry[K].Covers[Season].Tile :=
             TXProject(FProject).Map.SeasonSet.Season[Season].FindTileBlock(
-              ClimaticZoneItem[I].HeightTileZonesCollection.HeightTileZoneItem[J].TileCovers.TileCoverItem[K].Covers[Season].TileName);
+              ClimaticZoneItem[I].HeightTileZonesCollection.HeightZoneEntry[J].TileCovers.TileCoverEntry[K].Covers[Season].TileName);
     for J := 0 to ClimaticZoneItem[I].AngleTileZonesCollection.Count - 1 do
       for Season := Low(TXSeasonType) to High(TXSeasonType) do
-        ClimaticZoneItem[I].AngleTileZonesCollection.AngleTileZoneItem[J].Covers[Season].Tile :=
+        ClimaticZoneItem[I].AngleTileZonesCollection.AngleZoneEntry[J].Covers[Season].Tile :=
           TXProject(FProject).Map.SeasonSet.Season[Season].FindTileBlock(
-            ClimaticZoneItem[I].AngleTileZonesCollection.AngleTileZoneItem[J].Covers[Season].TileName);
+            ClimaticZoneItem[I].AngleTileZonesCollection.AngleZoneEntry[J].Covers[Season].TileName);
   end;
 end;
 
@@ -1678,8 +1678,8 @@ begin
     Presets := ClimaticZoneItem[I].FTerrainLocalPresetList;
     for J := 0 to Presets.Count - 1 do
       for K := 0 to Presets.TerrainLocalPreset[J].Count - 1 do
-        Presets.TerrainLocalPreset[J].TerrainLocalParams[K].FItem :=
-          TXProject(FProject).MapGen.LocalParams.ItemByName[Presets.TerrainLocalPreset[J].TerrainLocalParams[K].FItemName];
+        Presets.TerrainLocalPreset[J].LocalZoneParams[K].FItem :=
+          TXProject(FProject).MapGen.LocalParams.ItemByName[Presets.TerrainLocalPreset[J].LocalZoneParams[K].FItemName];
   end;
 end;
 
@@ -1691,7 +1691,7 @@ begin
   for I := 0 to Count - 1 do
     for J := 0 to ClimaticZoneItem[I].FPatternCoverList.Count - 1 do
     begin
-      Cover := ClimaticZoneItem[I].FPatternCoverList.PatternCover[J];
+      Cover := ClimaticZoneItem[I].FPatternCoverList.CoverOfPattern[J];
       Cover.FPattern := TXProject(FProject).Resource.PatternCollection.PatternByName[Cover.PatternName];
     end;
 end;
@@ -1703,9 +1703,9 @@ var
 begin
   for I := 0 to Count - 1 do
     for J := 0 to ClimaticZoneItem[I].FPatternCoverList.Count - 1 do
-      for K := 0 to ClimaticZoneItem[I].FPatternCoverList.PatternCover[J].FLocalZones.Count - 1 do
+      for K := 0 to ClimaticZoneItem[I].FPatternCoverList.CoverOfPattern[J].FLocalZones.Count - 1 do
       begin
-        Zone := ClimaticZoneItem[I].FPatternCoverList.PatternCover[J].FLocalZones.PatternLocalZone[K];
+        Zone := ClimaticZoneItem[I].FPatternCoverList.CoverOfPattern[J].FLocalZones.PatternLocalZone[K];
         Zone.FLocalItem := TXProject(FProject).MapGen.LocalParams.ItemByName[Zone.FLocalItemName];
       end;
 end;

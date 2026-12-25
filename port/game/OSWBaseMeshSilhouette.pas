@@ -28,7 +28,7 @@ type
     function GetEdgeCount: Integer; override;                        { 0x4F56B8 }
     function GetFaceCount: Integer; override;                        { 0x4F56EC }
     constructor Create(APrecomputeFaceNormal: Boolean); override;    { 0x4F54E0 }
-    constructor Sub_004F5534(ABaseMesh: TOSWBaseMesh);               { CreateFromMesh }
+    constructor Sub_004F5534(TheBaseMesh: TOSWBaseMesh);             { CreateFromMesh }
     destructor Destroy; override;                                    { 0x4F5678 }
     procedure CreateSilhouette(const SilhouetteParameters: TOSWSilhouetteParameters;
       var ASilhouette: TOSWSilhouette; AddToSilhouette: Boolean); override; { 0x4F5608 }
@@ -165,10 +165,10 @@ begin
   inherited Create(APrecomputeFaceNormal);
 end;
 
-constructor TOSWBaseMeshConnectivity.Sub_004F5534(ABaseMesh: TOSWBaseMesh);
+constructor TOSWBaseMeshConnectivity.Sub_004F5534(TheBaseMesh: TOSWBaseMesh);
 begin
-  Create(not IsClass008F20B8(ABaseMesh));
-  Sub_004F5594(ABaseMesh);
+  Create(not IsClass008F20B8(TheBaseMesh));
+  Sub_004F5594(TheBaseMesh);
 end;
 
 procedure TOSWBaseMeshConnectivity.Sub_004F5594(const Value: TOSWBaseMesh);

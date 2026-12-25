@@ -548,7 +548,7 @@ type
     procedure DoScaleDownXY(Obj: TXGameObject);
     procedure DoScaleDownZ(Obj: TXGameObject);
   public
-    TerrainBrush: TXTerrainBrush;
+    GroundBrush: TXTerrainBrush;
     BrushGameObject: TXBrushGameObject;
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;

@@ -45,7 +45,7 @@ type
     property ShareContext: TOSWWin32Context read FShareContext write FShareContext; // ?
   end;
 
-procedure TrackWindow(AWnd: HWND; AEvent: TNotifyEvent);
+procedure WindowOfTrack(AWnd: HWND; AEvent: TNotifyEvent);
 
 implementation
 
@@ -54,7 +54,7 @@ var
   vTrackedHwnd: array of HWND;
   vTrackedEvents: array of TNotifyEvent;
 
-procedure TrackWindow(AWnd: HWND; AEvent: TNotifyEvent); {@0058C824}
+procedure WindowOfTrack(AWnd: HWND; AEvent: TNotifyEvent); {@0058C824}
 begin
   SetLength(vTrackedHwnd, vTrackingCount + 1);
   vTrackedHwnd[vTrackingCount] := AWnd;

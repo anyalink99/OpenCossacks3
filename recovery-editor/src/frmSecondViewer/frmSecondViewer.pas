@@ -37,7 +37,7 @@ type
   private
     FViewer: TXSecondSceneViewer;
     FCameraTarget: TOSWDummyCube;
-    FSecondCamera: TXCamera;
+    FExtraCamera: TXCamera;
     FProject: TXProject;
     FCamera: TXCamera;
     FDeltaY: Integer;
@@ -186,14 +186,14 @@ end;
 
 function TFormSecondViewer.GetSecondCamera: TXCamera;
 begin
-  if FSecondCamera = nil then
+  if FExtraCamera = nil then
   begin
     FCameraTarget := TOSWDummyCube(FProject.Render.RenderTree.AddNewChild(TOSWDummyCube));
-    FSecondCamera := TXCamera(FCameraTarget.AddNewChild(TXCamera));
-    FSecondCamera.TargetObject := FCameraTarget;
-    FSecondCamera.FOwner := FProject.Render.RenderTree.CameraList;
+    FExtraCamera := TXCamera(FCameraTarget.AddNewChild(TXCamera));
+    FExtraCamera.TargetObject := FCameraTarget;
+    FExtraCamera.FOwner := FProject.Render.RenderTree.CameraList;
   end;
-  Result := FSecondCamera;
+  Result := FExtraCamera;
 end;
 
 procedure TFormSecondViewer.FormMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
@@ -252,19 +252,19 @@ end;
 
 procedure TXSecondSceneViewer.WMPaint(var Message: TWMPaint);
 var
-  GuiVisible: Boolean;
+  GuiShown: Boolean;
 begin
   if (FormViewer <> nil) and (FormViewer.FProject <> nil) then
   try
     FormViewer.FProject.Scene.BeginLock;
-    GuiVisible := FormViewer.FProject.GuiBaseControl.Visible;
+    GuiShown := FormViewer.FProject.GuiBaseControl.Visible;
     FormViewer.FProject.GuiBaseControl.Visible := False;
     Buffer.Rendering := True;
     Buffer.SetCamera(FormViewer.FCamera);
     Buffer.Rendering := False;
     inherited;
   finally
-    FormViewer.FProject.GuiBaseControl.Visible := GuiVisible;
+    FormViewer.FProject.GuiBaseControl.Visible := GuiShown;
     Buffer.Rendering := True;
     FormViewer.FProject.Viewer.Buffer.SetCamera(FormViewer.FProject.Camera);
     Buffer.Rendering := False;

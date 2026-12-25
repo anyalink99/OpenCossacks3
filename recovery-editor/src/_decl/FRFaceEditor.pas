@@ -32,13 +32,13 @@ type
   private
     FOnChange: TNotifyEvent;
     FUpdating: Boolean;
-    FFaceProperties: TOSWFaceProperties;
+    FFaceProps: TOSWFaceProperties;
     procedure OnColorChange(Sender: TObject);
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
     procedure SetOSWFaceProperties(const Value: TOSWFaceProperties);
-    property OSWFaceProperties: TOSWFaceProperties read FFaceProperties write SetOSWFaceProperties;
+    property OSWFaceProperties: TOSWFaceProperties read FFaceProps write SetOSWFaceProperties;
     property OnChange: TNotifyEvent read FOnChange write FOnChange;
   end;
 

@@ -27,14 +27,14 @@ type
     procedure EditFrequencyChange(Sender: TObject);
     procedure ComboBoxChange(Sender: TObject);
   private
-    FTileCoverItem: TXTileCoverItem;
+    FTileCoverEntry: TXTileCoverItem;
     FProject: TObject;
     procedure SetTileCoverItem(Value: TXTileCoverItem);
     procedure SetProject(Value: TObject);
     procedure UpdateData;
     procedure RestoreCOMBOBOXBackground;
   public
-    property TileCoverItem: TXTileCoverItem read FTileCoverItem write SetTileCoverItem;
+    property TileCoverEntry: TXTileCoverItem read FTileCoverEntry write SetTileCoverItem;
     property Project: TObject read FProject write SetProject;
   end;
 

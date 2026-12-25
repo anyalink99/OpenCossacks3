@@ -68,13 +68,13 @@ uses
 {$R *.dfm}
 
 var
-  vFormAnimationPreview: TFormAnimationPreview;
+  gTheFormanimationpreview: TFormAnimationPreview;
 
 function FormAnimationPreview: TFormAnimationPreview;
 begin
-  if vFormAnimationPreview = nil then
-    vFormAnimationPreview := TFormAnimationPreview.Create(nil);
-  Result := vFormAnimationPreview;
+  if gTheFormanimationpreview = nil then
+    gTheFormanimationpreview := TFormAnimationPreview.Create(nil);
+  Result := gTheFormanimationpreview;
 end;
 
 constructor TFormAnimationPreview.Create(AOwner: TComponent);
@@ -87,8 +87,8 @@ end;
 
 destructor TFormAnimationPreview.Destroy;
 begin
-  if Self = vFormAnimationPreview then
-    vFormAnimationPreview := nil;
+  if Self = gTheFormanimationpreview then
+    gTheFormanimationpreview := nil;
   FAnimations.Free;
   FCadenceProxy.Free;
   inherited;

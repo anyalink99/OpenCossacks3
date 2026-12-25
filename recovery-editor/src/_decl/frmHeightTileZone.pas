@@ -22,13 +22,13 @@ type
     procedure FormDeactivate(Sender: TObject);
     procedure EditChange(Sender: TObject);
   private
-    FHeightTileZoneItem: TXHeightTileZoneItem;
+    FHeightZoneEntry: TXHeightTileZoneItem;
     FTreeNode: TTreeNode;
     procedure SetHeightTileZoneItem(Value: TXHeightTileZoneItem);
     procedure UpdateData;
     procedure RestoreEditBackground;
   public
-    property HeightTileZoneItem: TXHeightTileZoneItem read FHeightTileZoneItem write SetHeightTileZoneItem;
+    property HeightZoneEntry: TXHeightTileZoneItem read FHeightZoneEntry write SetHeightTileZoneItem;
     property TreeNode: TTreeNode read FTreeNode write FTreeNode;
   end;
 

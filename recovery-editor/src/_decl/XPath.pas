@@ -45,7 +45,7 @@ type
     function CheckGroupsIntersection(AObject, AObject2: TObject; GX, GY, Index: Integer): Boolean; // @009DA4E8
     procedure EnLargeBounds(Index, Index2: Integer; var MinX, MinY, MaxX, MaxY: Integer); // @009DAD34
     procedure GetNearestCell(Index, Index2, Index3, Index4, Index5: Integer); overload; // @009DAD68
-    procedure GetNearestCell(P1, P2: Integer; var Dist: Integer; MaxDist, MaxIdle: Integer; var RX, RY: Integer; AValue, AValue2: TObject; AValue3: Integer; var MinX, MinY, MaxX, MaxY: Integer); overload; // @009DB1AC
+    procedure GetNearestCell(P1, P2: Integer; var Dist: Integer; MaxDist, IdleLimit: Integer; var RX, RY: Integer; AValue, AValue2: TObject; AValue3: Integer; var MinX, MinY, MaxX, MaxY: Integer); overload; // @009DB1AC
     procedure GetNearestCellByPriority(Index, Index2, Index3, Index4, Index5, Index6: Integer);
     procedure PutQuad(const AQuadrangle: TXQuadrangle; var MinX, MinY, MaxX, MaxY: Integer); // @009DB73C
     function GetPath: Boolean; // @009DBA04
@@ -121,7 +121,7 @@ procedure TXPath.GetNearestCell(Index, Index2, Index3, Index4, Index5: Integer);
 begin
 end;
 
-procedure TXPath.GetNearestCell(P1, P2: Integer; var Dist: Integer; MaxDist, MaxIdle: Integer; var RX, RY: Integer; AValue, AValue2: TObject; AValue3: Integer; var MinX, MinY, MaxX, MaxY: Integer); {@009DB1AC}
+procedure TXPath.GetNearestCell(P1, P2: Integer; var Dist: Integer; MaxDist, IdleLimit: Integer; var RX, RY: Integer; AValue, AValue2: TObject; AValue3: Integer; var MinX, MinY, MaxX, MaxY: Integer); {@009DB1AC}
 begin
 end;
 

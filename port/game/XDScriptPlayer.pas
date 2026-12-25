@@ -3942,7 +3942,7 @@ procedure DScriptSetPlayerProgressSectionMax(val: Integer); stdcall;
 var I: Integer;
 begin
   for I := 0 to Players.Sub_0078FFF4 - 1 do
-    Players.Sub_0078F8E4(I).FProgress.FSectionMax := val;
+    Players.Sub_0078F8E4(I).FProgress.FSectionLimit := val;
   XPlayer.ProgressSectionMax := val;
 end;
 
@@ -3951,7 +3951,7 @@ function DScriptGetPlayerProgressSectionMaxByHandle(plhnd: Integer): Integer; st
 var P: TXPlayer;
 begin
   P := PlayerOf(plhnd);
-  if P <> nil then Result := P.FProgress.FSectionMax
+  if P <> nil then Result := P.FProgress.FSectionLimit
   else Result := XPlayer.ProgressSectionMax;
 end;
 
@@ -3960,7 +3960,7 @@ procedure DScriptSetPlayerProgressSectionMaxByHandle(plhnd: Integer; val: Intege
 var P: TXPlayer;
 begin
   P := PlayerOf(plhnd);
-  if P <> nil then P.FProgress.FSectionMax := val;
+  if P <> nil then P.FProgress.FSectionLimit := val;
 end;
 
 { 0x0069A394 }

@@ -43,7 +43,7 @@ type
   end;
 
 function FormMaterialLibraryInterfaceCollection: TFormMaterialLibraryInterfaceCollection;
-procedure ReleaseFormMaterialLibraryInterfaceCollection;
+procedure FreeMaterialLibraryForm;
 
 implementation
 
@@ -53,24 +53,24 @@ uses
 {$R *.dfm}
 
 var
-  vFormMaterialLibraryInterfaceCollection: TFormMaterialLibraryInterfaceCollection;
+  gTheFormmateriallibraryinterfacecollection: TFormMaterialLibraryInterfaceCollection;
 
 resourcestring
   SSaveChanges = 'Save changes to project ?';
 
 function FormMaterialLibraryInterfaceCollection: TFormMaterialLibraryInterfaceCollection;
 begin
-  if vFormMaterialLibraryInterfaceCollection = nil then
-    vFormMaterialLibraryInterfaceCollection := TFormMaterialLibraryInterfaceCollection.Create(nil);
-  Result := vFormMaterialLibraryInterfaceCollection;
+  if gTheFormmateriallibraryinterfacecollection = nil then
+    gTheFormmateriallibraryinterfacecollection := TFormMaterialLibraryInterfaceCollection.Create(nil);
+  Result := gTheFormmateriallibraryinterfacecollection;
 end;
 
-procedure ReleaseFormMaterialLibraryInterfaceCollection;
+procedure FreeMaterialLibraryForm;
 begin
-  if vFormMaterialLibraryInterfaceCollection <> nil then
+  if gTheFormmateriallibraryinterfacecollection <> nil then
   begin
-    vFormMaterialLibraryInterfaceCollection.Free;
-    vFormMaterialLibraryInterfaceCollection := nil;
+    gTheFormmateriallibraryinterfacecollection.Free;
+    gTheFormmateriallibraryinterfacecollection := nil;
   end;
 end;
 
@@ -244,6 +244,6 @@ end;
 initialization
 
 finalization
-  ReleaseFormMaterialLibraryInterfaceCollection;
+  FreeMaterialLibraryForm;
 
 end.

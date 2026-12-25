@@ -260,7 +260,7 @@ begin
   Both(dgTime, $7C4EEC, @TXGameObject.Sub_007C4EEC, @HkMoveRun);
   Both(dgTime, $4CBB74, @TOSWBaseSceneObject.Sub_004CBB74, @HkSceneRun);
   CheckLayout(OSize('TXProgressPartition'), 'TXProgressPartition', [@TXProgressPartition(nil).FReassigning,
-    @TXProgressPartition(nil).FAccumulator, @TXProgressPartition(nil).FSections, @TXProgressPartition(nil).FSectionMax],
+    @TXProgressPartition(nil).FAccumulator, @TXProgressPartition(nil).FSections, @TXProgressPartition(nil).FSectionLimit],
     [8, $10, $18, $20]);
   CheckLayout(OSize('TXProgressSection'), 'TXProgressSection', [@TXProgressSection(nil).FInterval,
     @TXProgressSection(nil).FActors, @TXProgressSection(nil).FTimes], [4, $10, $18]);

@@ -82,7 +82,7 @@ uses
 {$R *.dfm}
 
 var
-  vFormSceneObjectInfo: TFormSceneObjectInfo;
+  gTheFormsceneobjectinfo: TFormSceneObjectInfo;
 
 procedure TFrmCadenceAble.DoProgress(const ProgressTime: TProgressTimes);
 begin
@@ -155,24 +155,24 @@ end;
 class procedure TFormSceneObjectInfo.Execute(ASceneObject: TOSWBaseSceneObject; ACadencer: TOSWCadencer);
 begin
   if ASceneObject = nil then
-    vFormSceneObjectInfo.Free
+    gTheFormsceneobjectinfo.Free
   else
   begin
-    if vFormSceneObjectInfo = nil then
-      vFormSceneObjectInfo := TFormSceneObjectInfo.Create(nil);
-    ACadencer.Subscribe(vFormSceneObjectInfo.FCadenceAble);
-    vFormSceneObjectInfo.FSceneObject := ASceneObject;
-    vFormSceneObjectInfo.SpeedButtonRefresh.Click;
-    vFormSceneObjectInfo.Caption := 'Catch Object - [' + ASceneObject.ToString + ']';
-    vFormSceneObjectInfo.SpeedButtonInteractive.Down := False;
-    vFormSceneObjectInfo.Show;
+    if gTheFormsceneobjectinfo = nil then
+      gTheFormsceneobjectinfo := TFormSceneObjectInfo.Create(nil);
+    ACadencer.Subscribe(gTheFormsceneobjectinfo.FCadenceAble);
+    gTheFormsceneobjectinfo.FSceneObject := ASceneObject;
+    gTheFormsceneobjectinfo.SpeedButtonRefresh.Click;
+    gTheFormsceneobjectinfo.Caption := 'Catch Object - [' + ASceneObject.ToString + ']';
+    gTheFormsceneobjectinfo.SpeedButtonInteractive.Down := False;
+    gTheFormsceneobjectinfo.Show;
   end;
 end;
 
 destructor TFormSceneObjectInfo.Destroy;
 begin
-  if Self = vFormSceneObjectInfo then
-    vFormSceneObjectInfo := nil;
+  if Self = gTheFormsceneobjectinfo then
+    gTheFormsceneobjectinfo := nil;
   FCadenceAble.Free;
   inherited Destroy;
 end;

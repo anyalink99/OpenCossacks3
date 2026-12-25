@@ -81,29 +81,29 @@ var
   X, Y, Start: Integer;
   Region, Run: HRGN;
   Line: PByteArray;
-  InRun: Boolean;
+  InsideRun: Boolean;
 begin
   Region := CreateRectRgn(0, 0, 1, 1);
   with Bitmap do
     for Y := 0 to Height - 1 do
     begin
       Start := 0;
-      InRun := False;
+      InsideRun := False;
       Line := ScanLine[Y];
       for X := 0 to Width - 1 do
       begin
         if (Line[X * 4 + 3] >= 128) and (X <> Width - 1) then
         begin
-          if not InRun then
+          if not InsideRun then
           begin
-            InRun := True;
+            InsideRun := True;
             Start := X;
           end;
           Continue;
         end;
-        if InRun then
+        if InsideRun then
         begin
-          InRun := False;
+          InsideRun := False;
           Run := CreateRectRgn(Start, Y, X, Y + 1);
           CombineRgn(Region, Region, Run, RGN_OR);
           DeleteObject(Run);

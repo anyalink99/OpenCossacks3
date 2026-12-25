@@ -1015,7 +1015,7 @@ var
   L64, L70, L7C, L88, L94, LA0, LAC, LB8, LC4, LD0, LDC, LE8, T: TAffineVector;
 
   { the turn limit at the current point (0x8088FE / 0x808F98) }
-  procedure TurnLimit;
+  procedure LimitOfTurn;
   begin
     L7C := OSWGeometry.Sub_004A27D0(LC4, L70, 0.5, 0.5);
     LA0 := OSWGeometry.Sub_004A2504(LC4, L70);
@@ -1097,7 +1097,7 @@ begin
     L70[1] := 0;
     PCardinal(@L4C)^ := $7F7FC99E;               { 3.4E38 }
     if I > 0 then
-      TurnLimit
+      LimitOfTurn
     else
       L2C := 0;
     if I <> List.FCount - 2 then
@@ -1191,7 +1191,7 @@ begin
           L4D := True
         else
           L4D := False;
-        TurnLimit;
+        LimitOfTurn;
         L94 := OSWGeometry.Sub_004A2338(LC4, OSWGeometry.Sub_004A368C(LB8,
           (DecalHeight(FPrevDecalInfo) / 2.0 - FPrevDecalInfo.Sub_00806898(L4E)) * Info.FScale));
         L94 := OSWGeometry.Sub_004A2338(L94, OSWGeometry.Sub_004A368C(LDC,

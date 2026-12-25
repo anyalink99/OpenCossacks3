@@ -123,19 +123,19 @@ uses
 {$R *.dfm}
 
 var
-  vFormTrackPointPreset: TFormTrackPointPreset;
+  gTheFormtrackpointpreset: TFormTrackPointPreset;
 
 function FormTrackPointPreset: TFormTrackPointPreset;
 begin
-  if not Assigned(vFormTrackPointPreset) then
-    vFormTrackPointPreset := TFormTrackPointPreset.Create(nil);
-  Result := vFormTrackPointPreset;
+  if not Assigned(gTheFormtrackpointpreset) then
+    gTheFormtrackpointpreset := TFormTrackPointPreset.Create(nil);
+  Result := gTheFormtrackpointpreset;
 end;
 
 destructor TFormTrackPointPreset.Destroy;
 begin
-  if Self = vFormTrackPointPreset then
-    vFormTrackPointPreset := nil;
+  if Self = gTheFormtrackpointpreset then
+    gTheFormtrackpointpreset := nil;
   inherited Destroy;
 end;
 

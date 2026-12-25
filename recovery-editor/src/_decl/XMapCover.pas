@@ -113,7 +113,7 @@ type
     function GetTileCoverItem(Index: Integer): TXTileCoverItem; // @00899B00
     procedure LoadFromStruct(Node: TOSWParserStruct); // @00899B28
     procedure SaveToStruct(AParserStruct: TOSWParserStruct); // @00899B70
-    property TileCoverItem[Index: Integer]: TXTileCoverItem read GetTileCoverItem; // ?
+    property TileCoverEntry[Index: Integer]: TXTileCoverItem read GetTileCoverItem; // ?
   end;
 
   { InstanceSize 28 }
@@ -141,7 +141,7 @@ type
     function GetHeightTileZoneItem(Index: Integer): TXHeightTileZoneItem; // @00899E74
     procedure LoadFromStruct(Node: TOSWParserStruct); // @00899E9C
     procedure SaveToStruct(AParserStruct: TOSWParserStruct); // @00899EEC
-    property HeightTileZoneItem[Index: Integer]: TXHeightTileZoneItem read GetHeightTileZoneItem; // ?
+    property HeightZoneEntry[Index: Integer]: TXHeightTileZoneItem read GetHeightTileZoneItem; // ?
   end;
 
   { InstanceSize 56 }
@@ -167,7 +167,7 @@ type
     function AddAngleTileZoneItem: TXAngleTileZoneItem; // @0089A218
     procedure LoadFromStruct(Node: TOSWParserStruct); // @0089A224
     procedure SaveToStruct(AParserStruct: TOSWParserStruct); // @0089A274
-    property AngleTileZoneItem[Index: Integer]: TXAngleTileZoneItem read GetAngleTileZoneItem; // ?
+    property AngleZoneEntry[Index: Integer]: TXAngleTileZoneItem read GetAngleTileZoneItem; // ?
   end;
 
   { InstanceSize 16 }
@@ -270,7 +270,7 @@ type
     function AddPatternCover: TXPatternCover; // @0089AF30
     function LoadFromStruct(Node: TOSWParserStruct): Boolean; // @0089AF50
     function SaveToStruct(AParserStruct: TOSWParserStruct): Boolean; // @0089AFA4
-    property PatternCover[Index: Integer]: TXPatternCover read GetPatternCover; // ?
+    property CoverOfPattern[Index: Integer]: TXPatternCover read GetPatternCover; // ?
   end;
 
   { InstanceSize 24 }
@@ -310,7 +310,7 @@ type
     property Red: Integer read FRed write FRed;
     property Green: Integer read FGreen write FGreen;
     property Blue: Integer read FBlue write FBlue;
-    property TerrainLocalParams[Index: Integer]: TXTerrainLocalParams read GetTerrainLocalParams; // ?
+    property LocalZoneParams[Index: Integer]: TXTerrainLocalParams read GetTerrainLocalParams; // ?
     property TerrainLocalParamsByName[const S: string]: TXTerrainLocalParams read GetTerrainLocalParamsByName; // ?
   end;
 

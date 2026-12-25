@@ -66,7 +66,7 @@ type
     procedure SetProject(Value: TObject);
     procedure RestoreEditBackground;
   public
-    property PatternCover: TXPatternCover read FPatternCover write SetPatternCover;
+    property CoverOfPattern: TXPatternCover read FPatternCover write SetPatternCover;
     property Project: TObject write SetProject;
     property Node: TTreeNode read FNode write FNode;
   end;
@@ -221,17 +221,17 @@ end;
 procedure TPatternCoverForm.ButtonAddLocalZoneClick(Sender: TObject);
 var
   Index: Integer;
-  LocalZone: TXPatternLocalZone;
+  ZoneEntry: TXPatternLocalZone;
 begin
   Index := ComboBoxLocalZones.ItemIndex;
   if (Index <> -1) and (FPatternCover.LocalZones.PatternLocalZoneByName(ComboBoxLocalZones.Items[Index]) = nil) then
   begin
-    LocalZone := FPatternCover.LocalZones.AddPatternLocalZone;
-    LocalZone.LocalItem := FProject.MapGen.LocalParams.TerrainParamsItem[Index];
-    LocalZone.LocalItemName := FProject.MapGen.LocalParams.TerrainParamsItem[Index].Name;
-    ListBoxLocalZones.AddItem(LocalZone.LocalItemName, nil);
+    ZoneEntry := FPatternCover.LocalZones.AddPatternLocalZone;
+    ZoneEntry.LocalItem := FProject.MapGen.LocalParams.TerrainParamsItem[Index];
+    ZoneEntry.LocalItemName := FProject.MapGen.LocalParams.TerrainParamsItem[Index].Name;
+    ListBoxLocalZones.AddItem(ZoneEntry.LocalItemName, nil);
     ListBoxLocalZones.ItemIndex := ListBoxLocalZones.Count - 1;
-    EditLocalZoneFrequency.Text := FloatToStr(LocalZone.Frequency);
+    EditLocalZoneFrequency.Text := FloatToStr(ZoneEntry.Frequency);
     EditLocalZoneFrequency.Color := clWindow;
     EditLocalZoneFrequency.Enabled := True;
     ComboBoxLocalZones.ItemIndex := -1;
@@ -250,13 +250,13 @@ end;
 procedure TPatternCoverForm.ListBoxLocalZonesClick(Sender: TObject);
 var
   ZoneName: string;
-  LocalZone: TXPatternLocalZone;
+  ZoneEntry: TXPatternLocalZone;
 begin
   if ListBoxLocalZones.ItemIndex <> -1 then
   begin
     ZoneName := ListBoxLocalZones.Items[ListBoxLocalZones.ItemIndex];
-    LocalZone := FPatternCover.LocalZones.PatternLocalZoneByName(ZoneName);
-    EditLocalZoneFrequency.Text := FloatToStr(LocalZone.Frequency);
+    ZoneEntry := FPatternCover.LocalZones.PatternLocalZoneByName(ZoneName);
+    EditLocalZoneFrequency.Text := FloatToStr(ZoneEntry.Frequency);
     EditLocalZoneFrequency.Color := clWindow;
     EditLocalZoneFrequency.Enabled := True;
     if ListBoxLocalZones.ItemIndex = -1 then

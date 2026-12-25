@@ -31,7 +31,7 @@ type
     procedure EditChange(Sender: TObject);
     procedure ComboBoxChange(Sender: TObject);
   private
-    FAngleTileZoneItem: TXAngleTileZoneItem;
+    FAngleZoneEntry: TXAngleTileZoneItem;
     FProject: TObject;
     procedure SetAngleTileZoneItem(Value: TXAngleTileZoneItem);
     procedure SetProject(Value: TObject);
@@ -39,7 +39,7 @@ type
     procedure RestoreEditBackground;
     procedure RestoreCOMBOBOXBackground;
   public
-    property AngleTileZoneItem: TXAngleTileZoneItem read FAngleTileZoneItem write SetAngleTileZoneItem;
+    property AngleZoneEntry: TXAngleTileZoneItem read FAngleZoneEntry write SetAngleTileZoneItem;
     property Project: TObject read FProject write SetProject;
   end;
 

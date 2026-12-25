@@ -590,7 +590,7 @@ var
   S: string;
 begin
   if (gProject = nil) or (Node = nil) then
-    gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush)
+    gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush)
   else
   begin
     LastTerrainNode := Node;
@@ -598,35 +598,35 @@ begin
     begin
       gProject.EditManager.SetEditBrushType(mbtHeight);
       gProject.EditManager.HeightBrushMode := hbmRaise;
-      gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+      gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
       CorrectMainFormMenu(Sender);
     end
     else if Node.Text = 'Lower' then
     begin
       gProject.EditManager.SetEditBrushType(mbtHeight);
       gProject.EditManager.HeightBrushMode := hbmLower;
-      gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+      gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
       CorrectMainFormMenu(Sender);
     end
     else if Node.Text = 'Smooth' then
     begin
       gProject.EditManager.SetEditBrushType(mbtHeight);
       gProject.EditManager.HeightBrushMode := hbmSmooth;
-      gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+      gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
       CorrectMainFormMenu(Sender);
     end
     else if Node.Text = 'Plateau' then
     begin
       gProject.EditManager.SetEditBrushType(mbtHeight);
       gProject.EditManager.HeightBrushMode := hbmPlateau;
-      gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+      gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
       CorrectMainFormMenu(Sender);
     end
     else if Node.Text = 'Random' then
     begin
       gProject.EditManager.SetEditBrushType(mbtHeight);
       gProject.EditManager.HeightBrushMode := hbmRandom;
-      gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+      gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
       CorrectMainFormMenu(Sender);
     end
     else if (Node.Parent <> nil) and (Node.Parent.Text = 'Tiles') then
@@ -635,23 +635,23 @@ begin
         if Node.Text = gProject.Map.SeasonSet.DefaultSeason.TileBlock[I].TileBlockName then
         begin
           gProject.EditManager.SetEditBrushType(mbtTexture);
-          MainForm.TerrainBrush.TileBlock := I;
-          MainForm.TerrainBrush.Ramp := False;
-          MainForm.TerrainBrush.AngleX := gProject.Map.SeasonSet.DefaultSeason.TileBlock[I].AngleX;
-          MainForm.TerrainBrush.AngleZ := gProject.Map.SeasonSet.DefaultSeason.TileBlock[I].AngleZ;
-          gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+          MainForm.GroundBrush.TileBlock := I;
+          MainForm.GroundBrush.Ramp := False;
+          MainForm.GroundBrush.AngleX := gProject.Map.SeasonSet.DefaultSeason.TileBlock[I].AngleX;
+          MainForm.GroundBrush.AngleZ := gProject.Map.SeasonSet.DefaultSeason.TileBlock[I].AngleZ;
+          gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
           CorrectMainFormMenu(Sender);
           Exit;
         end;
       if Node.Text = '[NONE]' then
       begin
-        MainForm.TerrainBrush.TileBlock := -1;
+        MainForm.GroundBrush.TileBlock := -1;
         if RadioButtonColorNone.Checked then
           gProject.EditManager.SetEditBrushType(mbtNone)
         else
           gProject.EditManager.SetEditBrushType(mbtColor);
         gProject.EditManager.HeightBrushMode := hbmNone;
-        gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+        gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
       end;
     end
     else if (Node.Parent <> nil) and (Node.Parent.Parent <> nil) then
@@ -659,94 +659,94 @@ begin
       if Node.Parent.Parent.Text = 'Water' then
       begin
         S := Node.Text;
-        MainForm.TerrainBrush.WaterBlock := -1;
-        MainForm.TerrainBrush.CliffBlock := -1;
-        MainForm.TerrainBrush.Ramp := False;
+        MainForm.GroundBrush.WaterBlock := -1;
+        MainForm.GroundBrush.CliffBlock := -1;
+        MainForm.GroundBrush.Ramp := False;
         gProject.EditManager.SetEditBrushType(mbtTexture);
-        MainForm.TerrainBrush.Level := 2;
-        gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+        MainForm.GroundBrush.Level := 2;
+        gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
         if Pos('Decrease 1', S) <> 0 then
         begin
-          MainForm.TerrainBrush.Level := 1;
-          gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+          MainForm.GroundBrush.Level := 1;
+          gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
           Delete(S, 1, Length('Decrease 1'));
         end
         else if Pos('Decrease 2', S) <> 0 then
         begin
-          MainForm.TerrainBrush.Level := 0;
-          gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+          MainForm.GroundBrush.Level := 0;
+          gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
           Delete(S, 1, Length('Decrease 2'));
         end;
         gProject.EditManager.SetEditBrushType(mbtTexture);
-        MainForm.TerrainBrush.WaterBlock := 0;
-        gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+        MainForm.GroundBrush.WaterBlock := 0;
+        gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
         with gProject.Map.SeasonSet.DefaultSeason do
           for I := 0 to Count - 1 do
             if CliffBlockSet[I].Name = Node.Parent.Text then
             begin
-              MainForm.TerrainBrush.CliffBlock := I;
-              gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+              MainForm.GroundBrush.CliffBlock := I;
+              gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
             end;
         if Node.Text = '[NONE]' then
         begin
-          MainForm.TerrainBrush.WaterBlock := -1;
-          MainForm.TerrainBrush.CliffBlock := -1;
-          gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+          MainForm.GroundBrush.WaterBlock := -1;
+          MainForm.GroundBrush.CliffBlock := -1;
+          gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
         end;
       end;
       if Node.Parent.Parent.Text = 'Cliffs' then
       begin
-        MainForm.TerrainBrush.WaterBlock := -1;
-        MainForm.TerrainBrush.CliffBlock := -1;
-        MainForm.TerrainBrush.Ramp := False;
-        gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+        MainForm.GroundBrush.WaterBlock := -1;
+        MainForm.GroundBrush.CliffBlock := -1;
+        MainForm.GroundBrush.Ramp := False;
+        gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
         gProject.EditManager.SetEditBrushType(mbtTexture);
         if Node.Text = 'Decrease 2' then
         begin
           gProject.EditManager.SetEditBrushType(mbtTexture);
-          MainForm.TerrainBrush.CliffBlock := gProject.Map.SeasonSet.DefaultSeason.FindCliffBlockSet(Node.Parent.Text);
-          MainForm.TerrainBrush.Level := 0;
-          gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+          MainForm.GroundBrush.CliffBlock := gProject.Map.SeasonSet.DefaultSeason.FindCliffBlockSet(Node.Parent.Text);
+          MainForm.GroundBrush.Level := 0;
+          gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
         end
         else if Node.Text = 'Decrease 1' then
         begin
           gProject.EditManager.SetEditBrushType(mbtTexture);
-          MainForm.TerrainBrush.CliffBlock := gProject.Map.SeasonSet.DefaultSeason.FindCliffBlockSet(Node.Parent.Text);
-          MainForm.TerrainBrush.Level := 1;
-          gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+          MainForm.GroundBrush.CliffBlock := gProject.Map.SeasonSet.DefaultSeason.FindCliffBlockSet(Node.Parent.Text);
+          MainForm.GroundBrush.Level := 1;
+          gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
         end
         else if Node.Text = 'Same level' then
         begin
           gProject.EditManager.SetEditBrushType(mbtTexture);
-          MainForm.TerrainBrush.CliffBlock := gProject.Map.SeasonSet.DefaultSeason.FindCliffBlockSet(Node.Parent.Text);
-          MainForm.TerrainBrush.Level := 2;
-          gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+          MainForm.GroundBrush.CliffBlock := gProject.Map.SeasonSet.DefaultSeason.FindCliffBlockSet(Node.Parent.Text);
+          MainForm.GroundBrush.Level := 2;
+          gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
         end
         else if Node.Text = 'Increase 1' then
         begin
           gProject.EditManager.SetEditBrushType(mbtTexture);
-          MainForm.TerrainBrush.CliffBlock := gProject.Map.SeasonSet.DefaultSeason.FindCliffBlockSet(Node.Parent.Text);
-          MainForm.TerrainBrush.Level := 3;
-          gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+          MainForm.GroundBrush.CliffBlock := gProject.Map.SeasonSet.DefaultSeason.FindCliffBlockSet(Node.Parent.Text);
+          MainForm.GroundBrush.Level := 3;
+          gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
         end
         else if Node.Text = 'Increase 2' then
         begin
           gProject.EditManager.SetEditBrushType(mbtTexture);
-          MainForm.TerrainBrush.CliffBlock := gProject.Map.SeasonSet.DefaultSeason.FindCliffBlockSet(Node.Parent.Text);
-          MainForm.TerrainBrush.Level := 4;
-          gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+          MainForm.GroundBrush.CliffBlock := gProject.Map.SeasonSet.DefaultSeason.FindCliffBlockSet(Node.Parent.Text);
+          MainForm.GroundBrush.Level := 4;
+          gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
         end
         else if Node.Text = 'Ramp' then
         begin
           gProject.EditManager.SetEditBrushType(mbtTexture);
-          MainForm.TerrainBrush.CliffBlock := gProject.Map.SeasonSet.DefaultSeason.FindCliffBlockSet(Node.Parent.Text);
-          MainForm.TerrainBrush.Ramp := True;
-          gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+          MainForm.GroundBrush.CliffBlock := gProject.Map.SeasonSet.DefaultSeason.FindCliffBlockSet(Node.Parent.Text);
+          MainForm.GroundBrush.Ramp := True;
+          gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
         end;
         if Node.Text = '[NONE]' then
         begin
-          MainForm.TerrainBrush.CliffBlock := -1;
-          gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+          MainForm.GroundBrush.CliffBlock := -1;
+          gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
         end;
       end;
     end
@@ -757,10 +757,10 @@ begin
       else
         gProject.EditManager.SetEditBrushType(mbtColor);
       gProject.EditManager.HeightBrushMode := hbmNone;
-      gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+      gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
     end
     else if gProject.EditManager.EditBrushType = mbtColor then
-      gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+      gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
     CorrectMainFormMenu(Sender);
   end;
 end;
@@ -788,15 +788,15 @@ end;
 
 procedure TPaletteForm.TrackBarBrushSizeChange(Sender: TObject);
 begin
-  MainForm.TerrainBrush.Size := TrackBarBrushSize.Position;
+  MainForm.GroundBrush.Size := TrackBarBrushSize.Position;
   TreeViewTerrainChange(Self, LastTerrainNode);
   CorrectMainFormMenu(Sender);
 end;
 
 procedure TPaletteForm.CheckBoxRoundingClick(Sender: TObject);
 begin
-  MainForm.TerrainBrush.Round := CheckBoxRounding.Checked;
-  gProject.EditManager.SetTerrainBrush(MainForm.TerrainBrush);
+  MainForm.GroundBrush.Round := CheckBoxRounding.Checked;
+  gProject.EditManager.SetTerrainBrush(MainForm.GroundBrush);
   CorrectMainFormMenu(Sender);
 end;
 
@@ -1924,8 +1924,8 @@ begin
       begin
         PanelsCheck(0);
         TrackBarTerrainRaisingFactor.Position := Round(100 * gProject.EditManager.HeightFactor);
-        TrackBarBrushSize.Position := gProject.EditManager.TerrainBrush.Size;
-        CheckBoxRounding.Checked := gProject.EditManager.TerrainBrush.Round;
+        TrackBarBrushSize.Position := gProject.EditManager.GroundBrush.Size;
+        CheckBoxRounding.Checked := gProject.EditManager.GroundBrush.Round;
         CheckBoxColorSmooth.Checked := gProject.EditManager.ColorPaint.Smooth;
         RadioButtonColorNone.Checked := False;
         RadioButtonColorReplace.Checked := False;
@@ -1944,66 +1944,66 @@ begin
         FColorEditor.Color := gProject.EditManager.ColorPaint.Color;
         if gProject.EditManager.EditBrushType = mbtTexture then
         begin
-          if (gProject.EditManager.TerrainBrush.TileBlock >= 0) and
-            (gProject.EditManager.TerrainBrush.TileBlock < gProject.Map.SeasonSet.DefaultSeason.Count) then
-            S := gProject.Map.SeasonSet.DefaultSeason.TileBlock[gProject.EditManager.TerrainBrush.TileBlock].TileBlockName
+          if (gProject.EditManager.GroundBrush.TileBlock >= 0) and
+            (gProject.EditManager.GroundBrush.TileBlock < gProject.Map.SeasonSet.DefaultSeason.Count) then
+            S := gProject.Map.SeasonSet.DefaultSeason.TileBlock[gProject.EditManager.GroundBrush.TileBlock].TileBlockName
           else
             S := '';
           Node := FindTreeNode(S, TreeViewTerrain);
           if Node <> nil then
             TreeViewTerrain.Selected := Node;
-          if gProject.EditManager.TerrainBrush.WaterBlock = 0 then
+          if gProject.EditManager.GroundBrush.WaterBlock = 0 then
           begin
             Node := FindTreeNode('Water', TreeViewTerrain);
             if Node <> nil then
               TreeViewTerrain.Selected := Node;
-            if gProject.EditManager.TerrainBrush.Level = 1 then
+            if gProject.EditManager.GroundBrush.Level = 1 then
             begin
               Node := FindTreeNode(cDecrease1, TreeViewTerrain);
               if Node <> nil then
                 TreeViewTerrain.Selected := Node;
             end
-            else if gProject.EditManager.TerrainBrush.Level = 0 then
+            else if gProject.EditManager.GroundBrush.Level = 0 then
             begin
               Node := FindTreeNode(cDecrease2, TreeViewTerrain);
               if Node <> nil then
                 TreeViewTerrain.Selected := Node;
             end;
           end
-          else if (gProject.EditManager.TerrainBrush.CliffBlock >= 0) and
-            (gProject.EditManager.TerrainBrush.CliffBlock < gProject.Map.SeasonSet.DefaultSeason.Count) then
+          else if (gProject.EditManager.GroundBrush.CliffBlock >= 0) and
+            (gProject.EditManager.GroundBrush.CliffBlock < gProject.Map.SeasonSet.DefaultSeason.Count) then
           begin
-            if gProject.EditManager.TerrainBrush.Level = 0 then
+            if gProject.EditManager.GroundBrush.Level = 0 then
             begin
               Node := FindTreeNode(cDecrease2, TreeViewTerrain);
               if Node <> nil then
                 TreeViewTerrain.Selected := Node;
             end
-            else if gProject.EditManager.TerrainBrush.Level = 1 then
+            else if gProject.EditManager.GroundBrush.Level = 1 then
             begin
               Node := FindTreeNode(cDecrease1, TreeViewTerrain);
               if Node <> nil then
                 TreeViewTerrain.Selected := Node;
             end
-            else if gProject.EditManager.TerrainBrush.Level = 2 then
+            else if gProject.EditManager.GroundBrush.Level = 2 then
             begin
               Node := FindTreeNode('Same level', TreeViewTerrain);
               if Node <> nil then
                 TreeViewTerrain.Selected := Node;
             end
-            else if gProject.EditManager.TerrainBrush.Level = 4 then
+            else if gProject.EditManager.GroundBrush.Level = 4 then
             begin
               Node := FindTreeNode('Increase 2', TreeViewTerrain);
               if Node <> nil then
                 TreeViewTerrain.Selected := Node;
             end
-            else if gProject.EditManager.TerrainBrush.Level = 3 then
+            else if gProject.EditManager.GroundBrush.Level = 3 then
             begin
               Node := FindTreeNode('Increase 1', TreeViewTerrain);
               if Node <> nil then
                 TreeViewTerrain.Selected := Node;
             end
-            else if gProject.EditManager.TerrainBrush.Ramp then
+            else if gProject.EditManager.GroundBrush.Ramp then
             begin
               Node := FindTreeNode('Ramp', TreeViewTerrain);
               if Node <> nil then
@@ -2026,8 +2026,8 @@ begin
         if Node <> nil then
           TreeViewTerrain.Selected := Node;
         TrackBarTerrainRaisingFactor.Position := Round(100 * gProject.EditManager.HeightFactor);
-        TrackBarBrushSize.Position := gProject.EditManager.TerrainBrush.Size;
-        CheckBoxRounding.Checked := gProject.EditManager.TerrainBrush.Round;
+        TrackBarBrushSize.Position := gProject.EditManager.GroundBrush.Size;
+        CheckBoxRounding.Checked := gProject.EditManager.GroundBrush.Round;
       end;
     mbtDecal:
       begin

@@ -764,7 +764,7 @@ var
   Decal, LastDecal: TXDecal;
   DecalSet: TXDecalSet;
   DecalInfo: TXDecalInfo;
-  I, K, SubsetIndex, L, LastIndex, J, N, Count, RiverHeight: Integer;
+  I, K, SubsetIndex, L, LastIndex, J, N, Count, HeightOfRiver: Integer;
   NearRiver: Boolean;
   RiverDecalInfo: TXRiverDecalInfo;
   X1, X2, Z1, Z2: Single;
@@ -885,7 +885,7 @@ begin
     if (FRiverDecalSetList.Count > 0) and (FRiverDecalSetList.RiverDecalSet[0].Count > 0) then
     begin
       HasRivers := True;
-      RiverHeight := Round(FRiverDecalSetList.RiverDecalSet[0].RiverDecalSubSet[0].FRiverColor);
+      HeightOfRiver := Round(FRiverDecalSetList.RiverDecalSet[0].RiverDecalSubSet[0].FRiverColor);
     end
     else
       HasRivers := False;
@@ -1101,7 +1101,7 @@ begin
                       if IsNew and not TXGlobalMapGenerator(FGlobalMapGen).FBridgeInfoList.IsDecalInList(GetDecal(J)) then
                       begin
                         BridgeFound := True;
-                        V3 := AffineVectorMake(X, RiverHeight, Z);
+                        V3 := AffineVectorMake(X, HeightOfRiver, Z);
                         with TXGlobalMapGenerator(FGlobalMapGen) do
                         begin
                           if FBridgeInfoList.Count - 1 > FLastBridgeIndex then

@@ -37,21 +37,21 @@ uses
 {$R *.dfm}
 
 var
-  vSelectionBrushForm: TSelectionBrushForm;
+  gTheSelectionbrushform: TSelectionBrushForm;
 
 function SelectionBrushForm: TSelectionBrushForm;
 begin
-  if not Assigned(vSelectionBrushForm) then
-    vSelectionBrushForm := TSelectionBrushForm.Create(nil);
-  Result := vSelectionBrushForm;
+  if not Assigned(gTheSelectionbrushform) then
+    gTheSelectionbrushform := TSelectionBrushForm.Create(nil);
+  Result := gTheSelectionbrushform;
 end;
 
 procedure ReleaseSelectionBrushForm;
 begin
-  if Assigned(vSelectionBrushForm) then
+  if Assigned(gTheSelectionbrushform) then
   begin
-    vSelectionBrushForm.Free;
-    vSelectionBrushForm := nil;
+    gTheSelectionbrushform.Free;
+    gTheSelectionbrushform := nil;
   end;
 end;
 

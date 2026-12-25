@@ -14,7 +14,7 @@ end;
 
 procedure Use(Form: TTileCoverForm); stdcall;
 begin
-  Form.TileCoverItem := nil;
+  Form.TileCoverEntry := nil;
   Form.Project := nil;
 end;
 

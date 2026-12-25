@@ -89,13 +89,13 @@ uses
 {$R *.dfm}
 
 var
-  vFormStretchBrush: TFormStretchBrush;
+  gTheFormstretchbrush: TFormStretchBrush;
 
 function FormStretchBrush: TFormStretchBrush;
 begin
-  if vFormStretchBrush = nil then
-    vFormStretchBrush := TFormStretchBrush.Create(nil);
-  Result := vFormStretchBrush;
+  if gTheFormstretchbrush = nil then
+    gTheFormstretchbrush := TFormStretchBrush.Create(nil);
+  Result := gTheFormstretchbrush;
 end;
 
 constructor TFormStretchBrush.Create(AOwner: TComponent);

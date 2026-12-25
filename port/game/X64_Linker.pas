@@ -20,7 +20,7 @@ type
     F10: TDSBaseObject;                          { 10  program }
     F14: TX64_Linker;                            { 14 }
     F18: TX64_LinkerProg;                        { 18  previous current program }
-    constructor Create(AProg: TDSBaseObject; ALinker: TX64_Linker; APrev: TX64_LinkerProg); { 0x52E9F4 }
+    constructor Create(AProg: TDSBaseObject; TheLinker: TX64_Linker; APrev: TX64_LinkerProg); { 0x52E9F4 }
     destructor Destroy; override;                { 0x52EA2C }
     function Sub_0052EA54(Stream: TX64_InstrStream): Boolean;                 { emit prologue/epilogue + body }
     function Sub_0052ED60(Stream: TX64_InstrStream): Boolean;                 { always True }
@@ -235,10 +235,10 @@ begin
 end;
 
 { 0x52E9F4 (does not call the inherited constructor) }
-constructor TX64_LinkerProg.Create(AProg: TDSBaseObject; ALinker: TX64_Linker; APrev: TX64_LinkerProg);
+constructor TX64_LinkerProg.Create(AProg: TDSBaseObject; TheLinker: TX64_Linker; APrev: TX64_LinkerProg);
 begin
   F10 := AProg;
-  F14 := ALinker;
+  F14 := TheLinker;
   F18 := APrev;
 end;
 

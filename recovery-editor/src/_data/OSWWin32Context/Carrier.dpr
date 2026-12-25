@@ -8,7 +8,7 @@ begin
   Result := nil;
   case Index of
     0: Result := TOSWWin32Context;
-    1: Result := @TrackWindow;
+    1: Result := @WindowOfTrack;
   end;
 end;
 

@@ -544,7 +544,7 @@ type
     procedure DoScaleDownXY(Obj: TXGameObject);
     procedure DoScaleDownZ(Obj: TXGameObject);
   public
-    TerrainBrush: TXTerrainBrush;
+    GroundBrush: TXTerrainBrush;
     BrushGameObject: TXBrushGameObject;
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -640,7 +640,7 @@ const
   cStartThread = 'startthread';
 var
   HideHello: Boolean;
-  MapName, IniName: string;
+  MapName, NameOfIni: string;
   Parser: TOSWParserEx;
   ShowConfig, UpdateConfig: Boolean;
 begin
@@ -662,12 +662,12 @@ begin
     ShowMessage('The users display settings must be set to 32-bit color depth.');
   Parser := TOSWParserEx.Create;
   if FileExists(OSWGetAppSaveDirectoryPath + cEditorIni) then
-    IniName := OSWGetAppSaveDirectoryPath + cEditorIni
+    NameOfIni := OSWGetAppSaveDirectoryPath + cEditorIni
   else
-    IniName := cEditorIni;
+    NameOfIni := cEditorIni;
   if GetAppParamExist then
-    IniName := GetAppParamDef('editorfileini', IniName);
-  if Parser.LoadFromFile(IniName) and (Parser.Count > 0) then
+    NameOfIni := GetAppParamDef('editorfileini', NameOfIni);
+  if Parser.LoadFromFile(NameOfIni) and (Parser.Count > 0) then
   begin
     if Parser.GetSection(0).ReadAsBoolean('FullScreen', False) then
     begin
@@ -760,7 +760,7 @@ begin
     FormHelloScreen.Show;
   Application.ProcessMessages;
   Randomize;
-  SetNullBrush(TerrainBrush);
+  SetNullBrush(GroundBrush);
   SaveDialog.InitialDir := DefaultSaveLocation;
   OpenDialog.InitialDir := DefaultOpenLocation;
   FProject := TXProject.CreateInitialized(ViewMainPanel, '.\data\projects\project.main.prj', True,
@@ -852,8 +852,8 @@ begin
     with FormNewMapDlg do
     begin
       FProject.Map.SetSeasonSet(FormNewMapDlg.SeasonSet);
-      TerrainBrush.TileBlock := FProject.Map.SeasonSet.DefaultSeason.DefaultIndex;
-      FProject.NewGameMap(cMapSizeN[MapWidth], cMapSizeN[MapHeight], TerrainBrush.TileBlock,
+      GroundBrush.TileBlock := FProject.Map.SeasonSet.DefaultSeason.DefaultIndex;
+      FProject.NewGameMap(cMapSizeN[MapWidth], cMapSizeN[MapHeight], GroundBrush.TileBlock,
         Ord(FProject.Map.SeasonSet.SeasonIndex));
     end;
     FProject.Mode := pmEdit;
@@ -900,7 +900,7 @@ end;
 
 procedure TMainForm.LoadFromFileGameMap(const FileName: string);
 begin
-  SetNullBrush(TerrainBrush);
+  SetNullBrush(GroundBrush);
   FFileName := FileName;
   FProject.LoadFromFileGameMap(FFileName, '', False);
   FProject.Mode := pmEdit;
@@ -1851,7 +1851,7 @@ begin
       mrYes: FileSaveExecute(Self);
       mrCancel: Exit;
     end;
-  SetNullBrush(TerrainBrush);
+  SetNullBrush(GroundBrush);
   FProject.LoadFromFileProject('.\data\projects\project.main.prj');
   FProject.NewGameMap(128, 128, 0, 0);
   FProject.Mode := pmEdit;
@@ -2790,7 +2790,7 @@ end;
 
 procedure TMainForm.ActionFileReloadMapExecute(Sender: TObject);
 begin
-  SetNullBrush(TerrainBrush);
+  SetNullBrush(GroundBrush);
   FProject.LoadFromFileGameMap(FFileName, '', False);
   FormNewMapDlg.SetSeasonSet(FProject.Map.SeasonSet);
   FormPaletteForm.PrepareList;

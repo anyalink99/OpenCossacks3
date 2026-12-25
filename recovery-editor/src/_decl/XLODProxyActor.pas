@@ -81,8 +81,8 @@ type
     procedure SwitchToAnimation(Index: Integer; Blend: Boolean); overload; // @0057E5AC
     function SwitchAAGroup(Level: Integer): Boolean; // @0057E7A8
     procedure SetLODActorFields(Index, Index2: Integer);
-    procedure GetFrameBlendFields(var BlendFrame, BlendStart, BlendEnd: Integer); // @0057E8E0
-    procedure SetFrameBlendFields(BlendFrame, BlendStart, BlendEnd: Integer); // @0057E930
+    procedure GetFrameBlendFields(var FrameToBlend, BlendStart, BlendEnd: Integer); // @0057E8E0
+    procedure SetFrameBlendFields(FrameToBlend, BlendStart, BlendEnd: Integer); // @0057E930
     function NextFrameIndex: Integer;
     procedure NextFrame(Index: Integer);
     procedure PrevFrame(Index: Integer);
@@ -281,11 +281,11 @@ procedure TXLODProxyActor.SetLODActorFields(Index, Index2: Integer);
 begin
 end;
 
-procedure TXLODProxyActor.GetFrameBlendFields(var BlendFrame, BlendStart, BlendEnd: Integer); {@0057E8E0}
+procedure TXLODProxyActor.GetFrameBlendFields(var FrameToBlend, BlendStart, BlendEnd: Integer); {@0057E8E0}
 begin
 end;
 
-procedure TXLODProxyActor.SetFrameBlendFields(BlendFrame, BlendStart, BlendEnd: Integer); {@0057E930}
+procedure TXLODProxyActor.SetFrameBlendFields(FrameToBlend, BlendStart, BlendEnd: Integer); {@0057E930}
 begin
 end;
 

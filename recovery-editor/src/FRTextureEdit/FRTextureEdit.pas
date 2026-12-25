@@ -118,16 +118,16 @@ end;
 
 procedure TRTextureEdit.CBImageClassChange(Sender: TObject);
 var
-  ImageClass: TOSWTextureImageClass;
+  ClassOfImage: TOSWTextureImageClass;
   Image: TOSWTextureImage;
 begin
   if not FChanging then
   begin
     with CBImageClass do
-      ImageClass := TOSWTextureImageClass(Items.Objects[ItemIndex]);
-    if FTexture.Image.ClassType <> ImageClass then
+      ClassOfImage := TOSWTextureImageClass(Items.Objects[ItemIndex]);
+    if FTexture.Image.ClassType <> ClassOfImage then
     begin
-      Image := ImageClass.Create(Self);
+      Image := ClassOfImage.Create(Self);
       FTexture.Image := Image;
       Image.Free;
     end;

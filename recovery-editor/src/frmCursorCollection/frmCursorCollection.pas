@@ -78,13 +78,13 @@ uses
 {$R *.dfm}
 
 var
-  vFormCursorCollection: TFormCursorCollection;
+  gTheFormcursorcollection: TFormCursorCollection;
 
 function FormCursorCollection: TFormCursorCollection;
 begin
-  if vFormCursorCollection = nil then
-    vFormCursorCollection := TFormCursorCollection.Create(nil);
-  Result := vFormCursorCollection;
+  if gTheFormcursorcollection = nil then
+    gTheFormcursorcollection := TFormCursorCollection.Create(nil);
+  Result := gTheFormcursorcollection;
 end;
 
 procedure TFormCursorCollection.SetCursorCollection(Value: TXCursorsCollection);

@@ -70,7 +70,7 @@ type
     procedure SetProject(Value: TObject);
     procedure RestoreEditBackground;
   public
-    property PatternCover: TXPatternCover read FPatternCover write SetPatternCover;
+    property CoverOfPattern: TXPatternCover read FPatternCover write SetPatternCover;
     property Project: TObject write SetProject;
     property Node: TTreeNode read FNode write FNode;
   end;

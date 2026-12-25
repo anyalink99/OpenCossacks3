@@ -49,7 +49,7 @@ end;
 
 procedure TOSWWindowsBitmapFont.LoadWindowsFont(AFont: TFont; const AChars: string; Width, Height, XOffset, YOffset: Integer);
 
-  function ComputeCharRects(var CharInfo: TOSWCharInfo; Ch: Char): Boolean;
+  function ComputeCharRects(var GlyphRecord: TOSWCharInfo; Ch: Char): Boolean;
   var
     X, Y, I, J, MaxX, MaxY: Integer;
     Found: Boolean;
@@ -59,8 +59,8 @@ procedure TOSWWindowsBitmapFont.LoadWindowsFont(AFont: TFont; const AChars: stri
     Result := False;
     Left := 0;
     Top := 0;
-    CharWidth := CharInfo.Field2;
-    CharHeight := CharInfo.Field3;
+    CharWidth := GlyphRecord.Field2;
+    CharHeight := GlyphRecord.Field3;
     if Width > CharWidth then
       CellWidth := Width
     else
@@ -127,7 +127,7 @@ procedure TOSWWindowsBitmapFont.LoadWindowsFont(AFont: TFont; const AChars: stri
             Brush.Color := clBlack;
             FillRect(Rect(0, J, FBitmap.Width, FBitmap.Height));
           end;
-          Result := ComputeCharRects(CharInfo, Ch);
+          Result := ComputeCharRects(GlyphRecord, Ch);
         end;
       end
       else
@@ -143,7 +143,7 @@ procedure TOSWWindowsBitmapFont.LoadWindowsFont(AFont: TFont; const AChars: stri
             Brush.Color := clBlack;
             FillRect(Rect(I, 0, FBitmap.Width, FBitmap.Height));
           end;
-          Result := ComputeCharRects(CharInfo, Ch);
+          Result := ComputeCharRects(GlyphRecord, Ch);
         end;
       end;
     end
@@ -172,42 +172,42 @@ procedure TOSWWindowsBitmapFont.LoadWindowsFont(AFont: TFont; const AChars: stri
         Brush.Style := bsClear;
         Pen.Color := clBlue;
         if (Width = 0) and (Height = 0) then
-          TextOut(XOffset + Left + I + 1 - CharInfo.Field4, YOffset + Top + J + 1 - CharInfo.Field5, Ch)
+          TextOut(XOffset + Left + I + 1 - GlyphRecord.Field4, YOffset + Top + J + 1 - GlyphRecord.Field5, Ch)
         else
           TextOut(XOffset + Left, YOffset + Top, Ch);
       end;
-      CharInfo.Field2 := CharWidth;
-      CharInfo.Field3 := CharHeight;
+      GlyphRecord.Field2 := CharWidth;
+      GlyphRecord.Field3 := CharHeight;
       if (Width = 0) and (Height = 0) then
       begin
-        CharInfo.Field4 := XOffset + CharInfo.Field4 - I;
-        CharInfo.Field5 := YOffset + CharInfo.Field5 - J;
-        CharInfo.Field1[0] := Left + 1;
-        CharInfo.Field1[1] := Top + 1;
-        CharInfo.Field1[2] := CharInfo.Field2 + Left + 1;
-        CharInfo.Field1[3] := CharInfo.Field3 + Top + 1;
+        GlyphRecord.Field4 := XOffset + GlyphRecord.Field4 - I;
+        GlyphRecord.Field5 := YOffset + GlyphRecord.Field5 - J;
+        GlyphRecord.Field1[0] := Left + 1;
+        GlyphRecord.Field1[1] := Top + 1;
+        GlyphRecord.Field1[2] := GlyphRecord.Field2 + Left + 1;
+        GlyphRecord.Field1[3] := GlyphRecord.Field3 + Top + 1;
       end
       else
       begin
-        CharInfo.Field4 := XOffset;
-        CharInfo.Field5 := YOffset;
-        CharInfo.Field1[0] := Left;
-        CharInfo.Field1[1] := Top;
-        CharInfo.Field1[2] := CharInfo.Field2 + Left;
-        CharInfo.Field1[3] := CharInfo.Field3 + Top;
+        GlyphRecord.Field4 := XOffset;
+        GlyphRecord.Field5 := YOffset;
+        GlyphRecord.Field1[0] := Left;
+        GlyphRecord.Field1[1] := Top;
+        GlyphRecord.Field1[2] := GlyphRecord.Field2 + Left;
+        GlyphRecord.Field1[3] := GlyphRecord.Field3 + Top;
       end;
       Result := True;
     end;
   end;
 
-  procedure PrintChar(var CharInfo: TOSWCharInfo; Bitmap: TBitmap; Ch: Char);
+  procedure PrintChar(var GlyphRecord: TOSWCharInfo; Bitmap: TBitmap; Ch: Char);
   var
     X, Y, MinX, MinY, MaxX, MaxY: Integer;
   begin
-    CharInfo.Field1 := NullHmgVector;
-    CharInfo.Field4 := 0;
-    CharInfo.Field5 := 0;
-    CharInfo.Field0 := Bitmap.Canvas.TextWidth(Ch);
+    GlyphRecord.Field1 := NullHmgVector;
+    GlyphRecord.Field4 := 0;
+    GlyphRecord.Field5 := 0;
+    GlyphRecord.Field0 := Bitmap.Canvas.TextWidth(Ch);
     FCharHeight := Max(FCharHeight, Bitmap.Canvas.TextHeight(Ch));
     MinX := -1;
     MinY := -1;
@@ -246,12 +246,12 @@ procedure TOSWWindowsBitmapFont.LoadWindowsFont(AFont: TFont; const AChars: stri
     end;
     if (MaxX = -1) or (MaxY = -1) then
     begin
-      CharInfo.Field4 := 0;
-      CharInfo.Field5 := 0;
-      CharInfo.Field1[0] := 0;
-      CharInfo.Field1[1] := 0;
-      CharInfo.Field1[2] := 0;
-      CharInfo.Field1[3] := 0;
+      GlyphRecord.Field4 := 0;
+      GlyphRecord.Field5 := 0;
+      GlyphRecord.Field1[0] := 0;
+      GlyphRecord.Field1[1] := 0;
+      GlyphRecord.Field1[2] := 0;
+      GlyphRecord.Field1[3] := 0;
     end
     else
     begin
@@ -277,21 +277,21 @@ procedure TOSWWindowsBitmapFont.LoadWindowsFont(AFont: TFont; const AChars: stri
         if MinY <> -1 then
           Break;
       end;
-      CharInfo.Field1[0] := 0;
-      CharInfo.Field1[2] := MaxX - MinX;
-      CharInfo.Field4 := MinX;
-      CharInfo.Field1[1] := 0;
-      CharInfo.Field1[3] := MaxY - MinY;
-      CharInfo.Field5 := MinY;
+      GlyphRecord.Field1[0] := 0;
+      GlyphRecord.Field1[2] := MaxX - MinX;
+      GlyphRecord.Field4 := MinX;
+      GlyphRecord.Field1[1] := 0;
+      GlyphRecord.Field1[3] := MaxY - MinY;
+      GlyphRecord.Field5 := MinY;
       if (Width = 0) and (Height = 0) then
       begin
-        CharInfo.Field2 := MaxX - MinX + 1;
-        CharInfo.Field3 := MaxY - MinY + 1;
+        GlyphRecord.Field2 := MaxX - MinX + 1;
+        GlyphRecord.Field3 := MaxY - MinY + 1;
       end
       else
       begin
-        CharInfo.Field2 := MaxX - MinX;
-        CharInfo.Field3 := MaxY - MinY;
+        GlyphRecord.Field2 := MaxX - MinX;
+        GlyphRecord.Field3 := MaxY - MinY;
       end;
     end;
   end;
@@ -301,7 +301,7 @@ var
   Ch: Char;
   I: Integer;
   Bitmap: TBitmap;
-  CharInfo: TOSWCharInfo;
+  GlyphRecord: TOSWCharInfo;
 begin
   Bitmap := nil;
   if AFont <> nil then
@@ -327,10 +327,10 @@ begin
         Glyph := GetCharInfo(Ord(Ch));
         if (Glyph <> nil) and (Glyph.Field0 <= 0) then
         begin
-          FillChar(CharInfo, SizeOf(CharInfo), 0);
-          PrintChar(CharInfo, Bitmap, Ch);
-          if ComputeCharRects(CharInfo, Ch) then
-            Glyph^ := CharInfo;
+          FillChar(GlyphRecord, SizeOf(GlyphRecord), 0);
+          PrintChar(GlyphRecord, Bitmap, Ch);
+          if ComputeCharRects(GlyphRecord, Ch) then
+            Glyph^ := GlyphRecord;
         end;
       end;
       if (Width <> 0) and (Height <> 0) then
@@ -347,10 +347,10 @@ begin
           Glyph := GetCharInfo(Ord(Ch));
           if Glyph <> nil then
           begin
-            FillChar(CharInfo, SizeOf(CharInfo), 0);
-            PrintChar(CharInfo, Bitmap, Ch);
-            if ComputeCharRects(CharInfo, Ch) then
-              Glyph^ := CharInfo;
+            FillChar(GlyphRecord, SizeOf(GlyphRecord), 0);
+            PrintChar(GlyphRecord, Bitmap, Ch);
+            if ComputeCharRects(GlyphRecord, Ch) then
+              Glyph^ := GlyphRecord;
           end;
         end;
       end;

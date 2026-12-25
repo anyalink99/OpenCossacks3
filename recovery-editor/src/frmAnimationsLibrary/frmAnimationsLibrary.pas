@@ -52,19 +52,19 @@ uses
 {$R *.dfm}
 
 var
-  vFormAnimationsLibrary: TFormAnimationsLibrary;
+  gTheFormanimationslibrary: TFormAnimationsLibrary;
 
 function FormAnimationsLibrary: TFormAnimationsLibrary;
 begin
-  if vFormAnimationsLibrary = nil then
-    vFormAnimationsLibrary := TFormAnimationsLibrary.Create(Application);
-  Result := vFormAnimationsLibrary;
+  if gTheFormanimationslibrary = nil then
+    gTheFormanimationslibrary := TFormAnimationsLibrary.Create(Application);
+  Result := gTheFormanimationslibrary;
 end;
 
 destructor TFormAnimationsLibrary.Destroy;
 begin
-  if Self = vFormAnimationsLibrary then
-    vFormAnimationsLibrary := nil;
+  if Self = gTheFormanimationslibrary then
+    gTheFormanimationslibrary := nil;
   inherited;
 end;
 

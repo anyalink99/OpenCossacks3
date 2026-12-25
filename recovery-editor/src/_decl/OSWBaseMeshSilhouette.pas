@@ -41,8 +41,8 @@ type
     function GetFaceCount: Integer; override; // @00508120
     procedure CreateSilhouette(const SilhouetteParameters: TOSWSilhouetteParameters; var ASilhouette: TOSWSilhouette; AddToSilhouette: Boolean); override; // @0050803C
     destructor Destroy; override; // @005080AC
-    constructor CreateFromMesh(ABaseMesh: TOSWBaseMesh); // @00507F68
-    procedure SetOSWBaseMesh(ABaseMesh: TOSWBaseMesh);
+    constructor CreateFromMesh(TheBaseMesh: TOSWBaseMesh); // @00507F68
+    procedure SetOSWBaseMesh(TheBaseMesh: TOSWBaseMesh);
     function GetConnectivityCount: Integer;
     function GetFaceGroupConnectivity(Index: Integer): TFaceGroupConnectivity;
     property FaceGroupConnectivityList: TList read FFaceGroupConnectivityList write FFaceGroupConnectivityList; // ?
@@ -104,11 +104,11 @@ destructor TOSWBaseMeshConnectivity.Destroy; {@005080AC}
 begin
 end;
 
-constructor TOSWBaseMeshConnectivity.CreateFromMesh(ABaseMesh: TOSWBaseMesh); {@00507F68}
+constructor TOSWBaseMeshConnectivity.CreateFromMesh(TheBaseMesh: TOSWBaseMesh); {@00507F68}
 begin
 end;
 
-procedure TOSWBaseMeshConnectivity.SetOSWBaseMesh(ABaseMesh: TOSWBaseMesh);
+procedure TOSWBaseMeshConnectivity.SetOSWBaseMesh(TheBaseMesh: TOSWBaseMesh);
 begin
 end;
 

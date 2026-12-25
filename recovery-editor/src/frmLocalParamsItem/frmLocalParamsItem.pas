@@ -22,13 +22,13 @@ type
     procedure FormDeactivate(Sender: TObject);
     procedure EditBorderFrequencyChange(Sender: TObject);
   private
-    FTerrainLocalParams: TXTerrainLocalParams;
+    FLocalZoneParams: TXTerrainLocalParams;
     FProject: TObject;
     procedure SetTerrainLocalParams(Value: TXTerrainLocalParams);
     procedure SetProject(Value: TObject);
     procedure UpdateData;
   public
-    property TerrainLocalParams: TXTerrainLocalParams read FTerrainLocalParams write SetTerrainLocalParams;
+    property LocalZoneParams: TXTerrainLocalParams read FLocalZoneParams write SetTerrainLocalParams;
     property Project: TObject read FProject write SetProject;
   end;
 
@@ -63,7 +63,7 @@ end;
 
 procedure TLocalParamsItemForm.SetTerrainLocalParams(Value: TXTerrainLocalParams);
 begin
-  FTerrainLocalParams := Value;
+  FLocalZoneParams := Value;
   UpdateData;
 end;
 
@@ -84,12 +84,12 @@ procedure TLocalParamsItemForm.UpdateData;
 var
   S: string;
 begin
-  S := FTerrainLocalParams.ItemName;
+  S := FLocalZoneParams.ItemName;
   ComboBoxLocalParamsItem.ItemIndex := TXProject(FProject).MapGen.LocalParams.IndexByName[S];
-  EditMapFrequency.Text := FloatToStr(FTerrainLocalParams.MapFrequency);
-  EditBorderFrequency.Text := FloatToStr(FTerrainLocalParams.BorderFrequency);
-  CheckBoxOnMap.Checked := FTerrainLocalParams.OnMap;
-  CheckBoxOnBorder.Checked := FTerrainLocalParams.OnBorder;
+  EditMapFrequency.Text := FloatToStr(FLocalZoneParams.MapFrequency);
+  EditBorderFrequency.Text := FloatToStr(FLocalZoneParams.BorderFrequency);
+  CheckBoxOnMap.Checked := FLocalZoneParams.OnMap;
+  CheckBoxOnBorder.Checked := FLocalZoneParams.OnBorder;
   ComboBoxLocalParamsItem.Color := clWindow;
   EditMapFrequency.Color := clWindow;
   EditBorderFrequency.Color := clWindow;
@@ -100,7 +100,7 @@ var
   S: string;
 begin
   S := ComboBoxLocalParamsItem.Items[ComboBoxLocalParamsItem.ItemIndex];
-  with FTerrainLocalParams do
+  with FLocalZoneParams do
   begin
     ItemName := S;
     Item := TXProject(FProject).MapGen.LocalParams.ItemByName[S];

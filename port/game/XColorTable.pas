@@ -113,7 +113,7 @@ type
     FLightPatterns: TXLightPatterns;             { 3C }
     FCurrTableInd: Integer;                      { 40 }
     FFileName: AnsiString;                       { 44 }
-    function SampleColor(Offset: Integer; DefR, DefG, DefB, DefA: Single): TVector;
+    function ColorSample(Offset: Integer; DefR, DefG, DefB, DefA: Single): TVector;
     function SampleValue(Offset: Integer; Def: Single): Single;
     function SampleByte(Offset: Integer): Byte;
     function BlendColor(const V: TVector; Offset: Integer): TVector;
@@ -665,7 +665,7 @@ begin
     Sub_004A21E8(Result, 140 / 255, 160 / 255, 180 / 255, 3 / 255);
 end;
 
-function TXColorTableInterface.SampleColor(Offset: Integer; DefR, DefG, DefB, DefA: Single): TVector;
+function TXColorTableInterface.ColorSample(Offset: Integer; DefR, DefG, DefB, DefA: Single): TVector;
 begin
   if GetCurrTable <> nil then
     Result := ToVector(GetCurrTable.ColorAt(Offset))
@@ -724,67 +724,67 @@ end;
 
 function TXColorTableInterface.Sub_00588490: TVector;
 begin
-  Result := SampleColor($08, 29 / 255, 126 / 255, 206 / 255, 1);
+  Result := ColorSample($08, 29 / 255, 126 / 255, 206 / 255, 1);
 end;
 
 function TXColorTableInterface.Sub_00588638: TVector;
 begin
-  Result := SampleColor($04, 1, 1, 1, 1);
+  Result := ColorSample($04, 1, 1, 1, 1);
 end;
 
 function TXColorTableInterface.Sub_005887E0: TVector;
 begin
-  Result := SampleColor($0C, 140 / 255, 160 / 255, 180 / 255, 3 / 255);
+  Result := ColorSample($0C, 140 / 255, 160 / 255, 180 / 255, 3 / 255);
 end;
 
 function TXColorTableInterface.Sub_00588988: TVector;
 begin
-  Result := SampleColor($10, 128 / 255, 128 / 255, 128 / 255, 1);
+  Result := ColorSample($10, 128 / 255, 128 / 255, 128 / 255, 1);
 end;
 
 function TXColorTableInterface.Sub_00588B30: TVector;
 begin
-  Result := SampleColor($14, 1, 1, 1, 1);
+  Result := ColorSample($14, 1, 1, 1, 1);
 end;
 
 function TXColorTableInterface.Sub_00588CD8: TVector;
 begin
-  Result := SampleColor($18, 1, 1, 1, 1);
+  Result := ColorSample($18, 1, 1, 1, 1);
 end;
 
 function TXColorTableInterface.Sub_00588E80: TVector;
 begin
-  Result := SampleColor($1C, 0, 0, 0, 1);
+  Result := ColorSample($1C, 0, 0, 0, 1);
 end;
 
 function TXColorTableInterface.Sub_0058901C: TVector;
 begin
-  Result := SampleColor($20, 1, 1, 1, 1);
+  Result := ColorSample($20, 1, 1, 1, 1);
 end;
 
 function TXColorTableInterface.Sub_005891C4: TVector;
 begin
-  Result := SampleColor($24, 0, 0, 0, 1);
+  Result := ColorSample($24, 0, 0, 0, 1);
 end;
 
 function TXColorTableInterface.Sub_00589360: TVector;
 begin
-  Result := SampleColor($28, 0, 0, 0, 1);
+  Result := ColorSample($28, 0, 0, 0, 1);
 end;
 
 function TXColorTableInterface.Sub_005894FC: TVector;
 begin
-  Result := SampleColor($2C, 128 / 255, 128 / 255, 128 / 255, 1);
+  Result := ColorSample($2C, 128 / 255, 128 / 255, 128 / 255, 1);
 end;
 
 function TXColorTableInterface.Sub_005896A4: TVector;
 begin
-  Result := SampleColor($30, 0, 0, 0, 1);
+  Result := ColorSample($30, 0, 0, 0, 1);
 end;
 
 function TXColorTableInterface.Sub_00589840: TVector;
 begin
-  Result := SampleColor($34, 128 / 255, 128 / 255, 128 / 255, 1);
+  Result := ColorSample($34, 128 / 255, 128 / 255, 128 / 255, 1);
 end;
 
 function TXColorTableInterface.Sub_005899E8: Single;
@@ -824,12 +824,12 @@ end;
 
 function TXColorTableInterface.Sub_0058A3A0: TVector;
 begin
-  Result := SampleColor($41, 140 / 255, 160 / 255, 180 / 255, 3 / 255);
+  Result := ColorSample($41, 140 / 255, 160 / 255, 180 / 255, 3 / 255);
 end;
 
 function TXColorTableInterface.Sub_0058A548: TVector;
 begin
-  Result := SampleColor($4C, 1, 1, 1, 1);
+  Result := ColorSample($4C, 1, 1, 1, 1);
 end;
 
 function TXColorTableInterface.Sub_0058A6F0: Single;

@@ -291,7 +291,7 @@ type
     procedure Sub_004C189C(Attachment, TexTarget, Texture: Cardinal; Level, ZOffset: Integer); { 3D texture }
     procedure Sub_004C18C0(Target, Texture: Cardinal; Width, Height: Integer; DepthBuffer: TOSWRBOHandle;
       DepthOnly: Boolean);                                    { set up the frame buffer for one texture }
-    procedure Sub_004C1A40(Target, DepthTexture, ColorTexture: Cardinal; Width, Height: Integer;
+    procedure Sub_004C1A40(Target, DepthTexture, ColorTexID: Cardinal; Width, Height: Integer;
       DepthBuffer: TOSWRBOHandle);                            { colour and depth textures }
     procedure Sub_004C1B84;                                   { free the own depth buffer }
     property Bound: Boolean read FBound;
@@ -1440,7 +1440,7 @@ begin
   Sub_004C1580;
 end;
 
-procedure TOSWFBOHandle.Sub_004C1A40(Target, DepthTexture, ColorTexture: Cardinal; Width, Height: Integer;
+procedure TOSWFBOHandle.Sub_004C1A40(Target, DepthTexture, ColorTexID: Cardinal; Width, Height: Integer;
   DepthBuffer: TOSWRBOHandle);
 begin
   if FHandle = 0 then
@@ -1468,17 +1468,17 @@ begin
   if Target = $0DE0 then
   begin
     Sub_004C185C(GL_DEPTH_ATTACHMENT_EXT, Target, DepthTexture, 0);
-    Sub_004C185C(GL_COLOR_ATTACHMENT0_EXT, Target, ColorTexture, 0);
+    Sub_004C185C(GL_COLOR_ATTACHMENT0_EXT, Target, ColorTexID, 0);
   end
   else if Target = $806F then
   begin
     Sub_004C189C(GL_DEPTH_ATTACHMENT_EXT, Target, DepthTexture, 0, 0);
-    Sub_004C189C(GL_COLOR_ATTACHMENT0_EXT, Target, ColorTexture, 0, 0);
+    Sub_004C189C(GL_COLOR_ATTACHMENT0_EXT, Target, ColorTexID, 0, 0);
   end
   else
   begin
     Sub_004C187C(GL_DEPTH_ATTACHMENT_EXT, Target, DepthTexture, 0);
-    Sub_004C187C(GL_COLOR_ATTACHMENT0_EXT, Target, ColorTexture, 0);
+    Sub_004C187C(GL_COLOR_ATTACHMENT0_EXT, Target, ColorTexID, 0);
   end;
   Sub_004C15BC;
   Sub_004C1580;

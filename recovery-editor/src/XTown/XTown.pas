@@ -278,11 +278,11 @@ begin
     for J := 0 to TownType[I].GlobalPatterns.Count - 1 do
     begin
       Pattern := TXProject(FProject).Resource.PatternCollection.PatternByName[
-        TownType[I].GlobalPatterns.GlobalPattern[J].PatternName];
-      TownType[I].GlobalPatterns.GlobalPattern[J].Pattern := Pattern;
+        TownType[I].GlobalPatterns.PatternOfMap[J].PatternName];
+      TownType[I].GlobalPatterns.PatternOfMap[J].Pattern := Pattern;
       Decal := TXProject(FProject).Resource.DecalCollection.GetDecal(
-        TownType[I].GlobalPatterns.GlobalPattern[J].DecalName);
-      TownType[I].GlobalPatterns.GlobalPattern[J].Decal := Decal;
+        TownType[I].GlobalPatterns.PatternOfMap[J].DecalName);
+      TownType[I].GlobalPatterns.PatternOfMap[J].Decal := Decal;
       for K := 0 to TownType[I].Childs.Count - 1 do
       begin
         Child := TownType[I].Childs.TownChild[K];

@@ -156,7 +156,7 @@ type
     function Add_BlockBegin: Boolean; // @00547AA4
     function Add_BlockEnd: Boolean; // @00547AD8
     property RootObject: TDSTypeCompileBase read GetRootObject; // ?
-    property RootAsProgram: TDSProgram read GetRootAsProgram; // ?
+    property RootProgram: TDSProgram read GetRootAsProgram; // ?
   end;
 
 

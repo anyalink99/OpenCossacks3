@@ -130,12 +130,12 @@ type
     FCurrent: TPathData;                                          { 44 }
     FRemoveTarget: TXCollisionInterface;                          { 50 }
     FDeltaPriority: Integer;                                      { 58 }
-    FDynamicPriority: Boolean;                                    { 5C }
-    FStaticPriority: TThreadPriority;                             { 5D }
-    FMinPriority: TThreadPriority;                                { 5E }
-    FMaxPriority: TThreadPriority;                                { 5F }
+    FAdaptivePriority: Boolean;                                   { 5C }
+    FFixedPriorityValue: TThreadPriority;                         { 5D }
+    FPriorityFloor: TThreadPriority;                              { 5E }
+    FPriorityCeiling: TThreadPriority;                            { 5F }
     FSleepLength: Integer;                                        { 60 }
-    FSleepStep: Integer;                                          { 64 }
+    FSleepAmount: Integer;                                        { 64 }
     FDisabled: Boolean;                                           { 68 }
     procedure Sub_0084DF64;                                       { Clean }
     procedure Sub_0084DF84;                                       { SafeRemove }
@@ -1607,14 +1607,14 @@ procedure TPathDataThread.Sub_0084DFE8;
 var
   P: TThreadPriority;
 begin
-  if FDynamicPriority then
+  if FAdaptivePriority then
   begin
-    P := Sub_004A6E54Prio(FDataList.Count div FDeltaPriority, Ord(FMinPriority), Ord(FMaxPriority));
+    P := Sub_004A6E54Prio(FDataList.Count div FDeltaPriority, Ord(FPriorityFloor), Ord(FPriorityCeiling));
     if Priority <> P then
       Priority := P;
   end
-  else if Priority <> FStaticPriority then
-    Priority := FStaticPriority;
+  else if Priority <> FFixedPriorityValue then
+    Priority := FFixedPriorityValue;
 end;
 
 function TPathDataThread.Sub_0084E044(ACollision: TXCollisionInterface): Integer;

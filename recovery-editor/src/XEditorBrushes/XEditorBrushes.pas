@@ -63,7 +63,7 @@ type
     FShowTrackPoints: Boolean;
     constructor Create(AOwner: TComponent); override; // @008AE68C
     destructor Destroy; override; // @008AE85C
-    procedure BuildListEllipse(ABaseSceneObject: TOSWBaseSceneObject; var rci: TRenderContextInfo; X, Z, RadiusX, RadiusZ, SizeX, SizeZ, OffsetY: Single; ATerrainCollide: Boolean); // @008AE8B4
+    procedure BuildListEllipse(ABaseSceneObject: TOSWBaseSceneObject; var rci: TRenderContextInfo; X, Z, HalfAxisX, RadiusZ, SizeX, SizeZ, OffsetY: Single; ATerrainCollide: Boolean); // @008AE8B4
     procedure BuildListRectangle(ABaseSceneObject: TOSWBaseSceneObject; X, Z, SizeX, SizeZ, OffsetY: Single; ATerrainCollide: Boolean); // @008AEEA4
     procedure DrawTerrainBrush(var rci: TRenderContextInfo; ATerrainCollide: Boolean; X, Z, SizeX, SizeZ, OffsetY: Single; ARound, ASquare, ACross: Boolean); // @008B0494
     procedure DrawManipulator(var rci: TRenderContextInfo; Item: TXBrushSceneObject; const Box: THmgBoundingBox; const Center, AxisB, AxisC, AxisD: TAffineVector); // @008B0AE0
@@ -137,7 +137,7 @@ begin
   Z := CenterZ - (CenterZ - PointZ);
 end;
 
-procedure TXEditorBrush.BuildListEllipse(ABaseSceneObject: TOSWBaseSceneObject; var rci: TRenderContextInfo; X, Z, RadiusX, RadiusZ, SizeX, SizeZ, OffsetY: Single; ATerrainCollide: Boolean);
+procedure TXEditorBrush.BuildListEllipse(ABaseSceneObject: TOSWBaseSceneObject; var rci: TRenderContextInfo; X, Z, HalfAxisX, RadiusZ, SizeX, SizeZ, OffsetY: Single; ATerrainCollide: Boolean);
 var
   I, Count: Integer;
   X1, X2, X3, X4, Z1, Z2, Z3, Z4, H1, H2, H3, H4, H: Single;
@@ -167,32 +167,32 @@ begin
     Angle := Sign(Direction[2]) * (-Pi / 2);
   Angle := Pi / 2 + Angle;
   glBegin(GL_LINE_STRIP);
-  X1 := -RadiusX;
+  X1 := -HalfAxisX;
   X2 := 0;
-  X3 := RadiusX;
+  X3 := HalfAxisX;
   X4 := 0;
-  Z1 := Sqrt(1 - Sqr(X1 / RadiusX)) * RadiusZ;
-  Z2 := Sqrt(1 - Sqr(X2 / RadiusX)) * RadiusZ;
-  Z3 := Sqrt(1 - Sqr(X3 / RadiusX)) * RadiusZ;
-  Z4 := Sqrt(1 - Sqr(X4 / RadiusX)) * -RadiusZ;
+  Z1 := Sqrt(1 - Sqr(X1 / HalfAxisX)) * RadiusZ;
+  Z2 := Sqrt(1 - Sqr(X2 / HalfAxisX)) * RadiusZ;
+  Z3 := Sqrt(1 - Sqr(X3 / HalfAxisX)) * RadiusZ;
+  Z4 := Sqrt(1 - Sqr(X4 / HalfAxisX)) * -RadiusZ;
   SymmetricPoint(X, Z, ABaseSceneObject.FPosition.X, -ABaseSceneObject.FPosition.Z,
-    X1 / RadiusX * SizeX + ABaseSceneObject.FPosition.X, -(Z1 / RadiusZ * SizeZ + ABaseSceneObject.FPosition.Z));
+    X1 / HalfAxisX * SizeX + ABaseSceneObject.FPosition.X, -(Z1 / RadiusZ * SizeZ + ABaseSceneObject.FPosition.Z));
   H1 := gProject.Terrain.RaycastIntersect2(X, Z);
   SymmetricPoint(X, Z, ABaseSceneObject.FPosition.X, -ABaseSceneObject.FPosition.Z,
-    X2 / RadiusX * SizeX + ABaseSceneObject.FPosition.X, -(Z2 / RadiusZ * SizeZ + ABaseSceneObject.FPosition.Z));
+    X2 / HalfAxisX * SizeX + ABaseSceneObject.FPosition.X, -(Z2 / RadiusZ * SizeZ + ABaseSceneObject.FPosition.Z));
   H2 := gProject.Terrain.RaycastIntersect2(X, Z);
   SymmetricPoint(X, Z, ABaseSceneObject.FPosition.X, -ABaseSceneObject.FPosition.Z,
-    X3 / RadiusX * SizeX + ABaseSceneObject.FPosition.X, -(Z3 / RadiusZ * SizeZ + ABaseSceneObject.FPosition.Z));
+    X3 / HalfAxisX * SizeX + ABaseSceneObject.FPosition.X, -(Z3 / RadiusZ * SizeZ + ABaseSceneObject.FPosition.Z));
   H3 := gProject.Terrain.RaycastIntersect2(X, Z);
   SymmetricPoint(X, Z, ABaseSceneObject.FPosition.X, -ABaseSceneObject.FPosition.Z,
-    X4 / RadiusX * SizeX + ABaseSceneObject.FPosition.X, -(Z4 / RadiusZ * SizeZ + ABaseSceneObject.FPosition.Z));
+    X4 / HalfAxisX * SizeX + ABaseSceneObject.FPosition.X, -(Z4 / RadiusZ * SizeZ + ABaseSceneObject.FPosition.Z));
   H4 := gProject.Terrain.RaycastIntersect2(X, Z);
   for I := -Count to Count do
   begin
-    PX := Sin(I * Step) * RadiusX;
+    PX := Sin(I * Step) * HalfAxisX;
     PZ := Cos(I * Step) * RadiusZ;
     SymmetricPoint(X, Z, ABaseSceneObject.FPosition.X, -ABaseSceneObject.FPosition.Z,
-      PX / RadiusX * SizeX + ABaseSceneObject.FPosition.X, -(PZ / RadiusZ * SizeZ + ABaseSceneObject.FPosition.Z));
+      PX / HalfAxisX * SizeX + ABaseSceneObject.FPosition.X, -(PZ / RadiusZ * SizeZ + ABaseSceneObject.FPosition.Z));
     if ATerrainCollide then
     begin
       if PZ > 0 then
@@ -333,11 +333,11 @@ procedure TXEditorBrush.BuildListTrackPoint(ABaseSceneObject: TOSWBaseSceneObjec
 var
   I: Integer;
   PointSize: Single;
-  Lighting, ColorMaterial, Texture2D: Boolean;
+  Lighting, ColorMatOn, Texture2D: Boolean;
   M: TMatrix;
   Color: TVector;
 begin
-  ColorMaterial := stColorMaterial in rci.GLStates.FStates;
+  ColorMatOn := stColorMaterial in rci.GLStates.FStates;
   Texture2D := stTexture2D in rci.GLStates.FStates;
   Lighting := stLighting in rci.GLStates.FStates;
   PointSize := rci.GLStates.FPointSize;
@@ -404,7 +404,7 @@ begin
   rci.GLStates.SetPointSize(PointSize);
   rci.GLStates.SetGLState(stLighting, Lighting);
   rci.GLStates.SetGLState(stTexture2D, Texture2D);
-  rci.GLStates.SetGLState(stColorMaterial, ColorMaterial);
+  rci.GLStates.SetGLState(stColorMaterial, ColorMatOn);
 end;
 
 procedure TXEditorBrush.BuildList(var rci: TRenderContextInfo);
@@ -414,7 +414,7 @@ var
   LineWidth, PointSize: Single;
   BlendSrc, BlendDst: TBlendFunction;
   DepthFunc: TComparisonFunction;
-  Lighting, DepthWriteMask, DepthTest, Blend, ColorMaterial, Texture2D: Boolean;
+  Lighting, DepthWriteMask, DepthTest, Blend, ColorMatOn, Texture2D: Boolean;
   AxisB, AxisC, AxisD, Center: TAffineVector;
   Box: THmgBoundingBox;
   Color: TVector;
@@ -437,7 +437,7 @@ begin
   BlendDst := rci.GLStates.FBlendDstAlpha;
   Blend := stBlend in rci.GLStates.FStates;
   glGetFloatv(GL_CURRENT_COLOR, @Color);
-  ColorMaterial := stColorMaterial in rci.GLStates.FStates;
+  ColorMatOn := stColorMaterial in rci.GLStates.FStates;
   Texture2D := stTexture2D in rci.GLStates.FStates;
   PointSize := rci.GLStates.FPointSize;
   rci.GLStates.Disable(stLighting);
@@ -502,7 +502,7 @@ begin
   glPopMatrix;
   rci.GLStates.SetPointSize(PointSize);
   rci.GLStates.SetGLState(stTexture2D, Texture2D);
-  rci.GLStates.SetGLState(stColorMaterial, ColorMaterial);
+  rci.GLStates.SetGLState(stColorMaterial, ColorMatOn);
   glColor4fv(@Color);
   rci.GLStates.SetGLState(stBlend, Blend);
   rci.GLStates.SetBlendFunc(BlendSrc, BlendDst);

@@ -45,7 +45,7 @@ type
     function GetRandomGlobalPattern: TXGlobalPattern;
     procedure LoadFromStruct(AParserStruct: TOSWParserStruct); // @00896B00
     procedure SaveToStruct(AParserStruct: TOSWParserStruct);
-    property GlobalPattern[Index: Integer]: TXGlobalPattern read GetGlobalPattern; // ?
+    property PatternOfMap[Index: Integer]: TXGlobalPattern read GetGlobalPattern; // ?
   end;
 
   { InstanceSize 16 }

@@ -719,7 +719,7 @@ begin
     FCondition.F65 := Ord(TOSWSceneBuffer(rci.buffer).FogEnvironment.FogMode);
   FCondition.F68 := 0;
   FCondition.F6C := 3;
-  FCondition.F74 := rci.GLStates.TextureMappingMode;
+  FCondition.F74 := rci.GLStates.TexGenState;
   R := GetCurrentShader;
   if R <> nil then
   begin

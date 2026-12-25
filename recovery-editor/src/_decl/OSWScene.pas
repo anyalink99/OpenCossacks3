@@ -631,7 +631,7 @@ type
     procedure ApplyModelview;
     procedure Apply; // @004DF404
     procedure ApplyPerspective(const Viewport: TRectangle; Width, Height, DPI: Integer); // @004DF5C4
-    procedure DoBaseRender(const AViewport: TRectangle; DPI: Integer; Objects: TPersistentObjectList; var Arci: TRenderContextInfo; UseRci: Boolean; var ModelView: TMatrix; ApplyCamera: Boolean); // @004DFA64
+    procedure DoBaseRender(const AViewport: TRectangle; DPI: Integer; Objects: TPersistentObjectList; var Arci: TRenderContextInfo; UseRci: Boolean; var ModelView: TMatrix; UseCamera: Boolean); // @004DFA64
     procedure AutoLevelIng(Value: Single);
     procedure Notification(AComponent: TComponent; Operation: TOperation); override; // @004DFE60
     procedure SetTargetObject(Value: TOSWBaseSceneObject); // @004DFE90
@@ -2387,7 +2387,7 @@ procedure TOSWCamera.ApplyPerspective(const Viewport: TRectangle; Width, Height,
 begin
 end;
 
-procedure TOSWCamera.DoBaseRender(const AViewport: TRectangle; DPI: Integer; Objects: TPersistentObjectList; var Arci: TRenderContextInfo; UseRci: Boolean; var ModelView: TMatrix; ApplyCamera: Boolean); {@004DFA64}
+procedure TOSWCamera.DoBaseRender(const AViewport: TRectangle; DPI: Integer; Objects: TPersistentObjectList; var Arci: TRenderContextInfo; UseRci: Boolean; var ModelView: TMatrix; UseCamera: Boolean); {@004DFA64}
 begin
 end;
 

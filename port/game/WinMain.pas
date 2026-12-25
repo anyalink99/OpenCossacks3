@@ -831,7 +831,7 @@ const
   SHardwareInfo = 'hardware.info';
   SVideoInfo = 'video.info';
 var
-  HardwareInfoFile, RemoteVersion, Answer, ResourceFile: string;
+  HWInfoPath, RemoteVersion, Answer, ResourceFile: string;
   SaveToGameRoot: Boolean;
   BuildVersion, SockDataFile, HttpDataFile, VerHost, UpdHost, Sock, KeyHost: string;
   OutHost, MaxHost: Integer;
@@ -918,12 +918,12 @@ begin
   SockDataFile := Trim(Doc.Sub_008990A4(0).Sub_00896BAC('SockDataFile', ''));
   HttpDataFile := Trim(Doc.Sub_008990A4(0).Sub_00896BAC('HttpDataFile', ''));
   Doc.Free;
-  if SaveToGameRoot then HardwareInfoFile := SHardwareInfo
-  else HardwareInfoFile := OSWCrossPlatform.Sub_00891EE0 + SHardwareInfo;
+  if SaveToGameRoot then HWInfoPath := SHardwareInfo
+  else HWInfoPath := OSWCrossPlatform.Sub_00891EE0 + SHardwareInfo;
   HW := TXHardwareInfo.Create;
   if not HW.FHardwareAcceleration then
     ShowMessage('Your video card does not support hardware acceleration. Try to update your video card drivers.');
-  HardwareOk := HW.Sub_008D2F14(HardwareInfoFile);
+  HardwareOk := HW.Sub_008D2F14(HWInfoPath);
   ShowConfig := OSWUtils.Sub_0089B520('showconfig', 1) > 0;
   ConfigParams := (OSWUtils.Sub_0089B520('res', 1) > 0) or (OSWUtils.Sub_0089B520('eng', 1) > 0) or
     (OSWUtils.Sub_0089B520('var', 1) > 0);

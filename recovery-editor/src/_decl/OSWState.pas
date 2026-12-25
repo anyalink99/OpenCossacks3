@@ -205,7 +205,7 @@ type
     property ShaderLevel: Integer read FShaderLevel write FShaderLevel; // ?
     property SpecialTags: TOSWSpecialTags read FSpecialTags write FSpecialTags;
     property States: TOSWStates read FStates write FStates;
-    property TextureMappingMode: Integer read FTextureMappingMode write FTextureMappingMode; // ?
+    property TexGenState: Integer read FTextureMappingMode write FTextureMappingMode; // ?
     property TextureMatrixIsIdentity: Boolean read FTextureMatrixIsIdentity write FTextureMatrixIsIdentity; // ?
     property TexUnits: TOSWTexUnits read FTexUnits write FTexUnits;
     property GLTextureMatrix: TMatrix write SetGLTextureMatrix; // ?

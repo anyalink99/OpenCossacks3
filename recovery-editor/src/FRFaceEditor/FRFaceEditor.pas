@@ -28,13 +28,13 @@ type
   private
     FOnChange: TNotifyEvent;
     FUpdating: Boolean;
-    FFaceProperties: TOSWFaceProperties;
+    FFaceProps: TOSWFaceProperties;
     procedure OnColorChange(Sender: TObject);
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
     procedure SetOSWFaceProperties(const Value: TOSWFaceProperties);
-    property OSWFaceProperties: TOSWFaceProperties read FFaceProperties write SetOSWFaceProperties;
+    property OSWFaceProperties: TOSWFaceProperties read FFaceProps write SetOSWFaceProperties;
     property OnChange: TNotifyEvent read FOnChange write FOnChange;
   end;
 
@@ -45,7 +45,7 @@ implementation
 constructor TRFaceEditor.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
-  FFaceProperties := TOSWFaceProperties.Create(nil);
+  FFaceProps := TOSWFaceProperties.Create(nil);
   CEAmbiant.OnChange := OnColorChange;
   CEDiffuse.OnChange := OnColorChange;
   CEEmission.OnChange := OnColorChange;
@@ -55,7 +55,7 @@ end;
 
 destructor TRFaceEditor.Destroy;
 begin
-  FFaceProperties.Free;
+  FFaceProps.Free;
   inherited Destroy;
 end;
 
@@ -85,13 +85,13 @@ begin
       BitmapRect := Rect(0, 0, 16, 16);
       ImageList.Clear;
       AddBitmapFor(CEAmbiant);
-      FFaceProperties.Ambient.Color := CEAmbiant.Color;
+      FFaceProps.Ambient.Color := CEAmbiant.Color;
       AddBitmapFor(CEDiffuse);
-      FFaceProperties.Diffuse.Color := CEDiffuse.Color;
+      FFaceProps.Diffuse.Color := CEDiffuse.Color;
       AddBitmapFor(CEEmission);
-      FFaceProperties.Emission.Color := CEEmission.Color;
+      FFaceProps.Emission.Color := CEEmission.Color;
       AddBitmapFor(CESpecular);
-      FFaceProperties.Specular.Color := CESpecular.Color;
+      FFaceProps.Specular.Color := CESpecular.Color;
     finally
       Bitmap.Free;
     end;
@@ -105,7 +105,7 @@ begin
   if not FUpdating then
   begin
     TBEShininess.TrackBarChange(Sender);
-    FFaceProperties.Shininess := TBEShininess.Value;
+    FFaceProps.Shininess := TBEShininess.Value;
     if Assigned(FOnChange) then
       FOnChange(Self);
   end;
@@ -115,7 +115,7 @@ procedure TRFaceEditor.CBPolygonModeChange(Sender: TObject);
 begin
   if not FUpdating then
   begin
-    FFaceProperties.PolygonMode := TPolygonMode(CBPolygonMode.ItemIndex);
+    FFaceProps.PolygonMode := TPolygonMode(CBPolygonMode.ItemIndex);
     if Assigned(FOnChange) then
       FOnChange(Self);
   end;

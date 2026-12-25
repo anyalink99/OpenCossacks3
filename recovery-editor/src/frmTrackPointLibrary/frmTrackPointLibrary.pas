@@ -54,19 +54,19 @@ uses
 {$R *.dfm}
 
 var
-  vFormTrackPointLibrary: TFormTrackPointLibrary;
+  gTheFormtrackpointlibrary: TFormTrackPointLibrary;
 
 function FormTrackPointLibrary: TFormTrackPointLibrary;
 begin
-  if not Assigned(vFormTrackPointLibrary) then
-    vFormTrackPointLibrary := TFormTrackPointLibrary.Create(nil);
-  Result := vFormTrackPointLibrary;
+  if not Assigned(gTheFormtrackpointlibrary) then
+    gTheFormtrackpointlibrary := TFormTrackPointLibrary.Create(nil);
+  Result := gTheFormtrackpointlibrary;
 end;
 
 destructor TFormTrackPointLibrary.Destroy;
 begin
-  if Self = vFormTrackPointLibrary then
-    vFormTrackPointLibrary := nil;
+  if Self = gTheFormtrackpointlibrary then
+    gTheFormtrackpointlibrary := nil;
   inherited Destroy;
 end;
 

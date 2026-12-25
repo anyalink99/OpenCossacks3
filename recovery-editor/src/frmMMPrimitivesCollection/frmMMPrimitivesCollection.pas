@@ -79,21 +79,21 @@ uses
 {$R *.dfm}
 
 var
-  vFormMMPrimitivesCollection: TFrmMMPrimitivesCollection;
+  gTheFormmmprimitivescollection: TFrmMMPrimitivesCollection;
 
 function FormMMPrimitivesCollection: TFrmMMPrimitivesCollection;
 begin
-  if not Assigned(vFormMMPrimitivesCollection) then
-    vFormMMPrimitivesCollection := TFrmMMPrimitivesCollection.Create(nil);
-  Result := vFormMMPrimitivesCollection;
+  if not Assigned(gTheFormmmprimitivescollection) then
+    gTheFormmmprimitivescollection := TFrmMMPrimitivesCollection.Create(nil);
+  Result := gTheFormmmprimitivescollection;
 end;
 
 procedure ReleaseFormMMPrimitivesCollection;
 begin
-  if Assigned(vFormMMPrimitivesCollection) then
+  if Assigned(gTheFormmmprimitivescollection) then
   begin
-    vFormMMPrimitivesCollection.Free;
-    vFormMMPrimitivesCollection := nil;
+    gTheFormmmprimitivescollection.Free;
+    gTheFormmmprimitivescollection := nil;
   end;
 end;
 

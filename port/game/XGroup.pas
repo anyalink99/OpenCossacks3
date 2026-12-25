@@ -338,7 +338,7 @@ type
     procedure FrontLeft(out R: TAffineVector);
     procedure BackRight(out R: TAffineVector);
     procedure BackLeft(out R: TAffineVector);
-    function TargetDistance(B: TXGroup): Single;
+    function DistToTarget(B: TXGroup): Single;
     function FormationDepth: Single;
     function FormationWidth: Single;
     function FastDistance(Target: TXGroup): Single;
@@ -3091,7 +3091,7 @@ begin
     end;
 end;
 
-function TXGroup.TargetDistance(B: TXGroup): Single;
+function TXGroup.DistToTarget(B: TXGroup): Single;
 var PA, PB: array[0..3] of TAffineVector;
 begin
   FrontRight(PA[0]); FrontLeft(PA[1]); BackLeft(PA[2]); BackRight(PA[3]);
@@ -5990,7 +5990,7 @@ end;
 
 function TXGroup.Sub_007BE8D0(B: TXGroup): Single;
 begin
-  Result := TargetDistance(B);
+  Result := DistToTarget(B);
 end;
 
 function TXGroup.Sub_007BEAC4: Single;

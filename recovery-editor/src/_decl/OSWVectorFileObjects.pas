@@ -477,7 +477,7 @@ type
     procedure BuildList(var rci: TRenderContextInfo); override; // @0050EAAC
     procedure BuildListEXT(Frame: Integer; var rci: TRenderContextInfo); // @0050EB98
     procedure BuildListLerpEXT(Frame1, Frame2: Integer; Delta: Single; var rci: TRenderContextInfo); // @0050EBE8
-    procedure BuildListBlendEXT(BlendFrame, Frame: Integer; Value: Single; var rci: TRenderContextInfo); // @0050EC50
+    procedure BuildListBlendEXT(FrameToBlend, Frame: Integer; Value: Single; var rci: TRenderContextInfo); // @0050EC50
     procedure BuildListLerpBlendEXT(BlendFrame1, BlendFrame2, Frame1, Frame2: Integer; Delta, Value: Single; var rci: TRenderContextInfo); // @0050ED18
     procedure PoolBuildListBlendEXT(Index, Index2: Integer; Value: Single; const AValue: TMatrix; const AValue2: TRenderContextInfo);
     procedure BuildListFrameBlend(var rci: TRenderContextInfo); // @0050EF5C
@@ -1586,7 +1586,7 @@ procedure TSkinnedMeshObject.BuildListLerpEXT(Frame1, Frame2: Integer; Delta: Si
 begin
 end;
 
-procedure TSkinnedMeshObject.BuildListBlendEXT(BlendFrame, Frame: Integer; Value: Single; var rci: TRenderContextInfo); {@0050EC50}
+procedure TSkinnedMeshObject.BuildListBlendEXT(FrameToBlend, Frame: Integer; Value: Single; var rci: TRenderContextInfo); {@0050EC50}
 begin
 end;
 

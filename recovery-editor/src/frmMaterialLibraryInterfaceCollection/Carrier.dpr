@@ -9,7 +9,7 @@ begin
   case Index of
     0: Result := TFormMaterialLibraryInterfaceCollection;
     1: Result := @frmMaterialLibraryInterfaceCollection.FormMaterialLibraryInterfaceCollection;
-    2: Result := @ReleaseFormMaterialLibraryInterfaceCollection;
+    2: Result := @FreeMaterialLibraryForm;
   end;
 end;
 

@@ -27,7 +27,7 @@ type
     FTexCoords: TAffineVectorList; // +20
     FColors: TVectorList; // +24
     FCount: Integer; // +28
-    constructor Create(ABaseMesh: TOSWBaseMesh; AMeshObjectsLibrary: TXMeshObjectsLibrary; const S: string); virtual; // @0056F55C
+    constructor Create(TheBaseMesh: TOSWBaseMesh; AMeshObjectsLibrary: TXMeshObjectsLibrary; const S: string); virtual; // @0056F55C
     destructor Destroy; override; // @0056F5EC
     procedure AddRef; // @0056F658
     procedure Release; // @0056F668
@@ -73,7 +73,7 @@ function NullMeshObjectsData: TXMeshObjectsData; // @0056F534
 
 implementation
 
-constructor TXMeshObjectsData.Create(ABaseMesh: TOSWBaseMesh; AMeshObjectsLibrary: TXMeshObjectsLibrary; const S: string); {@0056F55C}
+constructor TXMeshObjectsData.Create(TheBaseMesh: TOSWBaseMesh; AMeshObjectsLibrary: TXMeshObjectsLibrary; const S: string); {@0056F55C}
 begin
 end;
 

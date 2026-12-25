@@ -348,7 +348,7 @@ procedure ReleaseLibraryHitMask; // @009E60A0
 procedure SetGUIHookObject(Value: TOSWBaseGuiControl); // @009E60F4
 procedure DoGUIHookEvent(Sender: TOSWBaseGuiControl; AGuiEvent: TOSWGuiEvent); // @009E60FC
 function ScissorModeCounter: Integer; // @009E611C
-function EnterScissorMode(var AValue: TRect; const AScene: TOSWScene): TRect; // @009E6124
+function EnterScissorMode(var AValue: TRect; const TheScene: TOSWScene): TRect; // @009E6124
 procedure ExitScissorMode(const Old: TRect; Scene: TOSWScene); // @009E61DC
 function ScissorRect: TRect; // @009E626C
 function GetFocusedControl: TOSWBaseGuiControl; // @009E627C
@@ -867,7 +867,7 @@ function ScissorModeCounter: Integer; {@009E611C}
 begin
 end;
 
-function EnterScissorMode(var AValue: TRect; const AScene: TOSWScene): TRect; {@009E6124}
+function EnterScissorMode(var AValue: TRect; const TheScene: TOSWScene): TRect; {@009E6124}
 begin
 end;
 

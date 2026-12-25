@@ -18,12 +18,12 @@ type
     SkinWidth: LongInt;         { 08 }
     SkinHeight: LongInt;        { 0C }
     FrameSize: LongInt;         { 10 }
-    NumSkins: LongInt;          { 14 }
+    SkinTotal: LongInt;         { 14 }
     NumVertices: LongInt;       { 18 }
-    NumTexCoords: LongInt;      { 1C }
-    NumTriangles: LongInt;      { 20 }
+    TexCoordTotal: LongInt;     { 1C }
+    TriangleTotal: LongInt;     { 20 }
     NumGLCmds: LongInt;         { 24 }
-    NumFrames: LongInt;         { 28 }
+    FrameTotal: LongInt;        { 28 }
     OfsSkins: LongInt;          { 2C }
     OfsTexCoords: LongInt;      { 30 }
     OfsTriangles: LongInt;      { 34 }
@@ -132,16 +132,16 @@ begin
   GetMem(Frame, FRAME_BYTES);
   try
     Stream.Read(H, $44);
-    FFrameCount := H.NumFrames;
+    FFrameCount := H.FrameTotal;
     FVertexCount := H.NumVertices;
-    FTriangleCount := H.NumTriangles;
-    TriBytes := H.NumTriangles * 36;
-    PtrBytes := H.NumFrames * 4;      // PORT: 32-bit pointer table as in the original (block size from the file)
+    FTriangleCount := H.TriangleTotal;
+    TriBytes := H.TriangleTotal * 36;
+    PtrBytes := H.FrameTotal * 4;     // PORT: 32-bit pointer table as in the original (block size from the file)
     FrameVBytes := H.NumVertices * 12;
-    Size := PtrBytes + TriBytes + FrameVBytes * H.NumFrames;
+    Size := PtrBytes + TriBytes + FrameVBytes * H.FrameTotal;
     {$IFDEF CPU64}
-    Size := Size + H.NumFrames * (SizeOf(Pointer) - 4);
-    PtrBytes := H.NumFrames * SizeOf(Pointer);
+    Size := Size + H.FrameTotal * (SizeOf(Pointer) - 4);
+    PtrBytes := H.FrameTotal * SizeOf(Pointer);
     {$ENDIF}
     if FBuffer = nil then
     begin
@@ -155,11 +155,11 @@ begin
     end;
     FTriangles := POSMTriangleDataArray(FBuffer);
     FFrames := POSMFramePtrArray(FBuffer + TriBytes);
-    for I := 0 to H.NumFrames - 1 do
+    for I := 0 to H.FrameTotal - 1 do
       FFrames^[I] := PAffineVectorArray(FBuffer + TriBytes + PtrBytes + I * FrameVBytes);
-    Stream.Read(Skins^, H.NumSkins shl 6);
-    Stream.Read(ST^, H.NumTexCoords shl 3);
-    for I := 0 to H.NumTriangles - 1 do
+    Stream.Read(Skins^, H.SkinTotal shl 6);
+    Stream.Read(ST^, H.TexCoordTotal shl 3);
+    for I := 0 to H.TriangleTotal - 1 do
     begin
       Stream.Read(Tri, $18);
       with FTriangles^[I] do
@@ -175,7 +175,7 @@ begin
         UV[5] := ST^[Tri.TexCoord[0]].T;
       end;
     end;
-    for I := 0 to H.NumFrames - 1 do
+    for I := 0 to H.FrameTotal - 1 do
     begin
       Stream.Read(Frame^, H.FrameSize);
       Move(Frame^, NameBuf, 16);

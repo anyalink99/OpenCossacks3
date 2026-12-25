@@ -10,8 +10,8 @@ uses
   Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs, StdCtrls, ExtCtrls, ComCtrls, ToolWin;
 
 type
-  TRectEdge = (reLeft, reTop, reRight, reBottom);
-  TRectEdges = set of TRectEdge;
+  TRectSide = (rsLeftSide, rsTopSide, rsRightSide, rsBottomSide);
+  TRectSides = set of TRectSide;
 
   TFormImageSize = class(TForm)
     ToolBar: TToolBar;
@@ -39,7 +39,7 @@ type
   private
     FDrawnRect: TRect;
     FRect: TRect;
-    FDragEdges: TRectEdges;
+    FDragEdges: TRectSides;
     FDragPoint: TPoint;
     FCursorPoint: TPoint;
     function GetPicture: TPicture;

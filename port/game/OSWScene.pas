@@ -630,7 +630,7 @@ type
     procedure Sub_004CDBDC;                                                      { Apply }
     procedure Sub_004CDD9C(const Viewport: TRectangle; Width, Height: Integer; DPI: Integer); { ApplyPerspective }
     procedure Sub_004CE23C(const AViewport: TRectangle; DPI: Integer; Objects: TPersistentObjectList;
-      var Arci: TRenderContextInfo; UseRci: Boolean; var ModelView: TMatrix; ApplyCamera: Boolean); { DoBaseRender }
+      var Arci: TRenderContextInfo; UseRci: Boolean; var ModelView: TMatrix; UseCamera: Boolean); { DoBaseRender }
     procedure Sub_004CE6A4(PitchDelta, TurnDelta: Single);                       { MoveAroundTarget }
     procedure Sub_004CE7FC(DistanceRatio: Single);                               { AdjustDistanceToTarget }
     function Sub_004CE900(const AViewportDimension: Single): Single;             { GetFieldOfView }
@@ -639,7 +639,7 @@ type
     function Sub_004CE9D0: Double;                                               { GetZNear }
     property NearPlane: Single read FNearPlane;
     property ViewPortRadius: Single read FViewPortRadius;
-    property LastDirection: TVector read FLastDirection;
+    property HeadingBefore: TVector read FLastDirection;
   published
     property DepthOfView: Single read FDepthOfView write SetDepthOfView;
     property FocalLength: Single read FFocalLength write SetFocalLength;
@@ -3989,7 +3989,7 @@ end;
 
 { 0x4CE23C DoBaseRender: renders a list of objects from this camera into the current buffer }
 procedure TOSWCamera.Sub_004CE23C(const AViewport: TRectangle; DPI: Integer; Objects: TPersistentObjectList;
-  var Arci: TRenderContextInfo; UseRci: Boolean; var ModelView: TMatrix; ApplyCamera: Boolean);
+  var Arci: TRenderContextInfo; UseRci: Boolean; var ModelView: TMatrix; UseCamera: Boolean);
 var
   SavedCamera: TOSWCamera;
   rci: TRenderContextInfo;
@@ -4012,7 +4012,7 @@ begin
   SavedCamera := FScene.FCurrentGLCamera;
   FScene.FCurrentGLCamera := Self;
   MV := ModelView;
-  if ApplyCamera then
+  if UseCamera then
   begin
     Sub_004CDBDC;
     glMultMatrixf(@ModelView);

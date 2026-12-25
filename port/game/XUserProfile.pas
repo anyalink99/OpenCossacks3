@@ -28,7 +28,7 @@ type
     function Sub_00737424(const Name: AnsiString): Boolean;                    { valid name }
     function Sub_00737498: AnsiString;                                         { profiles path }
     function Sub_00737548(const Name: AnsiString): Boolean;                    { create a profile }
-    procedure Sub_007375EC(SaveConfig, SaveData: Boolean);                     { save }
+    procedure Sub_007375EC(WithConfig, WithData: Boolean);                     { save }
     function Sub_007377E4(const Name: AnsiString): Boolean;                    { remove a profile }
     function Sub_00737844(const Name: AnsiString): Boolean;                    { rename the current profile }
     function Sub_0073791C(const Name: AnsiString): Boolean;                    { load a profile }
@@ -147,7 +147,7 @@ begin
 end;
 
 { 0x7375EC }
-procedure TXUserProfile.Sub_007375EC(SaveConfig, SaveData: Boolean);
+procedure TXUserProfile.Sub_007375EC(WithConfig, WithData: Boolean);
 var
   X: TOSWParserEx;
   N: TOSWParserStruct;
@@ -157,13 +157,13 @@ begin
     X := TOSWParserEx.Create;
     try
       N := X.Sub_00899DBC(nil, '', '', '');
-      if SaveConfig then
+      if WithConfig then
       begin
         TXProject(FOwner).Sub_00711C38(N.Sub_00895430('Engine'));
         X.Sub_0089940C(Sub_00737498 + FField04 + '\' + 'profile.cfg');
         N.Sub_00895878;
       end;
-      if SaveData then
+      if WithData then
       begin
         FStateMachine.FStack.Sub_00866078(N.Sub_00895430('Variables'));
         N.Sub_00895430('UserStruct').Sub_00898270(FUserStruct, True);

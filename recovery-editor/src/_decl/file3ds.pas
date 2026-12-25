@@ -46,7 +46,7 @@ type
     function GetSpotMotionCount: Integer;
     function GetSpotlightMotion(Index: Integer): Pointer;
     procedure ClearLists;
-    property OmniLightMotion[Index: Integer]: Pointer read GetOmniLightMotion; // ?
+    property MotionOfOmni[Index: Integer]: Pointer read GetOmniLightMotion; // ?
   end;
 
   { InstanceSize 64 }

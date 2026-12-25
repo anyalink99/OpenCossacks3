@@ -178,7 +178,7 @@ procedure TXEnvironment.DoUpdate;
 var
   DotProduct, Distance, FogStartDistance, FogEndDistance, FogFactor: Single;
   OldStart, NewStart, OldEnd, NewEnd, OldAlpha, NewAlpha: Single;
-  MoonPosition, LensFlarePosition, FlareAbsolutePosition, FogFront, FogBack, BlendedFog: TVector;
+  PosOfMoon, LensFlarePosition, FlareAbsolutePosition, FogNearDist, FogBack, BlendedFog: TVector;
   LightVector, LightDirection: TAffineVector;
   CameraPosition, CameraDirection: TVector;
   Light: TOSWLightSource;
@@ -188,11 +188,11 @@ begin
     Exit;
   FScene.CurrentBuffer.AmbientColor.Color := FColorTableInterface.Ambient;
   if FLightSourceManager.MoonLight <> nil then
-    MoonPosition := FLightSourceManager.MoonLight.AbsolutePosition
+    PosOfMoon := FLightSourceManager.MoonLight.AbsolutePosition
   else
-    MoonPosition := VectorScale(LensFlareCoordsEx(FMoonSunriseHour, 0, 0, FMoonDawnHour, 0, 0, FMoonZOffset, FMoonAngle),
+    PosOfMoon := VectorScale(LensFlareCoordsEx(FMoonSunriseHour, 0, 0, FMoonDawnHour, 0, 0, FMoonZOffset, FMoonAngle),
       FMoonOrbitRadius);
-  FMoon.AbsolutePosition := VectorAdd(MoonPosition, FScene.CurrentGLCamera.AbsolutePosition);
+  FMoon.AbsolutePosition := VectorAdd(PosOfMoon, FScene.CurrentGLCamera.AbsolutePosition);
   if FLightSourceManager.LensFlareLight <> nil then
     LensFlarePosition := FLightSourceManager.LensFlareLight.AbsolutePosition
   else
@@ -215,7 +215,7 @@ begin
     if (DateTimeBlendedHour >= FMoonSunriseHour) or (DateTimeBlendedHour < FMoonDawnHour) then
     begin
       if FLightSourceManager.Attached then
-        Light.AbsolutePosition := MoonPosition;
+        Light.AbsolutePosition := PosOfMoon;
       Light.Ambient.Color := FColorTableInterface.MoonAmbient;
       Light.Diffuse.Color := FColorTableInterface.MoonDiffuse;
       Light.Specular.Color := FColorTableInterface.MoonSpecular;
@@ -228,28 +228,28 @@ begin
     if (FLightPatterns <> nil) and FSkyDome.BlendMode and (FSkyDome.BlendLibMaterial <> nil) and
       (FSkyDome.BlendLibMaterial.Tag = 1) then
     begin
-      FogFront := VectorLerp(FSkyDome.Material.LibMaterial.Material.FrontProperties.Ambient.Color,
+      FogNearDist := VectorLerp(FSkyDome.Material.LibMaterial.Material.FrontProperties.Ambient.Color,
         FSkyDome.BlendLibMaterial.Material.FrontProperties.Ambient.Color, FLightPatterns.BlendToPatternLerp);
       FogBack := VectorLerp(FSkyDome.Material.LibMaterial.Material.BackProperties.Ambient.Color,
         FSkyDome.BlendLibMaterial.Material.BackProperties.Ambient.Color, FLightPatterns.BlendToPatternLerp);
     end
     else
     begin
-      FogFront := FColorTableInterface.BlendFog[FSkyDome.Material.LibMaterial.Material.FrontProperties.Ambient.Color];
+      FogNearDist := FColorTableInterface.BlendFog[FSkyDome.Material.LibMaterial.Material.FrontProperties.Ambient.Color];
       FogBack := FColorTableInterface.BlendFogBack[FSkyDome.Material.LibMaterial.Material.BackProperties.Ambient.Color];
     end;
   end
   else if (FLightPatterns <> nil) and FSkyDome.BlendMode and (FSkyDome.BlendLibMaterial <> nil) and
     (FSkyDome.BlendLibMaterial.Tag = 1) then
   begin
-    FogFront := VectorLerp(FColorTableInterface.DirectFog,
+    FogNearDist := VectorLerp(FColorTableInterface.DirectFog,
       FSkyDome.BlendLibMaterial.Material.FrontProperties.Ambient.Color, FLightPatterns.BlendToPatternLerp);
     FogBack := VectorLerp(FColorTableInterface.DirectFogBack,
       FSkyDome.BlendLibMaterial.Material.BackProperties.Ambient.Color, FLightPatterns.BlendToPatternLerp);
   end
   else
   begin
-    FogFront := FColorTableInterface.Fog;
+    FogNearDist := FColorTableInterface.Fog;
     FogBack := FColorTableInterface.FogBack;
   end;
   if (FHorizonRender <> nil) and FHorizonRender.Enabled then
@@ -280,7 +280,7 @@ begin
   NormalizeVector(CameraDirection);
   DotProduct := VectorDotProduct(CameraDirection, LightDirection);
   FBackLightLerpFactor := (DotProduct + Distance) / (Distance * 2);
-  BlendedFog := VectorLerp(FogBack, FogFront, FBackLightLerpFactor);
+  BlendedFog := VectorLerp(FogBack, FogNearDist, FBackLightLerpFactor);
   BlendedFog[3] := FColorTableInterface.FogExpDepthFactor * BlendedFog[3];
   FCloudsBlock.FogColor := VectorLerp(FColorTableInterface.CloudFogBackColor, FColorTableInterface.CloudFogColor,
     FBackLightLerpFactor);

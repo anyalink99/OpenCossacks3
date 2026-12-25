@@ -223,7 +223,7 @@ type
     property SelectionY2: Integer read FSelectionY2 write FSelectionY2; // ?
     property EditBrushType: TXBrushType write SetEditBrushType; // ?
     property OnGetAreaNotify: TNotifyEvent write SetOnGetAreaNotify; // ?
-    property TerrainBrush: TXTerrainBrush write SetTerrainBrush; // ?
+    property GroundBrush: TXTerrainBrush write SetTerrainBrush; // ?
     property CameraPosition: TAffineVector write SetCameraPosition; // ?
     property CameraLift: Single write SetCameraLift; // ?
     property CameraDistance: Single read FField0060 write SetCameraDistance; // ?

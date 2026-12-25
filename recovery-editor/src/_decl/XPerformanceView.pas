@@ -41,7 +41,7 @@ type
     property Scale: Single read FScale write FScale; // ?
     property Start: Double read FStart write FStart; // ?
     property UserPerformance: Double write SetUserPerformance; // ?
-    property PerfStyle: TXPerfStyle write SetPerfStyle; // ?
+    property ViewStyleSet: TXPerfStyle write SetPerfStyle; // ?
   end;
 
 

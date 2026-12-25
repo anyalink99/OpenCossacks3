@@ -1012,9 +1012,9 @@ var
 
 function ConvertWinColor(AColor: TColor; Alpha: Single = 1): TVector; // @005049CC
 function EditOSWTextureImage(ATextureImage: TOSWTextureImage): Boolean; // @004FB314
-procedure RegisterOSWTextureImageEditor(ImageClass: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass); // @004FB3E8
+procedure RegisterOSWTextureImageEditor(ClassOfImage: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass); // @004FB3E8
 procedure UnregisterOSWTextureImageEditor(EditorClass: TOSWTextureImageEditorClass); // @004FB434
-procedure RegisterOSWTextureImageClass(ImageClass: TOSWTextureImageClass); // @004FB46C
+procedure RegisterOSWTextureImageClass(ClassOfImage: TOSWTextureImageClass); // @004FB46C
 function FindOSWTextureImageClass(const AClassName: string): TOSWTextureImageClass; // @004FB498
 procedure SetOSWTextureImageClassesToStrings(Value: TStrings); // @004FB540
 function IncludeTrailingBackslash(const Path: string): string; // @004FB5E4
@@ -1044,7 +1044,7 @@ begin
   Result := False;
 end;
 
-procedure RegisterOSWTextureImageEditor(ImageClass: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass); {@004FB3E8}
+procedure RegisterOSWTextureImageEditor(ClassOfImage: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass); {@004FB3E8}
 begin
 end;
 
@@ -1052,7 +1052,7 @@ procedure UnregisterOSWTextureImageEditor(EditorClass: TOSWTextureImageEditorCla
 begin
 end;
 
-procedure RegisterOSWTextureImageClass(ImageClass: TOSWTextureImageClass); {@004FB46C}
+procedure RegisterOSWTextureImageClass(ClassOfImage: TOSWTextureImageClass); {@004FB46C}
 begin
 end;
 
@@ -1063,15 +1063,15 @@ end;
 procedure SetOSWTextureImageClassesToStrings(Value: TStrings);
 var
   I: Integer;
-  ImageClass: TOSWTextureImageClass;
+  ClassOfImage: TOSWTextureImageClass;
 begin
   Value.BeginUpdate;
   Value.Clear;
   if vOSWTextureImageClasses <> nil then
     for I := 0 to vOSWTextureImageClasses.Count - 1 do
     begin
-      ImageClass := TOSWTextureImageClass(vOSWTextureImageClasses[I]);
-      Value.AddObject(ImageClass.FriendlyName, Pointer(ImageClass));
+      ClassOfImage := TOSWTextureImageClass(vOSWTextureImageClasses[I]);
+      Value.AddObject(ClassOfImage.FriendlyName, Pointer(ClassOfImage));
     end;
   Value.EndUpdate;
 end;

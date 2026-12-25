@@ -73,13 +73,13 @@ uses
 {$R *.dfm}
 
 var
-  vFormArrowBrush: TFormArrowBrush;
+  gTheFormarrowbrush: TFormArrowBrush;
 
 function FormArrowBrush: TFormArrowBrush;
 begin
-  if vFormArrowBrush = nil then
-    vFormArrowBrush := TFormArrowBrush.Create(nil);
-  Result := vFormArrowBrush;
+  if gTheFormarrowbrush = nil then
+    gTheFormarrowbrush := TFormArrowBrush.Create(nil);
+  Result := gTheFormarrowbrush;
 end;
 
 constructor TFormArrowBrush.Create(AOwner: TComponent);

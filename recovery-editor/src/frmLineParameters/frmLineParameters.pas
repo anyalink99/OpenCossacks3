@@ -38,22 +38,22 @@ implementation
 {$R *.dfm}
 
 var
-  vLineParametersForm: TLineParametersForm;
+  gTheLineparametersform: TLineParametersForm;
 
 procedure ReleaseLineParametersForm;
 begin
-  if Assigned(vLineParametersForm) then
+  if Assigned(gTheLineparametersform) then
   begin
-    vLineParametersForm.Free;
-    vLineParametersForm := nil;
+    gTheLineparametersform.Free;
+    gTheLineparametersform := nil;
   end;
 end;
 
 function LineParametersForm: TLineParametersForm;
 begin
-  if not Assigned(vLineParametersForm) then
-    vLineParametersForm := TLineParametersForm.Create(nil);
-  Result := vLineParametersForm;
+  if not Assigned(gTheLineparametersform) then
+    gTheLineparametersform := TLineParametersForm.Create(nil);
+  Result := gTheLineparametersform;
 end;
 
 procedure TLineParametersForm.SetLineParameters(Value: TOSWLineBase);

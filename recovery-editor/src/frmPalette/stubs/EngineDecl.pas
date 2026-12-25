@@ -152,7 +152,7 @@ type
     FPad2F8: array[0..327] of Byte;
     ToolsSelectionBrushSpaceItem: TMenuItem;
     FPad444: array[0..819] of Byte;
-    TerrainBrush: TXTerrainBrush;
+    GroundBrush: TXTerrainBrush;
     BrushGameObject: TXBrushGameObject;
   public
     procedure ToolsSelectionBrushSpaceItemClick(A1: TObject); // @0078ECB0
@@ -496,7 +496,7 @@ type
     property EditBrushType: TXBrushType read FEditBrushType write FEditBrushType;
     property SelectionBrushState: TXBrushStateType read FSelectionBrushState write FSelectionBrushState;
     property PickedObjects: TXPickedObjects read FPickedObjects write FPickedObjects;
-    property TerrainBrush: TXTerrainBrush read FTerrainBrush write FTerrainBrush;
+    property GroundBrush: TXTerrainBrush read FTerrainBrush write FTerrainBrush;
     property HeightBrushMode: TXHeightBrushMode read FHeightBrushMode write FHeightBrushMode;
     property HeightFactor: Single read FHeightFactor write FHeightFactor;
     property CollisionBrushMode: TXMaskBrushMode read FCollisionBrushMode write FCollisionBrushMode;

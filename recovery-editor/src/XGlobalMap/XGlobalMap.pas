@@ -2699,7 +2699,7 @@ var
   V1, V2, Pos, Offset: TAffineVector;
   Node: TXTrackNode;
   Patterns: TXGlobalPatternList;
-  GlobalPattern: TXGlobalPattern;
+  PatternOfMap: TXGlobalPattern;
   K, L, Pass, Passes: Integer;
 begin
   Result := False;
@@ -2734,12 +2734,12 @@ begin
   if CanPut and (ATown.TownType <> nil) then
   begin
     Patterns := ATown.TownType.GlobalPatterns;
-    GlobalPattern := Patterns.GlobalPattern[Random(Patterns.Count)];
+    PatternOfMap := Patterns.PatternOfMap[Random(Patterns.Count)];
     Pattern := nil;
-    if GlobalPattern <> nil then
+    if PatternOfMap <> nil then
     begin
-      Pattern := GlobalPattern.Pattern;
-      Decal := GlobalPattern.Decal;
+      Pattern := PatternOfMap.Pattern;
+      Decal := PatternOfMap.Decal;
     end;
     if Pattern <> nil then
     begin
@@ -2762,9 +2762,9 @@ begin
         Pattern.Stand(APlayer, ATown.Position[0], ATown.Position[2], Angle, False);
         FillPatternMap(Floor(ATown.Position[0]) + FMapWidth div 2, Floor(ATown.Position[2]) + FMapHeight div 2,
           Pattern, Angle);
-        if GlobalPattern.Decal <> nil then
+        if PatternOfMap.Decal <> nil then
         begin
-          NewDecal := TXProject(FProject).Resource.DecalManager.AddNewDecal(GlobalPattern.Decal.Name);
+          NewDecal := TXProject(FProject).Resource.DecalManager.AddNewDecal(PatternOfMap.Decal.Name);
           NewDecal.Position.AsAffineVector := ATown.Position;
           NewDecal.TexRollAngle := -RadToDeg(Angle);
         end;
@@ -3023,10 +3023,10 @@ begin
               begin
                 Index := Random(Tile.AngleRangeList.AngleRange[L].GlobalPatternList.Count);
                 R := Random;
-                if Tile.AngleRangeList.AngleRange[L].GlobalPatternList.GlobalPattern[Index].Frequency > R then
+                if Tile.AngleRangeList.AngleRange[L].GlobalPatternList.PatternOfMap[Index].Frequency > R then
                 begin
-                  Pattern := Tile.AngleRangeList.AngleRange[L].GlobalPatternList.GlobalPattern[Index].Pattern;
-                  Decal := Tile.AngleRangeList.AngleRange[L].GlobalPatternList.GlobalPattern[Index].Decal;
+                  Pattern := Tile.AngleRangeList.AngleRange[L].GlobalPatternList.PatternOfMap[Index].Pattern;
+                  Decal := Tile.AngleRangeList.AngleRange[L].GlobalPatternList.PatternOfMap[Index].Decal;
                   if Pattern <> nil then
                   begin
                     DX := Random;
@@ -3238,12 +3238,12 @@ end;
 
 procedure TXGlobalMapGenerator.PrepareRiversTexture;
 var
-  PrevX, PrevY, NextX, NextY, X, Y, BestX, BestY, Size, MaxSize: Integer;
+  PrevX, PrevY, NextX, FollowingY, X, Y, BestX, BestY, Size, MaxSize: Integer;
   MinDist: Single;
   Found, Finished, PointFinished, Stepped: Boolean;
   Source: TBitmap;
   Dist: Single;
-  I, J, EmptyCount: Integer;
+  I, J, FreeCells: Integer;
   Dest: TBitmap;
 begin
   TLog('Preparing rivers...');
@@ -3282,7 +3282,7 @@ begin
       PrevX := 0;
       PrevY := 0;
       NextX := 0;
-      NextY := 0;
+      FollowingY := 0;
       while not Finished do
       begin
         Finished := True;
@@ -3307,8 +3307,8 @@ begin
               if (Sqr(I) + Sqr(J) > 0) and (Dest.Canvas.Pixels[X + I, Y + J] = FRiverColor) then
               begin
                 Size := GetPointSize(X + I, Y + J, Dest, Dist, PointFinished);
-                EmptyCount := EmptyPointsCount(X + I, Y + J, Dest);
-                if (Size <= 3) or (Size = 3) and (EmptyCount < 2) or (EmptyCount < 1) then
+                FreeCells := EmptyPointsCount(X + I, Y + J, Dest);
+                if (Size <= 3) or (Size = 3) and (FreeCells < 2) or (FreeCells < 1) then
                   if not PointFinished and (Size > MaxSize) then
                   begin
                     if Abs(I - PrevX) + Abs(J - PrevY) < 3 then
@@ -3316,7 +3316,7 @@ begin
                       BestX := X + I;
                       BestY := Y + J;
                       NextX := I;
-                      NextY := J;
+                      FollowingY := J;
                       MinDist := Dist;
                       MaxSize := Size;
                       Finished := False;
@@ -3328,7 +3328,7 @@ begin
                     BestX := X + I;
                     BestY := Y + J;
                     NextX := I;
-                    NextY := J;
+                    FollowingY := J;
                     MaxSize := Size;
                     Finished := False;
                   end;
@@ -3341,7 +3341,7 @@ begin
           X := BestX;
           Y := BestY;
           PrevX := NextX;
-          PrevY := NextY;
+          PrevY := FollowingY;
         end;
       end;
     end;
@@ -3672,24 +3672,24 @@ var
   // The unused variables are unused in the original too; their names and types are inferred from the frame.
   Index: Integer;
   Found, Merge, Stepped, Finished: Boolean;
-  Index2, K, M, Attempts, X, Y, PrevY, TerrainWidth, TerrainHeight, Count, Count2, EndCount, Radius, FirstPoint, PointsCount: Integer;
+  Index2, K, M, Attempts, X, Y, PrevY, WidthOfTerrain, TerrainHeight, Count, Count2, EndCount, Radius, PointOne, PointsCount: Integer;
   Color, StartColor: Integer;
   Dist: Single;
-  RiverSet: TXRiverDecalSet;
+  RiverCells: TXRiverDecalSet;
   Node, NewNode, PrevNode: TXRiverKeyPoint;
   Manager: TXDecalSetManager;
   V: TAffineVector;
   I, J, L, N, Y1, X1: Integer;
 begin
   Radius := 3;
-  FirstPoint := FRiverKeyPoints.Count;
+  PointOne := FRiverKeyPoints.Count;
   FBitMap.LoadFromFile(FRiverMapFileName);
   Manager := TXProject(FProject).Resource.DecalSetManager;
   if Manager.RiverDecalSetList.Count > 0 then
   begin
-    TerrainWidth := Terrain.Width;
+    WidthOfTerrain := Terrain.Width;
     TerrainHeight := Terrain.Height;
-    RiverSet := Manager.RiverDecalSetList.RiverDecalSet[0];
+    RiverCells := Manager.RiverDecalSetList.RiverDecalSet[0];
     if not FGetRiverPoints then
       FRiverKeyPoints.Clean;
     for I := 0 to FBitMap.Width - 1 do
@@ -3854,8 +3854,8 @@ begin
       else
         Break;
     end;
-    V := AffineVectorMake(-TerrainWidth / 2, 0, -TerrainHeight / 2);
-    for I := FirstPoint to FRiverKeyPoints.Count - 1 do
+    V := AffineVectorMake(-WidthOfTerrain / 2, 0, -TerrainHeight / 2);
+    for I := PointOne to FRiverKeyPoints.Count - 1 do
       FRiverKeyPoints.RiverKeyPoint[I].Position := VectorAdd(FRiverKeyPoints.RiverKeyPoint[I].Position, V);
     for I := FRiverKeyPoints.Count - 1 downto 0 do
       FRiverKeyPoints.RiverKeyPoint[I].DeleteNeighbourNode(FRiverKeyPoints.RiverKeyPoint[I]);
@@ -3891,9 +3891,9 @@ var
   StartStart, StartDelta, EndStart, EndDelta: Boolean;
   J: Integer;
   Found, NextFound: Boolean;
-  K, M, X, Y, PrevY, TerrainWidth, TerrainHeight, Count, EndCount, Radius, FirstPoint, PointsCount, Color: Integer;
+  K, M, X, Y, PrevY, WidthOfTerrain, TerrainHeight, Count, EndCount, Radius, PointOne, PointsCount, Color: Integer;
   MinAngle: Single;
-  RiverSet: TXRiverDecalSet;
+  RiverCells: TXRiverDecalSet;
   Prev, Node, First: TXRiverKeyPoint;
   MaxIndex: Integer;
   Manager: TXDecalSetManager;
@@ -3912,7 +3912,7 @@ begin
       FRiverKeyPoints.LoadFromFile(FRiverKeyPointsFileName);
     if FGetRiverPoints then
       FindRiverKeyPoints;
-    RiverSet := Manager.RiverDecalSetList.RiverDecalSet[0];
+    RiverCells := Manager.RiverDecalSetList.RiverDecalSet[0];
     Found := True;
     while Found do
     begin
@@ -3997,7 +3997,7 @@ begin
             EndDelta := Node.Delta;
           end;
         end;
-        Manager.BuildRiverConnections(RiverSet.Name, FRiverPositionsList, TXDecal(First.Decal), TXRiverDecalInfo(First.RiverDecalInfo),
+        Manager.BuildRiverConnections(RiverCells.Name, FRiverPositionsList, TXDecal(First.Decal), TXRiverDecalInfo(First.RiverDecalInfo),
           StartStart, StartDelta, EndStart, EndDelta, First.SwitchedDecal, True);
         if Manager.DecalList.Count = FTmpList.Count then
           for K := 0 to Manager.DecalList.Count - 1 do

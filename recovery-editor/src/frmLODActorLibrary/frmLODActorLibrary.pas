@@ -268,7 +268,7 @@ end;
 function TFormLODActorLibrary.GetSelected: TXLODActorLibItem;
 begin
   if Assigned(FProject) then
-    Result := FProject.Resource.LODActorLibrary.LibItems[ListBoxLODActorLibrary.ItemIndex]
+    Result := FProject.Resource.LODActorLibrary.LibraryEntries[ListBoxLODActorLibrary.ItemIndex]
   else
     Result := nil;
 end;
@@ -280,7 +280,7 @@ begin
   ListBoxLODActorLibrary.Clear;
   if Assigned(FProject) then
     for I := 0 to FProject.Resource.LODActorLibrary.Count - 1 do
-      ListBoxLODActorLibrary.Items.Add(FProject.Resource.LODActorLibrary.LibItems[I].LibActorName);
+      ListBoxLODActorLibrary.Items.Add(FProject.Resource.LODActorLibrary.LibraryEntries[I].LibActorName);
 end;
 
 procedure TFormLODActorLibrary.FormShow(Sender: TObject);
@@ -320,10 +320,10 @@ begin
     for J := 0 to FProject.Players.Player[I].CountOfGameObject - 1 do
       FProject.Players.Player[I].GameObject[J].UnRequestPools;
   for K := 0 to FProject.Resource.LODActorLibrary.Count - 1 do
-    if FProject.Resource.LODActorLibrary.LibItems[K].LODActorLoaded then
+    if FProject.Resource.LODActorLibrary.LibraryEntries[K].LODActorLoaded then
     begin
-      FProject.Resource.LODActorLibrary.LibItems[K].Unload;
-      FProject.Resource.LODActorLibrary.LibItems[K].Load;
+      FProject.Resource.LODActorLibrary.LibraryEntries[K].Unload;
+      FProject.Resource.LODActorLibrary.LibraryEntries[K].Load;
     end;
   for I := 0 to FProject.Players.Count - 1 do
     for J := 0 to FProject.Players.Player[I].CountOfGameObject - 1 do
@@ -336,9 +336,9 @@ var
   LODActor: TXLODActor;
 begin
   for I := 0 to FProject.Resource.LODActorLibrary.Count - 1 do
-    if FProject.Resource.LODActorLibrary.LibItems[I].LODActorLoaded then
+    if FProject.Resource.LODActorLibrary.LibraryEntries[I].LODActorLoaded then
     begin
-      LODActor := FProject.Resource.LODActorLibrary.LibItems[I].LODActor;
+      LODActor := FProject.Resource.LODActorLibrary.LibraryEntries[I].LODActor;
       for J := 0 to LODActor.ActorCount - 1 do
         if LODActor.GetActor(J).Impostored then
           LODActor.GetActor(J).ImposterBuilder.FBOEnable := CheckBoxImpFBO.Checked;
@@ -351,9 +351,9 @@ var
   LODActor: TXLODActor;
 begin
   for I := 0 to FProject.Resource.LODActorLibrary.Count - 1 do
-    if FProject.Resource.LODActorLibrary.LibItems[I].LODActorLoaded then
+    if FProject.Resource.LODActorLibrary.LibraryEntries[I].LODActorLoaded then
     begin
-      LODActor := FProject.Resource.LODActorLibrary.LibItems[I].LODActor;
+      LODActor := FProject.Resource.LODActorLibrary.LibraryEntries[I].LODActor;
       for J := 0 to LODActor.ActorCount - 1 do
         if LODActor.GetActor(J).Impostored then
         begin
@@ -373,9 +373,9 @@ var
   Options: TImposterOptions;
 begin
   for I := 0 to FProject.Resource.LODActorLibrary.Count - 1 do
-    if FProject.Resource.LODActorLibrary.LibItems[I].LODActorLoaded then
+    if FProject.Resource.LODActorLibrary.LibraryEntries[I].LODActorLoaded then
     begin
-      LODActor := FProject.Resource.LODActorLibrary.LibItems[I].LODActor;
+      LODActor := FProject.Resource.LODActorLibrary.LibraryEntries[I].LODActor;
       for J := 0 to LODActor.ActorCount - 1 do
         if LODActor.GetActor(J).Impostored then
         begin
@@ -395,9 +395,9 @@ var
   LODActor: TXLODActor;
 begin
   for I := 0 to FProject.Resource.LODActorLibrary.Count - 1 do
-    if FProject.Resource.LODActorLibrary.LibItems[I].LODActorLoaded then
+    if FProject.Resource.LODActorLibrary.LibraryEntries[I].LODActorLoaded then
     begin
-      LODActor := FProject.Resource.LODActorLibrary.LibItems[I].LODActor;
+      LODActor := FProject.Resource.LODActorLibrary.LibraryEntries[I].LODActor;
       for J := 0 to LODActor.ActorCount - 1 do
         if LODActor.GetActor(J).Impostored then
         begin
@@ -423,9 +423,9 @@ var
   Options: TImposterOptions;
 begin
   for I := 0 to FProject.Resource.LODActorLibrary.Count - 1 do
-    if FProject.Resource.LODActorLibrary.LibItems[I].LODActorLoaded then
+    if FProject.Resource.LODActorLibrary.LibraryEntries[I].LODActorLoaded then
     begin
-      LODActor := FProject.Resource.LODActorLibrary.LibItems[I].LODActor;
+      LODActor := FProject.Resource.LODActorLibrary.LibraryEntries[I].LODActor;
       for J := 0 to LODActor.ActorCount - 1 do
         if LODActor.GetActor(J).Impostored then
         begin
@@ -445,9 +445,9 @@ var
   LODActor: TXLODActor;
 begin
   for I := 0 to FProject.Resource.LODActorLibrary.Count - 1 do
-    if FProject.Resource.LODActorLibrary.LibItems[I].LODActorLoaded then
+    if FProject.Resource.LODActorLibrary.LibraryEntries[I].LODActorLoaded then
     begin
-      LODActor := FProject.Resource.LODActorLibrary.LibItems[I].LODActor;
+      LODActor := FProject.Resource.LODActorLibrary.LibraryEntries[I].LODActor;
       for J := 0 to LODActor.ActorCount - 1 do
         if LODActor.GetActor(J).Impostored then
           if CheckBoxImpLocalLighting.Checked then

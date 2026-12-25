@@ -470,7 +470,7 @@ type
     FActors: TPersistentObjectList; // +14
     FSections: TPersistentObjectList; // +18
     FSectionNames: TStrings; // +1C
-    FSectionMax: Integer; // +20
+    FSectionLimit: Integer; // +20
     function GetGameObject(Index: Integer): TXGameObject; // @008FF8E0
     procedure SetGameObject(Index: Integer; AGameObject: TXGameObject);
     function GetGameObjectByCustomName(Name: string): TXGameObject; // @008FF8FC
@@ -518,7 +518,7 @@ type
     property Reassigning: Boolean read FReassigning write FReassigning; // ?
     property RefreshEnabled: Boolean read FRefreshEnabled write FRefreshEnabled; // ?
     property RefreshInterval: Integer read FRefreshInterval write FRefreshInterval; // ?
-    property SectionMax: Integer read FSectionMax write FSectionMax; // ?
+    property SectionMax: Integer read FSectionLimit write FSectionLimit; // ?
     property SectionNames: TStrings read FSectionNames write FSectionNames; // ?
     property Sections: TPersistentObjectList read FSections write FSections; // ?
   end;
@@ -531,7 +531,7 @@ type
     FIndex: Integer; // +58
     procedure Progress; // @00902C84
     procedure Execute; override; // @00902CF8
-    constructor Create(APlayers: TXPlayers); // @00902DA4
+    constructor Create(ThePlayers: TXPlayers); // @00902DA4
     destructor Destroy; override; // @00902DEC
     property Index: Integer read FIndex write FIndex; // ?
     property Players: TXPlayers read FPlayers write FPlayers; // ?
@@ -1456,7 +1456,7 @@ procedure TXProgressPlayers.Execute; {@00902CF8}
 begin
 end;
 
-constructor TXProgressPlayers.Create(APlayers: TXPlayers); {@00902DA4}
+constructor TXProgressPlayers.Create(ThePlayers: TXPlayers); {@00902DA4}
 begin
 end;
 

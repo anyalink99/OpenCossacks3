@@ -1035,14 +1035,14 @@ var
   Var_008F5AAC: Byte absolute vDefaultFilteringQuality;
 
 { registration of the texture image classes and editors }
-procedure Sub_004E97E4(ImageClass: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass);  { RegisterTextureImageEditor }
+procedure Sub_004E97E4(ClassOfImage: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass); { RegisterTextureImageEditor }
 procedure Sub_004E9830(EditorClass: TOSWTextureImageEditorClass);                                      { UnRegisterTextureImageEditor }
-procedure Sub_004E9868(ImageClass: TOSWTextureImageClass);                                             { RegisterGLTextureImageClass }
+procedure Sub_004E9868(ClassOfImage: TOSWTextureImageClass);                                           { RegisterGLTextureImageClass }
 function Sub_004E9894(const AClassName: String): TOSWTextureImageClass;                                { FindGLTextureImageClass }
 function Sub_004E993C(const Path: String): String;                                                     { IncludeTrailingBackslash }
 function Sub_004F20C4(AColor: TColor; Alpha: Single = 1): TColorVector;                                { ConvertWinColor }
 function ConvertWinColor(AColor: TColor; Alpha: Single = 1): TColorVector;
-procedure RegisterGLTextureImageClass(ImageClass: TOSWTextureImageClass);
+procedure RegisterGLTextureImageClass(ClassOfImage: TOSWTextureImageClass);
 function FindGLTextureImageClass(const AClassName: String): TOSWTextureImageClass;
 
 implementation
@@ -1106,14 +1106,14 @@ end;
 { ---------------------------------------------------------------------------------------------- unit routines }
 
 { 0x4E97E4 }
-procedure Sub_004E97E4(ImageClass: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass);
+procedure Sub_004E97E4(ClassOfImage: TOSWTextureImageClass; EditorClass: TOSWTextureImageEditorClass);
 begin
   if vTIEClass = nil then
   begin
     vTIEClass := TList.Create;
     vTIEEditor := TList.Create;
   end;
-  vTIEClass.Add(Pointer(ImageClass));
+  vTIEClass.Add(Pointer(ClassOfImage));
   vTIEEditor.Add(Pointer(EditorClass));
 end;
 
@@ -1130,16 +1130,16 @@ begin
 end;
 
 { 0x4E9868 }
-procedure Sub_004E9868(ImageClass: TOSWTextureImageClass);
+procedure Sub_004E9868(ClassOfImage: TOSWTextureImageClass);
 begin
   if vGLTextureImageClasses = nil then
     vGLTextureImageClasses := TList.Create;
-  vGLTextureImageClasses.Add(Pointer(ImageClass));
+  vGLTextureImageClasses.Add(Pointer(ClassOfImage));
 end;
 
-procedure RegisterGLTextureImageClass(ImageClass: TOSWTextureImageClass);
+procedure RegisterGLTextureImageClass(ClassOfImage: TOSWTextureImageClass);
 begin
-  Sub_004E9868(ImageClass);
+  Sub_004E9868(ClassOfImage);
 end;
 
 { 0x4E9894 }

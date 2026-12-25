@@ -26,13 +26,13 @@ type
     Num_Vertices: LongInt;      { 18 }
     Num_TextureCoords: LongInt; { 1C }
     Num_VertexIndices: LongInt; { 20 }
-    Num_GLCommands: LongInt;    { 24 }
+    GLCmdWordCount: LongInt;    { 24 }
     Num_Frames: LongInt;        { 28 }
     Offset_Skins: LongInt;      { 2C }
     Offset_TextureCoords: LongInt; { 30 }
     Offset_Triangles: LongInt;  { 34 }
     Offset_Frames: LongInt;     { 38 }
-    Offset_GLCommands: LongInt; { 3C }
+    GLCmdFileOffset: LongInt; { 3C }
     Offset_End: LongInt;        { 40 }
   end;
   TVector2s = packed array[0..1] of SmallInt;

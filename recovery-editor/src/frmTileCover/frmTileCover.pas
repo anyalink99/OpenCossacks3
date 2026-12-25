@@ -23,14 +23,14 @@ type
     procedure EditFrequencyChange(Sender: TObject);
     procedure ComboBoxChange(Sender: TObject);
   private
-    FTileCoverItem: TXTileCoverItem;
+    FTileCoverEntry: TXTileCoverItem;
     FProject: TObject;
     procedure SetTileCoverItem(Value: TXTileCoverItem);
     procedure SetProject(Value: TObject);
     procedure UpdateData;
     procedure RestoreCOMBOBOXBackground;
   public
-    property TileCoverItem: TXTileCoverItem read FTileCoverItem write SetTileCoverItem;
+    property TileCoverEntry: TXTileCoverItem read FTileCoverEntry write SetTileCoverItem;
     property Project: TObject read FProject write SetProject;
   end;
 
@@ -65,7 +65,7 @@ end;
 
 procedure TTileCoverForm.SetTileCoverItem(Value: TXTileCoverItem);
 begin
-  FTileCoverItem := Value;
+  FTileCoverEntry := Value;
   UpdateData;
 end;
 
@@ -99,14 +99,14 @@ procedure TTileCoverForm.UpdateData;
 var
   S: string;
 begin
-  EditFrequency.Text := FloatToStr(FTileCoverItem.Frequency);
-  S := FTileCoverItem.Covers[0].TileName;
+  EditFrequency.Text := FloatToStr(FTileCoverEntry.Frequency);
+  S := FTileCoverEntry.Covers[0].TileName;
   ComboBoxSummerTileName.ItemIndex := TXProject(FProject).Map.SeasonSet.Season[stSummer].FindTileBlock(S);
-  S := FTileCoverItem.Covers[1].TileName;
+  S := FTileCoverEntry.Covers[1].TileName;
   ComboBoxAutumnTileName.ItemIndex := TXProject(FProject).Map.SeasonSet.Season[stAutumn].FindTileBlock(S);
-  S := FTileCoverItem.Covers[2].TileName;
+  S := FTileCoverEntry.Covers[2].TileName;
   ComboBoxWinterTileName.ItemIndex := TXProject(FProject).Map.SeasonSet.Season[stWinter].FindTileBlock(S);
-  S := FTileCoverItem.Covers[3].TileName;
+  S := FTileCoverEntry.Covers[3].TileName;
   ComboBoxSpringTileName.ItemIndex := TXProject(FProject).Map.SeasonSet.Season[stSpring].FindTileBlock(S);
   EditFrequency.Color := clWindow;
   RestoreCOMBOBOXBackground;
@@ -114,11 +114,11 @@ end;
 
 procedure TTileCoverForm.ButtonApplyClick(Sender: TObject);
 begin
-  FTileCoverItem.Frequency := StrToFloat(EditFrequency.Text);
-  FTileCoverItem.Covers[0].TileName := ComboBoxSummerTileName.Items[ComboBoxSummerTileName.ItemIndex];
-  FTileCoverItem.Covers[1].TileName := ComboBoxAutumnTileName.Items[ComboBoxAutumnTileName.ItemIndex];
-  FTileCoverItem.Covers[2].TileName := ComboBoxWinterTileName.Items[ComboBoxWinterTileName.ItemIndex];
-  FTileCoverItem.Covers[3].TileName := ComboBoxSpringTileName.Items[ComboBoxSpringTileName.ItemIndex];
+  FTileCoverEntry.Frequency := StrToFloat(EditFrequency.Text);
+  FTileCoverEntry.Covers[0].TileName := ComboBoxSummerTileName.Items[ComboBoxSummerTileName.ItemIndex];
+  FTileCoverEntry.Covers[1].TileName := ComboBoxAutumnTileName.Items[ComboBoxAutumnTileName.ItemIndex];
+  FTileCoverEntry.Covers[2].TileName := ComboBoxWinterTileName.Items[ComboBoxWinterTileName.ItemIndex];
+  FTileCoverEntry.Covers[3].TileName := ComboBoxSpringTileName.Items[ComboBoxSpringTileName.ItemIndex];
   EditFrequency.Color := clWindow;
   RestoreCOMBOBOXBackground;
 end;

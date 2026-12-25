@@ -490,19 +490,19 @@ var
     I, J: Integer;
     Height: Single;
     MinHeight, MaxHeight: Single;
-    NewMin, NewMax: Single;
+    MinWanted, MaxWanted: Single;
     Gray: Byte;
   begin
     GetMinMax(ATerrainData, MinHeight, MaxHeight);
-    NewMin := MinHeight * MinScale;
-    NewMax := MaxHeight * MaxScale;
+    MinWanted := MinHeight * MinScale;
+    MaxWanted := MaxHeight * MaxScale;
     for I := 0 to ATerrainData.Width do
       for J := 0 to ATerrainData.Height do
       begin
         Height := ATerrainData.HeightData[I, J] - MinHeight;
         Gray := Round(Height / (MaxHeight - MinHeight) * 255);
-        Height := (NewMax - NewMin) * (Gray / 255);
-        Height := Height + NewMin;
+        Height := (MaxWanted - MinWanted) * (Gray / 255);
+        Height := Height + MinWanted;
         ATerrainData.HeightData[I, J] := Height;
       end;
   end;

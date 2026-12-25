@@ -99,7 +99,7 @@ type
     property MaxChar: Integer read FGlyphCount write SetMaxChar;
     property CharOffsetx[Index: Integer]: Integer read GetCharOffsetx write SetCharOffsetx;
     property CharWidth[Index: Integer]: Integer read GetCharWidth write SetCharWidth;
-    property CharInfo[Index: Integer]: POSWCharInfo read GetCharInfo; // ?
+    property GlyphRecord[Index: Integer]: POSWCharInfo read GetCharInfo; // ?
     property FamilyNameByIndex[Index: Integer]: string read GetFamilyNameByIndex; // ?
     property FamilyStyleByIndex[Index: Integer]: string read GetFamilyStyleByIndex; // ?
     property FamilyFontByStyle[const Style: string]: TOSWCustomBitmapFont read GetFamilyFontByStyle; // ?

@@ -208,22 +208,22 @@ end;
 procedure TResetHeightFieldDlg.ButtonApplyMinMaxHeightMapClick(Sender: TObject);
 var
   I, J: Integer;
-  Height, OldMin, OldMax, NewMin, NewMax: Single;
+  Height, OldMin, OldMax, MinWanted, MaxWanted: Single;
   Inf: TXCliffInf;
   Gray: Integer;
 begin
   if FProject <> nil then
   begin
     GetMinMax(OldMin, OldMax);
-    NewMin := StrToFloatDef(EditMin.Text, 0);
-    NewMax := StrToFloatDef(EditMax.Text, 2);
+    MinWanted := StrToFloatDef(EditMin.Text, 0);
+    MaxWanted := StrToFloatDef(EditMax.Text, 2);
     for I := 0 to FProject.Terrain.TerrainData.Width do
       for J := 0 to FProject.Terrain.TerrainData.Height do
       begin
         Height := FProject.Terrain.TerrainData.GetHeightData(I, J) - OldMin;
         Gray := Round(Height / (OldMax - OldMin) * 255);
-        Height := (NewMax - NewMin) * ((Gray and $FF) / 255);
-        Height := Height + NewMin;
+        Height := (MaxWanted - MinWanted) * ((Gray and $FF) / 255);
+        Height := Height + MinWanted;
         FProject.Terrain.TerrainData.SetHeightData(I, J, Height);
         Inf := FProject.Terrain.TerrainData.GetCliffInf(I, J);
         Inf.Changed := True;

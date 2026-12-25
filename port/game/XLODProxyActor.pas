@@ -97,8 +97,8 @@ type
     procedure Sub_0056A0B0(Source: TXLODProxyActor);            { copies the animation state }
     procedure Sub_0056A168(Index: Integer; Blend: Boolean);     { play animation by index }
     function Sub_0056A364(Level: Integer): Boolean;             { switch to the actor of another LOD level }
-    procedure Sub_0056A49C(var BlendFrame, BlendStart, BlendEnd: Integer);
-    procedure Sub_0056A4EC(BlendFrame, BlendStart, BlendEnd: Integer);
+    procedure Sub_0056A49C(var FrameToBlend, BlendStart, BlendEnd: Integer);
+    procedure Sub_0056A4EC(FrameToBlend, BlendStart, BlendEnd: Integer);
     function Sub_0056A530: Integer;                             { frame count }
     function Sub_0056A5A0: AnsiString;                          { name of the current animation }
     procedure Sub_0056A5F4(const AName: AnsiString);
@@ -977,34 +977,34 @@ begin
 end;
 
 { 0x56A49C }
-procedure TXLODProxyActor.Sub_0056A49C(var BlendFrame, BlendStart, BlendEnd: Integer);
+procedure TXLODProxyActor.Sub_0056A49C(var FrameToBlend, BlendStart, BlendEnd: Integer);
 var
   T: TXLODActor;
 begin
   T := FMasterObject;
   if T.TagObject = Self then
   begin
-    BlendFrame := T.CurrentFrameBlend;
+    FrameToBlend := T.CurrentFrameBlend;
     BlendStart := T.StartFrameBlend;
     BlendEnd := T.EndFrameBlend;
   end
   else
   begin
-    BlendFrame := FField0959;
+    FrameToBlend := FField0959;
     BlendStart := FStartFrame;
     BlendEnd := FEndFrame;
   end;
 end;
 
 { 0x56A4EC }
-procedure TXLODProxyActor.Sub_0056A4EC(BlendFrame, BlendStart, BlendEnd: Integer);
+procedure TXLODProxyActor.Sub_0056A4EC(FrameToBlend, BlendStart, BlendEnd: Integer);
 begin
-  FField0959 := BlendFrame;
+  FField0959 := FrameToBlend;
   FStartFrame := BlendStart;
   FEndFrame := BlendEnd;
   if FMasterObject.TagObject <> Self then
     Exit;
-  FMasterObject.CurrentFrameBlend := BlendFrame;
+  FMasterObject.CurrentFrameBlend := FrameToBlend;
   FMasterObject.StartFrameBlend := BlendStart;
   FMasterObject.EndFrameBlend := BlendEnd;
 end;

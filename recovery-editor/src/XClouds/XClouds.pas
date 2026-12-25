@@ -153,7 +153,7 @@ type
     property RenderedClouds: Integer read FRenderedClouds;
     property LastCreateTime: Double read FLastCreateTime write FLastCreateTime; // ?
     property MaterialLibraryFileName: string read FMaterialLibraryFileName write FMaterialLibraryFileName; // ?
-    property Reserved768: Integer read FReserved768 write FReserved768; // ?
+    property CloudField768: Integer read FReserved768 write FReserved768; // ?
   end;
 
 

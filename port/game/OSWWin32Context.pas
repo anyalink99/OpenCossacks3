@@ -61,7 +61,7 @@ var
   { 0x008F6F9C: install the WH_CALLWNDPROC hook that destroys a context before its window }
   vUseWindowTrackingHook: Boolean = True;
 
-procedure TrackWindow(H: HWND; NotifyEvent: TNotifyEvent);
+procedure WindowOfTrack(H: HWND; NotifyEvent: TNotifyEvent);
 procedure UnTrackWindow(H: HWND);
 function CreateUtilWindow: HWND;
 
@@ -122,7 +122,7 @@ var
   vLastVendor: AnsiString;                     { 0x00903868 }
 
 { $00577BAC }
-function TrackHookProc(NCode: Integer; WParam: WPARAM; LParam: LPARAM): LRESULT; stdcall;
+function TrackHookCall(NCode: Integer; WParam: WPARAM; LParam: LPARAM): LRESULT; stdcall;
 var
   I: Integer;
   P: PCWPStruct;
@@ -150,12 +150,12 @@ begin
 end;
 
 { $00577C40 }
-procedure TrackWindow(H: HWND; NotifyEvent: TNotifyEvent);
+procedure WindowOfTrack(H: HWND; NotifyEvent: TNotifyEvent);
 begin
   if not IsWindow(H) then
     Exit;
   if vTrackingCount = 0 then
-    vTrackingHook := SetWindowsHookEx(WH_CALLWNDPROC, @TrackHookProc, 0, GetCurrentThreadId);
+    vTrackingHook := SetWindowsHookEx(WH_CALLWNDPROC, @TrackHookCall, 0, GetCurrentThreadId);
   Inc(vTrackingCount);
   SetLength(vTrackedHwnd, vTrackingCount);
   vTrackedHwnd[vTrackingCount - 1] := H;
@@ -203,7 +203,7 @@ end;
 
 procedure Sub_00577C40(H: HWND; NotifyEvent: TNotifyEvent);
 begin
-  TrackWindow(H, NotifyEvent);
+  WindowOfTrack(H, NotifyEvent);
 end;
 
 procedure Sub_00577CD4(H: HWND);
@@ -542,7 +542,7 @@ var
 
 begin
   if vUseWindowTrackingHook and not FInDoCreateContext then
-    TrackWindow(WindowFromDC(OutputDevice), DestructionEarlyWarning);
+    WindowOfTrack(WindowFromDC(OutputDevice), DestructionEarlyWarning);
   if not InitOpenGL then
     RaiseLastOSError;
   FillChar(PFDescriptor, SizeOf(PFDescriptor), 0);

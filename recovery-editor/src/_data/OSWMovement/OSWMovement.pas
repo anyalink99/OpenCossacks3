@@ -120,8 +120,8 @@ type
     property CurrentTime: Double read FCurrentTime write FCurrentTime; // ?
     property InTravel: Boolean read FInTravel write FInTravel;
     property MotionSplineControl: TCubicSpline read FMotionSplineControl write FMotionSplineControl; // ?
-    property OnTravelStart: TNotifyEvent read FOnTravelStart write FOnTravelStart; // ?
-    property OnTravelStop: TNotifyEvent read FOnTravelStop write FOnTravelStop; // ?
+    property PathStartEvent: TNotifyEvent read FOnTravelStart write FOnTravelStart; // ?
+    property PathStopEvent: TNotifyEvent read FOnTravelStop write FOnTravelStop; // ?
     property PathLine: TOSWLines read FPathLine write FPathLine; // ?
     property RotationSplineControl: TCubicSpline read FRotationSplineControl write FRotationSplineControl; // ?
     property ScaleSplineControl: TCubicSpline read FScaleSplineControl write FScaleSplineControl; // ?

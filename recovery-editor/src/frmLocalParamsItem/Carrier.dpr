@@ -14,7 +14,7 @@ end;
 
 procedure Use(Form: TLocalParamsItemForm); stdcall;
 begin
-  Form.TerrainLocalParams := nil;
+  Form.LocalZoneParams := nil;
   Form.Project := nil;
 end;
 

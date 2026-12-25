@@ -14,7 +14,7 @@ end;
 
 procedure Use(Form: TAngleTileZoneForm); stdcall;
 begin
-  Form.AngleTileZoneItem := nil;
+  Form.AngleZoneEntry := nil;
   Form.Project := nil;
 end;
 

@@ -27,7 +27,7 @@ type
     procedure EditChange(Sender: TObject);
     procedure ComboBoxChange(Sender: TObject);
   private
-    FAngleTileZoneItem: TXAngleTileZoneItem;
+    FAngleZoneEntry: TXAngleTileZoneItem;
     FProject: TObject;
     procedure SetAngleTileZoneItem(Value: TXAngleTileZoneItem);
     procedure SetProject(Value: TObject);
@@ -35,7 +35,7 @@ type
     procedure RestoreEditBackground;
     procedure RestoreCOMBOBOXBackground;
   public
-    property AngleTileZoneItem: TXAngleTileZoneItem read FAngleTileZoneItem write SetAngleTileZoneItem;
+    property AngleZoneEntry: TXAngleTileZoneItem read FAngleZoneEntry write SetAngleTileZoneItem;
     property Project: TObject read FProject write SetProject;
   end;
 
@@ -70,7 +70,7 @@ end;
 
 procedure TAngleTileZoneForm.SetAngleTileZoneItem(Value: TXAngleTileZoneItem);
 begin
-  FAngleTileZoneItem := Value;
+  FAngleZoneEntry := Value;
   UpdateData;
 end;
 
@@ -104,16 +104,16 @@ procedure TAngleTileZoneForm.UpdateData;
 var
   S: string;
 begin
-  EditMinAngle.Text := FloatToStr(FAngleTileZoneItem.MinAngle);
-  EditMaxAngle.Text := FloatToStr(FAngleTileZoneItem.MaxAngle);
-  EditProbability.Text := FloatToStr(FAngleTileZoneItem.Probability);
-  S := FAngleTileZoneItem.Covers[0].TileName;
+  EditMinAngle.Text := FloatToStr(FAngleZoneEntry.MinAngle);
+  EditMaxAngle.Text := FloatToStr(FAngleZoneEntry.MaxAngle);
+  EditProbability.Text := FloatToStr(FAngleZoneEntry.Probability);
+  S := FAngleZoneEntry.Covers[0].TileName;
   ComboBoxSummerTileName.ItemIndex := TXProject(FProject).Map.SeasonSet.Season[stSummer].FindTileBlock(S);
-  S := FAngleTileZoneItem.Covers[1].TileName;
+  S := FAngleZoneEntry.Covers[1].TileName;
   ComboBoxAutumnTileName.ItemIndex := TXProject(FProject).Map.SeasonSet.Season[stAutumn].FindTileBlock(S);
-  S := FAngleTileZoneItem.Covers[2].TileName;
+  S := FAngleZoneEntry.Covers[2].TileName;
   ComboBoxWinterTileName.ItemIndex := TXProject(FProject).Map.SeasonSet.Season[stWinter].FindTileBlock(S);
-  S := FAngleTileZoneItem.Covers[3].TileName;
+  S := FAngleZoneEntry.Covers[3].TileName;
   ComboBoxSpringTileName.ItemIndex := TXProject(FProject).Map.SeasonSet.Season[stSpring].FindTileBlock(S);
   RestoreEditBackground;
   RestoreCOMBOBOXBackground;
@@ -121,13 +121,13 @@ end;
 
 procedure TAngleTileZoneForm.ButtonApplyClick(Sender: TObject);
 begin
-  FAngleTileZoneItem.MinAngle := StrToFloat(EditMinAngle.Text);
-  FAngleTileZoneItem.MaxAngle := StrToFloat(EditMaxAngle.Text);
-  FAngleTileZoneItem.Probability := StrToFloat(EditProbability.Text);
-  FAngleTileZoneItem.Covers[0].TileName := ComboBoxSummerTileName.Items[ComboBoxSummerTileName.ItemIndex];
-  FAngleTileZoneItem.Covers[1].TileName := ComboBoxAutumnTileName.Items[ComboBoxAutumnTileName.ItemIndex];
-  FAngleTileZoneItem.Covers[2].TileName := ComboBoxWinterTileName.Items[ComboBoxWinterTileName.ItemIndex];
-  FAngleTileZoneItem.Covers[3].TileName := ComboBoxSpringTileName.Items[ComboBoxSpringTileName.ItemIndex];
+  FAngleZoneEntry.MinAngle := StrToFloat(EditMinAngle.Text);
+  FAngleZoneEntry.MaxAngle := StrToFloat(EditMaxAngle.Text);
+  FAngleZoneEntry.Probability := StrToFloat(EditProbability.Text);
+  FAngleZoneEntry.Covers[0].TileName := ComboBoxSummerTileName.Items[ComboBoxSummerTileName.ItemIndex];
+  FAngleZoneEntry.Covers[1].TileName := ComboBoxAutumnTileName.Items[ComboBoxAutumnTileName.ItemIndex];
+  FAngleZoneEntry.Covers[2].TileName := ComboBoxWinterTileName.Items[ComboBoxWinterTileName.ItemIndex];
+  FAngleZoneEntry.Covers[3].TileName := ComboBoxSpringTileName.Items[ComboBoxSpringTileName.ItemIndex];
   RestoreEditBackground;
   RestoreCOMBOBOXBackground;
 end;
