@@ -42,8 +42,9 @@ The ledger owns every byte, and `tools/editor_image_build.py build` gives a file
 first inverts every owned byte of its working copy, so a byte that is not rebuilt cannot be equal by accident. What the
 result does not claim:
 
-- 10,272 bytes of data (0.13%) are not described by sources: they come from `cossacks.exe`, where the first recovery holds
-  them as opaque data. The report of the builder counts them (`act1-opaque-game-bytes`, `pe-data-section-game-bytes`).
+- Constants and strings that the first recovery holds as opaque data of `cossacks.exe` (10,272 bytes of the editor) come from
+  the compiled units of that recovery: an operand of the proved body names each of them (`tools/editor_pool_witness.py`).
+  The report counts them as `act1-constant-compiled`; no byte is copied from `cossacks.exe`.
 - Forms, pictures and other resources are the original's own content, kept as files under `resources/`.
 - The build needs the original `editor.exe` and `cossacks.exe`, the Delphi 7 tools and the working files of the provers under
   `.local/ed2` (address maps, compiled carriers). It is a proof, not yet a build of a program from one project.

@@ -2057,7 +2057,7 @@ def run_data(acc, gsrc, gmask):
         go = sec.off(g)
         b = bytearray(gsrc[go:go + n])
         m = gmask[go:go + n]
-        src_n = sum(m)
+        src_n = sum(1 for k in m if k)
         if src_n != n:
             for k in range(n):
                 if not m[k]:
@@ -2081,6 +2081,33 @@ def run_data(acc, gsrc, gmask):
     return out, dict(stat), unmapped[:50]
 
 
+def transfer_literal_place(d, rec, body):
+    """(game address, evidence hash) of an act1-transfer-literal-v1 span, from the operand of the rebuilt body."""
+    ro = d.get('kind') == 'readonly'   # read-only constant: operand -> the literal itself (no header)
+    ev = 'readonly_literal_' if ro else 'immortal_ansi_string_'
+    pt = [p for p in rec.get('patches', []) if int(p[2], 16) == d['va'] + (0 if ro else 8) and p[1] == 4
+          and str(p[3]).startswith(ev)]
+    require(pt, 'receipt has no %s patch at this literal' % ev.rstrip('_'))
+    return struct.unpack_from('<I', body, pt[0][0])[0] - (0 if ro else 8), pt[0][3][len(ev):]
+
+
+def fill_constants(acc, receipts, act1, results, gsrc, gmask):
+    """Constants that Act 1 holds as opaque data: the compiled Act 1 units give them (tools/editor_pool_witness.py)."""
+    import data_layers as DL
+    import editor_pool_witness as epw
+    game_g = GAME_G.read_bytes()   # section table and relocation sites only
+    want = [(d['game_va'], d['size']) for d in acc['data'] if d['route'] == 'act1-data-transfer-v1']
+    want += [(int(g, 16), n) for _e, n, g, _r in rjson(ROOT / '.local/ed2/data_section.json')['items']]
+    fun = {f['va']: f for f in acc['functions'] if f['route'] == 'act1-transfer-v1'}
+    for d in acc['data']:
+        if d['route'] == 'act1-transfer-literal-v1':
+            key = d['proof_sources'][0].split('#', 1)[1]
+            f = fun[int(key, 16)]
+            want.append((transfer_literal_place(d, receipts[key], results[act1_set(f)][f['game_va']])[0], d['size']))
+    w = epw.Witness(act1, results, MIRROR, Sections, sorted(DL.parse_pe_relocs(game_g)), gsrc, gmask, Sections(game_g))
+    return dict(filled=w.fill(want), **w.stats)
+
+
 def run_transfer_literals(acc, receipts, act1_results, gsrc, gmask):
     """act1-transfer-literal-v1: AnsiString literals (8-byte header + text + NUL) an Act 1 transfer body references.
     The game operand at the receipt patch offset of the Act 1-rebuilt game body names the game literal (+8); its bytes
@@ -2098,21 +2125,16 @@ def run_transfer_literals(acc, receipts, act1_results, gsrc, gmask):
             key = d['proof_sources'][0].split('#', 1)[1]
             rec, f = receipts.get(key), fun.get(int(key, 16))
             require(rec is not None and f is not None, 'no act1-transfer-v1 receipt / body ' + key)
-            ro = d.get('kind') == 'readonly'   # read-only constant: operand -> the literal itself (no header)
-            ev = 'readonly_literal_' if ro else 'immortal_ansi_string_'
-            pt = [p for p in rec.get('patches', []) if int(p[2], 16) == va + (0 if ro else 8) and p[1] == 4
-                  and str(p[3]).startswith(ev)]
-            require(pt, 'receipt has no %s patch at this literal' % ev.rstrip('_'))
             body = (act1_results.get(act1_set(f)) or {}).get(f['game_va'])
             require(body is not None, 'Act 1 game body %08X not rebuilt' % f['game_va'])
-            gt = struct.unpack_from('<I', body, pt[0][0])[0] - (0 if ro else 8)
+            gt, want = transfer_literal_place(d, rec, body)
             go = sec.off(gt)
             b = bytearray(gsrc[go:go + n])
             m = gmask[go:go + n]
             for k in range(n):
                 if not m[k]:
                     b[k] = game_g[go + k]
-            require(sha(bytes(b)) == pt[0][3][len(ev):], 'game literal differs from evidence')
+            require(sha(bytes(b)) == want, 'game literal differs from evidence')
             out[va] = (bytes(b), bytes(m))
         except Exception as ex:  # noqa: BLE001
             fail[va] = 'transfer literal: %s' % str(ex)[:150]
@@ -2189,7 +2211,9 @@ def owned_pieces(acc):
 CLASS = {1: 'act1-pascal-c-compiled', 2: 'editor-carrier-compiled', 3: 'act1-data-source', 4: 'act1-opaque-game-bytes',
          5: 'rsrc-source', 6: 'pe-linker-source', 7: 'pe-data-section-game-bytes',
          8: 'carrier-gap-fill-chosen-by-receipt-hash', 9: 'carrier-unit-block-compiled',
-         10: 'glue-rule-derived', 11: 'carrier-metadata-compiled-at-class-identity'}
+         10: 'glue-rule-derived', 11: 'carrier-metadata-compiled-at-class-identity',
+         12: 'act1-constant-compiled'}
+SOURCE_CLASS = {0: 4, 1: 3, 2: 12}   # mask of the Act 1 source image (2: tools/editor_pool_witness.py)
 
 
 def cmd_build(a):
@@ -2257,12 +2281,13 @@ def cmd_build(a):
         gsrc, gmask, gstats = build_game_source_image(act1, res)
         T['D_game_source_image_s'] = round(time.perf_counter() - t, 1)
         t = time.perf_counter()
+        gstats['constants_from_compiled_units'] = fill_constants(acc, receipts, act1, res, gsrc, gmask)
         data, dstat, unmapped = run_data(acc, gsrc, gmask)
         for va, (b, m) in data.items():
             o = lay.off(va)
             image[o:o + len(b)] = b
             for k in range(len(b)):
-                cls[o + k] = 3 if m[k] else 4
+                cls[o + k] = SOURCE_CLASS[m[k]]
         T['D_data_spans_s'] = round(time.perf_counter() - t, 1)
         t = time.perf_counter()
         tlit, tlfail = run_transfer_literals(acc, receipts, res, gsrc, gmask)
@@ -2270,7 +2295,7 @@ def cmd_build(a):
             o = lay.off(va)
             image[o:o + len(b)] = b
             for k in range(len(b)):
-                cls[o + k] = 3 if m[k] else 4
+                cls[o + k] = SOURCE_CLASS[m[k]]
         cfail.update(tlfail)
         T['D_transfer_literals_s'] = round(time.perf_counter() - t, 1)
         log('D: %d transfer literals, %d failed' % (len(tlit), len(tlfail)))
@@ -2314,7 +2339,7 @@ def cmd_build(a):
             for i in range(n):
                 if gmask[go + i]:
                     require(gsrc[go + i] == gbytes[go + i], 'Act 1 source image differs from the game')
-                    cls[o + i] = 3
+                    cls[o + i] = SOURCE_CLASS[gmask[go + i]]
     # C (after the PE structures: nested-save replays parse the native relocation table through the rebuilt headers)
     if not a.skip_carriers:
         t = time.perf_counter()
