@@ -54,20 +54,25 @@ Consequences for every unit:
 
 Status legend: **done**, **in progress**, **next**, **later**.
 
-## Where the port stands (2026-12-23)
+## Where the port stands (2026-12-25)
 
 - `OpenCossacks3.exe` (i386-win32) builds from `port/` with no stubs and runs from a copy of the game data without the
   Steam DLLs: the main menu, the settings, the editor with units, buildings and ships, and the start of a single
   player game against computer players.
-- 406 unit tests (`build.py --tests`); 461 routines and 3362 script functions of the original exe give the same results bit for bit
-  (`build.py --diff`).
+- 410 unit tests (`build.py --tests`); 461 routines and 3362 script functions of the original exe give the same results
+  bit for bit (`build.py --diff`).
+- Network matches of originals and ports over a local server, up to 4000 units a player (`tools/port/stand`). Why copies
+  drift apart is measured, and the corrections are built, each with a switch: units of a client are more than 4 units off
+  the host's place 3.4 and 2.8 % of the time with originals only, 2.0 and 1.4 % with a port as host, 0.2 and 0.1 % when
+  all play the port (`DETERMINISM.md` 5.19).
 - Error reports for players with stacks and the script call stack (`port/diag`); development tools: quiet test
   runs, a checked build, a heaptrc build, the object tour, a frame counter overlay.
 - Performance: a game starts faster than in the original (11.9 s of processor time against 13.6 s). The port is slower
-  with many units or buildings on the map (5000 hussars: 72% of the original's frames per second, 1000 houses: 71%).
+  in a running game (75% of the original's frames per second) and with many units or buildings on the map (5000
+  hussars: 67%, 1000 houses: 75%).
   Causes and plan: `tools/port/PERFORMANCE.md`. Numbers and history: `tools/port/BENCH.md`.
 - Saves and replays go both ways between the original and the port, also as zip archives: `tools/port/SAVES.md`.
-- Not checked yet: sound, video, LAN and online play, the simulation tick by tick against the original.
+- Not checked yet: sound, video, online play over the internet, a battle step by step against the original.
 
 Next, in this order: compatibility checks (stage 6), the rest of the run-time checks (stage 7), performance (the
 bench), then the remaining differences in `DIFFERENCES.md`.
@@ -154,8 +159,8 @@ into the executable.
 | FastMM, FastCode | FPC memory manager and RTL |
 
 State: the win32 build loads the same DLLs as the original and runs with the LCL forms. The Steam API routines are
-not ported: the game runs without the Steam DLLs. Sound, video and the network code are built but not yet checked
-in a running game.
+not ported: the game runs without the Steam DLLs. The network code runs in matches over a local server. Sound and
+video are built but not yet checked in a running game.
 
 ## Stage 5. Delphi 7 compiler semantics (in progress)
 
@@ -184,9 +189,10 @@ State: on i386-win32 the x87 control word, `Random`, `Exp`/`Power`/`IntPower`, t
 
 State: done in another form for the pure routines: `build.py --diff` (`port/tests/OC3Diff.lpr`) maps the original
 exe into a test process and calls its routines and the port's on the same inputs (461 routines, 0 differ). Among them
-are whole scenarios with state: the network packages, the recorder's tick, replays, and the path search on small maps.
+are whole scenarios with state: the network packages, the recorder's tick, replays, the path search on small maps,
+walking, formations, units in contact and the map generator.
 `port/tests` (fpcunit) holds the unit tests, one with each fix. Next: more routines with state (script parser, model
-loaders, walking, collisions), file round trips (read a file of the original, write it, compare the bytes), and the
+loaders), file round trips (read a file of the original, write it, compare the bytes), and the
 simulation hashes against the original.
 
 ## Stage 7. Runtime bring-up (in progress)
@@ -200,8 +206,9 @@ State: 1 is done (window, OpenGL, the main menu, the settings; the full screen s
 checked by hand). Of 2, the editor (units,
 buildings, ships, the minimap, the object tour of 892 objects) and the start of a single player game with computer
 players run, saves load in both directions; a game against the AI to its end is next. Of 4, the replays are checked
-(`tools/port/SAVES.md`). 3 and the network part of 4 are not started; LAN tests use only
-the local server next to the project. Performance against the original: `tools/port/bench.py`, `tools/port/BENCH.md`.
+(`tools/port/SAVES.md`), and originals and ports play matches together (`DESYNC.md` 8.6, `DETERMINISM.md` 5.19). Of 3,
+sound and video are not started; network tests use only the local server next to the project. Performance against the
+original: `tools/port/bench.py`, `tools/port/BENCH.md`.
 
 ## Stage 8. 64-bit and more targets (later)
 

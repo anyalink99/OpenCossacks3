@@ -1,0 +1,380 @@
+{
+ "label": "port-release",
+ "exe": "OpenCossacks3-release.exe",
+ "exe_size": 8801811,
+ "when": "20261225-040643",
+ "view": [
+  1280,
+  768
+ ],
+ "settings": {
+  "Width": "1280",
+  "Height": "768",
+  "HDRType": "htPseudoHDR",
+  "ShaderType": "stSM30",
+  "AntiAliasing": "aaNone",
+  "TextureFilteringQuality": "tfAnisotropic16x",
+  "DDSDetailLevel": "0",
+  "WaterReflection": "wrmHigh",
+  "ShadowMap": "4096",
+  "ShadowMapEnabled": "True",
+  "SSAOEnable": "True",
+  "FXAAEnable": "True",
+  "DOFEnable": "True",
+  "PFX": "True",
+  "VSyncMode": "vsmNoSync",
+  "svgMusic": "0",
+  "svgAmbient": "0",
+  "svgSFX": "0",
+  "svgVoice": "0",
+  "svgInterface": "0",
+  "Master": "0"
+ },
+ "cameras": {
+  "units": [
+   140,
+   14,
+   400
+  ],
+  "buildings": [
+   140,
+   30,
+   190
+  ]
+ },
+ "hussar_step": 0.5,
+ "steps": {
+  "start": {
+   "seconds_to_main_menu": 13.286
+  },
+  "main_menu": {
+   "fps": {
+    "fps": 674.91,
+    "frame_ms": 1.482,
+    "fps_slowest_second": 648.41,
+    "fps_fastest_second": 698.61,
+    "per_second": [
+     648.4,
+     696.7,
+     695.5,
+     698.6,
+     657.4,
+     672.6,
+     669.3,
+     665.0,
+     671.4,
+     673.8
+    ],
+    "seconds": 9.952,
+    "frames": 6717,
+    "periods": 10,
+    "cpu_percent": 84.4
+   },
+   "memory": {
+    "working_set_mb": 402.9,
+    "private_mb": 796.9,
+    "peak_working_set_mb": 514.1,
+    "address_space_mb": 1381,
+    "largest_free_mb": 2044,
+    "gdi": 105,
+    "user": 94
+   }
+  },
+  "editor": {
+   "enter": {
+    "seconds": 0.154,
+    "condition_seconds": 0.123
+   },
+   "memory": {
+    "working_set_mb": 409.0,
+    "private_mb": 801.8,
+    "peak_working_set_mb": 514.1,
+    "address_space_mb": 1369,
+    "largest_free_mb": 2044,
+    "gdi": 105,
+    "user": 94
+   }
+  },
+  "editor_empty": {
+   "fps": {
+    "fps": 888.86,
+    "frame_ms": 1.125,
+    "fps_slowest_second": 836.22,
+    "fps_fastest_second": 932.67,
+    "per_second": [
+     903.1,
+     932.7,
+     932.4,
+     900.4,
+     867.3,
+     888.5,
+     836.2,
+     874.7,
+     859.1,
+     895.1
+    ],
+    "seconds": 9.942,
+    "frames": 8837,
+    "periods": 10,
+    "cpu_percent": 82.4
+   },
+   "memory": {
+    "working_set_mb": 409.0,
+    "private_mb": 786.7,
+    "peak_working_set_mb": 514.1,
+    "address_space_mb": 1353,
+    "largest_free_mb": 2044,
+    "gdi": 105,
+    "user": 93
+   },
+   "shot": "editor_empty.png"
+  },
+  "hussars_1000": {
+   "objects": 1000,
+   "place_seconds": 0.37,
+   "spread_before": {
+    "objects": "1000",
+    "width": "19.6903610229492",
+    "depth": "12",
+    "t": "2026-12-25 04:07:28.775",
+    "frames": "18",
+    "mode": "2",
+    "stage": "0",
+    "gametime": "31.9831790924072",
+    "fps": "117.205581665039",
+    "ticks": "1960",
+    "host": 1798171648.7948678,
+    "gt": 1798171648.775
+   },
+   "fps": {
+    "fps": 104.71,
+    "frame_ms": 9.55,
+    "fps_slowest_second": 88.66,
+    "fps_fastest_second": 117.63,
+    "per_second": [
+     111.8,
+     104.7,
+     117.6,
+     110.4,
+     88.7,
+     98.2,
+     111.2,
+     101.1,
+     102.0,
+     101.6
+    ],
+    "seconds": 9.894,
+    "frames": 1036,
+    "periods": 10,
+    "cpu_percent": 109.2
+   },
+   "memory": {
+    "working_set_mb": 419.8,
+    "private_mb": 797.1,
+    "peak_working_set_mb": 514.1,
+    "address_space_mb": 1353,
+    "largest_free_mb": 2044,
+    "gdi": 105,
+    "user": 93
+   },
+   "shot": "hussars_1000.png",
+   "spread_after": {
+    "objects": "1000",
+    "width": "23.9378776550293",
+    "depth": "15.9342041015625",
+    "t": "2026-12-25 04:07:42.322",
+    "frames": "71",
+    "mode": "2",
+    "stage": "0",
+    "gametime": "45.5298385620117",
+    "fps": "101.963882446289",
+    "ticks": "2560",
+    "host": 1798171662.324545,
+    "gt": 1798171662.322
+   }
+  },
+  "hussars_5000": {
+   "objects": 5000,
+   "place_seconds": 0.76,
+   "spread_before": {
+    "objects": "5000",
+    "width": "52.1555976867676",
+    "depth": "26.9100646972656",
+    "t": "2026-12-25 04:07:44.274",
+    "frames": "8",
+    "mode": "2",
+    "stage": "0",
+    "gametime": "47.4670715332031",
+    "fps": "14.181022644043",
+    "ticks": "2600",
+    "host": 1798171664.2767603,
+    "gt": 1798171664.274
+   },
+   "fps": {
+    "fps": 18.38,
+    "frame_ms": 54.407,
+    "fps_slowest_second": 17.11,
+    "fps_fastest_second": 20.7,
+    "per_second": [
+     18.7,
+     17.7,
+     18.2,
+     18.4,
+     20.7,
+     18.9,
+     17.8,
+     17.9,
+     17.1,
+     18.4
+    ],
+    "seconds": 9.304,
+    "frames": 171,
+    "periods": 10,
+    "cpu_percent": 95.7
+   },
+   "memory": {
+    "working_set_mb": 443.4,
+    "private_mb": 775.4,
+    "peak_working_set_mb": 514.1,
+    "address_space_mb": 1305,
+    "largest_free_mb": 2044,
+    "gdi": 105,
+    "user": 93
+   },
+   "shot": "hussars_5000.png",
+   "spread_after": {
+    "objects": "5000",
+    "width": "55.6415100097656",
+    "depth": "30.5770072937012",
+    "t": "2026-12-25 04:08:00.996",
+    "frames": "6",
+    "mode": "2",
+    "stage": "0",
+    "gametime": "64.1558380126953",
+    "fps": "18.8968696594238",
+    "ticks": "2900",
+    "host": 1798171681.0031738,
+    "gt": 1798171680.996
+   }
+  },
+  "menu_after_hussars": {
+   "exit": {
+    "seconds": 0.834,
+    "condition_seconds": 0.01
+   },
+   "memory": {
+    "working_set_mb": 434.0,
+    "private_mb": 765.6,
+    "peak_working_set_mb": 514.1,
+    "address_space_mb": 1306,
+    "largest_free_mb": 2044,
+    "gdi": 105,
+    "user": 93
+   }
+  },
+  "editor_again": {
+   "enter": {
+    "seconds": 0.045,
+    "condition_seconds": 0.014
+   },
+   "memory": {
+    "working_set_mb": 434.0,
+    "private_mb": 765.6,
+    "peak_working_set_mb": 514.1,
+    "address_space_mb": 1306,
+    "largest_free_mb": 2044,
+    "gdi": 105,
+    "user": 93
+   }
+  },
+  "houses_1000": {
+   "objects": 1000,
+   "fps": {
+    "fps": 103.7,
+    "frame_ms": 9.643,
+    "fps_slowest_second": 98.47,
+    "fps_fastest_second": 105.84,
+    "per_second": [
+     105.8,
+     105.8,
+     105.5,
+     101.0,
+     103.1,
+     103.7,
+     98.5,
+     105.6,
+     103.4,
+     104.5
+    ],
+    "seconds": 9.894,
+    "frames": 1026,
+    "periods": 10,
+    "cpu_percent": 101.8
+   },
+   "memory": {
+    "working_set_mb": 437.4,
+    "private_mb": 767.4,
+    "peak_working_set_mb": 514.1,
+    "address_space_mb": 1304,
+    "largest_free_mb": 2044,
+    "gdi": 105,
+    "user": 93
+   },
+   "shot": "houses_1000.png"
+  },
+  "menu_after_houses": {
+   "exit": {
+    "seconds": 0.913,
+    "condition_seconds": 0.001
+   },
+   "memory": {
+    "working_set_mb": 437.5,
+    "private_mb": 767.4,
+    "peak_working_set_mb": 514.1,
+    "address_space_mb": 1304,
+    "largest_free_mb": 2044,
+    "gdi": 105,
+    "user": 93
+   }
+  },
+  "skirmish": {
+   "start": {
+    "seconds": 16.315,
+    "condition_seconds": 15.289
+   },
+   "fps": {
+    "fps": 325.0,
+    "frame_ms": 3.077,
+    "fps_slowest_second": 316.0,
+    "fps_fastest_second": 333.94,
+    "per_second": [
+     333.4,
+     328.0,
+     332.9,
+     333.9,
+     325.9,
+     319.5,
+     320.2,
+     319.1,
+     321.1,
+     316.0
+    ],
+    "seconds": 9.954,
+    "frames": 3235,
+    "periods": 10,
+    "cpu_percent": 80.1
+   },
+   "memory": {
+    "working_set_mb": 760.8,
+    "private_mb": 986.9,
+    "peak_working_set_mb": 799.0,
+    "address_space_mb": 1502,
+    "largest_free_mb": 2044,
+    "gdi": 105,
+    "user": 91
+   },
+   "shot": "skirmish.png"
+  }
+ },
+ "complete": true
+}

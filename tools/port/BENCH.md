@@ -59,32 +59,36 @@ Then add a row to the history below and refresh the comparison.
 
 ## Current performance
 
-The original (mean of 4 runs) against the port of 2026-12-23 (mean of 3 runs). The difference is from the original:
+The original (mean of 4 runs) against the port of 2026-12-25 (mean of 2 runs). The difference is from the original:
 🟢 better by 5% or more, 🔴 worse by 5% or more, no mark within 5%.
 
-| | Original (4 runs) | Port release (3 runs) |
+| | Original (4 runs) | Port release (2 runs) |
 |---|---:|---:|
-| Start to the main menu, s | 8.88 | 15.68 (+77%) 🔴 |
-| Main menu, fps | 819 | 637 (-22%) 🔴 |
-| Main menu to the editor, s | 0.08 | 0.21 (+157%) 🔴 |
-| Empty editor, fps | 1063 | 915 (-14%) 🔴 |
-| 1000 hussars, fps | 136 | 105 (-23%) 🔴 |
-| 5000 hussars, fps | 28.7 | 20.7 (-28%) 🔴 |
-| Editor to the main menu (5000 hussars), s | 0.52 | 0.76 (+47%) 🔴 |
-| 1000 houses, fps | 140 | 106 (-24%) 🔴 |
-| Editor to the main menu (1000 houses), s | 0.49 | 0.85 (+75%) 🔴 |
-| Start button to a running game, s | 13.63 | 23.55 (+73%) 🔴 |
-| Single player game, fps | 427 | 326 (-24%) 🔴 |
-| Main menu, private memory, MB | 657 | 775 (+18%) 🔴 |
-| Single player game, working set, MB | 723 | 759 (+5%) 🔴 |
-| Single player game, private memory, MB | 947 | 985 (+4%) |
+| Start to the main menu, s | 8.88 | 13.78 (+55%) 🔴 |
+| Main menu, fps | 819 | 652 (-20%) 🔴 |
+| Main menu to the editor, s | 0.08 | 0.15 (+88%) 🔴 |
+| Empty editor, fps | 1063 | 872 (-18%) 🔴 |
+| 1000 hussars, fps | 136 | 104 (-24%) 🔴 |
+| 5000 hussars, fps | 28.7 | 19.1 (-33%) 🔴 |
+| Editor to the main menu (5000 hussars), s | 0.52 | 0.86 (+67%) 🔴 |
+| 1000 houses, fps | 140 | 104 (-25%) 🔴 |
+| Editor to the main menu (1000 houses), s | 0.49 | 0.82 (+69%) 🔴 |
+| Start button to a running game, s | 13.63 | 16.37 (+20%) 🔴 |
+| Single player game, fps | 427 | 320 (-25%) 🔴 |
+| Main menu, private memory, MB | 657 | 803 (+22%) 🔴 |
+| Single player game, working set, MB | 723 | 761 (+5%) 🔴 |
+| Single player game, private memory, MB | 947 | 988 (+4%) |
 
 **What stands out:**
 
-- Packed units and houses reach about three quarters of the original's frame rate: 5000 hussars 72%, 1000 houses 76%.
-- Leaving the editor with many objects on the map takes 1.5 to 1.8 times as long.
-- The start of a single player game takes 1.7 times as long.
-- `PERFORMANCE.md` has newer numbers, after later changes for speed.
+- Packed units and houses reach two thirds to three quarters of the original's frame rate: 5000 hussars 67%, 1000
+  hussars 76%, 1000 houses 75%.
+- Leaving the editor with many objects on the map takes 1.7 times as long.
+- The start of a single player game took 23.6 s in the series before and takes 16.4 s now. With both programs on the
+  hidden desktop the port is faster than the original there (`PERFORMANCE.md`).
+- 5000 hussars had 20.7 frames per second in the series before and have 19.1 now, the empty editor 915 and 872. The two
+  runs with the hussars are 8% apart, so this is not proven to be slower code.
+- `PERFORMANCE.md` says where the time goes.
 
 **Known effects on the numbers:**
 
@@ -103,6 +107,7 @@ The original (mean of 4 runs) against the port of 2026-12-23 (mean of 3 runs). T
 | 2026-12-22 | port release, 47716249e | 4 | 16.24 | 602 | 86.2 | 11.8 | 45.6 | 38.12 | 305 | [2026-12-22-port-release](bench-results/2026-12-22-port-release/) |
 | 2026-12-22 | port debug, 47716249e | 4 | 16.18 | 593 | 86.7 | 12.6 | 51.7 | 35.41 | 301 | [2026-12-22-port-debug](bench-results/2026-12-22-port-debug/) |
 | 2026-12-23 | port release, hidden desktop | 3 | 15.68 | 637 | 105 | 20.7 | 106 | 23.55 | 326 | [2026-12-23-port-trace-hooks](bench-results/2026-12-23-port-trace-hooks/) |
+| 2026-12-25 | port release, hidden desktop | 2 | 13.78 | 652 | 104 | 19.1 | 104 | 16.37 | 320 | [2026-12-25-port-release](bench-results/2026-12-25-port-release/) |
 
 ## The runs of each series
 
@@ -189,5 +194,26 @@ The spread is (max - min) / mean.
 | Main menu, private memory, MB | 774 | 775 | 775 | **775** | 0% |
 | Single player game, working set, MB | 759 | 759 | 759 | **759** | 0% |
 | Single player game, private memory, MB | 985 | 986 | 985 | **985** | 0% |
+
+</details>
+
+<details><summary>2026-12-25, port release, hidden desktop</summary>
+
+| | run 1 | run 2 | mean | spread |
+|---|---:|---:|---:|---:|
+| Start to the main menu, s | 14.28 | 13.29 | **13.78** | 7% |
+| Main menu, fps | 628 | 675 | **652** | 7% |
+| Main menu to the editor, s | 0.15 | 0.15 | **0.15** | 0% |
+| Empty editor, fps | 855 | 889 | **872** | 4% |
+| 1000 hussars, fps | 103 | 105 | **104** | 2% |
+| 5000 hussars, fps | 19.8 | 18.4 | **19.1** | 8% |
+| Editor to the main menu (5000 hussars), s | 0.89 | 0.83 | **0.86** | 6% |
+| 1000 houses, fps | 105 | 104 | **104** | 1% |
+| Editor to the main menu (1000 houses), s | 0.73 | 0.91 | **0.82** | 23% |
+| Start button to a running game, s | 16.42 | 16.32 | **16.37** | 1% |
+| Single player game, fps | 315 | 325 | **320** | 3% |
+| Main menu, private memory, MB | 810 | 797 | **803** | 2% |
+| Single player game, working set, MB | 762 | 761 | **761** | 0% |
+| Single player game, private memory, MB | 988 | 987 | **988** | 0% |
 
 </details>

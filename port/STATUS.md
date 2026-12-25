@@ -1,13 +1,14 @@
-# FPC port status (2026-12-23)
+# FPC port status (2026-12-25)
 
 | Item | State |
 | --- | --- |
 | Game units in `port/game` | all units of the inventory, `FileLWO` included; no `PORT: TODO` stubs |
 | Full program `OpenCossacks3.lpr` (`OpenCossacks3.exe`, settings in `OpenCossacks3.ini`) | builds and links for `i386-win32` (release, `--debug`, `--checks`, `--heaptrc`); `x86_64-win64` is a compile check |
 | Runs | from a copy of the game data without the Steam DLLs: the main menu, the settings, the editor (units, buildings, ships, minimap; the object tour of 892 objects runs clean), the start of a single player game with computer players |
-| Unit tests `port/tests` | 406, all pass (`build.py --tests`; one test with each fix) |
+| Unit tests `port/tests` | 410, all pass (`build.py --tests`; one test with each fix) |
 | Differential harness | 461 routines and 3362 script functions of the original exe against the port's, 0 differ under both control words (`build.py --diff`). New: network packages (57 % of the lines of the network units run in it), the recorder's tick, replay files, path search, the heights of the map generator |
-| Performance | slower than the original, most with many objects on the map; `tools/port/BENCH.md` |
+| Network play | matches of 2 to 5 copies over a local server, originals and ports, up to 4000 units a player (`tools/port/stand`). 25 protections against desynchronisation, each with a switch; one is on by default (`DIFFERENCES.md`) |
+| Performance | slower than the original: a running game has 75 % of its frames per second, 5000 hussars 67 %; `tools/port/BENCH.md` |
 | Compatibility layer `port/compat` | sockets, UDP, OpenAL, Ogg Vorbis, FMOD 3, zlib, Unicode controls, Delphi 7 `Random` |
 | Original forms `port/forms` | 14 `.lfm`, all stream into LCL |
 
@@ -15,10 +16,12 @@
 
 - Fixed, not yet checked by hand: the full screen switch, the values of the settings menu, fields without
   textures (mill fields).
-- Not checked in a running game: sound, video, LAN and online play, a game against the AI to its end; saves of
+- Not checked in a running game: sound, video, online play over the internet, a game against the AI to its end; saves of
   network games and replays with many orders of a human player.
-- Not compared with the original: the simulation tick by tick. Saves and replays are: each program loads and plays the
-  files of the other, and saved again they have the same content (`tools/port/SAVES.md`).
+- The simulation step by step was compared with the original only for groups on the march: 252 units over 1,500 steps and
+  120 units over 1,900 steps were equal to the last bit, with equal steps (`DETERMINISM.md` 5.17). A battle was not.
+- Saves and replays: each program loads and plays the files of the other, and saved again they have the same content
+  (`tools/port/SAVES.md`).
 - Script handles of game objects are raw pointers, checked only by the class found there (0x706090). A handle of a
   destroyed object can name another object in both programs; only the original lets it through before the memory
   is used again. No such use was seen so far (see "Script handles, freed memory and leaks").
