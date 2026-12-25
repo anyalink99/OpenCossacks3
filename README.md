@@ -17,8 +17,7 @@
 declarative data descriptions compile back to the original file bit for bit.
 
 The next step is a portable engine written in Free Pascal and built only from this project's own Act 1 sources in
-[`decomp/`](decomp/). An earlier engine tree in `src/` was based on third-party sources and has been removed; see
-[`NOTICE.md`](NOTICE.md).
+[`decomp/`](decomp/). An earlier engine tree in `src/` was based on third-party sources and has been removed.
 
 ---
 
@@ -58,7 +57,6 @@ Details: [`docs/ACT1_ARCHIVE.md`](docs/ACT1_ARCHIVE.md), [`decomp/`](decomp/READ
 - **Trademarks:** *Cossacks 3* and related marks are trademarks of **GSC Game World**. OpenCossacks3 is an
   independent, non-commercial project and is not affiliated with, sponsored by or endorsed by GSC Game World.
 - **Attribution:** the `decomp/` reconstruction toolchain comes from
-  [pakompom/SpaceRangersHD_decomp](https://github.com/pakompom/SpaceRangersHD_decomp) (MIT). Repository history
-  between commit `63f2cf567` and its removal contains an engine tree taken from
-  [pakompom/Cossacks3_decomp](https://github.com/pakompom/Cossacks3_decomp). Details: [`NOTICE.md`](NOTICE.md).
+  [pakompom/SpaceRangersHD_decomp](https://github.com/pakompom/SpaceRangersHD_decomp) (MIT). Details:
+  [`NOTICE.md`](NOTICE.md).
 - **License:** project-authored tooling and documentation are under the **MIT License**; see [`LICENSE`](LICENSE).
